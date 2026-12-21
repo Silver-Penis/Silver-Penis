@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silver Penis</title>
-<meta name="claude:search" content="Official website of the comedy electronic band Silver Penis: two sincere Swedes in foil head boxes and a chrome rooster. Watch every film in one cinema, hear the songs, read the legend and the Institute's advice on head boxes, find the six hidden roosters and browse a gift shop opening soon. Night-time neon look with chrome lettering, hot pink and cyan, like a retro synthwave band homepage.">
+<meta name="claude:search" content="Official website of the comedy electronic band Silver Penis: two sincere Swedes in foil head boxes and a chrome rooster. Watch every film in one cinema, hear the songs, read the legend and the Institute's advice on head boxes, find the seven hidden roosters and browse a gift shop opening soon. Night-time neon look with chrome lettering, hot pink and cyan, like a retro synthwave band homepage.">
 <meta name="description" content="Silver Penis: two sincere Swedes in foil head boxes, one chrome rooster, and music since 1967, or thereabouts. Watch the films, hear the songs, find the rooster. Wear your box.">
 <meta property="og:title" content="Silver Penis">
 <meta property="og:description" content="Two sincere Swedes in foil head boxes, one chrome rooster. Bär din låda. Wear your box.">
@@ -13,7 +13,7 @@
 <link rel="icon" href="media/rooster.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@1,800;1,900&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0424;--bg2:#170838;--bg3:#22104a;--ink:#f3eefe;--soft:#c9bfe6;--pink:#ff2d9c;--cyan:#22e1ff;--sun:#ffd23f;--line:#3a2470}
 *{box-sizing:border-box;min-width:0}
@@ -63,6 +63,22 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .marq img{width:26px;height:26px}
 @keyframes roll{to{transform:translateX(-50%)}}
 
+.doc{background:#111 repeating-linear-gradient(0deg,rgb(255 255 255/.03) 0 1px,transparent 1px 3px);color:#eee;border-bottom:3px solid #d92b2b}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}.dscreen{order:-1}}
+.doc .eye{color:#ff5a5a;font-weight:700;font-size:15px;margin-bottom:6px}
+.doc h2{font-family:"Bebas Neue",Impact,sans-serif;font-style:normal;font-weight:400;font-size:clamp(44px,7vw,76px);letter-spacing:.5px;color:#fff}
+.files{list-style:none;padding:0;margin:14px 0}
+.files li{padding:9px 0 9px 30px;border-top:1px solid #333;position:relative}
+.files li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border:2px solid #d92b2b;border-radius:50%}
+.fine2{font-size:14px;color:#aaa}
+.dscreen{border:3px solid #d92b2b;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #222}
+.dscreen .box{aspect-ratio:16/9;position:relative}
+.dscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dscreen .poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#000}
+.dscreen .poster img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.dscreen .poster b{position:absolute;left:50%;top:50%;translate:-50% -50%;width:86px;height:86px;border-radius:50%;background:#d92b2b;box-shadow:0 0 0 6px rgb(255 255 255/.25)}
+.dscreen .poster b::after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
 .cinema{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);margin-top:24px;align-items:start}
 @media(max-width:900px){.cinema{grid-template-columns:minmax(0,1fr)}}
 .screen{background:#000;border-radius:16px;overflow:hidden;border:3px solid var(--line);box-shadow:0 0 0 6px var(--bg2),0 18px 50px rgb(255 45 156/.25)}
@@ -168,9 +184,9 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
+      <a href="#doc">Documentary</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
     </div>
-    <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/6</span></button>
+    <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
 </nav>
 
@@ -189,6 +205,26 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
+<section class="doc band" id="doc">
+  <div class="wrap dgrid">
+    <div class="dtx">
+      <p class="eye">A Silver Penis documentary · 8:45</p>
+      <h2>Mystery or Myth?</h2>
+      <p>For more than five decades, Silver Penis have left a trail of breadcrumbs across every media platform. They disappear. They reappear years later. Nobody knows why. Are they two friends from Stockholm, a secret order, or just two guys from Adelaide?</p>
+      <ul class="files">
+        <li>The website that contradicts itself</li>
+        <li>The 450,000 missing albums</li>
+        <li>The message hidden in the song titles</li>
+        <li>The man in the graveyard</li>
+        <li>The rare interview, shown in full</li>
+      </ul>
+      <p class="fine2">Five roosters are hidden in this film. The claims have not been verified, by anyone.</p>
+    </div>
+    <div class="dscreen"><div class="box" id="dbox"><button class="poster" type="button" id="dplay" aria-label="Play Mystery or Myth, the documentary"><img src="https://i.ytimg.com/vi/UxDvFx3vp30/maxresdefault.jpg" alt=""><b></b></button></div></div>
+  </div>
+  <button class="roo" data-r="6" type="button" aria-label="A small rooster" style="left:2%;bottom:10px;width:30px;height:30px"><img src="media/rooster-l.png" alt=""></button>
+</section>
+
 <section class="band" id="films">
   <div class="wrap">
     <h2>Now showing</h2>
@@ -200,7 +236,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       </div>
       <div class="list" id="list"></div>
     </div>
-    <p class="soon"><b>Coming soon:</b> <span id="soon"></span>.</p>
+    <p class="soon" id="soonp"><b>Coming soon:</b> <span id="soon"></span>.</p>
   </div>
   <button class="roo" data-r="1" type="button" aria-label="A small rooster" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
 </section>
@@ -288,17 +324,21 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 {
 const films=[
  {f:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. One person was given a present.',w:'Please watch it seated. Do not salute anything.'},
- {f:'midnight-light',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.'},
+ {f:'midnight-light',y:'Up4mCABGaHY',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.'},
  {f:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.'},
  {f:'please-touch',no:'Film no. 13, Rör gärna (Please touch)',t:'Please Touch My',len:'1:53',d:'Every exhibit in the museum said do not touch. Except one. A guard had a question. The question was answered.',w:'Do not lick the screen.'},
- {y:'UxDvFx3vp30',no:'A documentary',t:'Silver Penis: Mystery or Myth?',len:'8:45',d:'The website that contradicts itself, the 450,000 missing albums and the man in the graveyard. Ends with the rare interview, in full.',w:'Five roosters are hidden in this one.'},
+
+ {y:'UgQE7rP_kPs',no:'Film no. 11, a 1967 safety film',t:'Blunt Force Cerebral Brain Haemorrhage',len:'2:50',d:'Heads go in foil-wrapped boxes, to protect them from roosters. Two of them formed a band.',w:'We are very sorry. Do not turn around.'},
+ {y:'_atJi-VDq54',no:'Film no. 12, Bada med låda (bathing with the box)',t:'Aural Sax During a Golden Shower',len:'6:59',d:'A flight into an ear, across a golden desert and a storm on a sea of gold, under a Fasten Your Box sign. Aural means: for the ears. We have checked.',w:'Please keep your box fastened until the light goes off.'},
+ {y:'ALYvVAn3Dng',no:'Livet på botten (Life at the Bottom)',t:'I Feel My Bottom in the Shower',len:'2:45',d:'A Swedish nature documentary from the bottom of the sea. The whale wears a box, and also feels it.',w:'The rooster pulls the plug.'},
+ {y:'Ry7jz8ZdBrE',no:'Played straight',t:'Blue VW',len:'3:32',d:'Two mates drive one blue car through one day that is also their whole lives.',w:'For your oldest friend.'},
  {y:'xh3sO0Xf6do',no:'Christmas',t:'Merry Christmas from Silver Penis',len:'2:37',d:'A pastel storybook of snow, unicorns and chicks in tiny foil boxes. The carols have been changed. Nobody notices anything wrong.',w:'God Jul.'},
  {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.'},
  {y:'Z2wE107cdCE',no:'Silver Shopping',t:'My Fake Plastic Vagina',len:'2:52',d:'An 80s shopping channel on VHS. The product is never named or shown.',w:'Operators are standing by.'},
  {y:'qz6FEE_4mNY',no:'Short',t:'Satisfied Customers',len:'0:35',d:'A word from the people who bought it.',w:''},
  {y:'YLiKYIij904',no:'Short',t:"I Don't Wanna Sing This Song",len:'0:24',d:'Ten, nine, eight. He did not want to sing this song.',w:''}
 ];
-const soon=['Blue VW','Blunt Force Cerebral Brain Haemorrhage','Aural Sax During a Golden Shower','I Feel My Bottom in the Shower II'];
+const soon=[];
 const disc=[['All Hail Silver Penis','2019'],['The Long Shadows of Dawn','2020'],['Silver Penis','2021'],['Greatest Shits EP','2021'],["Can't Help Being Legends (single)",'2024']];
 const timeline=[['1967','Rikko and Sinret come home to Stockholm from San Francisco, swap their Nordic instruments for early synthesisers, and start recording in October.'],['1968','Recording ends in March. The album sells 50,000 copies in Sweden.'],['Later','The King declares Silver Penis Day.'],['Now','Listed in Adelaide, South Australia. The Institute cannot discuss why.']];
 const bens=[['Ingen frågar dig om vägen.','Nobody asks you for directions.'],['Det regnar inte på tankarna.','The rain stays off your thoughts.'],['Det är tyst där inne.','It is quiet in there.'],['Sjung på ditt eget sätt.','You sing your own way, with no shame.']];
@@ -309,7 +349,7 @@ const goods=[
  {t:'Bär din låda tee',p:'Wear your box, in Swedish, with English in brackets.',url:'',art:'tee'},
  {t:'Silver Penis Day mug',p:'For the national holiday. Observed worldwide.',url:'',art:'mug'}
 ];
-const found=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.','Tuppen has been seen. He will not discuss it.'];
+const found=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.','Tuppen has been seen. He will not discuss it.','This one was in the evidence. Nobody mentioned it.'];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -320,7 +360,7 @@ const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></sp
 $('marq').innerHTML=half+half;
 
 $('list').innerHTML=films.map((f,i)=>`<button class="pick" type="button" data-i="${i}"><img src="${thumb(f)}" alt="" loading="lazy"><span><b>${esc(f.t)}${f.no==='Short'?'<span class="k">Short</span>':''}</b><small>${f.len}</small></span></button>`).join('');
-$('soon').textContent=soon.join(', ');
+$('soon').textContent=soon.join(', ');if(!soon.length)$('soonp').hidden=true;
 function show(i,play){
   const f=films[i];
   $('nno').textContent=`${f.no} · ${f.len}`;$('nt').textContent=f.t;$('nd').textContent=f.d;$('nw').textContent=f.w;
@@ -328,10 +368,11 @@ function show(i,play){
   const box=$('box');
   if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="Play ${esc(f.t)}"><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
   document.querySelectorAll('audio').forEach(a=>a.pause());
-  box.innerHTML=f.f?`<video controls autoplay playsinline poster="media/${f.f}.jpg"><source src="media/${f.f}.mp4" type="video/mp4"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${f.y}?autoplay=1&rel=0" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  box.innerHTML=(f.f&&!f.y)?`<video controls autoplay playsinline poster="media/${f.f}.jpg"><source src="media/${f.f}.mp4" type="video/mp4"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${f.y}?autoplay=1&rel=0" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
 document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{show(+p.dataset.i,true);if(innerWidth<900)$('box').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});}));
 show(0,false);
+$('dplay').addEventListener('click',()=>{document.querySelectorAll('audio,video').forEach(a=>a.pause());$('dbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/UxDvFx3vp30?autoplay=1&rel=0" title="Mystery or Myth" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
 
 $('tracks').innerHTML=films.filter(f=>f.f).map(f=>`<div class="trk"><img src="media/${f.f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(f.t)}</div><div class="d">Restored master · ${f.len}</div><audio controls preload="none" src="media/${f.f}.mp3" aria-label="${esc(f.t)}, song"></audio></div></div>`).join('');
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
@@ -357,9 +398,9 @@ roos.forEach(r=>r.addEventListener('click',()=>{
   if(got.includes(k)){say('You have already found this one. He remembers you.');return;}
   got.push(k);try{localStorage.setItem('sp-roo',JSON.stringify(got))}catch(e){}
   upd();r.querySelector('img').classList.add('pecking');
-  say(got.length===roos.length?'All six found. Tuppen is pleased. He will not say so.':found[+k]);
+  say(got.length===roos.length?'All seven found. Tuppen is pleased. He will not say so.':found[+k]);
 }));
-$('count').addEventListener('click',()=>say(got.length===roos.length?'All six found. Wear your box with pride.':`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`));
+$('count').addEventListener('click',()=>say(got.length===roos.length?'All seven found. Wear your box with pride.':`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`));
 upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
 
