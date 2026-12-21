@@ -40,7 +40,7 @@ nav .scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 11px;
 nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .count{flex:none;display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
 .count img{width:30px;height:30px}
-@media(max-width:560px){nav .home{display:none}}
+@media(max-width:560px){nav .home{display:none}nav .scroll a{padding:10px 7px}nav .scroll{padding-right:16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}}
 
 .hero{overflow:hidden;background:linear-gradient(#0d0424 0%,#2a0b5e 40%,#ff2d9c 70%,#ffb340 100%);padding-bottom:0}
 .hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:30%;background:repeating-linear-gradient(90deg,rgb(34 225 255/.55) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,rgb(34 225 255/.55) 0 2px,transparent 2px 36px),#0d0424;transform:perspective(320px) rotateX(58deg);transform-origin:bottom}
@@ -184,7 +184,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#doc">Documentary</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
+      <a href="#doc">Doco</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
     </div>
     <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
