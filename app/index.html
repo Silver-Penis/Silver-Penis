@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Silver Penis: the app</title>
+<meta name="description" content="The official Silver Penis app from the State Institute for Head Boxes. Catch the boxes, find the rooster, take the quizzes, read the news. Free. Wear your box.">
+<meta name="theme-color" content="#0d0424">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Silver Penis">
+<meta property="og:title" content="Silver Penis: the app">
+<meta property="og:description" content="Games, quizzes, news and the rooster. Free, from the State Institute for Head Boxes. Bär din låda.">
+<meta property="og:image" content="https://silver-penis.github.io/Silver-Penis/app/icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0424;--bg2:#170838;--bg3:#22104a;--ink:#f3eefe;--soft:#c9bfe6;--pink:#ff2d9c;--cyan:#22e1ff;--sun:#ffd23f;--line:#3a2470;--good:#6dffb0;--bad:#ff6a6a;--tabh:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;overflow-x:hidden;overscroll-behavior-y:none}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:Montserrat,Impact,sans-serif;font-style:italic;font-weight:900;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,7vw,36px)}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:rgb(13 4 36/.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--pink)}
+header .logo{height:22px;width:auto}
+.count{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
+.count img{width:28px;height:28px}
+
+main{max-width:560px;margin:0 auto;padding:18px 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 28px);position:relative}
+.screen{display:none;position:relative}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;position:relative}
+.kick{font:italic 800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 4px 0 #8a0f52}
+.btn:active{translate:0 2px;box-shadow:0 2px 0 #8a0f52}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--cyan);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Home */
+.hero{text-align:center;padding:8px 0 6px;background:radial-gradient(circle at 50% 46%,rgb(255 45 156/.45),transparent 62%)}
+.bigroo{position:relative;width:min(62vw,250px);aspect-ratio:1;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.bigroo img{width:100%;height:100%;filter:drop-shadow(0 10px 24px rgb(0 0 0/.5));transform-origin:60% 85%}
+.bigroo.peck img{animation:peck .32s ease}
+@keyframes peck{0%{transform:none}40%{transform:rotate(-14deg) translateY(4%)}100%{transform:none}}
+.bigroo .hat{position:absolute;width:30%;left:56%;top:-2%;rotate:14deg;display:none}
+.xmas .bigroo .hat{display:block}
+.hero .tag{color:var(--soft);margin:8px auto 2px;max-width:30ch}
+.pecks{font-size:14px;color:var(--soft)}
+.advice{background:linear-gradient(135deg,#2a0b5e,#170838 60%);border-color:var(--pink)}
+.advice .sv{font:italic 900 22px/1.15 Montserrat,sans-serif;margin:0 0 4px}
+.advice .en{color:var(--soft);margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;min-height:120px}
+.tile b{font:italic 800 18px/1.1 Montserrat,sans-serif;color:var(--cyan)}
+.tile span{font-size:14px;color:var(--soft)}
+.tile .ico{width:40px;height:40px}
+.tile:hover,.tile:focus-visible{border-color:var(--cyan)}
+#install[hidden]{display:none}
+
+/* Hidden roosters */
+.roo{position:absolute;z-index:4;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;opacity:.8}
+.roo img{width:100%;height:100%}
+.roo.got{opacity:.3;filter:grayscale(1)}
+
+/* Tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgb(13 4 36/.96);backdrop-filter:blur(8px);border-top:2px solid var(--pink);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{display:flex;width:100%;max-width:560px}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tabh);border:0;background:none;cursor:pointer;color:var(--soft);font-size:12px;font-weight:500}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button[aria-current=page]{color:var(--cyan)}
+nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px rgb(34 225 255/.6))}
+
+/* Games overlay */
+#game{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+#game.on{display:flex}
+#game .bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:2px solid var(--pink)}
+#game .bar h3{margin:0;font-size:18px}
+#game .bar .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);font-size:22px;cursor:pointer}
+#game .hud{display:flex;gap:14px;padding:8px 14px;font-weight:700;color:var(--soft);font-size:15px}
+#game .hud b{color:var(--ink)}
+#gbody{flex:1;position:relative;overflow:hidden}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgb(13 4 36/.82);z-index:5}
+.over[hidden]{display:none}
+.over .card{max-width:380px;width:100%;text-align:center}
+.over .big{font:italic 900 48px Montserrat,sans-serif;color:var(--sun);margin:4px 0}
+
+/* Which box */
+.shell{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px}
+.stage{position:relative;width:min(100%,420px);height:200px}
+.sbox{position:absolute;bottom:20px;width:30%;height:150px;transition:left .4s ease;border:0;background:none;padding:0;cursor:pointer}
+.sbox .tr{position:absolute;left:12%;right:12%;bottom:0;height:62%;display:none}
+.sbox.has .tr{display:block}
+.sbox .tr img{width:100%;height:100%;object-fit:contain}
+.sbox .lid{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:8px;transition:transform .35s ease;background:linear-gradient(115deg,#8d8fa6 0%,#f4f5fb 18%,#b7b9c9 34%,#ffffff 48%,#9a9cb3 62%,#e8e9f2 80%,#a6a8bc 100%);box-shadow:inset 0 0 0 2px rgb(255 255 255/.35),0 8px 18px rgb(0 0 0/.45)}
+.sbox .lid::before,.sbox .lid::after{content:"";position:absolute;inset:14% 10% auto;height:2px;background:rgb(80 80 110/.35);transform:rotate(-8deg)}
+.sbox .lid::after{inset:auto 14% 30%;transform:rotate(6deg)}
+.sbox.up .lid{transform:translateY(-62%)}
+.sbox:disabled{cursor:default}
+.shell .msg{min-height:3em;text-align:center;font-weight:500;max-width:30ch}
+
+/* Quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:14px;margin-bottom:8px}
+.prog{height:6px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s}
+.q{font:italic 900 23px/1.2 Montserrat,sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;background:var(--bg3);border:2px solid var(--line);cursor:pointer;min-height:52px;font-size:17px}
+.opt:hover{border-color:var(--cyan)}
+.opt.ok{border-color:var(--good);background:rgb(109 255 176/.12)}
+.opt.no{border-color:var(--bad);background:rgb(255 106 106/.12)}
+.opt:disabled{cursor:default}
+.fb{min-height:1.6em;margin:12px 0;font-weight:500}
+.result{text-align:center}
+.result .big{font:italic 900 56px Montserrat,sans-serif;color:var(--sun);margin:0}
+.who{border-radius:18px;padding:20px;margin-bottom:14px;text-align:center}
+.who.r{background:linear-gradient(160deg,#2f5bd8,#152a6a)}
+.who.s{background:linear-gradient(160deg,#e3b21c,#7a5a06);color:#1a0626}
+.who.t{background:linear-gradient(160deg,#ff2d9c,#5a0b3a)}
+.who.v{background:linear-gradient(160deg,#e8e8e8,#5a5a5a);color:#111}
+.who h2{margin-bottom:6px}
+.who .face{width:120px;height:120px;margin:0 auto 10px}
+
+/* News */
+.clip{border-left:4px solid var(--pink);padding:4px 0 4px 14px;margin-bottom:18px}
+.clip time{font-size:13px;color:var(--pink);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.clip h3{margin:2px 0 4px;font-size:19px}
+.clip p{margin:0;color:var(--soft)}
+
+/* Watch */
+.links{display:grid;gap:10px}
+.lnk{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lnk b{display:block;font:italic 800 18px Montserrat,sans-serif;color:var(--cyan)}
+.lnk span{color:var(--soft);font-size:14px}
+.lnk:hover{border-color:var(--cyan)}
+.trk{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.trk img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.trk .t{font-weight:700}
+.trk audio{width:100%;height:36px;margin-top:4px}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 14px);translate:-50% 0;z-index:60;width:min(92vw,440px);background:#fff;color:#1a0626;border:3px solid var(--pink);border-radius:16px;padding:10px 8px 10px 12px;display:none;gap:10px;align-items:center;box-shadow:0 12px 40px rgb(0 0 0/.5)}
+#toast.on{display:flex}
+#toast img{width:44px;flex:none}
+#toast p{margin:0;font-size:16px;flex:1}
+#toast button{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#1a0626}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="img/logo.png" alt="Silver Penis">
+  <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="img/rooster.png" alt=""><span id="cnum">0/5</span></button>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="screen on" id="s-home" aria-label="Home">
+  <div class="hero">
+    <button class="bigroo" id="bigroo" type="button" aria-label="Tuppen the rooster. Tap him.">
+      <img src="img/rooster.png" alt="">
+      <svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>
+    </button>
+    <p class="tag">This is Tuppen. He has never explained himself. Tap him if you must.</p>
+    <p class="pecks" id="pecks"></p>
+  </div>
+
+  <div class="card advice">
+    <p class="kick" id="advno">Institute advice of the day</p>
+    <p class="sv" id="advsv"></p>
+    <p class="en" id="adven"></p>
+    <div class="row"><button class="btn gh" id="share" type="button">Share the app</button></div>
+    <button class="roo" data-r="0" type="button" aria-label="A small rooster" style="right:10px;top:10px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+  </div>
+
+  <div class="tiles">
+    <button class="tile" type="button" data-go="catch"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="18" rx="3" fill="#d9dbe8"/><path d="M12 11l16 3M13 19l13-2" stroke="#8d8fa6" stroke-width="1.5"/><path d="M10 34h20" stroke="#ff2d9c" stroke-width="4" stroke-linecap="round"/></svg><b>Catch the boxes</b><span>Save heads. Dodge pianos.</span></button>
+    <button class="tile" type="button" data-go="shell"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="15" y="10" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="28" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><circle cx="20" cy="30" r="4" fill="#ff2d9c"/></svg><b>Which box?</b><span>The rooster is in one. Follow it.</span></button>
+    <button class="tile" type="button" data-go="trivia"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#22e1ff" stroke-width="3"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#22e1ff" font-family="Montserrat,sans-serif">?</text></svg><b>The band quiz</b><span>Eight questions. Some are fair.</span></button>
+    <button class="tile" type="button" data-go="who"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="12" height="16" rx="2" fill="#d9dbe8"/><rect x="21" y="8" width="16" height="12" rx="2" fill="#d9dbe8"/><rect x="5" y="22" width="12" height="14" rx="3" fill="#2f5bd8"/><rect x="21" y="22" width="16" height="14" rx="3" fill="#e3b21c"/></svg><b>Which one are you?</b><span>Rikko, Sinret, the rooster, or other.</span></button>
+  </div>
+
+  <div class="card" id="install" hidden>
+    <p class="kick">Keep it on your phone</p>
+    <h3>Put the app on your home screen</h3>
+    <p id="insttext">It is free and works without the internet. The rooster comes with it.</p>
+    <div class="row"><button class="btn" id="instbtn" type="button" hidden>Add to home screen</button></div>
+  </div>
+  <p class="small" style="text-align:center">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.<br><a href="../" target="_blank" rel="noopener">Visit the website</a></p>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="s-play" aria-label="Games">
+  <h2>Games</h2>
+  <p class="small">Approved by the Institute for use during breaks. Best scores stay on this phone.</p>
+  <div class="card">
+    <p class="kick">Game no. 1</p>
+    <h3>Catch the boxes</h3>
+    <p>Boxes are falling. Every box you catch is one more head kept safe. Pianos are also falling. The rooster steps aside from pianos, and so should you.</p>
+    <p class="small">Drag or use the arrow keys. Best: <b id="bestcatch">0</b></p>
+    <button class="btn" type="button" data-go="catch">Play</button>
+  </div>
+  <div class="card">
+    <p class="kick">Game no. 2</p>
+    <h3>Which box?</h3>
+    <p>The rooster goes into a box. The boxes move. Pick the box. It gets faster. It was always the box.</p>
+    <p class="small">Best run: <b id="bestshell">0</b></p>
+    <button class="btn" type="button" data-go="shell">Play</button>
+  </div>
+  <button class="roo" data-r="1" type="button" aria-label="A small rooster" style="right:0;top:2px"><img src="img/rooster.png" alt=""></button>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz" aria-label="Quizzes">
+  <div id="qhome">
+    <h2>Quizzes</h2>
+    <p class="small">Results are not recorded. The Institute remembers anyway.</p>
+    <div class="card">
+      <p class="kick">Examination</p>
+      <h3>The Silver Penis quiz</h3>
+      <p>Eight questions on the band, the boxes and the bird. Best score: <b id="bestquiz">0</b>/8</p>
+      <button class="btn" type="button" data-go="trivia">Start the quiz</button>
+    </div>
+    <div class="card">
+      <p class="kick">Personality test</p>
+      <h3>Which Silver Penis are you?</h3>
+      <p>Six questions. One result. No refunds.</p>
+      <button class="btn" type="button" data-go="who">Find out</button>
+    </div>
+  </div>
+  <div id="qrun" hidden></div>
+  <button class="roo" data-r="2" type="button" aria-label="A small rooster" style="left:-6px;bottom:-34px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+</section>
+
+<!-- NEWS -->
+<section class="screen" id="s-news" aria-label="News">
+  <p class="kick">Statens Huvudlådeinstitut · Nyheter (News)</p>
+  <h2>News from the Institute</h2>
+  <p class="small">The latest from the band and the rooster, checked by nobody.</p>
+  <div id="clips"><p>The news is on its way. The rooster has it.</p></div>
+  <button class="btn gh" id="older" type="button" hidden>Older news</button>
+  <button class="roo" data-r="3" type="button" aria-label="A small rooster" style="right:0;top:0;width:26px;height:26px"><img src="img/rooster.png" alt=""></button>
+</section>
+
+<!-- WATCH -->
+<section class="screen" id="s-watch" aria-label="Watch and listen">
+  <h2>Watch and listen</h2>
+  <div class="links" style="margin-bottom:22px">
+    <a class="lnk" href="../#doc" target="_blank" rel="noopener"><div><b>Mystery or Myth?</b><span>The documentary. Five roosters are hidden in it.</span></div></a>
+    <a class="lnk" href="../#films" target="_blank" rel="noopener"><div><b>The cinema</b><span>Every film from the Institute, in one place.</span></div></a>
+    <a class="lnk" href="https://www.youtube.com/@crispy_dingo" target="_blank" rel="noopener"><div><b>YouTube</b><span>@crispy_dingo. New films go here first.</span></div></a>
+    <a class="lnk" href="https://www.tiktok.com/@crispy.dingo0" target="_blank" rel="noopener"><div><b>TikTok</b><span>@crispy.dingo0. Short ones.</span></div></a>
+  </div>
+  <h3>Restored masters</h3>
+  <p class="small">Played from the website, so these need the internet.</p>
+  <div id="tracks"></div>
+  <div class="links">
+    <a class="lnk" href="https://soundcloud.com/lenscapon" target="_blank" rel="noopener"><div><b>SoundCloud</b><span>The full back catalogue.</span></div></a>
+    <a class="lnk" href="https://www.triplejunearthed.com/artist/silver-penis" target="_blank" rel="noopener"><div><b>triple j Unearthed</b><span>Silver Penis</span></div></a>
+  </div>
+  <button class="roo" data-r="4" type="button" aria-label="A small rooster" style="right:4px;bottom:-36px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9l9-6 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</button>
+  <button type="button" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10v5M4.5 12.5h5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18" cy="14" r="1.3" fill="currentColor"/></svg>Play</button>
+  <button type="button" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg>Quiz</button>
+  <button type="button" data-tab="news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="2"/></svg>News</button>
+  <button type="button" data-tab="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch</button>
+</div></nav>
+
+<div id="game" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="bar"><img src="img/rooster.png" alt="" width="34" height="34"><h3 id="gtitle"></h3><button class="x" id="gclose" type="button" aria-label="Close the game">×</button></div>
+  <div class="hud" id="hud"></div>
+  <div id="gbody"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close">×</button></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sp.'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('sp.'+k,JSON.stringify(v));}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
+if(xmas)document.body.classList.add('xmas');
+const SITE='https://silver-penis.github.io/Silver-Penis/app/';
+
+/* Toast */
+let tt;
+function say(t){$('toastx').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3800);}
+$('toastc').onclick=()=>$('toast').classList.remove('on');
+
+/* Tabs */
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function tab(name){
+  tabs.forEach(b=>b.toggleAttribute('aria-current',false));
+  const b=tabs.find(b=>b.dataset.tab===name);if(b)b.setAttribute('aria-current','page');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+name));
+  scrollTo(0,0);
+  if(name==='news')loadNews();
+  if(name==='quiz'&&!$('qrun').hidden&&qdone)quizHome();
+}
+tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+
+/* Home: the rooster */
+const pecklines=['Peck.','He has looked at you. That is all.','Tuppen does not take requests.','He will not discuss it.','It knows where you live.','Peck. Peck.','He was here the whole time.','Do not turn around.','The rooster has noted your tap.'];
+let pecks=store.get('pecks',0);
+const showPecks=()=>{$('pecks').textContent=pecks?`You have tapped the rooster ${pecks} time${pecks===1?'':'s'}. He has not tapped you back.`:'';};
+showPecks();
+$('bigroo').addEventListener('click',()=>{
+  const b=$('bigroo');b.classList.remove('peck');void b.offsetWidth;b.classList.add('peck');
+  pecks++;store.set('pecks',pecks);showPecks();
+  if(pecks===100)say('One hundred taps. The Institute would like a word.');
+  else if(pecks%5===1)say(pick(pecklines));
+  if(navigator.vibrate&&pecks%5===1)navigator.vibrate(18);
+});
+
+/* Advice of the day */
+const advice=[
+ ['Bär din låda.','Wear your box.'],
+ ['Det är tyst där inne.','It is quiet in there. Enjoy it.'],
+ ['Ingen frågar dig om vägen.','Nobody asks you for directions when you wear a box.'],
+ ['Det regnar inte på tankarna.','The rain stays off your thoughts.'],
+ ['Vänd dig inte om.','Do not turn around.'],
+ ['De flesta återhämtade sig.','Most of them recovered.'],
+ ['Sjung på ditt eget sätt.','Sing your own way, with no shame.'],
+ ['En låda är ingen hatt.','A box is not a hat. Please do not call it a hat.'],
+ ['Titta tillbaka, lugnt.','If a rooster looks at you, look back. Calmly.'],
+ ['Kliv åt sidan.','If you hear a piano falling, step aside, as the rooster does.'],
+ ['Förklara ingenting.','Never explain yourself. It has worked for the rooster.'],
+ ['Titta bakom soffan.','Check behind the couch. That is where it usually is.'],
+ ['Ett ägg är ingen lampa.','If you find a chrome egg, do not use it as a lamp.'],
+ ['Den vet var du bor.','It knows where you live. That is fine.'],
+ ['Vik längs den prickade linjen.','Fold along the dotted line. There is no dotted line. Fold anyway.'],
+ ['Le mot en främlings huvud.','Today, smile at a stranger\u2019s head.'],
+ ['Silver Penis-dagen firas överallt.','Silver Penis Day is observed worldwide. Act accordingly.'],
+ ['Lådan går överst.','The box goes on top. Keep your face uncovered and breathe normally.'],
+ ['Håll lådan torr.','Keep your box dry. Keep your rooster closer.'],
+ ['Vi ber om ursäkt.','We are very sorry. For what, the Institute has not said.']
+];
+const day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+const ai=(day*7)%advice.length;
+let adv=advice[ai],advn=`Institute advice no. ${ai+1}`;
+if(xmas&&day%2===0){adv=(now.getMonth()===11&&now.getDate()<=26)?['God Jul.','Merry Christmas. The tree has also been given a box.']:['Gott nytt år.','Happy New Year. Your box is still the right size.'];advn='Festive advice from the Institute';}
+$('advno').textContent=advn;
+$('advsv').textContent=adv[0];
+$('adven').textContent=adv[1];
+$('share').addEventListener('click',async()=>{
+  const data={title:'Silver Penis',text:'The official Silver Penis app. Catch the boxes, find the rooster. Bär din låda.',url:SITE};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(SITE);say('Link copied. Give it to someone with a head.');}catch(e){say(SITE);}}
+});
+
+/* Install */
+let deferred=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!standalone){
+  $('install').hidden=false;
+  if(ios)$('insttext').innerHTML='It is free and works without the internet. In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.';
+  else $('insttext').innerHTML='It is free and works without the internet. In your browser menu, choose <b>Install app</b> or <b>Add to Home screen</b>.';
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false;$('insttext').textContent='It is free and works without the internet. The rooster comes with it.';});
+$('instbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('instbtn').hidden=true;if(r.outcome==='accepted')say('Installed. The rooster is now in your phone.');});
+addEventListener('appinstalled',()=>{$('install').hidden=true;});
+
+/* Hidden roosters */
+const found=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.'];
+const roos=[...document.querySelectorAll('.roo')];
+let got=store.get('roos',[]);
+const paint=()=>{roos.forEach(r=>r.classList.toggle('got',got.includes(+r.dataset.r)));$('cnum').textContent=`${got.length}/${roos.length}`;};
+paint();
+roos.forEach(r=>r.addEventListener('click',()=>{
+  const n=+r.dataset.r;
+  if(got.includes(n)){say('You have already found this one. He remembers.');return;}
+  got.push(n);store.set('roos',got);paint();
+  say(got.length===roos.length?'All five found. Bär din låda, with pride.':found[n%found.length]);
+}));
+$('count').addEventListener('click',()=>say(got.length===roos.length?'All five found. Wear your box with pride.':`${roos.length-got.length} roosters are still hiding in this app. Look in every section.`));
+
+/* Launchers */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;
+  const w=g.dataset.go;
+  if(w==='catch')startCatch();else if(w==='shell')startShell();
+  else if(w==='trivia'){tab('quiz');startTrivia();}else if(w==='who'){tab('quiz');startWho();}
+});
+const showBest=()=>{$('bestcatch').textContent=store.get('bestcatch',0);$('bestshell').textContent=store.get('bestshell',0);$('bestquiz').textContent=store.get('bestquiz',0);};
+showBest();
+
+/* Game overlay */
+let stopGame=null;
+function openGame(title){
+  $('gtitle').textContent=title;$('hud').innerHTML='';$('gbody').innerHTML='';
+  $('game').classList.add('on');document.body.style.overflow='hidden';
+  history.pushState({g:1},'');
+}
+function closeGame(fromPop){
+  if(stopGame){stopGame();stopGame=null;}
+  $('game').classList.remove('on');document.body.style.overflow='';$('gbody').innerHTML='';showBest();
+  if(!fromPop&&history.state&&history.state.g)history.back();
+}
+$('gclose').addEventListener('click',()=>closeGame(false));
+addEventListener('popstate',()=>{if($('game').classList.contains('on'))closeGame(true);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('game').classList.contains('on'))closeGame(false);});
+
+const rimg=new Image();rimg.src='img/rooster.png';
+
+/* GAME 1: Catch the boxes */
+function startCatch(){
+  openGame('Catch the boxes');
+  $('gbody').innerHTML='<canvas id="cv" aria-label="Catch the falling boxes with the rooster. Avoid the pianos."></canvas><div class="over" id="cover"><div class="card"><p class="kick">Game no. 1</p><h3>Catch the boxes</h3><p>Move the rooster under the falling boxes. A chrome egg is worth five. A piano costs one of your three heads.</p><button class="btn" id="cgo" type="button">Begin</button></div></div>';
+  const cv=$('cv'),cx=cv.getContext('2d');
+  if(!cx.roundRect)cx.roundRect=function(x,y,w,h){this.rect(x,y,w,h);};
+  let W=0,H=0,dpr=1,raf=0,last=0,running=false;
+  let px=0.5,score=0,lives=3,items=[],spawnT=0,speed=1,left=false,right=false,hitT=0,msgT=0,msg='';
+  const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);};
+  size();addEventListener('resize',size);
+  const hud=()=>{$('hud').innerHTML=`<span>Boxes <b>${score}</b></span><span>Heads <b>${'■'.repeat(lives)}${'□'.repeat(3-lives)}</b></span><span>Best <b>${store.get('bestcatch',0)}</b></span>`;};
+  hud();
+  const RS=()=>Math.min(W*0.2,90);
+  const move=e=>{if(!running)return;const r=cv.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));};
+  cv.addEventListener('pointerdown',e=>{move(e);cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',move);
+  const kd=e=>{if(e.key==='ArrowLeft')left=true;if(e.key==='ArrowRight')right=true;};
+  const ku=e=>{if(e.key==='ArrowLeft')left=false;if(e.key==='ArrowRight')right=false;};
+  addEventListener('keydown',kd);addEventListener('keyup',ku);
+  const vis=()=>{if(document.hidden&&running){running=false;cancelAnimationFrame(raf);showOver('Paused','The rooster waited.','Carry on');}};
+  document.addEventListener('visibilitychange',vis);
+
+  function drawBox(x,y,s,rot){
+    cx.save();cx.translate(x,y);cx.rotate(rot);
+    const g=cx.createLinearGradient(-s/2,-s/2,s/2,s/2);
+    g.addColorStop(0,'#8d8fa6');g.addColorStop(.2,'#f4f5fb');g.addColorStop(.4,'#b7b9c9');g.addColorStop(.55,'#ffffff');g.addColorStop(.75,'#9a9cb3');g.addColorStop(1,'#e8e9f2');
+    cx.fillStyle=g;cx.beginPath();cx.roundRect(-s/2,-s*0.42,s,s*0.84,s*0.08);cx.fill();
+    cx.strokeStyle='rgba(70,70,100,.35)';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(-s*0.35,-s*0.2);cx.lineTo(s*0.3,-s*0.1);cx.moveTo(-s*0.3,s*0.18);cx.lineTo(s*0.32,s*0.08);cx.stroke();
+    cx.restore();
+  }
+  function drawPiano(x,y,s,rot){
+    cx.save();cx.translate(x,y);cx.rotate(rot);
+    cx.fillStyle='#141018';cx.beginPath();cx.roundRect(-s*0.6,-s*0.45,s*1.2,s*0.9,s*0.08);cx.fill();
+    cx.strokeStyle='#ff2d9c';cx.lineWidth=2;cx.stroke();
+    cx.fillStyle='#f6f2e8';cx.fillRect(-s*0.5,s*0.02,s,s*0.3);
+    cx.fillStyle='#141018';for(let k=0;k<7;k++){if(k===2||k===6)continue;cx.fillRect(-s*0.5+s*(k+0.65)/7.2,s*0.02,s*0.07,s*0.18);}
+    cx.restore();
+  }
+  function drawEgg(x,y,s){
+    const g=cx.createRadialGradient(x-s*0.15,y-s*0.2,s*0.05,x,y,s*0.6);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#c9cbe0');g.addColorStop(1,'#6e7090');
+    cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,s*0.38,s*0.5,0,0,7);cx.fill();
+    cx.fillStyle='#ff2d9c';cx.beginPath();cx.ellipse(x+s*0.12,y-s*0.2,s*0.06,s*0.1,0.4,0,7);cx.fill();
+  }
+  function draw(){
+    const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0d0424');gr.addColorStop(.7,'#2a0b5e');gr.addColorStop(1,'#5a0b3a');
+    cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+    // grid floor
+    cx.strokeStyle='rgba(34,225,255,.25)';cx.lineWidth=1;
+    for(let k=1;k<6;k++){const y=H-k*k*6;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}
+    for(const it of items){
+      if(it.k==='b')drawBox(it.x*W,it.y,it.s,it.r);else if(it.k==='p')drawPiano(it.x*W,it.y,it.s,it.r);else drawEgg(it.x*W,it.y,it.s);
+    }
+    const rs=RS(),rx=px*W,ry=H-rs-10;
+    cx.save();if(hitT>0){cx.globalAlpha=0.45;}
+    if(rimg.complete)cx.drawImage(rimg,rx-rs/2,ry,rs,rs);
+    cx.restore();
+    if(msgT>0){cx.font='italic 800 20px Montserrat,sans-serif';cx.textAlign='center';cx.fillStyle='#ffd23f';cx.fillText(msg,W/2,60);}
+  }
+  function step(t){
+    if(!running)return;
+    const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+    if(left)px=Math.max(0,px-dt*1.4);if(right)px=Math.min(1,px+dt*1.4);
+    speed=1+score/40;
+    spawnT-=dt;
+    if(spawnT<=0){
+      const r=Math.random(),pianoChance=Math.min(0.38,0.18+score/300);
+      const k=r<0.04?'e':(r<0.04+pianoChance?'p':'b');
+      const s=Math.min(W*0.13,58)*(k==='p'?1:0.9);
+      items.push({k,x:0.08+Math.random()*0.84,y:-s,s,r:(Math.random()-.5)*0.4,vr:(Math.random()-.5)*1.2,v:(120+Math.random()*80)*speed});
+      spawnT=Math.max(0.32,0.9-score/120);
+    }
+    const rs=RS(),rx=px*W,top=H-rs-10;
+    for(const it of items){
+      it.y+=it.v*dt;it.r+=it.vr*dt;
+      const dx=Math.abs(it.x*W-rx);
+      if(!it.done&&it.y+it.s*0.35>top+rs*0.25&&it.y<top+rs*0.7&&dx<rs*0.45+it.s*0.35){
+        it.done=true;
+        if(it.k==='b'){score++;}
+        else if(it.k==='e'){score+=5;msg='A chrome egg. Do not use it as a lamp.';msgT=1.8;}
+        else{lives--;hitT=0.8;msg=pick(['A piano. We are very sorry.','Step aside next time.','Most of them recovered.']);msgT=1.6;if(navigator.vibrate)navigator.vibrate(60);}
+        hud();
+      }
+    }
+    items=items.filter(it=>!it.done&&it.y<H+it.s);
+    hitT=Math.max(0,hitT-dt);msgT=Math.max(0,msgT-dt);
+    draw();
+    if(lives<=0){running=false;end();return;}
+    raf=requestAnimationFrame(step);
+  }
+  function showOver(h,p,b){$('cover').hidden=false;$('cover').querySelector('.card').innerHTML=`<h3>${esc(h)}</h3><p>${esc(p)}</p><button class="btn" id="cgo" type="button">${esc(b)}</button>`;$('cgo').onclick=go;}
+  function end(){
+    const best=store.get('bestcatch',0),nb=score>best;if(nb)store.set('bestcatch',score);
+    const line=score===0?'No heads were kept safe. The Institute is disappointed but not surprised.':score<15?`${score} heads are safer tonight. It is a start.`:score<40?`${score} heads are safer tonight. The Institute has noticed you.`:`${score} heads are safer tonight. You may now wear a slightly larger box.`;
+    $('cover').hidden=false;
+    $('cover').querySelector('.card').innerHTML=`<p class="kick">${nb?'New best':'Three pianos'}</p><p class="big">${score}</p><p>${esc(line)}</p><div class="row" style="justify-content:center"><button class="btn" id="cgo" type="button">Play again</button><button class="btn gh" id="cshare" type="button">Share score</button></div>`;
+    $('cgo').onclick=()=>{score=0;lives=3;items=[];spawnT=0;hud();go();};
+    $('cshare').onclick=()=>shareText(`I kept ${score} heads safe in Catch the boxes. Bär din låda.`);
+    hud();
+  }
+  function go(){$('cover').hidden=true;running=true;last=performance.now();raf=requestAnimationFrame(step);}
+  $('cgo').onclick=go;
+  draw();
+  stopGame=()=>{running=false;cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('keydown',kd);removeEventListener('keyup',ku);document.removeEventListener('visibilitychange',vis);};
+}
+
+async function shareText(t){
+  const data={title:'Silver Penis',text:t,url:SITE};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(t+' '+SITE);say('Copied. Paste it somewhere sensible.');}catch(e){say(t);}}
+}
+
+/* GAME 2: Which box? */
+function startShell(){
+  openGame('Which box?');
+  $('gbody').innerHTML='<div class="shell"><div class="stage" id="stage"></div><p class="msg" id="smsg">The rooster will go into a box. Watch the box.</p><button class="btn" id="sgo" type="button">Begin</button></div>';
+  const stage=$('stage'),slots=['2%','35%','68%'];
+  let boxes=[],pos=[0,1,2],has=0,round=1,busy=true,timers=[];
+  const hud=()=>{$('hud').innerHTML=`<span>Round <b>${round}</b></span><span>Best run <b>${store.get('bestshell',0)}</b></span>`;};
+  hud();
+  for(let i=0;i<3;i++){
+    const b=document.createElement('button');b.type='button';b.className='sbox';b.style.left=slots[i];b.setAttribute('aria-label',`Box ${i+1}`);
+    b.innerHTML='<div class="tr"><img src="img/rooster.png" alt=""></div><div class="lid"></div>';
+    b.disabled=true;b.addEventListener('click',()=>choose(i));stage.appendChild(b);boxes.push(b);
+  }
+  const wait=ms=>new Promise(r=>timers.push(setTimeout(r,ms)));
+  const place=()=>boxes.forEach((b,i)=>b.style.left=slots[pos[i]]);
+  async function play(){
+    $('sgo').hidden=true;busy=true;
+    has=Math.floor(Math.random()*3);
+    boxes.forEach((b,i)=>{b.classList.toggle('has',i===has);b.classList.add('up');b.disabled=true;});
+    $('smsg').textContent=round===1?'He is in that one. For now.':pick(['Watch closely.','He is in there. Probably.','Do not turn around.']);
+    await wait(1100);
+    boxes.forEach(b=>b.classList.remove('up'));
+    await wait(450);
+    const swaps=2+round,dur=Math.max(170,520-round*35);
+    boxes.forEach(b=>b.style.transitionDuration=dur+'ms');
+    $('smsg').textContent='The boxes are moving.';
+    for(let k=0;k<swaps;k++){
+      const a=Math.floor(Math.random()*3);let c=Math.floor(Math.random()*2);c=c>=a?c+1:c;
+      [pos[a],pos[c]]=[pos[c],pos[a]];place();
+      await wait(dur+40);
+    }
+    $('smsg').textContent='Which box?';
+    boxes.forEach(b=>b.disabled=false);busy=false;boxes[0].focus({preventScroll:true});
+  }
+  async function choose(i){
+    if(busy)return;busy=true;boxes.forEach(b=>b.disabled=true);
+    boxes[i].classList.add('up');
+    if(i===has){
+      $('smsg').textContent=pick(['Correct. It was the box.','Yes. He knew you would.','Correct. The Institute is impressed.']);
+      round++;hud();await wait(1200);boxes.forEach(b=>b.classList.remove('up'));await wait(400);play();
+    }else{
+      await wait(500);boxes[has].classList.add('up');
+      const run=round-1,best=store.get('bestshell',0);if(run>best)store.set('bestshell',run);
+      $('smsg').textContent=run===0?'He was in the other one. It was always the other one.':`It was the box. Just not that box. You followed him for ${run} round${run===1?'':'s'}.`;
+      hud();
+      $('sgo').textContent='Try again';$('sgo').hidden=false;
+      $('sgo').onclick=()=>{round=1;pos=[0,1,2];boxes.forEach(b=>{b.style.transitionDuration='0ms';});place();boxes.forEach(b=>b.classList.remove('up'));hud();setTimeout(play,60);};
+    }
+  }
+  $('sgo').onclick=play;
+  stopGame=()=>{timers.forEach(clearTimeout);};
+}
+
+/* QUIZ: trivia */
+const pool=[
+ ['What do the band wear on their heads?','Foil boxes',['Tea cosies','Fishbowls','Very small hats']],
+ ['Which city are Silver Penis from?','Stockholm',['Oslo','Copenhagen','Reykjavik']],
+ ['What is the rooster called?','Tuppen',['Kenneth','Sven','Gerald']],
+ ['What does "Bär din låda" mean?','Wear your box',['Bring your lunch','Mind the gap','Box your bear']],
+ ['What does Rikko play?','Guitar',['Keys','The triangle','Nothing. He stands there']],
+ ['What does Sinret play?','Keys',['Guitar','Bagpipes','The rooster']],
+ ['What colour is Rikko\u2019s suit?','Blue',['Yellow','Chrome','Beige']],
+ ['What colour is Sinret\u2019s suit?','Yellow',['Blue','Pink','Foil']],
+ ['When did the band start recording?','October 1967',['March 1999','Last Tuesday','They have not started']],
+ ['How many copies did the album sell in Sweden?','50,000',['Seven','12 million','Nobody counted']],
+ ['What did the King declare?','Silver Penis Day',['A box shortage','A rooster amnesty','Nothing. He was busy']],
+ ['Where had they come home from before recording?','San Francisco',['Space','Adelaide','The shops']],
+ ['Who publishes the band\u2019s films?','The State Institute for Head Boxes',['The Royal Rooster Society','Box Monthly','Their mum']],
+ ['What colour is Tuppen\u2019s comb?','Hot pink',['Red','Chrome','He has no comb']],
+ ['How many times has Tuppen explained himself?','Never',['Once, in 1972','Twice','Every Tuesday']],
+ ['How many roosters are hidden on the band\u2019s website?','Seven',['One','Forty','None. Roosters cannot hide']],
+ ['A foil box keeps the rain off your what?','Your thoughts',['Your shoes','Your lunch','Your rooster']],
+ ['Where are the band officially listed?','Adelaide, South Australia',['Stockholm only','The moon','Nobody knows']],
+ ['Which film is set at the bottom of the sea?','I Feel My Bottom in the Shower',['Blue VW','Cock Suicide','Tonal Dump']],
+ ['How is Blue VW played?','Straight',['Backwards','At double speed','By the rooster']],
+ ['Who asks you for directions when you wear a box?','Nobody',['Everybody','Only the rooster','Tourists']],
+ ['Which box is taller?','Rikko\u2019s',['Sinret\u2019s','They are the same','The rooster\u2019s']]
+];
+const right=['Correct. Bär din låda.','Correct. The rooster saw that.','Yes. Very good.','Correct. Please remain seated.'];
+const wrong=['Incorrect. The Institute has noted it.','No. Do not turn around.','That was not it. Most of them recovered.','No. We are very sorry.'];
+let qdone=false;
+function quizHome(){$('qrun').hidden=true;$('qhome').hidden=false;showBest();}
+function startTrivia(){
+  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;
+  const qs=shuffle(pool).slice(0,8);let i=0,score=0;
+  function show(){
+    const [q,a,w]=qs[i],opts=shuffle([a,...w]);
+    run.innerHTML=`<div class="qhead"><span>Question ${i+1} of 8</span><span>Score ${score}</span></div><div class="prog"><i style="width:${i/8*100}%"></i></div><p class="q">${esc(q)}</p><div class="opts">${opts.map(o=>`<button class="opt" type="button">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="btn" id="qnext" type="button" hidden>${i<7?'Next question':'See the result'}</button>`;
+    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      run.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok');});
+      if(b.textContent===a){score++;$('fb').textContent=pick(right);}else{b.classList.add('no');$('fb').textContent=pick(wrong);}
+      $('qnext').hidden=false;$('qnext').focus({preventScroll:true});
+    }));
+    $('qnext').onclick=()=>{i++;if(i<8)show();else done();};
+    scrollTo(0,0);
+  }
+  function done(){
+    qdone=true;
+    const best=store.get('bestquiz',0);if(score>best)store.set('bestquiz',score);
+    const line=score===8?'Perfect. The Institute would like to measure your head.':score>=6?'Very good. You may keep your box.':score>=3?'Acceptable. Please read the legend again, seated.':'Please put your box back on.';
+    run.innerHTML=`<div class="card result"><p class="kick">Your result</p><p class="big">${score}/8</p><p>${esc(line)}</p><div class="row" style="justify-content:center"><button class="btn" id="qagain" type="button">Try again</button><button class="btn gh" id="qshare" type="button">Share</button></div></div><button class="btn gh" id="qback" type="button">Back to quizzes</button>`;
+    $('qagain').onclick=startTrivia;$('qback').onclick=quizHome;
+    $('qshare').onclick=()=>shareText(`I scored ${score}/8 in the Silver Penis quiz. ${line}`);
+  }
+  show();
+}
+
+/* QUIZ: which one are you */
+const whoQ=[
+ ['It is Saturday morning. You:',['Plan the day carefully, then put on a suit.','Stay in. It is quiet in there.','Walk out. Walk back in. Say nothing.','Do whatever the Institute suggests. Happily.']],
+ ['Pick an instrument:',['Guitar','Keys','A beak','Applause']],
+ ['A stranger asks you for directions. You:',['Explain the way clearly, then recommend a box.','Are wearing a box, so nobody asks.','Peck the map.','Give them your box.']],
+ ['Your ideal box is:',['Tall','Wide','You are the reason for the box','Any box. You are just glad to have one']],
+ ['Pick a colour:',['Blue','Yellow','Chrome, with hot pink','Black and white']],
+ ['At a party you:',['Play one long song very seriously.','Stand near the snacks, feeling it deeply.','Appear in the background of every photo.','Pump your fist once, at exactly the right moment.']]
+];
+const whoR={
+ r:['Rikko Smjorden','Tall box. Blue suit. Guitar. You are sincere, you have a plan, and the plan involves a box. People trust you, mostly because you never wink.'],
+ s:['Sinret Fjorddenson','Wide box. Yellow suit. Keys. You are steady and calm, and you feel things deeply, usually through a synthesiser. It is quiet in there, and you like it.'],
+ t:['Tuppen','Chrome. Hot pink comb. You turn up, you watch, you peck, and you never explain yourself. Nobody invited you. Everybody is glad you came. Probably.'],
+ v:['Volunteer 14','Black and white, and happy with the box. You were given a box, you asked no questions, and you have never been happier. The Institute thanks you for your service.']
+};
+const boxSvg=(tall,col,suit)=>`<svg class="face" viewBox="0 0 120 120" aria-hidden="true"><rect x="${tall?36:22}" y="${tall?4:20}" width="${tall?48:76}" height="${tall?62:46}" rx="5" fill="${col}"/><path d="M${tall?42:30} ${tall?22:34}l${tall?34:58} 6" stroke="#888" stroke-width="2"/><rect x="30" y="${tall?66:66}" width="60" height="50" rx="10" fill="${suit}"/></svg>`;
+function startWho(){
+  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;
+  let i=0;const tally={r:0,s:0,t:0,v:0},keys=['r','s','t','v'];
+  function show(){
+    const [q,opts]=whoQ[i],order=shuffle([0,1,2,3]);
+    run.innerHTML=`<div class="qhead"><span>Question ${i+1} of ${whoQ.length}</span><span>Personality test</span></div><div class="prog"><i style="width:${i/whoQ.length*100}%"></i></div><p class="q">${esc(q)}</p><div class="opts">${order.map(k=>`<button class="opt" type="button" data-k="${keys[k]}">${esc(opts[k])}</button>`).join('')}</div>`;
+    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{tally[b.dataset.k]++;i++;if(i<whoQ.length)show();else done();}));
+    scrollTo(0,0);
+  }
+  function done(){
+    qdone=true;
+    const max=Math.max(...Object.values(tally)),top=shuffle(keys.filter(k=>tally[k]===max))[0];
+    const [name,text]=whoR[top];
+    const face=top==='r'?boxSvg(true,'#dfe1ee','#2f5bd8'):top==='s'?boxSvg(false,'#dfe1ee','#c99a10'):top==='t'?'<img class="face" src="img/rooster.png" alt="">':boxSvg(false,'#f2f2f2','#222');
+    run.innerHTML=`<div class="who ${top}">${face}<p class="kick" style="color:inherit;opacity:.8">You are</p><h2>${esc(name)}</h2><p>${esc(text)}</p></div><div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn" id="wagain" type="button">Take it again</button><button class="btn gh" id="wshare" type="button">Share</button></div><button class="btn gh" id="wback" type="button">Back to quizzes</button>`;
+    $('wagain').onclick=startWho;$('wback').onclick=quizHome;
+    $('wshare').onclick=()=>shareText(`I am ${name}. Which Silver Penis are you?`);
+  }
+  show();
+}
+
+/* News */
+let news=null,shown=0;
+const fmt=d=>{const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});};
+function renderNews(n){
+  const html=news.slice(shown,shown+n).map(c=>`<article class="clip"><time datetime="${esc(c.date)}">${esc(fmt(c.date))}</time><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('');
+  if(shown===0)$('clips').innerHTML=html;else $('clips').insertAdjacentHTML('beforeend',html);
+  shown+=n;$('older').hidden=shown>=news.length;
+}
+function loadNews(){
+  if(news)return;
+  fetch('../news.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{news=j.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));shown=0;renderNews(8);})
+  .catch(()=>{$('clips').innerHTML='<p>The news is late. The rooster has it. Try again when you have the internet.</p>';});
+}
+$('older').addEventListener('click',()=>renderNews(8));
+
+/* Watch: restored masters */
+const tracks=[['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
+$('tracks').innerHTML=tracks.map(([f,t,l])=>`<div class="trk"><img src="../media/${f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(t)}</div><div class="small">Restored master · ${l}</div><audio controls preload="none" src="../media/${f}.mp3" aria-label="${esc(t)}"></audio></div></div>`).join('');
+document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause();});},true);
+
+/* Offline */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
