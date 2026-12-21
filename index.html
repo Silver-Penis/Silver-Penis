@@ -190,6 +190,20 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 @keyframes peck{0%,100%{transform:rotate(0)}40%{transform:rotate(-22deg) translateY(6px)}}
 .pecking{animation:peck .5s ease 2}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation-duration:90s}.pecking{animation:none}}
+
+/* Christmas: only switched on by script from 1 Dec to 6 Jan */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+#snow i{position:absolute;top:-24px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite;will-change:transform}
+#snow i.bx{border-radius:2px;background:linear-gradient(135deg,#fff,#9aa3b8);box-shadow:0 0 0 1px rgb(255 255 255/.5)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(160deg)}100%{transform:translate(-8px,112vh) rotate(320deg)}}
+.xmas nav{border-bottom:0}
+.xmas nav::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:10px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 14px,#ff2d9c 14px 20px,transparent 20px 34px,#22e1ff 34px 40px,transparent 40px 54px,#ffd23f 54px 60px,transparent 60px 74px,#7dff6a 74px 80px);mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;-webkit-mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.count{position:relative}
+.hat{position:absolute;left:2px;top:-13px;width:24px;height:22px;rotate:-18deg;pointer-events:none}
+.xnote{margin:18px auto 0;max-width:34ch;font-size:15px;color:var(--soft)}
+.xnote b{color:#fff}
+@media(prefers-reduced-motion:reduce){#snow i{animation-duration:40s!important}.xmas nav::after{animation:none}}
 </style>
 </head>
 <body>
@@ -380,6 +394,17 @@ const $=id=>document.getElementById(id);
 const thumb=f=>f.f?`media/${f.f}.jpg`:`https://i.ytimg.com/vi/${f.y}/hqdefault.jpg`;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
+if(xmas){
+ document.body.classList.add('xmas');
+ lines.push('God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive','Gott nytt år (Happy New Year)');
+ const sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
+ const n=innerWidth<600?14:30;let h='';
+ for(let k=0;k<n;k++){const sz=(3+Math.random()*5).toFixed(1),bx=k%5===0;h+=`<i class="${bx?'bx':''}" style="left:${(Math.random()*100).toFixed(1)}%;width:${bx?+sz+3:sz}px;height:${bx?+sz+3:sz}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*26).toFixed(1)}s"></i>`;}
+ sn.innerHTML=h;document.body.appendChild(sn);
+ $('count').insertAdjacentHTML('afterbegin','<svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>');
+ document.querySelector('.cta').insertAdjacentHTML('afterend','<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>');
+}
 const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></span>`).join('');
 $('marq').innerHTML=half+half;
 
