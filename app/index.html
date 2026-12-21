@@ -102,7 +102,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 .over .big{font:italic 900 48px Montserrat,sans-serif;color:var(--sun);margin:4px 0}
 
 /* Which box */
-.shell{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px}
+.shell{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:max(8vh,40px) 16px 16px}
 .stage{position:relative;width:min(100%,420px);height:200px}
 .sbox{position:absolute;bottom:20px;width:30%;height:150px;transition:left .4s ease;border:0;background:none;padding:0;cursor:pointer}
 .sbox .tr{position:absolute;left:12%;right:12%;bottom:0;height:62%;display:none}
@@ -547,7 +547,7 @@ function startShell(){
   const hud=()=>{$('hud').innerHTML=`<span>Round <b>${round}</b></span><span>Best run <b>${store.get('bestshell',0)}</b></span>`;};
   hud();
   for(let i=0;i<3;i++){
-    const b=document.createElement('button');b.type='button';b.className='sbox';b.style.left=slots[i];b.setAttribute('aria-label',`Box ${i+1}`);
+    const b=document.createElement('button');b.type='button';b.className='sbox';b.style.left=slots[i];b.setAttribute('aria-label',['Left box','Middle box','Right box'][i]);
     b.innerHTML='<div class="tr"><img src="img/rooster.png" alt=""></div><div class="lid"></div>';
     b.disabled=true;b.addEventListener('click',()=>choose(i));stage.appendChild(b);boxes.push(b);
   }
@@ -569,8 +569,10 @@ function startShell(){
       [pos[a],pos[c]]=[pos[c],pos[a]];place();
       await wait(dur+40);
     }
+    const names=['Left box','Middle box','Right box'];
+    [0,1,2].sort((a,b)=>pos[a]-pos[b]).forEach(i=>{boxes[i].setAttribute('aria-label',names[pos[i]]);stage.appendChild(boxes[i]);});
     $('smsg').textContent='Which box?';
-    boxes.forEach(b=>b.disabled=false);busy=false;boxes[0].focus({preventScroll:true});
+    boxes.forEach(b=>b.disabled=false);busy=false;stage.firstElementChild.focus({preventScroll:true});
   }
   async function choose(i){
     if(busy)return;busy=true;boxes.forEach(b=>b.disabled=true);
