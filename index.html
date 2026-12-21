@@ -405,9 +405,13 @@ if(xmas){
  const n=innerWidth<600?14:30;let h='';
  for(let k=0;k<n;k++){const sz=(3+Math.random()*5).toFixed(1),bx=k%5===0;h+=`<i class="${bx?'bx':''}" style="left:${(Math.random()*100).toFixed(1)}%;width:${bx?+sz+3:sz}px;height:${bx?+sz+3:sz}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*26).toFixed(1)}s"></i>`;}
  sn.innerHTML=h;document.body.appendChild(sn);
- const cols=['#ff2d9c','#22e1ff','#ffd23f','#7dff6a','#ff5a3c'];let lh='';
- for(let k=0;k<110;k++)lh+=`<i style="--c:${cols[k%5]};animation-delay:-${((k%2)*0.8+Math.random()*0.5).toFixed(2)}s;animation-duration:${(1.3+Math.random()*0.9).toFixed(2)}s"></i>`;
- document.querySelector('nav').insertAdjacentHTML('beforeend',`<div id="lights" aria-hidden="true">${lh}</div>`);
+ const cols=['#ff2d9c','#22e1ff','#ffd23f','#7dff6a','#ff5a3c'];
+ document.querySelector('nav').insertAdjacentHTML('beforeend','<div id="lights" aria-hidden="true"></div>');
+ const lt=$('lights');let nb=0;
+ const fillLights=()=>{const need=Math.ceil((Math.max(innerWidth,document.documentElement.clientWidth,lt.offsetWidth)+40)/21);let lh='';
+  for(;nb<need;nb++)lh+=`<i style="--c:${cols[nb%5]};animation-delay:-${((nb%2)*0.8+Math.random()*0.5).toFixed(2)}s;animation-duration:${(1.3+Math.random()*0.9).toFixed(2)}s"></i>`;
+  if(lh)lt.insertAdjacentHTML('beforeend',lh);};
+ fillLights();addEventListener('resize',fillLights);
  $('count').insertAdjacentHTML('afterbegin','<svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>');
  document.querySelector('.cta').insertAdjacentHTML('afterend','<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>');
 }
