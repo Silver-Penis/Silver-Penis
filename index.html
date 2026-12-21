@@ -197,11 +197,11 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 #snow i.bx{border-radius:2px;background:linear-gradient(135deg,#fff,#9aa3b8);box-shadow:0 0 0 1px rgb(255 255 255/.5)}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(160deg)}100%{transform:translate(-8px,112vh) rotate(320deg)}}
 .xmas nav{border-bottom:0}
-.xmas nav::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:10px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 14px,#ff2d9c 14px 20px,transparent 20px 34px,#22e1ff 34px 40px,transparent 40px 54px,#ffd23f 54px 60px,transparent 60px 74px,#7dff6a 74px 80px);mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;-webkit-mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;animation:glow 4s ease-in-out infinite alternate}
+.xmas nav::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:10px;pointer-events:none;background:repeating-linear-gradient(90deg,#ff2d9c 0 20px,#22e1ff 20px 40px,#ffd23f 40px 60px,#7dff6a 60px 80px);mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;-webkit-mask:radial-gradient(circle 4px,#000 98%,transparent) 0 0/20px 10px;animation:glow 4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.55}to{opacity:1}}
 .count{position:relative}
 .hat{position:absolute;left:2px;top:-13px;width:24px;height:22px;rotate:-18deg;pointer-events:none}
-.xnote{margin:18px auto 0;max-width:34ch;font-size:15px;color:var(--soft)}
+.xnote{margin:18px auto 0;max-width:36ch;font-size:15px;color:var(--ink);background:rgb(13 4 36/.82);border:1px solid var(--line);border-radius:14px;padding:8px 14px;position:relative;z-index:2}
 .xnote b{color:#fff}
 @media(prefers-reduced-motion:reduce){#snow i{animation-duration:40s!important}.xmas nav::after{animation:none}}
 </style>
