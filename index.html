@@ -10,6 +10,11 @@
 <meta property="og:description" content="Two sincere Swedes in foil head boxes, one chrome rooster. Bär din låda. Wear your box.">
 <meta property="og:image" content="https://silver-penis.github.io/Silver-Penis/media/duo.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:locale:alternate" content="sv_SE">
+<link rel="alternate" hreflang="en" href="https://silver-penis.github.io/Silver-Penis/?lang=en">
+<link rel="alternate" hreflang="sv" href="https://silver-penis.github.io/Silver-Penis/?lang=sv">
+<link rel="alternate" hreflang="x-default" href="https://silver-penis.github.io/Silver-Penis/">
 <link rel="icon" href="media/rooster.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +164,7 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .clip h3{font-size:20px;margin-bottom:.35em}
 .clip p{margin:0;font-size:16px;color:#3a3050}
 .clip.new{border-top-color:var(--cyan)}
-.clip.new time::after{content:" · Latest";color:#0b7d93}
+.clip.new time b{color:#0b7d93}
 .news .more{margin-top:22px}
 .news .more[hidden]{display:none}
 .nx{color:var(--soft)}
@@ -198,6 +203,11 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(160deg)}100%{transform:translate(-8px,112vh) rotate(320deg)}}
 .xmas nav{border-bottom:0}
 .count{position:relative}
+.lang{position:absolute;top:14px;right:max(4vw,12px);z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:rgb(13 4 36/.7);border:1px solid var(--cyan);color:var(--ink);font:italic 800 14px Montserrat,sans-serif;text-decoration:none}
+.lang:hover{background:var(--bg3)}
+.lang i{width:18px;height:12px;border-radius:2px;background:linear-gradient(90deg,transparent 5px,#ffd23f 5px 8px,transparent 8px),linear-gradient(transparent 4.5px,#ffd23f 4.5px 7.5px,transparent 7.5px),#1f5fbf}
+.lang.en i{background:linear-gradient(135deg,#c8102e 0 45%,#fff 45% 55%,#012169 55%)}
+@media(max-width:560px){.lang{top:10px;font-size:13px;min-height:32px;padding:4px 11px}}
 #lights{position:absolute;left:0;right:0;bottom:-11px;height:14px;overflow:hidden;pointer-events:none;display:flex;gap:14px;padding-left:6px}
 #lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#2a5a2a;border-radius:2px}
 #lights i{flex:none;position:relative;top:2px;width:7px;height:10px;border-radius:50% 50% 45% 45%;background:var(--c);opacity:.3;animation:twinkle 1.6s ease-in-out infinite;will-change:opacity}
@@ -211,25 +221,26 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 </head>
 <body>
 
-<nav aria-label="Sections">
+<nav aria-label="Sections" data-sv-aria="Sektioner">
   <div class="wrap">
-    <a class="home" href="#top" aria-label="Back to top"><img src="media/logo.png" alt="Silver Penis"></a>
+    <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#doc">Doco</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#news">News</a><a href="#shop">Shop</a><a href="#follow">Follow</a><a href="app/">App</a>
+      <a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
-    <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
+    <button class="count" id="count" type="button" aria-label="Hidden roosters found" data-sv-aria="Hittade gömda tuppar"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
 </nav>
 
 <header class="hero band" id="top">
   <div class="sun" aria-hidden="true"></div>
+  <a class="lang" id="lang" href="?lang=sv" hreflang="sv" lang="sv"><i aria-hidden="true"></i><span>På svenska</span></a>
   <div class="wrap">
     <h1><img src="media/logo.png" alt="Silver Penis" width="1200" height="157"></h1>
-    <p class="tag">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
-    <div class="cta"><a class="btn pk" href="#doc">Watch the documentary</a><a class="btn gh" href="#films">All the films</a></div>
+    <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
+    <div class="cta"><a class="btn pk" href="#doc" data-sv="Se dokumentären">Watch the documentary</a><a class="btn gh" href="#films" data-sv="Alla filmer">All the films</a></div>
     <div class="stage-duo">
-      <img class="duo" src="media/duo.jpg?v=3" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
-      <button class="roo" data-r="0" type="button" aria-label="A small rooster" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
+      <img class="duo" src="media/duo.jpg?v=3" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+      <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
     </div>
   </div>
 </header>
@@ -239,27 +250,27 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <section class="doc band" id="doc">
   <div class="wrap dgrid">
     <div class="dtx">
-      <p class="eye">A Silver Penis documentary · 8:45</p>
-      <h2>Mystery or Myth?</h2>
-      <p>For more than five decades, Silver Penis have left a trail of breadcrumbs across every media platform. They disappear. They reappear years later. Nobody knows why. Are they two friends from Stockholm, a secret order, or just two guys from Adelaide?</p>
+      <p class="eye" data-sv="En Silver Penis-dokumentär · 8:45">A Silver Penis documentary · 8:45</p>
+      <h2 data-sv="Mysterium eller myt?">Mystery or Myth?</h2>
+      <p data-sv="I mer än fem decennier har Silver Penis lämnat ett spår av brödsmulor över varenda medieplattform. De försvinner. De dyker upp igen flera år senare. Ingen vet varför. Är de två vänner från Stockholm, ett hemligt sällskap eller bara två killar från Adelaide?">For more than five decades, Silver Penis have left a trail of breadcrumbs across every media platform. They disappear. They reappear years later. Nobody knows why. Are they two friends from Stockholm, a secret order, or just two guys from Adelaide?</p>
       <ul class="files">
-        <li>The website that contradicts itself</li>
-        <li>The 450,000 missing albums</li>
-        <li>The message hidden in the song titles</li>
-        <li>The man in the graveyard</li>
-        <li>The rare interview, shown in full</li>
+        <li data-sv="Webbplatsen som motsäger sig själv">The website that contradicts itself</li>
+        <li data-sv="De 450 000 försvunna albumen">The 450,000 missing albums</li>
+        <li data-sv="Budskapet som gömmer sig i låttitlarna">The message hidden in the song titles</li>
+        <li data-sv="Mannen på kyrkogården">The man in the graveyard</li>
+        <li data-sv="Den sällsynta intervjun, i sin helhet">The rare interview, shown in full</li>
       </ul>
-      <p class="fine2">Five roosters are hidden in this film. The claims have not been verified, by anyone.</p>
+      <p class="fine2" data-sv="Fem tuppar är gömda i den här filmen. Påståendena har inte kontrollerats, av någon.">Five roosters are hidden in this film. The claims have not been verified, by anyone.</p>
     </div>
-    <div class="dscreen"><div class="box" id="dbox"><button class="poster" type="button" id="dplay" aria-label="Play Mystery or Myth, the documentary"><img src="https://i.ytimg.com/vi/UxDvFx3vp30/maxresdefault.jpg" alt=""><b></b></button></div></div>
+    <div class="dscreen"><div class="box" id="dbox"><button class="poster" type="button" id="dplay" aria-label="Play Mystery or Myth, the documentary" data-sv-aria="Spela Mysterium eller myt?, dokumentären"><img src="https://i.ytimg.com/vi/UxDvFx3vp30/maxresdefault.jpg" alt=""><b></b></button></div></div>
   </div>
-  <button class="roo" data-r="6" type="button" aria-label="A small rooster" style="left:2%;bottom:10px;width:30px;height:30px"><img src="media/rooster-l.png" alt=""></button>
+  <button class="roo" data-r="6" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:10px;width:30px;height:30px"><img src="media/rooster-l.png" alt=""></button>
 </section>
 
 <section class="band" id="films">
   <div class="wrap">
-    <h2>Now showing</h2>
-    <p class="lede">Every film from Statens Huvudlådeinstitut, the State Institute for Head Boxes. Pick one from the list. Each has a rooster hidden in it. It was not invited.</p>
+    <h2 data-sv="Nu visas">Now showing</h2>
+    <p class="lede" data-sv="Alla filmer från Statens Huvudlådeinstitut. Välj en i listan. I varje film gömmer sig en tupp. Han var inte bjuden.">Every film from Statens Huvudlådeinstitut, the State Institute for Head Boxes. Pick one from the list. Each has a rooster hidden in it. It was not invited.</p>
     <div class="cinema">
       <div class="screen">
         <div class="box" id="box"></div>
@@ -267,20 +278,20 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       </div>
       <div class="list" id="list"></div>
     </div>
-    <p class="soon" id="soonp"><b>Coming soon:</b> <span id="soon"></span>.</p>
+    <p class="soon" id="soonp"><b data-sv="Kommer snart:">Coming soon:</b> <span id="soon"></span>.</p>
   </div>
-  <button class="roo" data-r="1" type="button" aria-label="A small rooster" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
+  <button class="roo" data-r="1" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
 </section>
 
 <section class="listen band" id="listen">
   <div class="wrap split">
     <div>
-      <h2>Listen</h2>
-      <p class="lede">The restored masters. Please listen seated.</p>
+      <h2 data-sv="Lyssna">Listen</h2>
+      <p class="lede" data-sv="De restaurerade masterbanden. Lyssna gärna sittande.">The restored masters. Please listen seated.</p>
       <div id="tracks"></div>
     </div>
     <div>
-      <h3>Discography</h3>
+      <h3 data-sv="Diskografi">Discography</h3>
       <ul class="disc" id="disc"></ul>
       <div class="links">
         <a class="btn gh" href="https://soundcloud.com/lenscapon">SoundCloud</a>
@@ -288,109 +299,112 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       </div>
     </div>
   </div>
-  <button class="roo" data-r="2" type="button" aria-label="A small rooster" style="left:2%;bottom:12px"><img src="media/rooster-l.png" alt=""></button>
+  <button class="roo" data-r="2" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:12px"><img src="media/rooster-l.png" alt=""></button>
 </section>
 
 <section class="legend band" id="legend">
   <div class="wrap split">
     <div>
-      <h2>The legend</h2>
-      <p>Silver Penis are two men from Stockholm. They wear foil boxes on their heads, and they believe you should too. They are kind, calm and concerned about your head.</p>
+      <h2 data-sv="Sagan om Silver Penis">The legend</h2>
+      <p data-sv="Silver Penis är två män från Stockholm. De bär lådor av folie på huvudet och tycker att du också borde göra det. De är vänliga, lugna och bekymrade för ditt huvud.">Silver Penis are two men from Stockholm. They wear foil boxes on their heads, and they believe you should too. They are kind, calm and concerned about your head.</p>
       <div class="cast">
-        <div class="who r"><b>Rikko Smjorden</b><span>Tall box. Blue suit. Guitar.</span></div>
-        <div class="who s"><b>Sinret Fjorddenson</b><span>Wide box. Yellow suit. Keys.</span></div>
-        <div class="who t"><b>Tuppen</b><span>Chrome rooster. Has never explained himself.</span></div>
+        <div class="who r"><b>Rikko Smjorden</b><span data-sv="Hög låda. Blå kostym. Gitarr.">Tall box. Blue suit. Guitar.</span></div>
+        <div class="who s"><b>Sinret Fjorddenson</b><span data-sv="Bred låda. Gul kostym. Klaviatur.">Wide box. Yellow suit. Keys.</span></div>
+        <div class="who t"><b>Tuppen</b><span data-sv="Kromtupp. Har aldrig förklarat sig.">Chrome rooster. Has never explained himself.</span></div>
       </div>
       <ol class="tl" id="timeline"></ol>
-      <p class="small">From the band's own triple j Unearthed biography. The Institute stands by all of it.</p>
+      <p class="small" data-sv="Ur bandets egen biografi på triple j Unearthed. Institutet står för varenda ord.">From the band's own triple j Unearthed biography. The Institute stands by all of it.</p>
     </div>
     <div class="pic">
-      <img class="main" src="media/interview.jpg?v=3" alt="A still from the band's rare television interview" width="830" height="480" loading="lazy">
-      <p class="cap">From the rare interview. The hands are not discussed.</p>
-      <button class="roo" data-r="3" type="button" aria-label="A small rooster" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
+      <img class="main" src="media/interview.jpg?v=3" alt="A still from the band's rare television interview" data-sv-alt="En bild ur bandets sällsynta tv-intervju" width="830" height="480" loading="lazy">
+      <p class="cap" data-sv="Ur den sällsynta intervjun. Händerna diskuteras inte.">From the rare interview. The hands are not discussed.</p>
+      <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
     </div>
   </div>
 </section>
 
 <section class="belief band" id="box">
   <div class="wrap">
-    <h2>Why wear a box</h2>
-    <p>A head is safer, quieter and better inside a foil box. The Institute has studied this for many years, mostly at public expense. Findings so far:</p>
+    <h2 data-sv="Varför bära låda">Why wear a box</h2>
+    <p data-sv="Ett huvud är säkrare, tystare och bättre inuti en folielåda. Institutet har studerat saken i många år, mest på skattebetalarnas bekostnad. Resultat hittills:">A head is safer, quieter and better inside a foil box. The Institute has studied this for many years, mostly at public expense. Findings so far:</p>
     <div class="bens" id="bens"></div>
-    <p class="fine">The Institute's findings are not medical advice. Please keep your face uncovered and breathe normally. Bär din låda.</p>
+    <p class="fine" data-sv="Institutets resultat är inte medicinska råd. Håll ansiktet fritt och andas som vanligt. Bär din låda.">The Institute's findings are not medical advice. Please keep your face uncovered and breathe normally. Bär din låda.</p>
   </div>
-  <button class="roo" data-r="4" type="button" aria-label="A small rooster" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
+  <button class="roo" data-r="4" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
 </section>
 
 <section class="news band" id="news">
   <div class="wrap">
-    <p class="kick">Statens Huvudlådeinstitut · Nyheter (News)</p>
-    <h2>News from the Institute</h2>
-    <p class="lede">The latest from the band and the rooster, checked by nobody.</p>
-    <div class="clips" id="clips"><p class="nx">The news is on its way. The rooster has it.</p></div>
+    <p class="kick" data-sv="Statens Huvudlådeinstitut · Nyheter">Statens Huvudlådeinstitut · Nyheter (News)</p>
+    <h2 data-sv="Nyheter från Institutet">News from the Institute</h2>
+    <p class="lede" data-sv="Det senaste från bandet och tuppen, granskat av ingen.">The latest from the band and the rooster, checked by nobody.</p>
+    <div class="clips" id="clips"><p class="nx" data-sv="Nyheterna är på väg. Tuppen har dem.">The news is on its way. The rooster has it.</p></div>
     <button class="btn gh more" id="older" type="button" hidden>Older news</button>
   </div>
 </section>
 
 <section class="band" id="shop">
   <div class="wrap">
-    <h2>The gift shop</h2>
-    <p class="lede">Opening soon. These are the ideas on the shelf. Handle with gloves.</p>
+    <h2 data-sv="Presentbutiken">The gift shop</h2>
+    <p class="lede" data-sv="Öppnar snart. Det här är idéerna på hyllan. Hanteras med handskar.">Opening soon. These are the ideas on the shelf. Handle with gloves.</p>
     <div class="goods" id="goods"></div>
   </div>
 </section>
 
 <section class="follow band" id="follow">
   <div class="wrap">
-    <h2>Follow the band</h2>
-    <p class="lede">New films and Shorts go up on the Crispy Dingo channels first.</p>
+    <h2 data-sv="Följ bandet">Follow the band</h2>
+    <p class="lede" data-sv="Nya filmer och Shorts kommer först på Crispy Dingo-kanalerna.">New films and Shorts go up on the Crispy Dingo channels first.</p>
     <div class="socials">
       <a class="soc" href="https://www.youtube.com/@crispy_dingo"><b>YouTube</b><span>@crispy_dingo</span></a>
       <a class="soc" href="https://www.tiktok.com/@crispy.dingo0"><b>TikTok</b><span>@crispy.dingo0</span></a>
       <a class="soc" href="https://www.triplejunearthed.com/artist/silver-penis"><b>triple j Unearthed</b><span>Silver Penis</span></a>
-      <a class="soc" href="https://soundcloud.com/lenscapon"><b>SoundCloud</b><span>The full back catalogue</span></a>
-      <a class="soc" href="app/"><b>Get the app</b><span>Free. Games, quizzes and the rooster, on your phone</span></a>
+      <a class="soc" href="https://soundcloud.com/lenscapon"><b>SoundCloud</b><span data-sv="Hela bakkatalogen">The full back catalogue</span></a>
+      <a class="soc" href="app/"><b data-sv="Hämta appen">Get the app</b><span data-sv="Gratis. Spel, frågesporter och tuppen, i mobilen">Free. Games, quizzes and the rooster, on your phone</span></a>
     </div>
   </div>
   <img class="peek" src="media/rooster-l.png" alt="">
 </section>
 
 <footer>
-  <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span>Back to the top</span></button>
-  <p>A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.<br>Bär din låda. Wear your box. <button class="roo" data-r="5" type="button" aria-label="A small rooster"><img src="media/rooster-l.png" alt=""></button></p>
+  <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span data-sv="Till toppen">Back to the top</span></button>
+  <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
 </footer>
 
-<div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close">×</button></div>
+<div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
 {
 const films=[
- {f:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. One person was given a present.',w:'Please watch it seated. Do not salute anything.'},
- {f:'midnight-light',y:'Up4mCABGaHY',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.'},
- {f:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.'},
- {f:'please-touch',no:'Film no. 13, Rör gärna (Please touch)',t:'Please Touch My',len:'1:53',d:'Every exhibit in the museum said do not touch. Except one. A guard had a question. The question was answered.',w:'Do not lick the screen.'},
+ {f:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. One person was given a present.',w:'Please watch it seated. Do not salute anything.',sno:'Film nr 14, Håret',sd:'En gång styrdes ett land av ett hårstrå. Lådor var förbjudna. Två män i en källare vek sig ut ur det. En person fick en present.',sw:'Titta sittande. Gör inte honnör åt något.'},
+ {f:'midnight-light',y:'Up4mCABGaHY',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.',sno:'Film nr 16',sd:'I den här staden är det alltid midnatt, om man väntar tillräckligt länge. Rikko Smjorden hade ett fall kvar: meningen med livet. Den enda ledtråden var ett ljus.',sw:'Titta med lamporna släckta. Låt en vara tänd.'},
+ {f:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.',sno:'Studie nr 7, Uppsala 1958',sd:'Kan en man fås att sjunga korrekt? En frivillig, en stol, en Kunglig Sångkorrigerare. Vissa resultat har tagits bort.',sw:'Titta sittande. Svara inte i telefon.'},
+ {f:'please-touch',no:'Film no. 13, Rör gärna (Please touch)',t:'Please Touch My',len:'1:53',d:'Every exhibit in the museum said do not touch. Except one. A guard had a question. The question was answered.',w:'Do not lick the screen.',sno:'Film nr 13, Rör gärna',sd:'Varje föremål på museet sa rör ej. Utom ett. En vakt hade en fråga. Frågan besvarades.',sw:'Slicka inte på skärmen.'},
 
- {y:'UgQE7rP_kPs',no:'A 1967 safety film',t:'Blunt Force Cerebral Brain Haemorrhage',len:'2:50',d:'Heads go in foil-wrapped boxes, to protect them from roosters. Two of them formed a band.',w:'We are very sorry. Do not turn around.'},
- {y:'_atJi-VDq54',no:'Film no. 12, Bada med låda (bathing with the box)',t:'Aural Sax During a Golden Shower',len:'6:59',d:'A flight into an ear, across a golden desert and a storm on a sea of gold, under a Fasten Your Box sign. Aural means: for the ears. We have checked.',w:'Please keep your box fastened until the light goes off.'},
- {y:'ALYvVAn3Dng',no:'Livet på botten (Life at the Bottom)',t:'I Feel My Bottom in the Shower',len:'2:45',d:'A Swedish nature documentary from the bottom of the sea. The whale wears a box, and also feels it.',w:'The rooster pulls the plug.'},
- {y:'Ry7jz8ZdBrE',no:'Played straight',t:'Blue VW',len:'3:32',d:'Two mates drive one blue car through one day that is also their whole lives.',w:'For your oldest friend.'},
- {y:'xh3sO0Xf6do',no:'Christmas',t:'Merry Christmas from Silver Penis',len:'2:37',d:'A pastel storybook of snow, unicorns and chicks in tiny foil boxes. The carols have been changed. Nobody notices anything wrong.',w:'God Jul.'},
- {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.'},
- {y:'Z2wE107cdCE',no:'Silver Shopping',t:'My Fake Plastic Vagina',len:'2:52',d:'An 80s shopping channel on VHS. The product is never named or shown.',w:'Operators are standing by.'},
- {y:'qz6FEE_4mNY',no:'Short',t:'Satisfied Customers',len:'0:35',d:'A word from the people who bought it.',w:''},
- {y:'YLiKYIij904',no:'Short',t:"I Don't Wanna Sing This Song",len:'0:24',d:'Ten, nine, eight. He did not want to sing this song.',w:''}
+ {y:'UgQE7rP_kPs',no:'A 1967 safety film',t:'Blunt Force Cerebral Brain Haemorrhage',len:'2:50',d:'Heads go in foil-wrapped boxes, to protect them from roosters. Two of them formed a band.',w:'We are very sorry. Do not turn around.',sno:'En säkerhetsfilm från 1967',sd:'Huvuden läggs i folieklädda lådor, för att skydda dem mot tuppar. Två av dem bildade ett band.',sw:'Vi ber så mycket om ursäkt. Vänd dig inte om.'},
+ {y:'_atJi-VDq54',no:'Film no. 12, Bada med låda (bathing with the box)',t:'Aural Sax During a Golden Shower',len:'6:59',d:'A flight into an ear, across a golden desert and a storm on a sea of gold, under a Fasten Your Box sign. Aural means: for the ears. We have checked.',w:'Please keep your box fastened until the light goes off.',sno:'Film nr 12, Bada med låda',sd:'En flygresa in i ett öra, över en gyllene öken och genom en storm på ett hav av guld, under en skylt som säger Spänn fast lådan. Aural betyder: för öronen. Vi har kontrollerat.',sw:'Håll lådan fastspänd tills lampan slocknar.'},
+ {y:'ALYvVAn3Dng',no:'Livet på botten (Life at the Bottom)',t:'I Feel My Bottom in the Shower',len:'2:45',d:'A Swedish nature documentary from the bottom of the sea. The whale wears a box, and also feels it.',w:'The rooster pulls the plug.',sno:'Livet på botten',sd:'En svensk naturdokumentär från havets botten. Valen bär låda, och känner den också.',sw:'Tuppen drar ur proppen.'},
+ {y:'Ry7jz8ZdBrE',no:'Played straight',t:'Blue VW',len:'3:32',d:'Two mates drive one blue car through one day that is also their whole lives.',w:'For your oldest friend.',sno:'Helt allvarlig',sd:'Två kompisar kör en blå bil genom en dag som också är hela deras liv.',sw:'Till din äldsta vän.'},
+ {y:'xh3sO0Xf6do',no:'Christmas',t:'Merry Christmas from Silver Penis',len:'2:37',d:'A pastel storybook of snow, unicorns and chicks in tiny foil boxes. The carols have been changed. Nobody notices anything wrong.',w:'God Jul.',sno:'Jul',sd:'En pastellfärgad sagobok med snö, enhörningar och kycklingar i små folielådor. Julsångerna har ändrats. Ingen märker att något är fel.',sw:'God Jul.'},
+ {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.',sno:'Den första reduxen',sd:'En neonsolnedgång, ett disco och en soffa. Var är tuppen?',sw:'Bakom soffan är ett bra ställe att börja.'},
+ {y:'Z2wE107cdCE',no:'Silver Shopping',t:'My Fake Plastic Vagina',len:'2:52',d:'An 80s shopping channel on VHS. The product is never named or shown.',w:'Operators are standing by.',sno:'Silver Shopping',sd:'En shoppingkanal från 80-talet på VHS. Produkten nämns eller visas aldrig.',sw:'Telefonisterna väntar på ditt samtal.'},
+ {y:'qz6FEE_4mNY',no:'Short',t:'Satisfied Customers',len:'0:35',d:'A word from the people who bought it.',w:'',sno:'Short',sd:'Några ord från dem som köpte den.',sw:''},
+ {y:'YLiKYIij904',no:'Short',t:"I Don't Wanna Sing This Song",len:'0:24',d:'Ten, nine, eight. He did not want to sing this song.',w:'',sno:'Short',sd:'Tio, nio, åtta. Han ville inte sjunga den här låten.',sw:''}
 ];
 const soon=[];
 const disc=[['All Hail Silver Penis','2019'],['The Long Shadows of Dawn','2020'],['Silver Penis','2021'],['Greatest Shits EP','2021'],["Can't Help Being Legends (single)",'2024']];
+const timeline_sv=[['1967','Rikko och Sinret kommer hem till Stockholm från San Francisco, byter sina nordiska instrument mot tidiga syntar och börjar spela in i oktober.'],['1968','Inspelningen avslutas i mars. Albumet säljer 50 000 exemplar i Sverige.'],['Senare','Kungen utlyser Silver Penis-dagen.'],['Nu','Listade i Adelaide, South Australia. Institutet kan inte kommentera varför.']];
 const timeline=[['1967','Rikko and Sinret come home to Stockholm from San Francisco, swap their Nordic instruments for early synthesisers, and start recording in October.'],['1968','Recording ends in March. The album sells 50,000 copies in Sweden.'],['Later','The King declares Silver Penis Day.'],['Now','Listed in Adelaide, South Australia. The Institute cannot discuss why.']];
 const bens=[['Ingen frågar dig om vägen.','Nobody asks you for directions.'],['Det regnar inte på tankarna.','The rain stays off your thoughts.'],['Det är tyst där inne.','It is quiet in there.'],['Sjung på ditt eget sätt.','You sing your own way, with no shame.']];
+const lines_sv=['Bär din låda','Detta är ett huvud','De flesta återhämtade sig','Vi ber så mycket om ursäkt','Vänd dig inte om','Den vet var du bor','Silver Penis-dagen firas över hela världen'];
 const lines=['Bär din låda','Wear your box','This is a head','Most of them recovered','We are very sorry','Do not turn around','It knows where you live','Silver Penis Day is observed worldwide'];
 const goods=[
- {t:'The Box',p:'Official foil head box. One size fits most heads.',url:'',art:'box'},
- {t:'Tuppen sticker',p:'Chrome rooster, hot pink comb. Never explains itself.',url:'',art:'roo'},
- {t:'Bär din låda tee',p:'Wear your box, in Swedish, with English in brackets.',url:'',art:'tee'},
- {t:'Silver Penis Day mug',p:'For the national holiday. Observed worldwide.',url:'',art:'mug'}
+ {t:'The Box',p:'Official foil head box. One size fits most heads.',st:'Lådan',sp:'Officiell huvudlåda av folie. En storlek passar de flesta huvuden.',url:'',art:'box'},
+ {t:'Tuppen sticker',p:'Chrome rooster, hot pink comb. Never explains itself.',st:'Tuppen-klistermärke',sp:'Kromtupp, rosa kam. Förklarar sig aldrig.',url:'',art:'roo'},
+ {t:'Bär din låda tee',p:'Wear your box, in Swedish, with English in brackets.',st:'Bär din låda-t-shirt',sp:'Bär din låda, på svenska, med engelska inom parentes. För säkerhets skull.',url:'',art:'tee'},
+ {t:'Silver Penis Day mug',p:'For the national holiday. Observed worldwide.',st:'Silver Penis-dagen-mugg',sp:'Till högtidsdagen. Firas över hela världen.',url:'',art:'mug'}
 ];
+const found_sv=['Du hittade tuppen. Han var inte bjuden.','Så det var där han var.','Den vet var du bor.','Vänd dig inte om. För sent.','Han var där hela tiden. Det är han alltid.','Tuppen har setts. Han vill inte prata om det.','Den här fanns i bevismaterialet. Ingen nämnde den.'];
 const found=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.','Tuppen has been seen. He will not discuss it.','This one was in the evidence. Nobody mentioned it.'];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -398,10 +412,31 @@ const $=id=>document.getElementById(id);
 const thumb=f=>f.f?`media/${f.f}.jpg`:`https://i.ytimg.com/vi/${f.y}/hqdefault.jpg`;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const qs=new URLSearchParams(location.search).get('lang');
+let lang='en';try{const st=localStorage.getItem('sp-lang');if(qs==='sv'||qs==='en'){lang=qs;localStorage.setItem('sp-lang',qs);}else if(st==='sv'||st==='en')lang=st;else if(/^sv\b/i.test(navigator.language||''))lang='sv';}catch(e){if(qs==='sv')lang='sv';}
+const SV=lang==='sv';
+const tr=(en,sv)=>SV&&sv?sv:en;
+if(SV){
+ document.documentElement.lang='sv';
+ document.title='Silver Penis · två svenskar med folielådor och en kromtupp';
+ const md=(sel,v)=>{const m=document.querySelector(sel);if(m)m.setAttribute('content',v);};
+ md('meta[name="description"]','Silver Penis: två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär. Se filmerna, hör låtarna, hitta tuppen. Bär din låda.');
+ md('meta[property="og:description"]','Två uppriktiga svenskar med folielådor på huvudet och en kromtupp. Bär din låda.');
+ md('meta[property="og:locale"]','sv_SE');
+ document.querySelectorAll('[data-sv]').forEach(e=>e.textContent=e.dataset.sv);
+ document.querySelectorAll('[data-sv-aria]').forEach(e=>e.setAttribute('aria-label',e.dataset.svAria));
+ document.querySelectorAll('[data-sv-alt]').forEach(e=>e.setAttribute('alt',e.dataset.svAlt));
+ timeline.splice(0,timeline.length,...timeline_sv);
+ lines.splice(0,lines.length,...lines_sv);
+ found.splice(0,found.length,...found_sv);
+ bens.forEach(b=>b[1]='');
+}
+{const a=$('lang');if(SV){a.href='?lang=en';a.hreflang='en';a.lang='en';a.classList.add('en');a.querySelector('span').textContent='In English';}}
+
 const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
 if(xmas){
  document.body.classList.add('xmas');
- lines.push('God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive','Gott nytt år (Happy New Year)');
+ lines.push(...(SV?['God Jul','Granen har också fått en låda','Till och med tuppen är festlig','Gott nytt år']:['God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive','Gott nytt år (Happy New Year)']));
  const sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
  const n=innerWidth<600?14:30;let h='';
  for(let k=0;k<n;k++){const sz=(3+Math.random()*5).toFixed(1),bx=k%5===0;h+=`<i class="${bx?'bx':''}" style="left:${(Math.random()*100).toFixed(1)}%;width:${bx?+sz+3:sz}px;height:${bx?+sz+3:sz}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*26).toFixed(1)}s"></i>`;}
@@ -414,7 +449,7 @@ if(xmas){
   if(lh)lt.insertAdjacentHTML('beforeend',lh);};
  fillLights();addEventListener('resize',fillLights);
  $('count').insertAdjacentHTML('afterbegin','<svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>');
- document.querySelector('.cta').insertAdjacentHTML('afterend','<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>');
+ document.querySelector('.cta').insertAdjacentHTML('afterend',(SV?'<p class="xnote"><b>God Jul.</b> Institutet har godkänt en dekoration per låda. Tuppen har tagit två.</p>':'<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>'));
 }
 const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></span>`).join('');
 $('marq').innerHTML=half+half;
@@ -423,10 +458,10 @@ $('list').innerHTML=films.map((f,i)=>`<button class="pick" type="button" data-i=
 $('soon').textContent=soon.join(', ');if(!soon.length)$('soonp').hidden=true;
 function show(i,play){
   const f=films[i];
-  $('nno').textContent=`${f.no} · ${f.len}`;$('nt').textContent=f.t;$('nd').textContent=f.d;$('nw').textContent=f.w;
+  $('nno').textContent=`${tr(f.no,f.sno)} · ${f.len}`;$('nt').textContent=f.t;$('nd').textContent=tr(f.d,f.sd);$('nw').textContent=SV&&f.sd?(f.sw||''):f.w;
   document.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-current',String(p.dataset.i==i)));
   const box=$('box');
-  if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="Play ${esc(f.t)}"><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
+  if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="${SV?'Spela':'Play'} ${esc(f.t)}"><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
   document.querySelectorAll('audio').forEach(a=>a.pause());
   box.innerHTML=(f.f&&!f.y)?`<video controls autoplay playsinline poster="media/${f.f}.jpg"><source src="media/${f.f}.mp4" type="video/mp4"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${f.y}?autoplay=1&rel=0" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
@@ -434,19 +469,19 @@ document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{sh
 show(0,false);
 $('dplay').addEventListener('click',()=>{document.querySelectorAll('audio,video').forEach(a=>a.pause());$('dbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/UxDvFx3vp30?autoplay=1&rel=0" title="Mystery or Myth" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
 
-$('tracks').innerHTML=films.filter(f=>f.f).map(f=>`<div class="trk"><img src="media/${f.f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(f.t)}</div><div class="d">Restored master · ${f.len}</div><audio controls preload="none" src="media/${f.f}.mp3" aria-label="${esc(f.t)}, song"></audio></div></div>`).join('');
+$('tracks').innerHTML=films.filter(f=>f.f).map(f=>`<div class="trk"><img src="media/${f.f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(f.t)}</div><div class="d">${SV?'Restaurerad master':'Restored master'} · ${f.len}</div><audio controls preload="none" src="media/${f.f}.mp3" aria-label="${esc(f.t)}, ${SV?'låt':'song'}"></audio></div></div>`).join('');
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
-$('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span><span class="en">(${esc(e)})</span></div>`).join('');
-const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span>${e?`<span class="en">(${esc(e)})</span>`:''}</div>`).join('');
+const months=SV?['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december']:['January','February','March','April','May','June','July','August','September','October','November','December'];
 const nday=d=>{const [y,m,dd]=d.split('-').map(Number);return `${dd} ${months[m-1]} ${y}`;};
-const clip=(n,i)=>`<article class="clip${i===0?' new':''}"><time datetime="${esc(n.date)}">${esc(nday(n.date))}</time><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></article>`;
+const clip=(n,i)=>`<article class="clip${i===0?' new':''}"><time datetime="${esc(n.date)}">${esc(nday(n.date))}${i===0?` · <b>${SV?'Senaste':'Latest'}</b>`:''}</time><h3>${esc(tr(n.title,n.title_sv))}</h3><p>${esc(SV&&n.title_sv?(n.text_sv||n.text):n.text)}</p></article>`;
 fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
  list=list.filter(n=>n&&/^\d{4}-\d{2}-\d{2}$/.test(n.date)&&n.title).sort((a,b)=>b.date.localeCompare(a.date));
  const SHOW=6,btn=$('older');
  $('clips').innerHTML=list.slice(0,SHOW).map(clip).join('');
- if(list.length>SHOW){let all=false;const set=()=>{$('clips').innerHTML=(all?list:list.slice(0,SHOW)).map(clip).join('');btn.textContent=all?'Show fewer, back to the latest':`Older news, back to 1967 (${list.length-SHOW})`;btn.setAttribute('aria-expanded',all);};btn.hidden=false;set();btn.onclick=()=>{all=!all;set();if(!all)$('news').scrollIntoView();};}
-}).catch(()=>{$('clips').innerHTML='<p class="nx">The news is late. The rooster has it.</p>';});
+ if(list.length>SHOW){let all=false;const set=()=>{$('clips').innerHTML=(all?list:list.slice(0,SHOW)).map(clip).join('');btn.textContent=all?(SV?'Visa färre, tillbaka till det senaste':'Show fewer, back to the latest'):(SV?`Äldre nyheter, ända till 1967 (${list.length-SHOW})`:`Older news, back to 1967 (${list.length-SHOW})`);btn.setAttribute('aria-expanded',all);};btn.hidden=false;set();btn.onclick=()=>{all=!all;set();if(!all)$('news').scrollIntoView();};}
+}).catch(()=>{$('clips').innerHTML=`<p class="nx">${SV?'Nyheterna är sena. Tuppen har dem.':'The news is late. The rooster has it.'}</p>`;});
 document.addEventListener('play',e=>{document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause();});},true);
 
 const art={
@@ -455,7 +490,7 @@ const art={
  tee:`<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M110 35l-45 25 18 32 22-10v98h90V82l22 10 18-32-45-25c-6 14-20 22-40 22s-34-8-40-22z" fill="#22e1ff"/><text x="150" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#0d0424">BÄR DIN</text><text x="150" y="135" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#ff2d9c">LÅDA</text><text x="150" y="152" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" fill="#0d0424">(wear your box)</text></svg>`,
  mug:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="140" cy="172" rx="62" ry="9" fill="#0d0424"/><path d="M190 80h18a22 22 0 010 44h-18" fill="none" stroke="#ffd23f" stroke-width="12"/><rect x="88" y="50" width="104" height="122" rx="14" fill="#ffd23f"/><text x="140" y="100" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">SILVER</text><text x="140" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">PENIS</text><text x="140" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#ff2d9c">DAY</text></svg>`
 };
-$('goods').innerHTML=goods.map(g=>`<article class="good">${art[g.art]}<div class="tx"><h3>${esc(g.t)}</h3><div class="pr">${esc(g.p)}</div>${g.url?`<a class="btn pk" href="${esc(g.url)}">Buy</a>`:`<span class="btn" aria-disabled="true">Coming soon</span>`}</div></article>`).join('');
+$('goods').innerHTML=goods.map(g=>`<article class="good">${art[g.art]}<div class="tx"><h3>${esc(tr(g.t,g.st))}</h3><div class="pr">${esc(tr(g.p,g.sp))}</div>${g.url?`<a class="btn pk" href="${esc(g.url)}">${SV?'Köp':'Buy'}</a>`:`<span class="btn" aria-disabled="true">${SV?'Kommer snart':'Coming soon'}</span>`}</div></article>`).join('');
 
 let got=[];try{got=JSON.parse(localStorage.getItem('sp-roo')||'[]')}catch(e){}
 const toast=$('toast');let tt;
@@ -464,12 +499,12 @@ const roos=[...document.querySelectorAll('.roo')];
 const upd=()=>{$('cnum').textContent=`${got.length}/${roos.length}`;roos.forEach(r=>r.classList.toggle('got',got.includes(r.dataset.r)));};
 roos.forEach(r=>r.addEventListener('click',()=>{
   const k=r.dataset.r;
-  if(got.includes(k)){say('You have already found this one. He remembers you.');return;}
+  if(got.includes(k)){say(SV?'Den här har du redan hittat. Han minns dig.':'You have already found this one. He remembers you.');return;}
   got.push(k);try{localStorage.setItem('sp-roo',JSON.stringify(got))}catch(e){}
   upd();r.querySelector('img').classList.add('pecking');
-  say(got.length===roos.length?'All seven found. Tuppen is pleased. He will not say so.':found[+k]);
+  say(got.length===roos.length?(SV?'Alla sju hittade. Tuppen är nöjd. Han kommer inte att säga det.':'All seven found. Tuppen is pleased. He will not say so.'):found[+k]);
 }));
-$('count').addEventListener('click',()=>say(got.length===roos.length?'All seven found. Wear your box with pride.':`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`));
+$('count').addEventListener('click',()=>say(got.length===roos.length?(SV?'Alla sju hittade. Bär din låda med stolthet.':'All seven found. Wear your box with pride.'):(SV?`${roos.length-got.length} tuppar gömmer sig fortfarande på sidan. De var inte bjudna.`:`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`)));
 upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
 
