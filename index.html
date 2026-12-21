@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silver Penis</title>
-<meta name="claude:search" content="Official website of the comedy electronic band Silver Penis: two sincere Swedes in foil head boxes and a chrome rooster. Watch the restored music films, listen to the songs, read the band's legend and the Institute's advice on head boxes, and browse a gift shop waiting for merch. Night-time neon look with chrome lettering, hot pink and cyan, like a retro synthwave band homepage.">
-<meta name="description" content="Silver Penis: two sincere Swedes in foil head boxes, one chrome rooster, and music since 1967, or thereabouts. Watch the films, hear the songs, wear your box.">
+<meta name="claude:search" content="Official website of the comedy electronic band Silver Penis: two sincere Swedes in foil head boxes and a chrome rooster. Watch every film in one cinema, hear the songs, read the legend and the Institute's advice on head boxes, find the six hidden roosters and browse a gift shop opening soon. Night-time neon look with chrome lettering, hot pink and cyan, like a retro synthwave band homepage.">
+<meta name="description" content="Silver Penis: two sincere Swedes in foil head boxes, one chrome rooster, and music since 1967, or thereabouts. Watch the films, hear the songs, find the rooster. Wear your box.">
 <meta property="og:title" content="Silver Penis">
 <meta property="og:description" content="Two sincere Swedes in foil head boxes, one chrome rooster. Bär din låda. Wear your box.">
 <meta property="og:image" content="https://silver-penis.github.io/Silver-Penis/media/duo.jpg">
@@ -15,69 +15,80 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0424;--bg2:#170838;--ink:#f3eefe;--soft:#c9bfe6;--pink:#ff2d9c;--cyan:#22e1ff;--violet:#8a3dff;--sun:#ffd23f;--line:#3a2470}
+:root{color-scheme:dark;--bg:#0d0424;--bg2:#170838;--bg3:#22104a;--ink:#f3eefe;--soft:#c9bfe6;--pink:#ff2d9c;--cyan:#22e1ff;--sun:#ffd23f;--line:#3a2470}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:var(--cyan)}
 h1,h2,h3{font-family:Montserrat,Impact,sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0 0 .4em}
 h2{font-size:clamp(32px,5vw,52px)}
-h3{font-size:22px;font-weight:800}
+h3{font-size:21px;font-weight:800}
 p{margin:0 0 .9em;max-width:66ch}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--soft);font-size:18px}
-.sw{color:var(--soft);font-size:15px}
-.sw b{color:var(--ink);font-weight:500}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgb(13 4 36/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
-nav img{height:26px;width:auto}
-nav .scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav .scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
-nav .scroll a:hover,nav .scroll a:focus-visible{background:var(--bg2);color:var(--cyan)}
+nav{position:sticky;top:0;z-index:30;background:rgb(13 4 36/.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--pink)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+nav .home img{height:24px;width:auto}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav .scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 11px;border-radius:8px;font-weight:500;font-size:15px}
+nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
+.count{flex:none;display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
+.count img{width:30px;height:30px}
+@media(max-width:560px){nav .home{display:none}}
 
-/* hero: sunset grid */
-.hero{position:relative;overflow:hidden;background:linear-gradient(#0d0424 0%,#2a0b5e 42%,#ff2d9c 70%,#ffb340 100%);padding-bottom:0}
-.hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:34%;background:
- repeating-linear-gradient(90deg,rgb(34 225 255/.55) 0 2px,transparent 2px 80px),
- repeating-linear-gradient(0deg,rgb(34 225 255/.55) 0 2px,transparent 2px 36px),#0d0424;transform:perspective(320px) rotateX(58deg);transform-origin:bottom}
-.sun{position:absolute;left:50%;top:30%;width:min(56vw,520px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:repeating-linear-gradient(180deg,#ffd23f 0 14px,#ff7a59 14px 15px,#ffd23f 15px 26px,transparent 26px 32px);background:linear-gradient(#ffe46b,#ff2d9c);-webkit-mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);opacity:.9}
-.hero .wrap{position:relative;z-index:2;display:grid;gap:clamp(16px,3vw,28px);text-align:center;justify-items:center}
-.hero .logo{width:min(92%,900px);filter:drop-shadow(0 8px 24px rgb(0 0 0/.45))}
+.hero{overflow:hidden;background:linear-gradient(#0d0424 0%,#2a0b5e 40%,#ff2d9c 70%,#ffb340 100%);padding-bottom:0}
+.hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:30%;background:repeating-linear-gradient(90deg,rgb(34 225 255/.55) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,rgb(34 225 255/.55) 0 2px,transparent 2px 36px),#0d0424;transform:perspective(320px) rotateX(58deg);transform-origin:bottom}
+.sun{position:absolute;left:50%;top:28%;width:min(56vw,520px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(#ffe46b,#ff2d9c);-webkit-mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);opacity:.9}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:clamp(14px,2.5vw,24px);text-align:center;justify-items:center}
+.hero h1{margin:0;width:min(94%,900px)}
+.hero h1 img{width:100%;filter:drop-shadow(0 8px 24px rgb(0 0 0/.45))}
 .hero .tag{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:0;text-shadow:0 2px 10px rgb(13 4 36/.8)}
-.duo{width:min(100%,760px);border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45);margin-top:8px}
+.stage-duo{position:relative;width:min(100%,760px);margin-top:6px}
+.duo{width:100%;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.pk{background:var(--pink);color:#fff;box-shadow:0 4px 0 #8a0f52}
 .btn.gh{background:rgb(13 4 36/.6);color:var(--ink);border-color:var(--cyan)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.btn[aria-disabled=true]{background:var(--bg2);color:var(--soft);border-color:var(--line);box-shadow:none;cursor:default}
+.btn[aria-disabled=true]{background:var(--bg3);color:var(--soft);border-color:var(--line);box-shadow:none;cursor:default}
 
-/* films */
-.films{background:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(18px,3vw,32px);margin-top:28px}
-.film{background:var(--bg2);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.film video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
-.film .tx{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.film .no{color:var(--pink);font-weight:700;font-size:14px;margin-bottom:4px}
-.film p{color:var(--soft);font-size:16px}
-.film .warn{margin-top:auto;font-size:14px;color:var(--cyan);margin-bottom:0}
-.hidden-roo{display:inline-block;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;vertical-align:middle;opacity:.55}
-.hidden-roo img{width:20px;height:20px}
+.marq{background:var(--pink);color:#1a0626;overflow:hidden;white-space:nowrap;border-block:3px solid #0d0424;position:relative;z-index:3}
+.marq div{display:inline-flex;padding:10px 0;font:italic 900 19px Montserrat,sans-serif;animation:roll 45s linear infinite}
+.marq span{display:inline-flex;align-items:center;gap:22px;padding-right:22px}
+.marq img{width:26px;height:26px}
+@keyframes roll{to{transform:translateX(-50%)}}
 
-.arch{margin-top:clamp(36px,5vw,56px)}
-.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:16px}
-.yt{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}.yt img{width:100%;height:100%;object-fit:cover}.yt .pl{position:absolute;left:50%;top:50%;width:68px;height:48px;translate:-50% -50%;border-radius:14px;background:var(--pink)}.yt .pl::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}.ytf{width:100%;aspect-ratio:16/9;border:0;display:block}
-.row{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.row b{font-weight:700}
-.row span{color:var(--soft);font-size:15px;display:block}
-.row em{flex:none;font-style:normal;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.row a.go{flex:none;font-weight:700;font-size:14px}
+.cinema{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);margin-top:24px;align-items:start}
+@media(max-width:900px){.cinema{grid-template-columns:minmax(0,1fr)}}
+.screen{background:#000;border-radius:16px;overflow:hidden;border:3px solid var(--line);box-shadow:0 0 0 6px var(--bg2),0 18px 50px rgb(255 45 156/.25)}
+.screen .box{aspect-ratio:16/9;position:relative;background:#000}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#000}
+.screen .poster img{width:100%;height:100%;object-fit:cover}
+.screen .poster b{position:absolute;left:50%;top:50%;translate:-50% -50%;width:86px;height:86px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgb(255 255 255/.25)}
+.screen .poster b::after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.now{padding:16px 20px 18px;background:var(--bg2)}
+.now .no{color:var(--pink);font-weight:700;font-size:14px}
+.now h3{margin:2px 0 6px;font-size:24px}
+.now p{color:var(--soft);margin:0}
+.now .warn{color:var(--cyan);font-size:15px;margin-top:6px}
+.list{display:grid;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px}
+@media(max-width:900px){.list{max-height:none}}
+.pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px;border-radius:12px;background:var(--bg2);border:2px solid transparent;cursor:pointer;width:100%}
+.pick:hover{border-color:var(--line)}
+.pick[aria-current=true]{border-color:var(--pink);background:var(--bg3)}
+.pick img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.pick b{display:block;font-weight:700;line-height:1.25}
+.pick small{color:var(--soft);font-size:14px}
+.pick .k{font-size:12px;font-weight:700;color:#1a0626;background:var(--cyan);border-radius:4px;padding:0 6px;margin-left:6px}
+.soon{margin-top:26px;color:var(--soft);font-size:15px}
+.soon b{color:var(--ink)}
 
-/* listen */
 .listen{background:linear-gradient(180deg,var(--bg) 0%,#1d0a45 100%)}
 .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -91,96 +102,114 @@ nav .scroll a:hover,nav .scroll a:focus-visible{background:var(--bg2);color:var(
 .disc li span:last-child{color:var(--soft);flex:none}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 
-/* legend */
 .legend{background:#f4ead6;color:#1d1530}
-.legend h2{color:#1d1530}
 .legend .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:820px){.legend .split{grid-template-columns:minmax(0,1fr)}}
-.legend img{border-radius:14px;border:3px solid #1d1530}
-.legend .cap{font-size:14px;color:#5a4f6e;margin-top:8px}
-.tl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-top:2px solid #1d1530}
-.tl li b{font:italic 900 20px Montserrat,sans-serif;color:#e0217f}
-.legend .new{font-size:14px;color:#5a4f6e;margin-top:16px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:18px 0}
+.who{border:3px solid;border-radius:14px;padding:14px 16px;background:#fff8ea}
+.who b{display:block;font:italic 900 19px Montserrat,sans-serif}
+.who span{font-size:15px;color:#4d4260}
+.who.r{border-color:#2457c5}.who.r b{color:#2457c5}
+.who.s{border-color:#c79a00}.who.s b{color:#8a6a00}
+.who.t{border-color:#e0217f}.who.t b{color:#c41a6d}
+.pic{position:relative}
+.pic img.main{border-radius:14px;border:3px solid #1d1530}
+.cap{font-size:14px;color:#5a4f6e;margin-top:8px}
+.tl{list-style:none;padding:0;margin:18px 0 0}
+.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-top:2px solid #1d1530}
+.tl li b{font:italic 900 20px Montserrat,sans-serif;color:#c41a6d}
+.small{font-size:14px;color:#5a4f6e;margin-top:14px}
 
-/* belief */
 .belief{background:var(--pink);color:#1a0626}
-.belief h2{color:#1a0626}
 .bens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
-.ben{background:#ffd6ec;border-radius:14px;padding:18px 18px 16px}
+.ben{background:#ffd6ec;border-radius:14px;padding:18px}
 .ben .sv{font:italic 800 20px Montserrat,sans-serif;display:block;margin-bottom:4px}
 .ben .en{color:#5b1a42;font-size:15px}
 .belief .fine{font-size:14px;margin-top:18px;color:#3d0f2c}
 
-/* shop */
-.shop{background:var(--bg)}
-.goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:24px}
 .good{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .good svg{display:block;width:100%;height:auto;background:linear-gradient(#2a0b5e,#170838)}
 .good .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .good .pr{color:var(--soft);font-size:15px}
 .good .btn{margin-top:auto;align-self:start}
 
-/* follow / footer */
-.follow{background:linear-gradient(180deg,#1d0a45,#0d0424)}
-.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:20px}
+.follow{background:linear-gradient(180deg,#1d0a45,#0d0424);overflow:hidden}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
 .soc{display:block;padding:18px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .soc b{display:block;font:italic 800 19px Montserrat,sans-serif;color:var(--cyan)}
 .soc span{color:var(--soft);font-size:15px}
 .soc:hover{border-color:var(--cyan)}
-footer{padding:36px max(5vw,16px) 48px;text-align:center;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
-footer img.r{width:72px;margin:0 auto 10px}
+.peek{position:absolute;right:max(3vw,10px);bottom:-10px;width:110px;pointer-events:none;opacity:.9}
+@media(max-width:700px){.peek{display:none}}
+footer{padding:36px max(5vw,16px) 56px;text-align:center;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+.top{display:inline-grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;color:var(--soft);padding:6px;min-height:44px}
+.top img{width:84px;transition:transform .2s}
+.top:hover img{transform:rotate(-14deg) translateY(4px)}
 
-/* toast */
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:40;max-width:min(92vw,440px);background:#fff;color:#1a0626;border:3px solid var(--pink);border-radius:16px;padding:16px 18px;display:none;gap:14px;align-items:center;box-shadow:0 12px 40px rgb(0 0 0/.5)}
+.roo{position:absolute;z-index:4;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer;opacity:.85}
+.roo img{width:100%;height:100%}
+.roo.got{opacity:.3;filter:grayscale(1)}
+footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical-align:middle}
+
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:50;width:min(92vw,440px);background:#fff;color:#1a0626;border:3px solid var(--pink);border-radius:16px;padding:12px 10px 12px 14px;display:none;gap:12px;align-items:center;box-shadow:0 12px 40px rgb(0 0 0/.5)}
 #toast.on{display:flex}
-#toast img{width:56px;flex:none}
-#toast p{margin:0;font-size:16px}
-#toast button{flex:none;min-width:44px;min-height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:#1a0626}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#toast img{width:52px;flex:none}
+#toast p{margin:0;font-size:16px;flex:1}
+#toast button{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#1a0626}
+@keyframes peck{0%,100%{transform:rotate(0)}40%{transform:rotate(-22deg) translateY(6px)}}
+.pecking{animation:peck .5s ease 2}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none}.pecking{animation:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Sections">
   <div class="wrap">
-    <a href="#top" aria-label="Silver Penis, back to top"><img src="media/logo.png" alt="Silver Penis"></a>
-    <div class="scroll">
-      <a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">The legend</a><a href="#box">The box</a><a href="#shop">Gift shop</a><a href="#follow">Follow</a>
+    <a class="home" href="#top" aria-label="Back to top"><img src="media/logo.png" alt="Silver Penis"></a>
+    <div class="scroll" id="navl">
+      <a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
     </div>
+    <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/6</span></button>
   </div>
 </nav>
 
 <header class="hero band" id="top">
   <div class="sun" aria-hidden="true"></div>
   <div class="wrap">
-    <img class="logo" src="media/logo.png" alt="Silver Penis" width="1200" height="157">
+    <h1><img src="media/logo.png" alt="Silver Penis" width="1200" height="157"></h1>
     <p class="tag">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
-    <div class="cta"><a class="btn pk" href="#films">Watch the films</a><a class="btn gh" href="#listen">Listen</a></div>
-    <img class="duo" src="media/duo.jpg" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+    <div class="cta"><a class="btn pk" href="#films">Watch the films</a><a class="btn gh" href="#listen">Hear the songs</a></div>
+    <div class="stage-duo">
+      <img class="duo" src="media/duo.jpg" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+      <button class="roo" data-r="0" type="button" aria-label="A small rooster" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
+    </div>
   </div>
 </header>
 
-<section class="films band" id="films">
-  <div class="wrap">
-    <h2>The restored films</h2>
-    <p class="lede">Published by Statens Huvudlådeinstitut, the State Institute for Head Boxes. Each one has a rooster hidden in it. It was not invited.</p>
-    <div class="grid" id="filmgrid"></div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-    <div class="arch">
-      <h3>From the archive <button class="hidden-roo" type="button" data-roo aria-label="A small rooster"><img src="media/rooster.png" alt=""></button></h3>
-      <p class="sw">Earlier films from the Institute.</p>
-      <div class="grid" id="ytgrid"></div>
-      <div class="rows" id="archive"></div>
+<section class="band" id="films">
+  <div class="wrap">
+    <h2>Now showing</h2>
+    <p class="lede">Every film from Statens Huvudlådeinstitut, the State Institute for Head Boxes. Pick one from the list. Each has a rooster hidden in it. It was not invited.</p>
+    <div class="cinema">
+      <div class="screen">
+        <div class="box" id="box"></div>
+        <div class="now"><div class="no" id="nno"></div><h3 id="nt"></h3><p id="nd"></p><p class="warn" id="nw"></p></div>
+      </div>
+      <div class="list" id="list"></div>
     </div>
+    <p class="soon"><b>Coming soon:</b> <span id="soon"></span>.</p>
   </div>
+  <button class="roo" data-r="1" type="button" aria-label="A small rooster" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
 </section>
 
 <section class="listen band" id="listen">
   <div class="wrap split">
     <div>
       <h2>Listen</h2>
-      <p class="lede">The restored masters, playable here. Please listen seated.</p>
+      <p class="lede">The restored masters. Please listen seated.</p>
       <div id="tracks"></div>
     </div>
     <div>
@@ -192,20 +221,26 @@ footer img.r{width:72px;margin:0 auto 10px}
       </div>
     </div>
   </div>
+  <button class="roo" data-r="2" type="button" aria-label="A small rooster" style="left:2%;bottom:12px"><img src="media/rooster-l.png" alt=""></button>
 </section>
 
 <section class="legend band" id="legend">
   <div class="wrap split">
     <div>
       <h2>The legend</h2>
-      <p>Silver Penis are Rikko Smjorden (tall box, blue suit, guitar) and Sinret Fjorddenson (wide box, yellow suit, keys), of Stockholm. They wear foil boxes on their heads, and they believe you should too. They are kind, calm and concerned about your head.</p>
-      <p>The rooster is called Tuppen. He is chrome, with a hot pink comb. He has never explained himself, and nobody has asked.</p>
+      <p>Silver Penis are two men from Stockholm. They wear foil boxes on their heads, and they believe you should too. They are kind, calm and concerned about your head.</p>
+      <div class="cast">
+        <div class="who r"><b>Rikko Smjorden</b><span>Tall box. Blue suit. Guitar.</span></div>
+        <div class="who s"><b>Sinret Fjorddenson</b><span>Wide box. Yellow suit. Keys.</span></div>
+        <div class="who t"><b>Tuppen</b><span>Chrome rooster. Has never explained himself.</span></div>
+      </div>
       <ol class="tl" id="timeline"></ol>
-      <p class="new">From the band's own triple j Unearthed biography. The Institute stands by all of it.</p>
+      <p class="small">From the band's own triple j Unearthed biography. The Institute stands by all of it.</p>
     </div>
-    <div>
-      <img src="media/interview.jpg" alt="A still from the band's rare television interview" width="1280" height="720" loading="lazy">
+    <div class="pic">
+      <img class="main" src="media/interview.jpg" alt="A still from the band's rare television interview" width="1280" height="720" loading="lazy">
       <p class="cap">From the rare interview. The hands are not discussed.</p>
+      <button class="roo" data-r="3" type="button" aria-label="A small rooster" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
     </div>
   </div>
 </section>
@@ -213,16 +248,17 @@ footer img.r{width:72px;margin:0 auto 10px}
 <section class="belief band" id="box">
   <div class="wrap">
     <h2>Why wear a box</h2>
-    <p>A head is safer, quieter and better inside a foil box. The Institute has studied this for many years, mostly at public expense. Some findings so far:</p>
+    <p>A head is safer, quieter and better inside a foil box. The Institute has studied this for many years, mostly at public expense. Findings so far:</p>
     <div class="bens" id="bens"></div>
     <p class="fine">The Institute's findings are not medical advice. Please keep your face uncovered and breathe normally. Bär din låda.</p>
   </div>
+  <button class="roo" data-r="4" type="button" aria-label="A small rooster" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
 </section>
 
-<section class="shop band" id="shop">
+<section class="band" id="shop">
   <div class="wrap">
     <h2>The gift shop</h2>
-    <p class="lede">Opening soon. These are the ideas on the shelf, not for sale yet. Handle with gloves.</p>
+    <p class="lede">Opening soon. These are the ideas on the shelf. Handle with gloves.</p>
     <div class="goods" id="goods"></div>
   </div>
 </section>
@@ -238,11 +274,12 @@ footer img.r{width:72px;margin:0 auto 10px}
       <a class="soc" href="https://soundcloud.com/lenscapon"><b>SoundCloud</b><span>The full back catalogue</span></a>
     </div>
   </div>
+  <img class="peek" src="media/rooster-l.png" alt="">
 </section>
 
 <footer>
-  <img class="r" src="media/rooster.png" alt="Tuppen, the chrome rooster" width="72" height="72">
-  <p>A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.<br>Bär din låda. Wear your box.</p>
+  <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span>Back to the top</span></button>
+  <p>A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.<br>Bär din låda. Wear your box. <button class="roo" data-r="5" type="button" aria-label="A small rooster"><img src="media/rooster-l.png" alt=""></button></p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close">×</button></div>
@@ -250,44 +287,57 @@ footer img.r{width:72px;margin:0 auto 10px}
 <script>
 {
 const films=[
- {id:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. Nobody was harmed. One person was given a present.',w:'Please watch it seated. Do not salute anything.'},
- {id:'midnight-light',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'It was midnight. In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.'},
- {id:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'The Royal Laboratory of Song asked a simple question. Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.'},
- {id:'please-touch',no:'Film no. 13, Rör gärna (Please touch)',t:'Please Touch My',len:'1:53',d:'In 1967 the Institute opened a museum. Every exhibit said do not touch. Except one. A guard had a question. The question was answered.',w:'Please watch it seated. Do not lick the screen.'}
+ {f:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. One person was given a present.',w:'Please watch it seated. Do not salute anything.'},
+ {f:'midnight-light',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.'},
+ {f:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.'},
+ {f:'please-touch',no:'Film no. 13, Rör gärna (Please touch)',t:'Please Touch My',len:'1:53',d:'Every exhibit in the museum said do not touch. Except one. A guard had a question. The question was answered.',w:'Do not lick the screen.'},
+ {y:'UxDvFx3vp30',no:'A documentary',t:'Silver Penis: Mystery or Myth?',len:'8:45',d:'The website that contradicts itself, the 450,000 missing albums and the man in the graveyard. Ends with the rare interview, in full.',w:'Five roosters are hidden in this one.'},
+ {y:'xh3sO0Xf6do',no:'Christmas',t:'Merry Christmas from Silver Penis',len:'2:37',d:'A pastel storybook of snow, unicorns and chicks in tiny foil boxes. The carols have been changed. Nobody notices anything wrong.',w:'God Jul.'},
+ {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.'},
+ {y:'Z2wE107cdCE',no:'Silver Shopping',t:'My Fake Plastic Vagina',len:'2:52',d:'An 80s shopping channel on VHS. The product is never named or shown.',w:'Operators are standing by.'},
+ {y:'qz6FEE_4mNY',no:'Short',t:'Satisfied Customers',len:'0:35',d:'A word from the people who bought it.',w:''},
+ {y:'YLiKYIij904',no:'Short',t:"I Don't Wanna Sing This Song",len:'0:24',d:'Ten, nine, eight. He did not want to sing this song.',w:''}
 ];
-const archive=[ // add a YouTube video id as the third item to make a film playable
- ['Cock Suicide','Neon sunset and a couch. Where is the rooster?','x6X8eRPj6pY'],
- ['My Fake Plastic Vagina','An 80s shopping channel. The product is never shown.','Z2wE107cdCE'],
- ['Blue VW','Two mates, one blue car, one whole life. Played straight.',''],
- ['Blunt Force Cerebral Brain Haemorrhage','A 1967 safety film. We are very sorry.',''],
- ['Aural Sax During a Golden Shower','A flight under a Fasten Your Box sign.',''],
- ['Hate (Merry Christmas from Silver Penis)','A Christmas storybook. Nobody notices anything wrong.','xh3sO0Xf6do'],
- ['I Feel My Bottom in the Shower II','A nature documentary from the bottom of the sea.',''],
- ['Silver Penis: Mystery or Myth?','The documentary they declined to appear in.','UxDvFx3vp30'],
- ['Satisfied Customers (Short)','A word from the people who bought it.','qz6FEE_4mNY'],
- ['I Don\'t Wanna Sing This Song (Short)','Ten, nine, eight. He did not want to sing this song.','YLiKYIij904']
-];
+const soon=['Blue VW','Blunt Force Cerebral Brain Haemorrhage','Aural Sax During a Golden Shower','I Feel My Bottom in the Shower II'];
 const disc=[['All Hail Silver Penis','2019'],['The Long Shadows of Dawn','2020'],['Silver Penis','2021'],['Greatest Shits EP','2021'],["Can't Help Being Legends (single)",'2024']];
-const timeline=[['1967','Rikko and Sinret return to Stockholm from San Francisco, drop their Nordic instruments for early synthesisers, and start recording in October.'],['1968','Recording ends in March. The album sells 50,000 copies in Sweden.'],['Later','The King declares Silver Penis Day.'],['Now','Listed in Adelaide, South Australia. The Institute cannot discuss why.']];
-const bens=[['Nobody asks you for directions.',''],['Det regnar inte på tankarna.','The rain stays off your thoughts.'],['Det är tyst.','It is quiet in there.'],['Sjung på ditt eget sätt.','You sing your own way, with no shame.']];
+const timeline=[['1967','Rikko and Sinret come home to Stockholm from San Francisco, swap their Nordic instruments for early synthesisers, and start recording in October.'],['1968','Recording ends in March. The album sells 50,000 copies in Sweden.'],['Later','The King declares Silver Penis Day.'],['Now','Listed in Adelaide, South Australia. The Institute cannot discuss why.']];
+const bens=[['Ingen frågar dig om vägen.','Nobody asks you for directions.'],['Det regnar inte på tankarna.','The rain stays off your thoughts.'],['Det är tyst där inne.','It is quiet in there.'],['Sjung på ditt eget sätt.','You sing your own way, with no shame.']];
+const lines=['Bär din låda','Wear your box','This is a head','Most of them recovered','We are very sorry','Do not turn around','It knows where you live','Silver Penis Day is observed worldwide'];
 const goods=[
- {t:'The Box',p:'Official foil head box, one size fits most heads',url:'',art:'box'},
- {t:'Tuppen sticker',p:'Chrome rooster, hot pink comb. Never explains itself',url:'',art:'roo'},
- {t:'Bär din låda tee',p:'Wear your box, in Swedish, with English in brackets',url:'',art:'tee'},
- {t:'Silver Penis Day mug',p:'For the national holiday. Observed worldwide',url:'',art:'mug'}
+ {t:'The Box',p:'Official foil head box. One size fits most heads.',url:'',art:'box'},
+ {t:'Tuppen sticker',p:'Chrome rooster, hot pink comb. Never explains itself.',url:'',art:'roo'},
+ {t:'Bär din låda tee',p:'Wear your box, in Swedish, with English in brackets.',url:'',art:'tee'},
+ {t:'Silver Penis Day mug',p:'For the national holiday. Observed worldwide.',url:'',art:'mug'}
 ];
+const found=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.','Tuppen has been seen. He will not discuss it.'];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const thumb=f=>f.f?`media/${f.f}.jpg`:`https://i.ytimg.com/vi/${f.y}/hqdefault.jpg`;
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-$('filmgrid').innerHTML=films.map(f=>`<article class="film"><video controls preload="none" playsinline poster="media/${f.id}.jpg" aria-label="${esc(f.t)}, full film"><source src="media/${f.id}.mp4" type="video/mp4"></video><div class="tx"><div class="no">${esc(f.no)} · ${f.len}</div><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><p class="warn">${esc(f.w)}</p></div></article>`).join('');
-const ok=id=>/^[A-Za-z0-9_-]{11}$/.test(id);
-$('archive').innerHTML=archive.filter(a=>!ok(a[2])).map(([t,d])=>`<div class="row"><div><b>${esc(t)}</b><span>${esc(d)}</span></div><em>Coming here soon</em></div>`).join('');
-$('ytgrid').innerHTML=archive.filter(a=>ok(a[2])).map(([t,d,id])=>`<article class="film"><button class="yt" type="button" data-yt="${id}" aria-label="Play ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span></button><div class="tx"><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`).join('');
-document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='ytf';b.replaceWith(f);}));
-$('tracks').innerHTML=films.map(f=>`<div class="trk"><img src="media/${f.id}.jpg" alt="" loading="lazy"><div><div class="t">${esc(f.t)}</div><div class="d">Restored master · ${f.len}</div><audio controls preload="none" src="media/${f.id}.mp3" aria-label="${esc(f.t)}, audio"></audio></div></div>`).join('');
+const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></span>`).join('');
+$('marq').innerHTML=half+half;
+
+$('list').innerHTML=films.map((f,i)=>`<button class="pick" type="button" data-i="${i}"><img src="${thumb(f)}" alt="" loading="lazy"><span><b>${esc(f.t)}${f.no==='Short'?'<span class="k">Short</span>':''}</b><small>${f.len}</small></span></button>`).join('');
+$('soon').textContent=soon.join(', ');
+function show(i,play){
+  const f=films[i];
+  $('nno').textContent=`${f.no} · ${f.len}`;$('nt').textContent=f.t;$('nd').textContent=f.d;$('nw').textContent=f.w;
+  document.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-current',String(p.dataset.i==i)));
+  const box=$('box');
+  if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="Play ${esc(f.t)}"><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
+  document.querySelectorAll('audio').forEach(a=>a.pause());
+  box.innerHTML=f.f?`<video controls autoplay playsinline poster="media/${f.f}.jpg"><source src="media/${f.f}.mp4" type="video/mp4"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${f.y}?autoplay=1&rel=0" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{show(+p.dataset.i,true);if(innerWidth<900)$('box').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});}));
+show(0,false);
+
+$('tracks').innerHTML=films.filter(f=>f.f).map(f=>`<div class="trk"><img src="media/${f.f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(f.t)}</div><div class="d">Restored master · ${f.len}</div><audio controls preload="none" src="media/${f.f}.mp3" aria-label="${esc(f.t)}, song"></audio></div></div>`).join('');
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
-$('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span>${e?`<span class="en">(${esc(e)})</span>`:''}</div>`).join('');
+$('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span><span class="en">(${esc(e)})</span></div>`).join('');
+document.addEventListener('play',e=>{document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause();});},true);
 
 const art={
  box:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="150" cy="178" rx="80" ry="10" fill="#0d0424"/><polygon points="95,70 150,45 205,70 150,95" fill="#eef0f8"/><polygon points="95,70 150,95 150,170 95,145" fill="#b7bcd0"/><polygon points="150,95 205,70 205,145 150,170" fill="#8890ac"/><path d="M105 90l20 8M110 120l25 10M165 110l22-9M170 140l25-11" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M150 45v-12l5 6 5-6v12" fill="#d6d9e6"/></svg>`,
@@ -297,13 +347,26 @@ const art={
 };
 $('goods').innerHTML=goods.map(g=>`<article class="good">${art[g.art]}<div class="tx"><h3>${esc(g.t)}</h3><div class="pr">${esc(g.p)}</div>${g.url?`<a class="btn pk" href="${esc(g.url)}">Buy</a>`:`<span class="btn" aria-disabled="true">Coming soon</span>`}</div></article>`).join('');
 
-const lines=['You found the cock. It was not invited.','So that is where it was.','It knows where you live.'];
-let n=0;
-const toast=$('toast');
-document.querySelectorAll('[data-roo]').forEach(b=>b.addEventListener('click',()=>{$('toastx').textContent=lines[n++%lines.length];toast.classList.add('on');}));
+let got=[];try{got=JSON.parse(localStorage.getItem('sp-roo')||'[]')}catch(e){}
+const toast=$('toast');let tt;
+const say=t=>{$('toastx').textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),6000);};
+const roos=[...document.querySelectorAll('.roo')];
+const upd=()=>{$('cnum').textContent=`${got.length}/${roos.length}`;roos.forEach(r=>r.classList.toggle('got',got.includes(r.dataset.r)));};
+roos.forEach(r=>r.addEventListener('click',()=>{
+  const k=r.dataset.r;
+  if(got.includes(k)){say('You have already found this one. He remembers you.');return;}
+  got.push(k);try{localStorage.setItem('sp-roo',JSON.stringify(got))}catch(e){}
+  upd();r.querySelector('img').classList.add('pecking');
+  say(got.length===roos.length?'All six found. Tuppen is pleased. He will not say so.':found[+k]);
+}));
+$('count').addEventListener('click',()=>say(got.length===roos.length?'All six found. Wear your box with pride.':`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`));
+upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
 
-document.addEventListener('play',e=>{document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause();});},true);
+$('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});
+const navs=[...document.querySelectorAll('#navl a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+navs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
 }
 </script>
 </body>
