@@ -136,6 +136,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 .who.v{background:linear-gradient(160deg,#e8e8e8,#5a5a5a);color:#111}
 .who h2{margin-bottom:6px}
 .who .face{width:120px;height:120px;margin:0 auto 10px}
+.who .pic{width:160px;height:auto;margin:0 auto 12px;border-radius:14px;border:3px solid rgb(255 255 255/.85);box-shadow:0 8px 20px rgb(0 0 0/.35)}
 
 /* News */
 .clip{border-left:4px solid var(--pink);padding:4px 0 4px 14px;margin-bottom:18px}
@@ -676,7 +677,7 @@ function startWho(){
     qdone=true;
     const max=Math.max(...Object.values(tally)),top=shuffle(keys.filter(k=>tally[k]===max))[0];
     const [name,text]=whoR[top];
-    const face=top==='r'?boxSvg(true,'#dfe1ee','#2f5bd8'):top==='s'?boxSvg(false,'#dfe1ee','#c99a10'):top==='t'?'<img class="face" src="img/rooster.png" alt="">':boxSvg(false,'#f2f2f2','#222');
+    const face=top==='r'?'<img class="pic" src="img/rikko.jpg" alt="Rikko Smjorden in his blue suit and tall foil box">':top==='s'?'<img class="pic" src="img/sinret.jpg" alt="Sinret Fjorddenson in his yellow suit and wide foil box">':top==='t'?'<img class="face" src="img/rooster.png" alt="">':boxSvg(false,'#e9e9ee','#222');
     run.innerHTML=`<div class="who ${top}">${face}<p class="kick" style="color:inherit;opacity:.8">You are</p><h2>${esc(name)}</h2><p>${esc(text)}</p></div><div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn" id="wagain" type="button">Take it again</button><button class="btn gh" id="wshare" type="button">Share</button></div><button class="btn gh" id="wback" type="button">Back to quizzes</button>`;
     $('wagain').onclick=startWho;$('wback').onclick=quizHome;
     $('wshare').onclick=()=>shareText(`I am ${name}. Which Silver Penis are you?`);
