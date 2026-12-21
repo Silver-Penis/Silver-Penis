@@ -44,11 +44,11 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 
 .hero{overflow:hidden;background:linear-gradient(#0d0424 0%,#2a0b5e 40%,#ff2d9c 70%,#ffb340 100%);padding-bottom:0}
 .hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:30%;background:repeating-linear-gradient(90deg,rgb(34 225 255/.55) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,rgb(34 225 255/.55) 0 2px,transparent 2px 36px),#0d0424;transform:perspective(320px) rotateX(58deg);transform-origin:bottom}
-.sun{position:absolute;left:50%;top:28%;width:min(56vw,520px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(#ffe46b,#ff2d9c);-webkit-mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);opacity:.9}
+.sun{position:absolute;left:50%;top:calc(28% + 56px);width:min(56vw,520px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(#ffe46b,#ff2d9c);-webkit-mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);mask:repeating-linear-gradient(180deg,#000 0 58%,transparent 58% 61%,#000 61% 70%,transparent 70% 74%,#000 74% 81%,transparent 81% 86%,#000 86% 91%,transparent 91% 97%);opacity:.9}
 .hero .wrap{position:relative;z-index:2;display:grid;gap:clamp(14px,2.5vw,24px);text-align:center;justify-items:center}
 .hero h1{margin:0;width:min(94%,900px)}
 .hero h1 img{width:100%;filter:drop-shadow(0 8px 24px rgb(0 0 0/.45))}
-.hero .tag{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:0;text-shadow:0 2px 10px rgb(13 4 36/.8)}
+.hero .tag{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:-10px 0 0;text-shadow:0 2px 10px rgb(13 4 36/.8)}
 .stage-duo{position:relative;width:min(100%,760px);align-self:start;margin-top:6px}
 .duo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
