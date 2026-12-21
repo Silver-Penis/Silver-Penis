@@ -161,6 +161,7 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .clip.new{border-top-color:var(--cyan)}
 .clip.new time::after{content:" · Latest";color:#0b7d93}
 .news .more{margin-top:22px}
+.news .more[hidden]{display:none}
 .nx{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.clip{rotate:none!important}}
 .follow{background:linear-gradient(180deg,#1d0a45,#0d0424);overflow:hidden}
@@ -408,7 +409,7 @@ fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
  list=list.filter(n=>n&&/^\d{4}-\d{2}-\d{2}$/.test(n.date)&&n.title).sort((a,b)=>b.date.localeCompare(a.date));
  const SHOW=6,btn=$('older');
  $('clips').innerHTML=list.slice(0,SHOW).map(clip).join('');
- if(list.length>SHOW){btn.hidden=false;btn.textContent=`Older news, back to 1967 (${list.length-SHOW})`;btn.onclick=()=>{$('clips').innerHTML=list.map(clip).join('');btn.hidden=true;};}
+ if(list.length>SHOW){let all=false;const set=()=>{$('clips').innerHTML=(all?list:list.slice(0,SHOW)).map(clip).join('');btn.textContent=all?'Show fewer, back to the latest':`Older news, back to 1967 (${list.length-SHOW})`;btn.setAttribute('aria-expanded',all);};btn.hidden=false;set();btn.onclick=()=>{all=!all;set();if(!all)$('news').scrollIntoView();};}
 }).catch(()=>{$('clips').innerHTML='<p class="nx">The news is late. The rooster has it.</p>';});
 document.addEventListener('play',e=>{document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause();});},true);
 
