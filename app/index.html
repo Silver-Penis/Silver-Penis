@@ -32,6 +32,7 @@ h3{font-size:20px;font-weight:800}
 p{margin:0 0 .8em}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
 .small{font-size:14px;color:var(--soft)}
 
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:rgb(13 4 36/.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--pink)}
@@ -110,7 +111,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 .sbox .lid{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:8px;transition:transform .35s ease;background:linear-gradient(115deg,#8d8fa6 0%,#f4f5fb 18%,#b7b9c9 34%,#ffffff 48%,#9a9cb3 62%,#e8e9f2 80%,#a6a8bc 100%);box-shadow:inset 0 0 0 2px rgb(255 255 255/.35),0 8px 18px rgb(0 0 0/.45)}
 .sbox .lid::before,.sbox .lid::after{content:"";position:absolute;inset:14% 10% auto;height:2px;background:rgb(80 80 110/.35);transform:rotate(-8deg)}
 .sbox .lid::after{inset:auto 14% 30%;transform:rotate(6deg)}
-.sbox.up .lid{transform:translateY(-62%)}
+.sbox.up .lid{transform:translateY(-100%)}
 .sbox:disabled{cursor:default}
 .shell .msg{min-height:3em;text-align:center;font-weight:500;max-width:30ch}
 
