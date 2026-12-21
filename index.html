@@ -150,6 +150,19 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .good .pr{color:var(--soft);font-size:15px}
 .good .btn{margin-top:auto;align-self:start}
 
+.news{background:linear-gradient(180deg,#170838,#0d0424)}
+.news .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.clip{background:#f4ead6;color:#1d1530;border-radius:6px;padding:16px 18px 18px;box-shadow:0 6px 0 rgb(0 0 0/.35);border-top:6px solid var(--pink)}
+.clip:nth-child(3n+2){rotate:.4deg}.clip:nth-child(3n){rotate:-.5deg}
+.clip time{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c41a6d;margin-bottom:6px}
+.clip h3{font-size:20px;margin-bottom:.35em}
+.clip p{margin:0;font-size:16px;color:#3a3050}
+.clip.new{border-top-color:var(--cyan)}
+.clip.new time::after{content:" · Latest";color:#0b7d93}
+.news .more{margin-top:22px}
+.nx{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.clip{rotate:none!important}}
 .follow{background:linear-gradient(180deg,#1d0a45,#0d0424);overflow:hidden}
 .socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
 .soc{display:block;padding:18px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -184,7 +197,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#doc">Doco</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
+      <a href="#doc">Doco</a><a href="#films">Films</a><a href="#listen">Listen</a><a href="#legend">Legend</a><a href="#box">The box</a><a href="#news">News</a><a href="#shop">Shop</a><a href="#follow">Follow</a>
     </div>
     <button class="count" id="count" type="button" aria-label="Hidden roosters found"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
@@ -291,6 +304,16 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <button class="roo" data-r="4" type="button" aria-label="A small rooster" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
 </section>
 
+<section class="news band" id="news">
+  <div class="wrap">
+    <p class="kick">Statens Huvudlådeinstitut · Nyheter (News)</p>
+    <h2>News from the Institute</h2>
+    <p class="lede">The latest from the band and the rooster, checked by nobody.</p>
+    <div class="clips" id="clips"><p class="nx">The news is on its way. The rooster has it.</p></div>
+    <button class="btn gh more" id="older" type="button" hidden>Older news</button>
+  </div>
+</section>
+
 <section class="band" id="shop">
   <div class="wrap">
     <h2>The gift shop</h2>
@@ -378,6 +401,15 @@ $('tracks').innerHTML=films.filter(f=>f.f).map(f=>`<div class="trk"><img src="me
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
 $('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span><span class="en">(${esc(e)})</span></div>`).join('');
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const nday=d=>{const [y,m,dd]=d.split('-').map(Number);return `${dd} ${months[m-1]} ${y}`;};
+const clip=(n,i)=>`<article class="clip${i===0?' new':''}"><time datetime="${esc(n.date)}">${esc(nday(n.date))}</time><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></article>`;
+fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
+ list=list.filter(n=>n&&/^\d{4}-\d{2}-\d{2}$/.test(n.date)&&n.title).sort((a,b)=>b.date.localeCompare(a.date));
+ const SHOW=6,btn=$('older');
+ $('clips').innerHTML=list.slice(0,SHOW).map(clip).join('');
+ if(list.length>SHOW){btn.hidden=false;btn.textContent=`Older news, back to 1967 (${list.length-SHOW})`;btn.onclick=()=>{$('clips').innerHTML=list.map(clip).join('');btn.hidden=true;};}
+}).catch(()=>{$('clips').innerHTML='<p class="nx">The news is late. The rooster has it.</p>';});
 document.addEventListener('play',e=>{document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause();});},true);
 
 const art={
