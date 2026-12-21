@@ -49,8 +49,8 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .hero h1{margin:0;width:min(94%,900px)}
 .hero h1 img{width:100%;filter:drop-shadow(0 8px 24px rgb(0 0 0/.45))}
 .hero .tag{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:0;text-shadow:0 2px 10px rgb(13 4 36/.8)}
-.stage-duo{position:relative;width:min(100%,760px);margin-top:6px}
-.duo{width:100%;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
+.stage-duo{position:relative;width:min(100%,760px);align-self:start;margin-top:6px}
+.duo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.pk{background:var(--pink);color:#fff;box-shadow:0 4px 0 #8a0f52}
@@ -113,7 +113,7 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .who.s{border-color:#c79a00}.who.s b{color:#8a6a00}
 .who.t{border-color:#e0217f}.who.t b{color:#c41a6d}
 .pic{position:relative}
-.pic img.main{border-radius:14px;border:3px solid #1d1530}
+.pic img.main{width:100%;height:auto;aspect-ratio:83/48;object-fit:cover;border-radius:14px;border:3px solid #1d1530}
 .cap{font-size:14px;color:#5a4f6e;margin-top:8px}
 .tl{list-style:none;padding:0;margin:18px 0 0}
 .tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-top:2px solid #1d1530}
@@ -181,7 +181,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <p class="tag">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
     <div class="cta"><a class="btn pk" href="#films">Watch the films</a><a class="btn gh" href="#listen">Hear the songs</a></div>
     <div class="stage-duo">
-      <img class="duo" src="media/duo.jpg" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+      <img class="duo" src="media/duo.jpg?v=3" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
       <button class="roo" data-r="0" type="button" aria-label="A small rooster" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
     </div>
   </div>
@@ -238,7 +238,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       <p class="small">From the band's own triple j Unearthed biography. The Institute stands by all of it.</p>
     </div>
     <div class="pic">
-      <img class="main" src="media/interview.jpg" alt="A still from the band's rare television interview" width="1280" height="720" loading="lazy">
+      <img class="main" src="media/interview.jpg?v=3" alt="A still from the band's rare television interview" width="830" height="480" loading="lazy">
       <p class="cap">From the rare interview. The hands are not discussed.</p>
       <button class="roo" data-r="3" type="button" aria-label="A small rooster" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
     </div>
