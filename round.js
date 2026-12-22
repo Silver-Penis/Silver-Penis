@@ -90,9 +90,9 @@
 .spr .spr-b{position:relative;width:100%;aspect-ratio:1;border-radius:16px;background:#0d0424;border:2px solid #3a2470;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;overflow:hidden}
 .spr .spr-b:focus-visible{border-color:#22e1ff}
 .spr .spr-g{position:absolute;inset:0;display:grid}
-.spr .spr-c{border:1px solid #23124d;display:grid;place-items:center;transition:background .15s}
+.spr .spr-c{min-width:0;min-height:0;overflow:hidden;border:1px solid #23124d;display:grid;place-items:center;transition:background .15s}
 .spr .spr-c.on{background:rgba(255,45,156,.16)}
-.spr .spr-n{position:relative;z-index:3;width:62%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;font:italic 900 clamp(13px,4vw,20px) Montserrat,sans-serif;color:#1a0626;background:linear-gradient(135deg,#f5f5f7,#a9aab6 45%,#e9e9ef 55%,#8e8f9c);box-shadow:0 2px 0 #5b5c68,inset 0 0 0 1px #fff8}
+.spr .spr-n{position:relative;z-index:3;width:62%;height:62%;border-radius:22%;display:grid;place-items:center;font:italic 900 clamp(13px,4vw,20px) Montserrat,sans-serif;color:#1a0626;background:linear-gradient(135deg,#f5f5f7,#a9aab6 45%,#e9e9ef 55%,#8e8f9c);box-shadow:0 2px 0 #5b5c68,inset 0 0 0 1px #fff8}
 .spr .spr-c.on .spr-n{background:linear-gradient(135deg,#ffe36e,#ffb800 50%,#ffd23f);box-shadow:0 2px 0 #9a6b00}
 .spr svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .spr .spr-w{position:absolute;z-index:4;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(var(--d),#fdfdfd 0 6px,#111 6px 9px);box-shadow:0 0 0 2px #111}
@@ -129,7 +129,7 @@
       x('lbl').textContent = mode === 'daily' ? t.daily(new Date().toLocaleDateString(t.loc, { day: 'numeric', month: 'long' })) : t.practice(N);
       x('mode').textContent = mode === 'daily' ? t.toPractice : t.newPractice;
       if (lbBtn) lbBtn.hidden = mode !== 'daily';
-      G.style.gridTemplateColumns = `repeat(${N},1fr)`;
+      G.style.gridTemplateColumns = G.style.gridTemplateRows = `repeat(${N},minmax(0,1fr))`;
       G.innerHTML = ''; cells = [];
       for (let c = 0; c < N * N; c++) {
         const d = document.createElement('div'); d.className = 'spr-c';
