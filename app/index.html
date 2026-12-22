@@ -214,6 +214,8 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
     <p class="small" data-sv="En röst per person, med ditt eget konto. Vinnarna tillkännages den 11 februari 2027.">One vote per person, with your own account. Winners are announced on 11 February 2027.</p>
   </div>
 
+  <div class="card" id="pet" style="padding:0;border:0;background:none"></div>
+
   <div class="card advice">
     <p class="kick" id="advno">Institute advice of the day</p>
     <p class="sv" id="advsv"></p>
@@ -340,6 +342,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 
 <div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
+<script src="../pet.js?v=1"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -363,6 +366,7 @@ if(SV){
 }
 $('lang').addEventListener('click',()=>{const n=SV?'en':'sv';try{localStorage.setItem('sp-lang',n);}catch(e){}location.href='./?lang='+n;});
 const SITE='https://silver-penis.github.io/Silver-Penis/app/';
+if(window.SPPet)SPPet.mount($('pet'),{sv:SV,img:'img/rooster.png',where:'phone'});
 
 /* The Institute's official translator: opens Google Translate with the text filled in */
 {let sl=SV?'sv':'en',tl=SV?'en':'sv';

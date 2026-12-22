@@ -154,6 +154,7 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-top:2px solid #1d1530}
 .tl li b{font:italic 900 20px Montserrat,sans-serif;color:#c41a6d}
 .small{font-size:14px;color:#5a4f6e;margin-top:14px}
+.petsite{margin-top:18px;scroll-margin-top:80px}
 
 .belief{background:var(--pink);color:#1a0626}
 .bens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
@@ -355,6 +356,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <div class="pic">
       <img class="main" src="media/interview.jpg?v=3" alt="A still from the band's rare television interview" data-sv-alt="En bild ur bandets sällsynta tv-intervju" width="830" height="480" loading="lazy">
       <p class="cap" data-sv="Ur den sällsynta intervjun. Händerna diskuteras inte.">From the rare interview. The hands are not discussed.</p>
+      <div id="pet" class="petsite" aria-label="Visit Tuppen" data-sv-aria="Besök Tuppen"></div>
       <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
     </div>
   </div>
@@ -408,6 +410,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
 </footer>
 
+<script src="pet.js?v=1"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -556,6 +559,7 @@ roos.forEach(r=>r.addEventListener('click',()=>{
 $('count').addEventListener('click',()=>say(got.length===roos.length?(SV?'Alla sju hittade. Bär din låda med stolthet.':'All seven found. Wear your box with pride.'):(SV?`${roos.length-got.length} tuppar gömmer sig fortfarande på sidan. De var inte bjudna.`:`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`)));
 upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
+if(window.SPPet)SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser'});
 
 $('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});
 const navs=[...document.querySelectorAll('#navl a[href^="#"]')];
