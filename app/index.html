@@ -252,7 +252,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
     <p id="insttext">It is free and works without the internet. The rooster comes with it.</p>
     <div class="row"><button class="btn" id="instbtn" type="button" hidden data-sv="Lägg till på hemskärmen">Add to home screen</button></div>
   </div>
-  <p class="small" style="text-align:center"><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a></p>
+  <p class="small" style="text-align:center"><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a><br><span data-sv="Appen räknar besök anonymt, utan kakor.">The app counts visits anonymously, with no cookies.</span></p>
 </section>
 
 <!-- PLAY -->
@@ -408,7 +408,10 @@ function tab(name){
   if(name==='news')loadNews();
   if(name==='quiz'&&!$('qrun').hidden&&qdone)quizHome();
 }
-tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+tabs.forEach(b=>b.addEventListener('click',()=>{tab(b.dataset.tab);gcount(b.dataset.tab);}));
+// Visit counter (GoatCounter, anonymous, no cookies): each tab counts as its own page, e.g. /app/play.
+function gcount(name){const go=()=>{try{window.goatcounter.count({path:'/app/'+name,title:'App: '+name});}catch(e){}};if(window.goatcounter&&window.goatcounter.count)go();else{let n=0;const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go();}else if(++n>40)clearInterval(t);},250);}}
+gcount('home');
 
 /* Home: the rooster */
 const pecklines=SV?['Hack.','Han har tittat på dig. Det är allt.','Tuppen tar inte emot önskemål.','Han vill inte prata om det.','Den vet var du bor.','Hack. Hack.','Han var här hela tiden.','Vänd dig inte om.','Tuppen har noterat ditt tryck.']:['Peck.','He has looked at you. That is all.','Tuppen does not take requests.','He will not discuss it.','It knows where you live.','Peck. Peck.','He was here the whole time.','Do not turn around.','The rooster has noted your tap.'];
@@ -803,5 +806,7 @@ document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
+<!-- Visit counter: GoatCounter, anonymous, no cookies. Tabs are counted by the app itself. -->
+<script data-goatcounter="https://silverpenis.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

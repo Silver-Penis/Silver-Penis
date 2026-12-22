@@ -184,6 +184,7 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 
 .news{background:linear-gradient(180deg,#170838,#0d0424)}
 .news .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.count{font-size:13px;opacity:.75;margin-top:10px}
 .playband{background:linear-gradient(180deg,#170838,#0d0424);color:#f3eefe}
 .playband h2{color:#fff}
 .playband .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
@@ -441,6 +442,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <footer>
   <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span data-sv="Till toppen">Back to the top</span></button>
   <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
+  <p class="count" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. The rooster also counts, but he tells no one.</p>
 </footer>
 
 <script src="pet.js?v=4"></script>
@@ -603,5 +605,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.fo
 navs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
 }
 </script>
+<!-- Visit counter: GoatCounter, anonymous, no cookies -->
+<script data-goatcounter="https://silverpenis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
