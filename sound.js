@@ -10,7 +10,7 @@
     unlocked = true;
     if (!ctx) {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-      ctx = new A(); master = ctx.createGain(); master.gain.value = 0.9;
+      ctx = new A(); master = ctx.createGain(); master.gain.value = 0.22;
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 6;
       meter = ctx.createAnalyser(); meter.fftSize = 1024;
       master.connect(comp); comp.connect(ctx.destination); comp.connect(meter);
