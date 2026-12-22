@@ -69,6 +69,14 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(var(--tabh) + env(safe
 .advice{background:linear-gradient(135deg,#2a0b5e,#170838 60%);border-color:var(--pink)}
 .advice .sv{font:italic 900 22px/1.15 Montserrat,sans-serif;margin:0 0 4px}
 .advice .en{color:var(--soft);margin:0 0 12px}
+.vote{background:linear-gradient(135deg,#3a1500,#170838 65%);border-color:#ffd23f}
+.vote .kick{color:#ffd23f}
+.vote h3{margin:0 0 6px}
+.vote .links{margin:12px 0 10px}
+.vote .lnk{background:rgb(13 4 36/.55);padding:12px 14px}
+.vote .lnk b{font-size:16px}
+.vote .lnk em{margin-left:auto;flex:none;font:italic 800 14px Montserrat,sans-serif;color:#fff;background:var(--pink);border-radius:999px;padding:6px 12px}
+#vote[hidden],#wvote[hidden]{display:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .tile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;min-height:120px}
 .tile b{font:italic 800 18px/1.1 Montserrat,sans-serif;color:var(--cyan)}
@@ -187,6 +195,19 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
     <p class="pecks" id="pecks"></p>
   </div>
 
+  <div class="card vote" id="vote" hidden>
+    <p class="kick" data-sv="Chroma Awards · Ett offentligt meddelande">Chroma Awards · A public announcement</p>
+    <h3 data-sv="Institutet ber dig rösta">The Institute asks you to vote</h3>
+    <p class="small" data-sv="Fyra av Institutets filmer tävlar i Chroma Awards, en internationell tävling för AI-film. Titta, och rösta sedan. Tuppen har redan röstat. Det utreds.">Four films from the Institute are entered in the Chroma Awards, an international competition for AI film. Please watch, then vote. The rooster has already voted. This is being looked into.</p>
+    <div class="links">
+      <a class="lnk" href="https://submit.chromaawards.com/watch/628611eb-f5ae-44ee-9de1-02252f8d7135" target="_blank" rel="noopener"><div><b>Blunt Force Cerebral Brain Haemorrhage</b><span data-sv="En säkerhetsfilm från 1967">A 1967 safety film</span></div><em data-sv="Rösta">Vote</em></a>
+      <a class="lnk" href="https://submit.chromaawards.com/watch/59cbefad-91f4-4574-ade9-7412be18e15b" target="_blank" rel="noopener"><div><b>I Feel My Bottom in the Shower II</b><span data-sv="Livet på botten">Livet på botten (Life at the Bottom)</span></div><em data-sv="Rösta">Vote</em></a>
+      <a class="lnk" href="https://submit.chromaawards.com/watch/ac4582d6-8c25-4588-96f9-783acf40ad53" target="_blank" rel="noopener"><div><b data-sv="Mysterium eller myt?">Mystery or Myth?</b><span data-sv="Dokumentären">The documentary</span></div><em data-sv="Rösta">Vote</em></a>
+      <a class="lnk" href="https://submit.chromaawards.com/watch/02e44976-bde5-4159-906c-7a08576df383" target="_blank" rel="noopener"><div><b>Aural Sax During a Golden Shower</b><span data-sv="Film nr 12, den episka">Film no. 12, the epic</span></div><em data-sv="Rösta">Vote</em></a>
+    </div>
+    <p class="small" data-sv="En röst per person, med ditt eget konto. Vinnarna tillkännages den 11 februari 2027.">One vote per person, with your own account. Winners are announced on 11 February 2027.</p>
+  </div>
+
   <div class="card advice">
     <p class="kick" id="advno">Institute advice of the day</p>
     <p class="sv" id="advsv"></p>
@@ -268,6 +289,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 <section class="screen" id="s-watch" aria-label="Watch and listen" data-sv-aria="Titta och lyssna">
   <h2 data-sv="Titta och lyssna">Watch and listen</h2>
   <div class="links" style="margin-bottom:22px">
+    <a class="lnk" id="wvote" hidden href="#" data-go-vote="1"><div><b data-sv="Rösta på oss">Vote for us</b><span data-sv="Fyra filmer tävlar i Chroma Awards.">Four films are in the Chroma Awards.</span></div></a>
     <a class="lnk" href="../#doc" target="_blank" rel="noopener"><div><b>Mystery or Myth?</b><span data-sv="Dokumentären. Fem tuppar gömmer sig i den.">The documentary. Five roosters are hidden in it.</span></div></a>
     <a class="lnk" href="../#films" target="_blank" rel="noopener"><div><b data-sv="Biografen">The cinema</b><span data-sv="Alla Institutets filmer på ett ställe.">Every film from the Institute, in one place.</span></div></a>
     <a class="lnk" href="https://www.youtube.com/@crispy_dingo" target="_blank" rel="noopener"><div><b>YouTube</b><span data-sv="@crispy_dingo. Nya filmer kommer hit först.">@crispy_dingo. New films go here first.</span></div></a>
@@ -309,6 +331,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
 if(xmas)document.body.classList.add('xmas');
+if(now<new Date('2027-02-12T00:00:00+11:00')){$('vote').hidden=false;$('wvote').hidden=false;$('wvote').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('[data-tab="home"]');if(t)t.click();setTimeout(()=>$('vote').scrollIntoView({block:'start'}),60);});}
 /* Language: same choice as the website (shared storage), Swedish phones get Swedish */
 const qs=new URLSearchParams(location.search).get('lang');
 let lang='en';try{const st=localStorage.getItem('sp-lang');if(qs==='sv'||qs==='en'){lang=qs;localStorage.setItem('sp-lang',qs);}else if(st==='sv'||st==='en')lang=st;else if(/^sv\b/i.test(navigator.language||''))lang='sv';}catch(e){if(qs==='sv')lang='sv';}

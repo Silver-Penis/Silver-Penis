@@ -62,6 +62,20 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .btn.gh{background:rgb(13 4 36/.6);color:var(--ink);border-color:var(--cyan)}
 .btn[aria-disabled=true]{background:var(--bg3);color:var(--soft);border-color:var(--line);box-shadow:none;cursor:default}
 
+.vote{background:linear-gradient(180deg,#2a0b5e,#170838 70%);border-bottom:3px solid var(--sun)}
+.vote .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.vote h2{color:#fff}
+.vote h2 em{color:var(--sun);font-style:inherit}
+.votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.vc{background:var(--bg3);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.vc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--sun)}
+.vc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vc .no{color:var(--sun);font-size:13px;font-weight:700;letter-spacing:.3px}
+.vc h3{font-size:19px;margin:0}
+.vc p{color:var(--soft);font-size:15px;margin:0}
+.vc .btn{margin-top:auto;align-self:stretch}
+.vote .fine{color:var(--soft);font-size:14px;margin-top:20px}
+.vote .shr{margin-top:6px}
 .marq{background:var(--pink);color:#1a0626;overflow:hidden;white-space:nowrap;border-block:3px solid #0d0424;position:relative;z-index:3}
 .marq div{display:inline-flex;padding:10px 0;font:italic 900 19px Montserrat,sans-serif;animation:roll 45s linear infinite}
 .marq span{display:inline-flex;flex:none;align-items:center;gap:22px;padding-right:22px}
@@ -225,7 +239,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
+      <a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
     <button class="count" id="count" type="button" aria-label="Hidden roosters found" data-sv-aria="Hittade gömda tuppar"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
@@ -246,6 +260,17 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 </header>
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="vote band" id="vote" hidden>
+  <div class="wrap">
+    <p class="kick" data-sv="Statens Huvudlådeinstitut · Ett offentligt meddelande">Statens Huvudlådeinstitut · A public announcement</p>
+    <h2 data-sv="Institutet ber dig rösta">The Institute asks you to <em>vote</em></h2>
+    <p class="lede" data-sv="Fyra filmer från Institutet tävlar i Chroma Awards, en internationell tävling för AI-film. Bandet har fått veta att det är en ära. Titta, och rösta sedan. Tuppen har redan röstat. Det utreds.">Four films from the Institute are entered in the Chroma Awards, an international competition for AI film. The band has been told this is an honour. Please watch, then vote. The rooster has already voted. This is being looked into.</p>
+    <div class="votes" id="votes"></div>
+    <p class="fine" data-sv="En röst per person, med ditt eget konto. Institutet räknar för hand. Vinnarna tillkännages den 11 februari 2027.">One vote per person, with your own account. The Institute counts by hand. Winners are announced on 11 February 2027.</p>
+    <button class="btn gh shr" id="vshare" type="button" data-sv="Skicka till en vän">Send this to a friend</button>
+  </div>
+</section>
 
 <section class="doc band" id="doc">
   <div class="wrap dgrid">
@@ -450,6 +475,18 @@ if(xmas){
  fillLights();addEventListener('resize',fillLights);
  $('count').insertAdjacentHTML('afterbegin','<svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>');
  document.querySelector('.cta').insertAdjacentHTML('afterend',(SV?'<p class="xnote"><b>God Jul.</b> Institutet har godkänt en dekoration per låda. Tuppen har tagit två.</p>':'<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>'));
+}
+const votes=[
+ {u:'628611eb-f5ae-44ee-9de1-02252f8d7135',y:'UgQE7rP_kPs',t:'Blunt Force Cerebral Brain Haemorrhage',no:'A 1967 safety film',sno:'En säkerhetsfilm från 1967',d:'Heads go in foil boxes, to protect them from roosters.',sd:'Huvuden läggs i folielådor, för att skydda dem mot tuppar.'},
+ {u:'59cbefad-91f4-4574-ade9-7412be18e15b',y:'ALYvVAn3Dng',t:'I Feel My Bottom in the Shower II',no:'Livet på botten (Life at the Bottom)',sno:'Livet på botten',d:'A nature documentary from the bottom of the sea. The whale wears a box.',sd:'En naturdokumentär från havets botten. Valen bär låda.'},
+ {u:'ac4582d6-8c25-4588-96f9-783acf40ad53',y:'UxDvFx3vp30',t:'Mystery or Myth?',st:'Mysterium eller myt?',no:'The documentary',sno:'Dokumentären',d:'Five decades of breadcrumbs. The claims have not been verified, by anyone.',sd:'Fem decennier av brödsmulor. Påståendena har inte kontrollerats, av någon.'},
+ {u:'02e44976-bde5-4159-906c-7a08576df383',y:'_atJi-VDq54',t:'Aural Sax During a Golden Shower',no:'Film no. 12, the epic',sno:'Film nr 12, den episka',d:'A flight into an ear. Please keep your box fastened.',sd:'En flygresa in i ett öra. Håll lådan fastspänd.'}
+];
+if(new Date()<new Date('2027-02-12T00:00:00+11:00')){
+ $('vote').hidden=false;$('navvote').hidden=false;
+ $('votes').innerHTML=votes.map(v=>`<article class="vc"><img src="https://i.ytimg.com/vi/${v.y}/hqdefault.jpg" alt="" loading="lazy"><div class="tx"><span class="no">${esc(tr(v.no,v.sno))}</span><h3>${esc(tr(v.t,v.st))}</h3><p>${esc(tr(v.d,v.sd))}</p><a class="btn pk" href="https://submit.chromaawards.com/watch/${v.u}" target="_blank" rel="noopener">${SV?'Titta och rösta':'Watch and vote'}</a></div></article>`).join('');
+ $('vshare').addEventListener('click',async()=>{const url='https://silver-penis.github.io/Silver-Penis/'+(SV?'?lang=sv':'')+'#vote',text=SV?'Silver Penis tävlar i Chroma Awards. Institutet ber dig rösta.':'Silver Penis are in the Chroma Awards. The Institute asks you to vote.';
+  try{if(navigator.share){await navigator.share({title:'Silver Penis',text,url});return;}await navigator.clipboard.writeText(text+' '+url);$('vshare').textContent=SV?'Länken är kopierad':'Link copied';}catch(e){}});
 }
 const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></span>`).join('');
 $('marq').innerHTML=half+half;
