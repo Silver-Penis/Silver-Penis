@@ -1,5 +1,5 @@
 // Silver Penis app: works offline. Bump V when the app files change.
-const V = 'sp-app-v27';
+const V = 'sp-app-v28';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg', '../sound.js?v=4', '../loyalty.js?v=3', '../pet.js?v=5', '../scores.js?v=1', '../round.js?v=4'];
 
 self.addEventListener('install', e => {
