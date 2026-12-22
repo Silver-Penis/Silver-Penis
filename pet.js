@@ -7,6 +7,8 @@
   const CAP_H = 24 * 21;                        // never count more than three weeks away
   const clamp = v => Math.max(0, Math.min(100, v));
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  // Worldwide ranking (Firebase, free plan). Empty until the project exists; the ranking line stays hidden.
+  const FB = { key: '', project: '' };
 
   function load() {
     let s = null;
@@ -77,7 +79,9 @@
       gp: p => `Looked after properly ${p}% of the time`,
       gnew: 'Your grade appears after his first hour in your care.',
       fine: w => `He lives in this ${w}. Every visitor has their own Tuppen. He never dies. He just gets very unimpressed.`,
-      phone: 'phone', browser: 'browser'
+      phone: 'phone', browser: 'browser',
+      rk: x => `Your care beats ${x}% of Tuppen keepers worldwide.`,
+      rkFew: n => `You are one of the first ${n} Tuppen keepers in the world. The Institute is still counting.`
     },
     sv: {
       kick: 'Tuppen är i din vård', title: 'Besök Tuppen',
@@ -107,7 +111,9 @@
       gp: p => `Väl omhändertagen ${p} % av tiden`,
       gnew: 'Ditt betyg visas efter hans första timme i din vård.',
       fine: w => `Han bor i den här ${w}. Varje besökare har sin egen Tuppen. Han dör aldrig. Han blir bara mycket oimponerad.`,
-      phone: 'mobilen', browser: 'webbläsaren'
+      phone: 'mobilen', browser: 'webbläsaren',
+      rk: x => `Din vård slår ${x} % av alla tuppskötare i världen.`,
+      rkFew: n => `Du är en av de första ${n} tuppskötarna i världen. Institutet räknar fortfarande.`
     }
   };
 
@@ -138,6 +144,8 @@
 .spp .gr b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:italic 900 22px Montserrat,sans-serif;background:#ffd23f;color:#1a0626}
 .spp .gr p{margin:0;font-size:14px;line-height:1.35}
 .spp .gr small{display:block;color:#c9bfe6;font-size:13px}
+.spp .rk{margin:8px 0 0;font-size:14px;color:#ffd23f;font-style:italic}
+.spp .rk[hidden]{display:none}
 .spp[data-s="happy"] .pet img{filter:drop-shadow(0 0 10px #ff2d9c);animation:spp-bob 1.8s ease-in-out infinite}
 .spp[data-s="content"] .pet img{filter:drop-shadow(0 0 6px #22e1ff)}
 .spp[data-s="angry"] .pet img{filter:sepia(1) saturate(5) hue-rotate(-30deg) drop-shadow(0 0 8px #ff2b2b);animation:spp-shake .5s linear infinite}
@@ -159,6 +167,53 @@
   };
   const COL = { food: '#ffd23f', water: '#22e1ff', mood: '#ff2d9c' };
 
+  // ---- Worldwide ranking. Each browser signs in anonymously and keeps one record:
+  // its care percentage and hours of care. Nothing else is sent.
+  const AK = 'sp-pet-auth', RK = 'sp-pet-rank', EVERY = 20 * 6e4;
+  const jget = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  function rankCache() { const c = jget(RK); return c && typeof c.x === 'number' ? c : null; }
+  async function token() {
+    let a = jget(AK);
+    if (a && a.id && a.exp > Date.now() + 6e4) return a;
+    let j;
+    if (a && a.rt) {
+      const res = await fetch('https://securetoken.googleapis.com/v1/token?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.rt) });
+      if (res.ok) { j = await res.json(); a = { id: j.id_token, rt: j.refresh_token, uid: j.user_id, exp: Date.now() + (+j.expires_in || 3600) * 1e3 }; }
+      else a = null;
+    }
+    if (!a || !a.id) {
+      const res = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+      if (!res.ok) throw new Error('auth');
+      j = await res.json();
+      a = { id: j.idToken, rt: j.refreshToken, uid: j.localId, exp: Date.now() + (+j.expiresIn || 3600) * 1e3 };
+    }
+    jset(AK, a);
+    return a;
+  }
+  async function count(a, below) {
+    const q = { from: [{ collectionId: 'keepers' }] };
+    if (below != null) q.where = { fieldFilter: { field: { fieldPath: 'pct' }, op: 'LESS_THAN', value: { integerValue: String(below) } } };
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents:runAggregationQuery`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: q, aggregations: [{ alias: 'n', count: {} }] } }) });
+    if (!res.ok) throw new Error('count');
+    const j = await res.json();
+    return +(((j[0] || {}).result || {}).aggregateFields || {}).n?.integerValue || 0;
+  }
+  let busy = false;
+  async function syncRank(g, hrs) {
+    if (!FB.key || !FB.project || !g || busy || !navigator.onLine) return;
+    const c = jget(RK);
+    if (c && c.p === g.p && Date.now() - c.at < EVERY) return;
+    busy = true;
+    try {
+      const a = await token();
+      const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/keepers/${a.uid}?updateMask.fieldPaths=pct&updateMask.fieldPaths=hrs`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify({ fields: { pct: { integerValue: String(g.p) }, hrs: { integerValue: String(Math.max(1, Math.min(200000, Math.round(hrs)))) } } }) });
+      if (!res.ok) throw new Error('save');
+      const [n, below] = await Promise.all([count(a, null), count(a, g.p)]);
+      jset(RK, { at: Date.now(), p: g.p, n, x: n > 1 ? Math.round(100 * below / (n - 1)) : 0 });
+    } finally { busy = false; }
+  }
+
   function mount(el, opt) {
     if (!el) return;
     opt = opt || {};
@@ -172,6 +227,7 @@
 <div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span>${t[k]}</span><i><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n"></em></div>`).join('')}</div>
 <div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
 <div class="gr" data-r="gr"></div>
+<p class="rk" data-r="rk" aria-live="polite" hidden></p>
 <p class="f">${t.fine(t[opt.where === 'phone' ? 'phone' : 'browser'])}</p>`;
     const r = n => el.querySelector(`[data-r="${n}"]`);
     let said = null;
@@ -186,6 +242,12 @@
       const g = grade(s);
       r('gr').innerHTML = g ? `<b aria-hidden="true">${g.g}</b><p>${t.grade}: ${g.g}. ${t.gl[g.g]}<small>${t.gp(g.p)}</small></p>` : `<p><small>${t.gnew}</small></p>`;
     }
+    function showRank() {
+      const c = rankCache(), e = r('rk');
+      if (!c || !grade(s)) { e.hidden = true; return; }
+      e.textContent = c.n < 5 ? t.rkFew(c.n) : t.rk(c.x);
+      e.hidden = false;
+    }
     function pop(ch) { const b = document.createElement('b'); b.textContent = ch; r('fx').appendChild(b); setTimeout(() => b.remove(), 1500); }
     el.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       s = load();
@@ -197,10 +259,12 @@
       save(s); draw();
       clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000);
     }));
-    draw();
+    draw(); showRank();
+    const sync = () => syncRank(grade(s), s.total).then(showRank, () => {});
+    sync();
     // Keep him ticking while the page is open, and catch up when it comes back.
-    setInterval(() => { s = load(); save(s); draw(); }, 60000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { s = load(); save(s); draw(); } });
+    setInterval(() => { s = load(); save(s); draw(); sync(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { s = load(); save(s); draw(); sync(); } });
   }
   window.SPPet = { mount };
 })();
