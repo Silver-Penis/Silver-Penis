@@ -232,6 +232,18 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 .xnote b{color:#fff}
 @media(prefers-reduced-motion:reduce){#snow i{animation-duration:40s!important}#lights i{animation-duration:3.2s}}
 </style>
+<script>
+/* Open at the top. A fresh visit (home-screen icon, desktop shortcut, bookmark, reload) starts at the top,
+   even if the saved address ends in #films or similar. Menu links still jump as before, and so do links
+   from our own app (they carry ?from=app). */
+(function(){try{
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var q=new URLSearchParams(location.search),own=q.get('from')==='app';
+  try{if(document.referrer&&new URL(document.referrer).origin===location.origin)own=true;}catch(e){}
+  if(location.hash&&!own)history.replaceState(null,'',location.pathname+location.search);
+  else if(q.has('from')){q.delete('from');var r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);}
+}catch(e){}})();
+</script>
 </head>
 <body>
 
