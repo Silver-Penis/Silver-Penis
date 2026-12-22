@@ -11,6 +11,7 @@
       order: 'That box is not next. The rooster goes in order.',
       wall: 'There is a piano in the way. The rooster will not climb it.',
       notAll: 'Not every square has been visited. The rooster has noticed.',
+      lastBox: 'That is the last box. Now cover the squares that are left, and the round is done.',
       win: t => `The rooster has completed his rounds. Time: ${t}.`,
       winDaily: 'The Institute has recorded it. There will be another round tomorrow.',
       winBest: t => `Your best today: ${t}. The Institute has recorded it. There will be another round tomorrow.`,
@@ -25,6 +26,7 @@
       order: 'Den lådan är inte näst på tur. Tuppen går i ordning.',
       wall: 'Det står ett piano i vägen. Tuppen klättrar inte över det.',
       notAll: 'Alla rutor är inte besökta. Tuppen har märkt det.',
+      lastBox: 'Det är den sista lådan. Täck nu rutorna som är kvar, så är rundan klar.',
       win: t => `Tuppen har gått sin runda. Tid: ${t}.`,
       winDaily: 'Institutet har noterat tiden. I morgon blir det en ny runda.',
       winBest: t => `Ditt bästa i dag: ${t}. Institutet har noterat tiden. I morgon blir det en ny runda.`,
@@ -76,6 +78,13 @@
     const walls = new Set(shuffle(cand, r).slice(0, N + 1));
     return { N, num, K, walls, start: sol[0] };
   }
+  // The round is done when every square has been visited and the boxes were met in order (1, 2, 3...).
+  // The line may end anywhere, not only on the last box.
+  function isDone(P, path) {
+    if (path.length !== P.N * P.N || new Set(path).size !== path.length) return false;
+    let n = 1; for (const c of path) { if (P.num[c]) { if (P.num[c] !== n) return false; n++; } }
+    return n === P.K + 1;
+  }
   const key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
   const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -115,6 +124,7 @@
     el.innerHTML = `<div class="spr-top"><p class="spr-lbl" data-x="lbl"></p><p class="spr-tm" aria-label="${t.time}" data-x="tm">0:00</p></div>
 <div class="spr-b" tabindex="0" role="application" aria-label="${t.board}" data-x="b"><div class="spr-g" data-x="g"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline data-x="ln" fill="none" stroke="#ff2d9c" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg><div class="spr-h" data-x="h"><img src="${opt.img || 'media/rooster.png'}" alt=""></div></div>
 <p class="spr-msg" aria-live="polite" data-x="msg"></p>
+<p class="spl-streak" data-streak="round" hidden></p>
 <div class="spr-btns"><button type="button" data-x="undo">${t.undo}</button><button type="button" data-x="reset">${t.reset}</button><button type="button" class="p" data-x="mode"></button></div>`;
     const x = n => el.querySelector(`[data-x="${n}"]`);
     const B = x('b'), G = x('g');
@@ -168,21 +178,19 @@
       const hd = path[path.length - 1];
       if (path.length > 1 && c === path[path.length - 2]) { path.pop(); recount(); draw(); return true; }
       if (path.includes(c) || !nbrs(P.N, hd).includes(c)) return false;
-      if (P.walls.has(key(hd, c))) { say(t.wall); return false; }
-      if (P.num[c] && P.num[c] !== nextNum) { say(t.order); return false; }
+      const snd = n => { if (window.SPSound) SPSound.play(n, path.length / (P.N * P.N)); };
+      if (P.walls.has(key(hd, c))) { say(t.wall); snd('err'); return false; }
+      if (P.num[c] && P.num[c] !== nextNum) { say(t.order); snd('err'); return false; }
       if (!started) { started = true; t0 = Date.now(); timer = setInterval(tick, 1000); }
-      path.push(c); if (P.num[c]) nextNum++;
+      path.push(c); if (P.num[c]) nextNum++; snd(P.num[c] ? 'box' : 'step');
       draw(); check(); return true;
     }
     function check() {
-      const N = P.N, hd = path[path.length - 1];
-      if (P.num[hd] === P.K) {
-        if (path.length === N * N) return finish();
-        say(t.notAll);
-      }
+      if (isDone(P, path)) return finish();
+      if (P.num[path[path.length - 1]] === P.K) say(t.lastBox);
     }
     function finish() {
-      won = true; clearInterval(timer); el.classList.add('win');
+      won = true; clearInterval(timer); el.classList.add('win'); if (window.SPSound) SPSound.play('win');
       const secs = Math.max(1, Math.round((Date.now() - t0) / 1000)); x('tm').textContent = fmt(secs);
       let extra = t.winPractice;
       if (mode === 'daily') {
@@ -190,6 +198,7 @@
         if (!prev || secs < prev) { all[d] = secs; Object.keys(all).sort().slice(0, -30).forEach(k => delete all[k]); keep(all); }
         extra = prev ? t.winBest(fmt(Math.min(prev, secs))) : t.winDaily;
         if (window.SPScores) SPScores.submit('round_' + d.replace(/-/g, ''), secs);
+        if (window.SPLoyal) SPLoyal.mark('round', { secs });
       }
       say(`${t.win(fmt(secs))} ${extra}`);
     }
@@ -237,8 +246,9 @@
       if (mode === 'practice' && !back) { back = document.createElement('button'); back.type = 'button'; back.dataset.x = 'daily'; back.textContent = t.toDaily; back.addEventListener('click', () => { mode = 'daily'; setup(); back.remove(); renderMode(); }); el.querySelector('.spr-btns').appendChild(back); }
     }
     let lbBtn = null;
+    if (window.SPLoyal) SPLoyal.fill(el);
     if (window.SPScores) lbBtn = SPScores.toggle(el.querySelector('.spr-btns'), () => 'round_' + today().replace(/-/g, ''), { sv: opt.sv });
     setup();
   }
-  window.SPRound = { mount, _make: makePuzzle };
+  window.SPRound = { mount, _make: makePuzzle, _done: isDone };
 })();

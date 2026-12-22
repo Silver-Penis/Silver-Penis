@@ -240,6 +240,7 @@
 <div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span>${t[k]}</span><i><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n"></em></div>`).join('')}</div>
 <div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
 <div class="gr" data-r="gr"></div>
+<p class="spl-streak" data-streak="care" hidden></p>
 <div class="rk" data-r="rk" aria-live="polite" hidden></div>
 <p class="f">${t.fine(t[opt.where === 'phone' ? 'phone' : 'browser'])}</p>`;
     const r = n => el.querySelector(`[data-r="${n}"]`);
@@ -253,6 +254,7 @@
       const n = Math.floor((Date.now() - (s.born || Date.now())) / 864e5) + 1;
       r('day').textContent = t.day(n);
       const g = grade(s);
+      if (g && g.g === 'A' && window.SPLoyal) SPLoyal.award('cA');
       r('gr').innerHTML = g ? `<b aria-hidden="true">${g.g}</b><p>${t.grade}: ${g.g}. ${t.gl[g.g]}<small>${t.gp(g.p)}</small></p>` : `<p><small>${t.gnew}</small></p>`;
     }
     function showRank() {
@@ -272,6 +274,8 @@
       if (a === 'love') { said = s.mood < 25 ? t.loveAngry : pick(t.love); s.mood = clamp(s.mood + 12); pop('♥'); }
       if (a === 'hate') { said = pick(t.hate); s.mood = clamp(s.mood - 15); pop('!'); }
       save(s); draw();
+      if (window.SPSound) SPSound.play(a);
+      if ((a === 'feed' || a === 'water') && window.SPLoyal) SPLoyal.mark('care');
       clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000);
     }));
     draw(); showRank();

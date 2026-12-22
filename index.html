@@ -184,11 +184,28 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 
 .news{background:linear-gradient(180deg,#170838,#0d0424)}
 .news .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
-.count{font-size:13px;opacity:.75;margin-top:10px}
+.gcnote{font-size:13px;opacity:.75;margin-top:10px}
 .playband{background:linear-gradient(180deg,#170838,#0d0424);color:#f3eefe}
 .playband h2{color:#fff}
 .playband .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
 .playband .kick,.playband h2{text-align:center}
+.playband .kick{margin-left:auto;margin-right:auto}
+.rtitle .rt{position:relative;display:inline-block;padding-bottom:34px}
+.rtitle .rtx{background:linear-gradient(180deg,#fff 0%,#e3e6f0 36%,#8d95ac 52%,#f6f7fb 68%,#aab2c6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #ff2d9c) drop-shadow(0 6px 12px #0009);padding-right:.08em}
+.rtitle .rt::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#ffd23f 0 9px,transparent 9px 16px);opacity:.7}
+.rtitle .strut{position:absolute;bottom:3px;left:0;width:34px;height:34px;object-fit:contain;animation:strut 10s linear infinite,bob .32s ease-in-out infinite alternate}
+@keyframes strut{0%{left:0;transform:scaleX(1)}47%{left:calc(100% - 34px);transform:scaleX(1)}50%{left:calc(100% - 34px);transform:scaleX(-1)}97%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@keyframes bob{from{translate:0 0}to{translate:0 -3px}}
+.playband .rtitle{font-size:clamp(34px,6vw,60px)}
+.spl-cta{text-align:center;color:#c9bfe6;font-size:15px;margin:14px auto 0}
+.medalsite{max-width:640px;margin:26px auto 0;background:#1b0c40;border:1px solid #3a2470;border-radius:18px;padding:18px}
+.medalsite h3{color:#fff;margin-bottom:10px}
+.rpill{display:flex;flex-direction:column;align-items:center;gap:1px;margin:14px auto 0;max-width:420px;padding:9px 20px 10px;border-radius:18px;text-decoration:none;color:#f3eefe;background:rgb(13 4 36/.85);border:2px solid #ffd23f;box-shadow:0 0 20px #ffd23f44;font-size:14px;line-height:1.3;text-align:center;position:relative;z-index:2}
+.rpill .rp-k{font-weight:700;color:#ffd23f;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.rpill b{font:italic 900 20px Montserrat,sans-serif;color:#fff}
+.rpill:hover,.rpill:focus-visible{border-color:#fff;box-shadow:0 0 26px #ffd23f88}
+.rpill.done{border-color:#6dffb0;box-shadow:0 0 18px #6dffb044}
+@media(prefers-reduced-motion:reduce){.rtitle .strut{animation:none}}
 .playband .lede{color:#c9bfe6;max-width:640px;margin-left:auto;margin-right:auto;text-align:center}
 #round{margin-top:18px}
 .playband .more{margin:18px auto 0;max-width:460px;color:#c9bfe6;font-size:15px}
@@ -287,6 +304,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
     <div class="cta"><a class="btn pk" href="#doc" data-sv="Se dokumentären">Watch the documentary</a><a class="btn gh" href="#films" data-sv="Alla filmer">All the films</a></div>
     <a class="getapp" href="app/?install=1" aria-label="Get the free Silver Penis app" data-sv-aria="Hämta Silver Penis-appen gratis"><img src="media/rooster.png" alt="" width="64" height="64"><span><b data-sv="Hämta appen gratis">Get the free app</b><small data-sv="Mobil eller dator. Tuppen följer med.">Phone or computer. The rooster comes with it.</small></span></a>
+    <a class="rpill" id="rpill" href="#play"><span class="rp-k" data-sv="Dagens pussel">Today's puzzle</span><b data-sv="Tuppens Runda">The Rooster's Round</b><span id="rpline">A new round is waiting. Same for everyone, every day.</span></a>
     <div class="stage-duo">
       <img class="duo" src="media/duo.jpg?v=3" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
       <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
@@ -410,9 +428,15 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <section class="band playband" id="play">
   <div class="wrap">
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
-    <h2 data-sv="Tuppens runda">The rooster's round</h2>
+    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><img class="strut" src="media/rooster.png" alt=""></span></h2>
     <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
     <div id="round"></div>
+    <p class="spl-cta" data-sv="Gå rundan varje dag för att bygga en svit. Utmärkelserna samlas här och i appen.">Walk the round every day to build a streak. Your medals collect here and in the app.</p>
+    <div class="medalsite" id="medalsite">
+      <p class="kick" data-sv="Institutets register">The Institute's records</p>
+      <h3 data-sv="Dina utmärkelser och dagar i rad">Your medals and streaks</h3>
+      <div id="medals"></div>
+    </div>
     <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen:">More games, with scoreboards, are in the app:</span> <a href="app/" data-sv="Fånga lådorna, Vilken låda? och bandquizet">Catch the boxes, Which box? and the band quiz</a>.</p>
   </div>
 </section>
@@ -443,12 +467,14 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <footer>
   <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span data-sv="Till toppen">Back to the top</span></button>
   <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
-  <p class="count" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. The rooster also counts, but he tells no one.</p>
+  <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="pet.js?v=4"></script>
+<script src="sound.js?v=1"></script>
+<script src="loyalty.js?v=1"></script>
+<script src="pet.js?v=5"></script>
 <script src="scores.js?v=1"></script>
-<script src="round.js?v=3"></script>
+<script src="round.js?v=4"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -590,15 +616,18 @@ const upd=()=>{$('cnum').textContent=`${got.length}/${roos.length}`;roos.forEach
 roos.forEach(r=>r.addEventListener('click',()=>{
   const k=r.dataset.r;
   if(got.includes(k)){say(SV?'Den här har du redan hittat. Han minns dig.':'You have already found this one. He remembers you.');return;}
-  got.push(k);try{localStorage.setItem('sp-roo',JSON.stringify(got))}catch(e){}
-  upd();r.querySelector('img').classList.add('pecking');
+  got.push(k);try{localStorage.setItem('sp-roo',JSON.stringify(got))}catch(e){}if(got.length===roos.length&&window.SPLoyal)SPLoyal.award('hunt');
+  upd();r.querySelector('img').classList.add('pecking');if(window.SPSound)SPSound.play(got.length===roos.length?'win':'cluck');
   say(got.length===roos.length?(SV?'Alla sju hittade. Tuppen är nöjd. Han kommer inte att säga det.':'All seven found. Tuppen is pleased. He will not say so.'):found[+k]);
 }));
 $('count').addEventListener('click',()=>say(got.length===roos.length?(SV?'Alla sju hittade. Bär din låda med stolthet.':'All seven found. Wear your box with pride.'):(SV?`${roos.length-got.length} tuppar gömmer sig fortfarande på sidan. De var inte bjudna.`:`${roos.length-got.length} roosters are still hiding on this page. They were not invited.`)));
 upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
+if(window.SPSound)SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'});
+if(window.SPLoyal)SPLoyal.init({sv:SV});
 if(window.SPPet)SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser'});
 if(window.SPRound)SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'});
+if(window.SPLoyal){SPLoyal.shelf($('medals'));const rl=()=>{$('rpline').textContent=SPLoyal.roundLine();$('rpill').classList.toggle('done',!!SPLoyal.roundToday().done);};rl();addEventListener('sp-loyal',rl);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rl();});}
 
 $('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});
 const navs=[...document.querySelectorAll('#navl a[href^="#"]')];
