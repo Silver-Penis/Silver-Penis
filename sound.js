@@ -73,7 +73,7 @@
   function set(v) { on = v; try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} btns.forEach(label); if (v) { unlock(); play('tap'); } }
   function button(parent, opt) {
     if (!parent) return null; opt = opt || {};
-    if (!document.getElementById('snd-css')) { const st = document.createElement('style'); st.id = 'snd-css'; st.textContent = '.snd{cursor:pointer;gap:4px}.snd .sndt{font-size:13px}@media(max-width:400px){.snd .sndt{display:none}}'; document.head.appendChild(st); }
+    if (!document.getElementById('snd-css')) { const st = document.createElement('style'); st.id = 'snd-css'; st.textContent = '.snd{cursor:pointer;gap:4px;white-space:nowrap}.snd .sndt{font-size:13px}@media(max-width:400px){.snd .sndt{display:none}}'; document.head.appendChild(st); }
     const b = document.createElement('button'); b.type = 'button'; b.className = opt.cls || 'snd'; b.dataset.nosnd = '1'; b._sv = !!opt.sv;
     b.addEventListener('click', () => set(!on)); label(b); btns.push(b);
     if (opt.before) parent.insertBefore(b, opt.before); else parent.appendChild(b);
