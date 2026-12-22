@@ -173,6 +173,18 @@
   function init(opt) {
     SV = !!(opt && opt.sv); css();
     const d = load(), first = !d.s.visit;
+    // Rounds solved before the records began still count: rebuild the round streak from the saved daily times.
+    let back = null;
+    if (!d.s.round) {
+      let rec = {}; try { rec = JSON.parse(localStorage.getItem('sp-round') || '{}') || {}; } catch (e) {}
+      const ds = Object.keys(rec).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      if (ds.length) {
+        const dayn = k => { const [y, m, dd] = k.split('-').map(Number); return Math.round(new Date(y, m - 1, dd) / 864e5); };
+        let best = 1, run = 1; for (let i = 1; i < ds.length; i++) { run = dayn(ds[i]) - dayn(ds[i - 1]) === 1 ? run + 1 : 1; best = Math.max(best, run); }
+        d.s.round = { cur: run, best, last: ds[ds.length - 1] }; if (!d.played.includes('round')) d.played.push('round');
+        back = { run, fast: Math.min(...ds.map(k => rec[k])) };
+      }
+    }
     const res = bump(d, 'visit'); save(d);
     if (res.fresh) {
       if (first) award('welcome');
@@ -182,6 +194,7 @@
         L('The rooster pretended not to notice you were gone.', 'Tuppen låtsades inte märka att du var borta.'));
       STREAK.visit.forEach(n => { if (res.st.cur >= n) award('v' + n); });
     }
+    if (back) { award('r1'); if (back.fast < 60) award('rfast'); if (back.fast < 30) award('rflash'); STREAK.round.forEach(n => { if (live(d.s.round) >= n) award('r' + n); }); }
     const md = new Date(); if (md.getMonth() === 11 && md.getDate() >= 24 && md.getDate() <= 26) award('xmas');
     fill(document);
   }

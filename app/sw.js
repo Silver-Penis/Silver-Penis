@@ -1,6 +1,6 @@
 // Silver Penis app: works offline. Bump V when the app files change.
-const V = 'sp-app-v22';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg', '../sound.js?v=1', '../loyalty.js?v=1', '../pet.js?v=5', '../scores.js?v=1', '../round.js?v=4'];
+const V = 'sp-app-v23';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg', '../sound.js?v=1', '../loyalty.js?v=2', '../pet.js?v=5', '../scores.js?v=1', '../round.js?v=4'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
