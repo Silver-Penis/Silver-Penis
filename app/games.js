@@ -4,7 +4,20 @@
 (function () {
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const play = (n, x) => { if (window.SPSound) SPSound.play(n, x); };
-  const rimg = new Image(); rimg.src = 'img/rooster.png';
+  let rimg = new Image(); rimg.src = 'img/rooster.png';
+  // A picture that failed to load counts as complete but cannot be drawn (drawing it stops the game), so check it has a size.
+  const rok = () => rimg.complete && rimg.naturalWidth > 0;
+  const rretry = () => { if (rimg.complete && !rimg.naturalWidth) { const n = new Image(); n.src = 'img/rooster.png?r=' + Date.now(); n.onload = () => { rimg = n; }; } };
+  // If the picture never arrives, a plain rooster is drawn instead, so there is always something to steer.
+  function roo(c, s) {
+    c.fillStyle = '#e9eaf2'; c.beginPath(); c.ellipse(0, -s * .42, s * .3, s * .26, 0, 0, 7); c.fill();
+    c.beginPath(); c.arc(-s * .2, -s * .72, s * .14, 0, 7); c.fill();
+    c.fillStyle = '#ff2d9c'; c.beginPath(); c.arc(-s * .22, -s * .88, s * .07, 0, 7); c.arc(-s * .14, -s * .86, s * .06, 0, 7); c.fill();
+    c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(-s * .34, -s * .74); c.lineTo(-s * .46, -s * .7); c.lineTo(-s * .34, -s * .66); c.fill();
+    c.fillStyle = '#1a1630'; c.beginPath(); c.arc(-s * .24, -s * .75, s * .025, 0, 7); c.fill();
+    c.strokeStyle = '#ffd23f'; c.lineWidth = Math.max(1.5, s * .03); c.beginPath(); c.moveTo(-s * .06, -s * .18); c.lineTo(-s * .08, 0); c.moveTo(s * .08, -s * .18); c.lineTo(s * .1, 0); c.stroke();
+    c.fillStyle = '#9a9cb3'; c.beginPath(); c.moveTo(s * .22, -s * .5); c.quadraticCurveTo(s * .5, -s * .85, s * .44, -s * .36); c.fill();
+  }
 
   /* ---------------------------------------------------------------- GAME 1: Catch the boxes
      A tour of Sweden from below. Every city is a little faster than the last one. */
@@ -82,7 +95,7 @@
       c.fillStyle = '#3a1444'; poly([[-10, 0], [40, 34], [110, 22], [190, 46], [280, 26], [400, 52], [400, 0]]); c.fillStyle = dark; row(150, 222, 26, 62);
       c.fillStyle = '#f4eef8'; poly([[232, 0], [254, 44], [268, 0]]); poly([[252, 0], [280, 54], [298, 0]]); c.fillStyle = dark;
       [[34, 92], [352, 112], [378, 84]].forEach(p => { c.lineWidth = 3.4 * u; c.beginPath(); c.moveTo(X(p[0]), G); c.quadraticCurveTo(X(p[0]) + 5 * u, G - p[1] * .5 * u, X(p[0]) - 2 * u, G - p[1] * u); c.stroke(); for (let k = 0; k < 7; k++) { const a = Math.PI * (1.02 + k * .16); c.lineWidth = 2.4 * u; c.beginPath(); c.moveTo(X(p[0]) - 2 * u, G - p[1] * u); c.quadraticCurveTo(X(p[0]) + Math.cos(a) * 15 * u, G - p[1] * u + Math.sin(a) * 15 * u, X(p[0]) + Math.cos(a) * 27 * u, G - p[1] * u + Math.sin(a) * 12 * u + 9 * u); c.stroke(); } });
-      c.fillRect(X(112) - 1.6 * u, G - 60 * u, 3.2 * u, 60 * u); c.save(); c.translate(X(112), G - 72 * u); c.rotate(Math.PI / 4); c.fillStyle = '#ffd23f'; c.fillRect(-15 * u, -15 * u, 30 * u, 30 * u); c.strokeStyle = dark; c.lineWidth = 1.6 * u; c.strokeRect(-12.5 * u, -12.5 * u, 25 * u, 25 * u); c.restore(); if (rimg.complete) c.drawImage(rimg, X(112) - 11 * u, G - 83 * u, 22 * u, 22 * u);
+      c.fillRect(X(112) - 1.6 * u, G - 60 * u, 3.2 * u, 60 * u); c.save(); c.translate(X(112), G - 72 * u); c.rotate(Math.PI / 4); c.fillStyle = '#ffd23f'; c.fillRect(-15 * u, -15 * u, 30 * u, 30 * u); c.strokeStyle = dark; c.lineWidth = 1.6 * u; c.strokeRect(-12.5 * u, -12.5 * u, 25 * u, 25 * u); c.restore(); if (rok()) c.drawImage(rimg, X(112) - 11 * u, G - 83 * u, 22 * u, 22 * u);
     }
     lit.forEach(p => { c.fillStyle = `rgba(255,210,63,${(.35 + rnd() * .5).toFixed(2)})`; c.fillRect(p[0], p[1], 2.1 * u, 2.9 * u); });
     // the ground: dark water with the light of the city in it, and the band's cyan grid
@@ -124,10 +137,10 @@
     let px = .5, face = 1, score = 0, lives = 3, items = [], bits = [], words = [], spawnT = 0, shower = 0, left = false, right = false, hitT = 0, slowT = 0, combo = 0, squash = 0, stop = 0, ban = 0, gaveHead = 0;
     const paint = () => { const o = document.createElement('canvas'); o.width = W * dpr; o.height = H * dpr; const c = o.getContext('2d'); c.scale(dpr, dpr); scenery(c, W, H, G, STOPS[stop]); return o; };
     const RS = () => Math.min(W * .2, 90);
-    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; G = H - RS() * 1.12; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; if (!running) draw(); };
-    addEventListener('resize', size);
+    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5 && bg) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; G = H - RS() * 1.12; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; if (!running) draw(); };
+    addEventListener('resize', size); const ro = window.ResizeObserver ? new ResizeObserver(() => size()) : null; if (ro) ro.observe(cv);
     const hud = () => E.hud(`<span>${L('Boxes', 'Lådor')} <b>${score}</b></span><span aria-label="${L(`${lives} heads left`, `${lives} huvuden kvar`)}">${L('Heads', 'Huvuden')} <b>${'■'.repeat(lives)}${'□'.repeat(3 - lives)}</b></span><span>${L('Best', 'Rekord')} <b>${Math.max(score, store.get('bestcatch', 0))}</b></span>`);
-    const move = e => { if (!running) return; const r = cv.getBoundingClientRect(), n = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (Math.abs(n - px) > .004) face = n > px ? 1 : -1; px = n; };
+    const move = e => { if (!running) return; const r = cv.getBoundingClientRect(); if (!r.width || !isFinite(e.clientX)) return; const n = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (Math.abs(n - px) > .004) face = n > px ? 1 : -1; px = n; };
     cv.addEventListener('pointerdown', e => { move(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {} }); cv.addEventListener('pointermove', move);
     const key = (e, v) => { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') left = v; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') right = v; }, kd = e => key(e, true), ku = e => key(e, false);
     addEventListener('keydown', kd); addEventListener('keyup', ku);
@@ -156,7 +169,7 @@
       if (slowT > 0) { cx.fillStyle = 'rgba(255,180,80,.13)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffd23f'; cx.fillRect(0, 0, W * slowT / 5, 4); }
       for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / H); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, H - 7, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
       const rs = RS(), rx = px * W, ry = H - rs - 10, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, H - 8, rs * .36, 5, 0, 0, 7); cx.fill();
-      cx.save(); if (hitT > 0) cx.globalAlpha = calm ? .5 : .45 + .4 * Math.abs(Math.sin(hitT * 22)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rimg.complete) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); cx.restore();
+      cx.save(); if (hitT > 0) cx.globalAlpha = calm ? .5 : .45 + .4 * Math.abs(Math.sin(hitT * 22)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
       bits.forEach(p => { cx.globalAlpha = Math.max(0, p.t / .7); cx.fillStyle = p.col; cx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5); }); cx.globalAlpha = 1;
       cx.textAlign = 'center'; words.forEach(w => { cx.globalAlpha = Math.min(1, w.t * 2); let fz = w.big ? 22 : 18; do { cx.font = `italic 900 ${fz}px Montserrat,sans-serif`; } while (cx.measureText(w.txt).width > W - 20 && --fz > 10); const tw = cx.measureText(w.txt).width / 2 + 6; cx.lineWidth = 4; cx.strokeStyle = '#0d0424'; const x = Math.max(tw, Math.min(W - tw, w.x)); cx.strokeText(w.txt, x, w.y); cx.fillStyle = w.col; cx.fillText(w.txt, x, w.y); }); cx.globalAlpha = 1;
       if (combo >= 5 && running) { cx.font = 'italic 900 15px Montserrat,sans-serif'; cx.fillStyle = '#6dffb0'; cx.strokeStyle = '#0d0424'; cx.lineWidth = 4; const m = L(`${combo} in a row`, `${combo} i rad`), x = Math.max(52, Math.min(W - 52, rx)); cx.strokeText(m, x, ry - 8); cx.fillText(m, x, ry - 8); }
@@ -172,7 +185,7 @@
     }
     function step(t) {
       if (!running) return;
-      const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; T += dt;
+      const dt = Math.max(0, Math.min(.05, (t - last) / 1000 || 0)); last = Math.max(last, t); T += dt; if (!isFinite(px)) px = .5;
       if (left) { px = Math.max(0, px - dt * 1.4); face = -1; } if (right) { px = Math.min(1, px + dt * 1.4); face = 1; }
       const w = slowT > 0 ? .45 : 1; slowT = Math.max(0, slowT - dt); spawnT -= dt * (slowT > 0 ? .7 : 1); if (spawnT <= 0) spawn();
       const rs = RS(), rx = px * W, top = H - rs - 10;
@@ -195,21 +208,21 @@
       hitT = Math.max(0, hitT - dt * 1.3); squash = Math.max(0, squash - dt * 6); fade = Math.max(0, fade - dt); if (!fade) old = null; ban = Math.max(0, ban - dt);
       draw(); if (lives <= 0) { halt(); end(); return; } raf = requestAnimationFrame(step);
     }
-    function halt() { running = false; cancelAnimationFrame(raf); E.hold(false); }
+    function halt() { running = false; cancelAnimationFrame(raf); left = right = false; E.hold(false); }
     function over(html, f) { cover.hidden = false; cover.querySelector('.card').innerHTML = html; q('cgo').onclick = f; E.focus(q('cgo')); }
     function end() {
       play(score > 0 ? 'win' : 'sad');
       const nb = score > store.get('bestcatch', 0); let sent = null; if (nb) { store.set('bestcatch', score); if (window.SPScores) sent = SPScores.submit('catch', score); } if (window.SPLoyal) SPLoyal.mark('catch', { score });
       const line = SV ? (score === 0 ? 'Inga huvuden räddades. Institutet är besviket men inte förvånat.' : score < 15 ? `${score} huvuden är säkrare i kväll. Det är en början.` : score < 40 ? `${score} huvuden är säkrare i kväll. Institutet har lagt märke till dig.` : `${score} huvuden är säkrare i kväll. Du får nu bära en något större låda.`) : (score === 0 ? 'No heads were kept safe. The Institute is disappointed but not surprised.' : score < 15 ? `${score} heads are safer tonight. It is a start.` : score < 40 ? `${score} heads are safer tonight. The Institute has noticed you.` : `${score} heads are safer tonight. You may now wear a slightly larger box.`);
       const st = STOPS[stop], nx = STOPS[stop + 1], road = nx ? L(`You got as far as ${st.n}. ${nx.n} is ${nx.at - score} ${nx.at - score === 1 ? 'point' : 'points'} away.`, `Du kom till ${st.n}. Det är ${nx.at - score} poäng till ${nx.n}.`) : L('You got all the way to Adelaide. The Institute cannot discuss why.', 'Du kom ända till Adelaide. Institutet kan inte kommentera varför.');
-      over(`<p class="kick">${nb ? L('New best', 'Nytt rekord') : L('Three pianos', 'Tre pianon')}</p><p class="big">${score}</p><p>${esc(line)}</p><p class="small">${esc(road)}</p><p class="small" id="cpl" hidden></p><div class="row" style="justify-content:center"><button class="btn" id="cgo" type="button">${L('Play again', 'Spela igen')}</button><button class="btn gh" id="cshare" type="button">${L('Share score', 'Dela resultatet')}</button></div>`, () => { score = 0; lives = 3; items = []; bits = []; words = []; spawnT = 0; shower = 0; slowT = 0; combo = 0; gaveHead = 0; ban = 0; if (stop) { stop = 0; bg = paint(); } hud(); go(); });
+      over(`<p class="kick">${nb ? L('New best', 'Nytt rekord') : L('Three pianos', 'Tre pianon')}</p><p class="big">${score}</p><p>${esc(line)}</p><p class="small">${esc(road)}</p><p class="small" id="cpl" hidden></p><div class="row" style="justify-content:center"><button class="btn" id="cgo" type="button">${L('Play again', 'Spela igen')}</button><button class="btn gh" id="cshare" type="button">${L('Share score', 'Dela resultatet')}</button></div>`, () => { score = 0; lives = 3; items = []; bits = []; words = []; spawnT = 0; shower = 0; slowT = 0; combo = 0; gaveHead = 0; ban = 0; hitT = 0; squash = 0; fade = 0; old = null; px = .5; face = 1; T = 0; if (stop) { stop = 0; bg = paint(); } hud(); go(); });
       q('cshare').onclick = e => E.share(L(`I kept ${score} heads safe in Catch the boxes, and got as far as ${st.n}. Bär din låda. (Wear your box.)`, `Jag räddade ${score} huvuden i Fånga lådorna och kom till ${st.n}. Bär din låda.`), e.currentTarget, 'catch');
       if (nb && window.SPScores) Promise.resolve(sent).then(() => SPScores.place('catch', { sv: SV })).then(r => { const e = q('cpl'); if (r && r.place && e) { e.textContent = r.place; e.hidden = false; } }).catch(() => {});
       hud();
     }
-    function go() { cover.hidden = true; running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
-    size(); hud(); q('cgo').onclick = go; E.focus(q('cgo')); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
-    E.stop(() => { if (running) halt(); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); });
+    function go() { cover.hidden = true; size(); rretry(); running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
+    hud(); size(); q('cgo').onclick = go; E.focus(q('cgo')); rretry(); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
+    E.stop(() => { if (running) halt(); if (ro) ro.disconnect(); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); });
   }
 
   /* ---------------------------------------------------------------- GAME 2: Which box?
