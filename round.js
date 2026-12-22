@@ -218,7 +218,7 @@
       const i = path.indexOf(c);
       if (i >= 0) { if (i < path.length - 1) { path = path.slice(0, i + 1); recount(); draw(); } }
       else towards(c);
-      drag = true; B.setPointerCapture(e.pointerId); e.preventDefault();
+      drag = true; B.setPointerCapture(e.pointerId); e.preventDefault(); B.focus({ preventScroll: true });
     });
     B.addEventListener('pointermove', e => { if (!drag) return; const c = cellAt(e); if (c >= 0) towards(c); });
     const end = () => { drag = false; };
