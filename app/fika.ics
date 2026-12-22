@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Statens Huvudladeinstitut//Fika//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fika-en@silver-penis.github.io
+DTSTAMP:20261222T000000Z
+DTSTART:20261223T100000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY;LANGUAGE=en:Fika with Tuppen
+DESCRIPTION;LANGUAGE=en:Coffee\, something sweet\, and one round with the r
+ ooster. Delete this whenever you like. He will not mention it.
+URL:https://silver-penis.github.io/Silver-Penis/app/?go=round
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:Fika with Tuppen
+END:VALARM
+END:VEVENT
+END:VCALENDAR

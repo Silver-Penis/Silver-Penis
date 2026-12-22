@@ -1,9 +1,12 @@
 /* Tuppen, the Institute's care programme. One rooster per visitor, kept in this browser.
    Shared by the website and the app (same storage key, same origin).
-   Use: SPPet.mount(element, {sv: true|false, img: 'media/rooster.png', where: 'browser'|'phone'}) */
+   Use: SPPet.mount(element, {sv: true|false, img: 'media/rooster.png', where: 'browser'|'phone', big, hat, tag})
+   big: draw him large, as a button that can be tapped (the taps are counted in 'sp.pecks'); hat puts a Christmas hat on him; tag is a line under him.
+   Feed him once and water him once, and once a day he puts something he has found in front of you. He keeps a list. */
 (function () {
   const KEY = 'sp-pet';
-  const RATE = { food: 4, water: 6 };          // points lost per hour
+  const RATE = { food: 2, water: 2.4 };        // points lost per hour. One meal and one bowl of water a day is enough, so a daily visitor gets top marks
+  const WEEK = 168;                             // the care grade looks at the last seven days
   const CAP_H = 24 * 21;                        // never count more than three weeks away
   const clamp = v => Math.max(0, Math.min(100, v));
   const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -23,22 +26,36 @@
       // Care record: hours he was looked after properly (fed, watered, not upset).
       const okStart = s.food >= 25 && s.water >= 25 && s.mood >= 45;
       const okFor = okStart ? Math.min(h, (s.food - 25) / RATE.food, (s.water - 25) / RATE.water) : 0;
-      s.good = (s.good || 0) + Math.max(0, okFor);
+      const good = Math.max(0, okFor);
+      // The same record for the last seven days only, so an old bad patch is forgotten: a short list of [hours, good hours], newest last.
+      // Older visitors start from their lifetime record.
+      if (!Array.isArray(s.wk)) { const n = Math.min(WEEK, s.total || 0); s.wk = n ? [[n, n * (s.good || 0) / s.total]] : []; }
+      const add = (n, g) => { if (!(n > 0)) return; const l = s.wk[s.wk.length - 1]; if (l && l[0] + n <= 6) { l[0] += n; l[1] += g; } else s.wk.push([n, g]); };
+      add(good, good); add(h - good, 0);   // the good hours come first, right after the visit
+      for (let over = s.wk.reduce((a, c) => a + c[0], 0) - WEEK; over > 1e-6;) { const f = s.wk[0]; if (f[0] <= over) { over -= f[0]; s.wk.shift(); } else { f[1] *= 1 - over / f[0]; f[0] -= over; over = 0; } }
+      s.good = (s.good || 0) + good;
       s.total = (s.total || 0) + h;
+      // His mood only suffers for the hours he actually went without.
+      const without = (v, r) => Math.max(0, h - Math.max(0, v - 20) / r), dry = without(s.food, RATE.food) + without(s.water, RATE.water);
       s.food = clamp(s.food - RATE.food * h);
       s.water = clamp(s.water - RATE.water * h);
-      const needy = (s.food < 20 ? 1 : 0) + (s.water < 20 ? 1 : 0);
-      if (needy) s.mood = clamp(s.mood - 3 * needy * h);
-      else s.mood = s.mood > 50 ? Math.max(50, s.mood - 2 * h) : Math.min(50, s.mood + 1 * h);
+      s.mood = s.mood > 50 ? Math.max(50, s.mood - 2 * h) : Math.min(50, s.mood + 1 * h);
+      if (dry) s.mood = clamp(s.mood - 0.5 * dry);
       s.t = now;
     }
     return s;
   }
   function save(s) { s.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
+  // What a button does to him. However hungry he was, one meal and one bowl of water always last him a whole day.
+  function give(s, a) {
+    if (a === 'feed') s.food = clamp(Math.max(80, s.food + 50));
+    if (a === 'water') s.water = clamp(Math.max(85, s.water + 60));
+    s.mood = clamp(s.mood + { feed: 2, water: 2, love: 12, hate: -15 }[a]);
+  }
   function grade(s) {
-    if (!s.total || s.total < 1) return null;
-    const p = Math.round(100 * (s.good || 0) / s.total);
+    if (!s.total || s.total < 1 || !s.wk || !s.wk.length) return null;
+    const [n, ok] = s.wk.reduce((a, c) => [a[0] + c[0], a[1] + c[1]], [0, 0]), p = Math.max(0, Math.min(100, Math.round(100 * ok / n)));
     const g = p >= 90 ? 'A' : p >= 75 ? 'B' : p >= 55 ? 'C' : p >= 35 ? 'D' : 'E';
     return { p, g };
   }
@@ -78,7 +95,7 @@
       hate: ['He will remember this.', 'He turns his back on you. Slowly.', 'It knows where you live.'],
       grade: 'Institute care grade',
       gl: { A: 'Exemplary. The rooster will not say so.', B: 'Good. He has noticed.', C: 'Acceptable, by Institute standards.', D: 'Under review.', E: 'The Institute has been informed.' },
-      gp: p => `Looked after properly ${p}% of the time`,
+      gp: p => `Looked after properly ${p}% of the time this past week`,
       gnew: 'Your grade appears after his first hour in your care.',
       fine: w => `He lives in this ${w}. Every visitor has their own Tuppen. He never dies. He just gets very unimpressed.`,
       phone: 'phone', browser: 'browser',
@@ -86,7 +103,11 @@
       rkFew: n => n < 2 ? 'You are the first Tuppen keeper in the world. The Institute is still counting.' : `You are one of the first ${n} Tuppen keepers in the world. The Institute is still counting.`,
       rkSe: x => `Your care beats ${x}% of Tuppen keepers in Sweden.`,
       rkSeFew: n => `Sweden has only ${n} Tuppen ${n === 1 ? 'keeper' : 'keepers'} so far.`,
-      rkSeNone: 'Nobody in Sweden is looking after a Tuppen yet. The Institute is concerned.'
+      rkSeNone: 'Nobody in Sweden is looking after a Tuppen yet. The Institute is concerned.',
+      tap: 'Tuppen the rooster. Tap him.',
+      fk: 'Found by Tuppen', fWait: 'He has found something for you. Food and water first.', fNew: 'He puts something down in front of you.', fToday: 'Today he brought you',
+      fNone: 'He has nothing more to give you today. He will look again tomorrow.', fAgain: 'You already had one. Now there are two.',
+      fAll: n => `See everything he has found (${n})`, fLess: 'Put it all away', fMiss: 'Not found yet', fSeason: 'Only at a certain time of year', fOn: d => `Found ${d}`
     },
     sv: {
       kick: 'Tuppen är i din vård', title: 'Besök Tuppen',
@@ -113,7 +134,7 @@
       hate: ['Det här kommer han att minnas.', 'Han vänder ryggen åt dig. Långsamt.', 'Den vet var du bor.'],
       grade: 'Institutets vårdbetyg',
       gl: { A: 'Föredömlig. Tuppen kommer inte att säga det.', B: 'Bra. Han har märkt det.', C: 'Godkänd, enligt Institutets normer.', D: 'Under utredning.', E: 'Institutet har underrättats.' },
-      gp: p => `Väl omhändertagen ${p} % av tiden`,
+      gp: p => `Väl omhändertagen ${p} % av tiden den senaste veckan`,
       gnew: 'Ditt betyg visas efter hans första timme i din vård.',
       fine: w => `Han bor i den här ${w}. Varje besökare har sin egen Tuppen. Han dör aldrig. Han blir bara mycket oimponerad.`,
       phone: 'mobilen', browser: 'webbläsaren',
@@ -121,18 +142,120 @@
       rkFew: n => n < 2 ? 'Du är den första tuppskötaren i världen. Institutet räknar fortfarande.' : `Du är en av de första ${n} tuppskötarna i världen. Institutet räknar fortfarande.`,
       rkSe: x => `Din vård slår ${x} % av alla tuppskötare i Sverige.`,
       rkSeFew: n => `Sverige har bara ${n} tuppskötare än så länge.`,
-      rkSeNone: 'Ingen i Sverige tar hand om en Tuppen än. Institutet är bekymrat.'
+      rkSeNone: 'Ingen i Sverige tar hand om en Tuppen än. Institutet är bekymrat.',
+      tap: 'Tuppen. Tryck på honom.',
+      fk: 'Tuppens fynd', fWait: 'Han har hittat något åt dig. Mat och vatten först.', fNew: 'Han lägger något framför dig.', fToday: 'I dag kom han med',
+      fNone: 'Han har inget mer åt dig i dag. Han letar vidare i morgon.', fAgain: 'Du hade redan en. Nu är de två.',
+      fAll: n => `Se allt han har hittat (${n})`, fLess: 'Lägg undan alltihop', fMiss: 'Inte hittad än', fSeason: 'Bara en viss tid på året', fOn: d => `Hittad ${d}`
     }
   };
+
+  // ---- Things Tuppen finds. [id, picture, en name, en line, sv name, sv line, season]
+  const F = [
+    ['knapp', '🔘', 'A button', 'From a coat nobody owns.', 'En knapp', 'Från en kappa som ingen äger.'],
+    ['insex', '🔧', 'An Allen key', 'You already have four.', 'En insexnyckel', 'Du har redan fyra.'],
+    ['nummer', '🎫', 'Queue ticket 312', 'They are now serving 41.', 'Nummerlapp 312', 'De är på 41.'],
+    ['vante', '🧤', 'One glove, the left', 'The right one is with the Institute.', 'En vante, vänster', 'Den högra finns hos Institutet.'],
+    ['knacke', '🍘', 'Half a crispbread', 'He ate the other half. He is not sorry.', 'Ett halvt knäckebröd', 'Han åt den andra halvan. Han ångrar inget.'],
+    ['sked', '🥄', 'A teaspoon', 'It is stamped: property of the canteen.', 'En tesked', 'Den är märkt: tillhör matsalen.'],
+    ['pant', '🥫', 'A can with a deposit', 'Worth a krona or so. Do not spend it all at once.', 'En pantburk', 'Värd någon krona. Slösa inte bort den.'],
+    ['fjader', '🪶', 'A feather', 'Not his. He would like that noted.', 'En fjäder', 'Inte hans. Han vill ha det noterat.'],
+    ['tangent', '🎹', 'One piano key', 'F sharp. The piano has not noticed yet.', 'En pianotangent', 'Fiss. Pianot har inte märkt något än.'],
+    ['kvitto', '🧾', 'A receipt', 'For one box. Paid in 1967.', 'Ett kvitto', 'På en låda. Betald 1967.'],
+    ['ljus', '🕯️', 'A candle end', 'It smells of December.', 'En ljusstump', 'Den luktar december.'],
+    ['sten', '🗿', 'A very good stone', 'He carried it himself.', 'En väldigt bra sten', 'Han bar den själv.'],
+    ['marke', '📮', 'A postage stamp', 'The King is looking the other way.', 'Ett frimärke', 'Kungen tittar åt andra hållet.'],
+    ['kassett', '📼', 'A cassette', 'Marked: mixtape, do not play.', 'Ett kassettband', 'Märkt: blandband, spela ej.'],
+    ['karta', '🗺️', 'A map of Borlänge', 'Folded wrong.', 'En karta över Borlänge', 'Felvikt.'],
+    ['strumpa', '🧦', 'A sock', 'It was in the shared laundry room. So was an angry note.', 'En strumpa', 'Den låg i tvättstugan. Det gjorde en arg lapp också.'],
+    ['nyckel', '🗝️', 'A key', 'To something. He will tell you when it is time.', 'En nyckel', 'Till något. Han säger till när det är dags.'],
+    ['kotte', '🌲', 'A pine cone', 'For emergencies.', 'En kotte', 'För nödlägen.'],
+    ['klocka', '🔔', 'A small bell', 'It has never been rung. It knows.', 'En liten klocka', 'Den har aldrig ringt. Den vet.'],
+    ['kopp', '☕', 'A cup of coffee', 'Still warm. Nobody is missing it.', 'En kopp kaffe', 'Fortfarande varm. Ingen saknar den.'],
+    ['dala', '🐴', 'A Dala horse', 'Three legs. Very proud.', 'En dalahäst', 'Tre ben. Mycket stolt.'],
+    ['lampa', '💡', 'A light bulb', 'Or an egg. The Institute is looking into it.', 'En glödlampa', 'Eller ett ägg. Det utreds.'],
+    ['lingon', '🍒', 'A jar of lingonberries', "From somebody's grandmother. She is fine.", 'En burk lingon', 'Från någons mormor. Hon mår bra.'],
+    ['paraply', '☂️', 'A broken umbrella', 'You have a box. You will manage.', 'Ett trasigt paraply', 'Du har låda. Du klarar dig.'],
+    ['linjal', '📏', 'A ruler', 'For heads.', 'En linjal', 'För huvuden.'],
+    ['biljett', '🚌', 'A bus ticket', 'One way. To here.', 'En bussbiljett', 'Enkel resa. Hit.'],
+    ['kantarell', '🍄', 'A chanterelle', 'He will not say where he found it. Nobody ever does.', 'En kantarell', 'Han säger inte var han hittade den. Det gör ingen.'],
+    ['magnet', '🧲', 'A magnet', 'It does not work on foil. It keeps trying.', 'En magnet', 'Den biter inte på folie. Den försöker ändå.'],
+    ['foto', '🖼️', 'A photograph of you', 'From behind. Do not turn around.', 'Ett foto av dig', 'Bakifrån. Vänd dig inte om.'],
+    ['ost', '🧀', 'A cheese slicer', 'It was invented in Norway. We do not discuss it.', 'En osthyvel', 'Den är norsk. Vi pratar inte om det.'],
+    ['mos', '🌭', 'A hot dog with mashed potato', 'At half past one in the morning, this is culture.', 'En korv med mos', 'Klockan halv två på natten är det kultur.'],
+    ['skylt', '📛', "Volunteer 14's name badge", 'He would like it back. Cheerfully.', 'Volontär 14:s namnskylt', 'Han vill ha tillbaka den. Glatt.'],
+    ['snore', '🧵', 'A piece of string', 'Too short to save. Saved.', 'En bit snöre', 'För kort för att spara. Sparad.'],
+    ['brev', '✉️', 'A letter from an authority', 'It says thank you. Nobody believes it.', 'Ett brev från en myndighet', 'Det står tack. Ingen tror på det.'],
+    ['schack', '♟️', 'A chess piece', 'The other player is still waiting.', 'En schackpjäs', 'Motspelaren väntar fortfarande.'],
+    ['kompass', '🧭', 'A compass', 'It points at the fridge.', 'En kompass', 'Den pekar på kylskåpet.'],
+    ['folie', '✨', 'A little foil', 'Just in case.', 'Lite folie', 'För säkerhets skull.'],
+    ['bult', '🔩', 'A bolt', 'Something, somewhere, is now slightly loose.', 'En bult', 'Någonting, någonstans, sitter nu lite löst.'],
+    ['kromagg', '🥚', 'A chrome egg', 'Do not use it as a lamp.', 'Ett kromägg', 'Använd det inte som lampa.'],
+    ['tidning', '📰', "Tomorrow's newspaper", 'He has already done the crossword.', 'Morgondagens tidning', 'Han har redan löst korsordet.'],
+    // Only at a certain time of year
+    ['lussekatt', '🥯', 'A saffron bun', 'Two raisins. He counted them.', 'En lussekatt', 'Två russin. Han räknade dem.', d => d.m === 12 && d.d <= 13],
+    ['pepparkaka', '🍪', 'A gingerbread biscuit', 'It broke in three. You may make a wish.', 'En pepparkaka', 'Den gick i tre bitar. Du får önska dig något.', d => d.m === 12 && d.d <= 23],
+    ['kula', '🎄', 'A Christmas bauble', 'You can see yourself in it. And him, behind you.', 'En julgranskula', 'Du syns i den. Han också, bakom dig.', d => (d.m === 12 && d.d >= 14) || (d.m === 1 && d.d <= 13)],
+    ['snoboll', '⚪', 'A snowball', 'He has been saving it since March.', 'En snöboll', 'Han har sparat den sedan i mars.', d => d.m === 1 || d.m === 2],
+    ['semmellock', '🧁', 'The lid of a semla', 'He brought the lid. Only the lid.', 'Locket till en semla', 'Han kom med locket. Bara locket.', (d, E) => near(d, E, -54, -40)],
+    ['vaffla', '🧇', 'A waffle', 'Slightly pecked.', 'En våffla', 'Lätt hackad.', d => d.m === 3 && d.d >= 22 && d.d <= 28],
+    ['gulfjader', '🐣', 'A yellow feather', 'He does not wish to discuss Easter.', 'En gul fjäder', 'Han vill inte prata om påsken.', (d, E) => near(d, E, -7, 1)],
+    ['krans', '🌼', 'A crown of flowers', 'He had it on until you looked.', 'En blomsterkrans', 'Han hade den på sig tills du tittade.', d => d.m === 6 && d.d >= 15 && d.d <= 28],
+    ['krafta', '🦞', 'A crayfish', 'It is wearing a bib.', 'En kräfta', 'Den har haklapp.', d => d.m === 8],
+    ['bulle', '🥐', 'Half a cinnamon bun', 'The sugar is still on it.', 'En halv kanelbulle', 'Pärlsockret är kvar.', d => d.m === 10 && d.d <= 7],
+    ['pumpa', '🎃', 'A small pumpkin', 'It is also wearing a box.', 'En liten pumpa', 'Den har också låda.', d => d.m === 10 && d.d >= 24]
+  ];
+  const FBY = Object.fromEntries(F.map(f => [f[0], f])), FK = 'sp-finds';
+  const near = (d, E, a, b) => { if (!E) return false; const n = Math.round((Date.UTC(d.y, d.m - 1, d.d) - Date.UTC(E.getFullYear(), E.getMonth(), E.getDate())) / 864e5); return n >= a && n <= b; };
+  const dayKey = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+  const finds = () => { let v = null; try { v = JSON.parse(localStorage.getItem(FK) || 'null'); } catch (e) {} return v && v.got ? v : { got: {}, last: '', id: '' }; };
+  // One a day: something in season first, then something new, then something you already have.
+  function findToday() {
+    const v = finds(), t = dayKey(); if (v.last === t) return null;
+    const n = new Date(), d = { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }, E = window.SPDays ? SPDays.easter(d.y) : null;
+    const inSeason = F.filter(f => f[6] && f[6](d, E) && !v.got[f[0]]), fresh = F.filter(f => !f[6] && !v.got[f[0]]);
+    const f = inSeason.length ? pick(inSeason) : fresh.length ? pick(fresh) : pick(F.filter(f => !f[6]));
+    const again = !!v.got[f[0]];
+    if (!again) v.got[f[0]] = t; v.last = t; v.id = f[0]; v.again = again;
+    try { localStorage.setItem(FK, JSON.stringify(v)); } catch (e) {}
+    return f;
+  }
 
   const CSS = `
 .spp{background:#170838;border:1px solid #3a2470;border-radius:18px;padding:16px;color:#f3eefe;font-family:Jost,system-ui,sans-serif;position:relative}
 .spp .k{font:italic 800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff2d9c;margin:0 0 4px}
-.spp h3{font:italic 900 21px Montserrat,sans-serif;margin:0 0 2px;color:#f3eefe}
+.spp .t{font:italic 900 21px/1.1 Montserrat,sans-serif;margin:0 0 2px;color:#f3eefe}
 .spp .d{font-size:13px;color:#c9bfe6;margin:0 0 10px}
 .spp .pstage{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
 .spp .pet{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#2a1a5e,#0d0424 70%);display:grid;place-items:center}
 .spp .pet img{width:78px;height:78px;object-fit:contain;transition:filter .4s,transform .4s}
+.spp.big .pstage{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px}
+.spp.big .pet{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(58vw,230px);aspect-ratio:1;cursor:pointer;touch-action:manipulation;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgb(255 45 156/.42),transparent 66%)}
+.spp.big .pet:focus-visible{outline:3px solid #ffd23f;outline-offset:-6px}
+.spp.big .pet img{width:88%;height:88%;filter:drop-shadow(0 10px 20px rgb(0 0 0/.5))}
+.spp.big .pet.peck{animation:spp-peck .32s ease}
+.spp.big .ln{min-height:1.5em;max-width:34ch;margin:0 auto}
+.spp .tag{color:#c9bfe6;font-size:15px;margin:2px auto 6px;max-width:32ch}
+.spp .spp-hat{position:absolute;width:28%;left:54%;top:1%;rotate:14deg;pointer-events:none}
+.spp .fi{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#0d0424;border:1px dashed #ffd23f88;font-size:14.5px;line-height:1.35}
+.spp .fi .fk{font:italic 800 12.5px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;margin:0 0 4px}
+.spp .fi .it{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;margin:0}
+.spp .fi .it>span:first-child{font-size:32px;line-height:1;text-align:center}
+.spp .fi .it b{display:block;font:italic 800 16px Montserrat,sans-serif}
+.spp .fi .it small{display:block;font-size:14px;color:#c9bfe6}
+.spp .fi.new .it>span:first-child{animation:spp-drop .7s cubic-bezier(.3,1.5,.5,1)}
+.spp .fi p{margin:0}
+.spp .fi .fm{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:8px 0 4px;color:#22e1ff;text-decoration:underline;text-underline-offset:3px}
+.spp .fi .fm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:4px}
+.spp .fi ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.spp .fi li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:100%;height:48px;border-radius:12px;background:#22104a;font-size:26px;line-height:1}
+.spp .fi li button:focus-visible{outline:3px solid #ffd23f}
+.spp .fi li button[aria-pressed="true"]{outline:2px solid #22e1ff}
+.spp .fi li.no button{color:#8f84b3;font:italic 900 18px Montserrat,sans-serif;background:#170838}
+.spp .fi .fs{min-height:2.7em;margin-top:8px;color:#c9bfe6}
+.spp .fi .fs b{color:#fff}
+@keyframes spp-peck{0%{transform:none}40%{transform:rotate(-14deg) translateY(4%)}100%{transform:none}}
+@keyframes spp-drop{0%{transform:translateY(-60px) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
 .spp .fx{position:absolute;inset:0;pointer-events:none;font-size:18px}
 .spp .fx b{position:absolute;left:50%;top:40%;animation:spp-up 1.4s ease-out forwards;font-style:normal}
 .spp .st{font:italic 800 16px Montserrat,sans-serif;margin:0 0 4px}
@@ -166,8 +289,9 @@
 @keyframes spp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes spp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
 @keyframes spp-up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
-@media(prefers-reduced-motion:reduce){.spp .pet img{animation:none!important}}
-@media(max-width:380px){.spp .pstage{grid-template-columns:80px minmax(0,1fr)}.spp .pet{width:80px;height:80px}.spp .pet img{width:64px;height:64px}}`;
+@media(prefers-reduced-motion:reduce){.spp .pet img,.spp.big .pet.peck,.spp .fi.new .it>span:first-child{animation:none!important}}
+@media(max-width:380px){.spp:not(.big) .pstage{grid-template-columns:80px minmax(0,1fr)}.spp:not(.big) .pet{width:80px;height:80px}.spp:not(.big) .pet img{width:64px;height:64px}}`;
+  const HAT = '<svg class="spp-hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>';
 
   const ICON = {
     feed: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0z" fill="#ffd23f"/><circle cx="9" cy="10" r="1.4" fill="#ffd23f"/><circle cx="13" cy="9" r="1.4" fill="#ffd23f"/><circle cx="16" cy="11" r="1.4" fill="#ffd23f"/></svg>',
@@ -227,18 +351,31 @@
     } finally { busy = false; }
   }
 
+  // Tapping him. Most of the time he says nothing, which is also an answer.
+  function tapped(sv) {
+    let n = 1; try { n = (JSON.parse(localStorage.getItem('sp.pecks') || '0') || 0) + 1; localStorage.setItem('sp.pecks', JSON.stringify(n)); } catch (e) {}
+    if (window.SPSound) SPSound.play(n % 25 === 0 ? 'crow' : 'cluck');
+    if (navigator.vibrate && n % 5 === 1) navigator.vibrate(18);
+    if (n === 100) return sv ? 'Hundra tryck. Institutet vill gärna växla några ord med dig.' : 'One hundred taps. The Institute would like a word.';
+    if (n % 10 === 0) return sv ? `Du har tryckt på tuppen ${n} gånger. Han har inte tryckt tillbaka.` : `You have tapped the rooster ${n} times. He has not tapped you back.`;
+    return n % 3 === 1 ? pick(sv ? ['Hack.', 'Han har tittat på dig. Det är allt.', 'Tuppen tar inte emot önskemål.', 'Han vill inte prata om det.', 'Den vet var du bor.', 'Hack. Hack.', 'Han var här hela tiden.', 'Vänd dig inte om.', 'Tuppen har noterat ditt tryck.']
+      : ['Peck.', 'He has looked at you. That is all.', 'Tuppen does not take requests.', 'He will not discuss it.', 'It knows where you live.', 'Peck. Peck.', 'He was here the whole time.', 'Do not turn around.', 'The rooster has noted your tap.']) : '';
+  }
+
   function mount(el, opt) {
     if (!el) return;
     opt = opt || {};
     const t = T[opt.sv ? 'sv' : 'en'];
     if (!document.getElementById('spp-css')) { const st = document.createElement('style'); st.id = 'spp-css'; st.textContent = CSS; document.head.appendChild(st); }
     let s = load(); save(s);
-    el.classList.add('spp');
-    el.innerHTML = `<p class="k">${t.kick}</p><h3>${t.title}</h3><p class="d" data-r="day"></p>
-<div class="pstage"><div class="pet"><img src="${opt.img || 'media/rooster.png'}" alt=""><div class="fx" data-r="fx"></div></div>
-<div><p class="st" data-r="st"></p><p class="ln" data-r="ln" aria-live="polite"></p></div></div>
-<div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span>${t[k]}</span><i><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n"></em></div>`).join('')}</div>
+    el.classList.add('spp'); el.classList.toggle('big', !!opt.big);
+    const inner = `<img src="${opt.img || 'media/rooster.png'}" alt="">${opt.hat ? HAT : ''}<span class="fx" data-r="fx"></span>`;
+    el.innerHTML = `<p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p>
+<div class="pstage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet">${inner}</div>`}
+<div>${opt.tag ? `<p class="tag">${opt.tag}</p>` : ''}<p class="st" data-r="st"></p><p class="ln" data-r="ln" aria-live="polite"></p></div></div>
+<div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span aria-hidden="true">${t[k]}</span><i role="meter" aria-label="${t[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n" aria-hidden="true"></em></div>`).join('')}</div>
 <div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
+<div class="fi" data-r="fi"></div>
 <div class="gr" data-r="gr"></div>
 <p class="spl-streak" data-streak="care" hidden></p>
 <div class="rk" data-r="rk" aria-live="polite" hidden></div>
@@ -250,7 +387,7 @@
       el.dataset.s = k;
       r('st').textContent = `${t.st}: ${t.states[k]}`;
       r('ln').textContent = said || t.lines[k];
-      ['food', 'water', 'mood'].forEach(x => { const v = Math.round(s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-label', `${t[x]} ${v} / 100`); });
+      ['food', 'water', 'mood'].forEach(x => { const v = Math.round(s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-valuenow', v); });
       const n = Math.floor((Date.now() - (s.born || Date.now())) / 864e5) + 1;
       r('day').textContent = t.day(n);
       const g = grade(s);
@@ -265,25 +402,51 @@
       e.replaceChildren(...lines.map(x => { const sp = document.createElement('span'); sp.textContent = x; return sp; }));
       e.hidden = false;
     }
+    // What he has found: today's thing, and the whole collection behind a button.
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const nm = f => opt.sv ? [f[4], f[5]] : [f[2], f[3]];
+    let openF = false;
+    function drawFinds(fresh) {
+      const e = r('fi'), v = finds(), f = v.last === dayKey() ? FBY[v.id] : null, n = Object.keys(v.got).filter(k => FBY[k]).length;
+      e.classList.toggle('new', !!fresh);
+      e.innerHTML = `<p class="fk">${t.fk}</p>${f ? `<p class="it"><span aria-hidden="true">${f[1]}</span><span>${t.fToday}: <b>${esc(nm(f)[0])}</b><small>${esc(v.again ? t.fAgain : nm(f)[1])}</small></span></p>` : `<p>${t.fWait}</p>`}
+${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLess : t.fAll(n + '/' + F.length)}</button>` : ''}${openF ? `<ul>${F.map(x => `<li class="${v.got[x[0]] ? '' : 'no'}"><button type="button" data-f="${x[0]}" aria-pressed="false" aria-label="${esc(v.got[x[0]] ? nm(x)[0] : t.fMiss)}"><span aria-hidden="true">${v.got[x[0]] ? x[1] : '?'}</span></button></li>`).join('')}</ul><p class="fs" aria-live="polite"></p>` : ''}`;
+      const m = e.querySelector('.fm');
+      if (m) m.addEventListener('click', () => { openF = !openF; drawFinds(); e.querySelector('.fm').focus({ preventScroll: true }); });
+      e.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+        const x = FBY[b.dataset.f], g = v.got[x[0]];
+        e.querySelectorAll('[data-f]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+        e.querySelector('.fs').innerHTML = g ? `<b>${esc(nm(x)[0])}.</b> ${esc(nm(x)[1])} <small>${esc(t.fOn(g))}</small>` : `<b>${t.fMiss}.</b> ${x[6] ? t.fSeason + '.' : ''}`;
+      }));
+    }
+    function maybeFind() {
+      if (s.food < 50 || s.water < 50) return;
+      const f = findToday(); if (!f) return;
+      setTimeout(() => { said = t.fNew; draw(); drawFinds(true); if (window.SPSound) SPSound.play('gift'); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} }, 700);
+    }
     function pop(ch) { const b = document.createElement('b'); b.textContent = ch; r('fx').appendChild(b); setTimeout(() => b.remove(), 1500); }
     el.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       s = load();
       const a = b.dataset.a;
-      if (a === 'feed') { said = s.food > 92 ? t.full : pick(t.feed); s.food = clamp(s.food + 25); s.mood = clamp(s.mood + 2); pop('·'); }
-      if (a === 'water') { said = s.water > 92 ? t.wet : pick(t.drink); s.water = clamp(s.water + 30); s.mood = clamp(s.mood + 2); pop('💧'); }
-      if (a === 'love') { said = s.mood < 25 ? t.loveAngry : pick(t.love); s.mood = clamp(s.mood + 12); pop('♥'); }
-      if (a === 'hate') { said = pick(t.hate); s.mood = clamp(s.mood - 15); pop('!'); }
-      save(s); draw();
+      said = { feed: () => s.food > 92 ? t.full : pick(t.feed), water: () => s.water > 92 ? t.wet : pick(t.drink), love: () => s.mood < 25 ? t.loveAngry : pick(t.love), hate: () => pick(t.hate) }[a]();
+      pop({ feed: '·', water: '💧', love: '♥', hate: '!' }[a]);
+      give(s, a); save(s); draw();
       if (window.SPSound) SPSound.play(a);
       if ((a === 'feed' || a === 'water') && window.SPLoyal) SPLoyal.mark('care');
+      if (a === 'feed' || a === 'water') maybeFind();
       clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000);
     }));
-    draw(); showRank();
+    if (opt.big) r('pet').addEventListener('click', () => {
+      const b = r('pet'); b.classList.remove('peck'); void b.offsetWidth; b.classList.add('peck');
+      const line = tapped(!!opt.sv); if (line) { said = line; draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000); }
+    });
+    draw(); drawFinds(); showRank();
+    addEventListener('sp-newday', () => { s = load(); save(s); draw(); drawFinds(); });
     const sync = () => syncRank(grade(s), s.total).then(showRank, () => {});
     sync();
     // Keep him ticking while the page is open, and catch up when it comes back.
     setInterval(() => { s = load(); save(s); draw(); sync(); }, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { s = load(); save(s); draw(); sync(); } });
   }
-  window.SPPet = { mount };
+  window.SPPet = { mount, _finds: F, _load: load, _save: save, _give: give, _grade: grade, _find: findToday };
 })();

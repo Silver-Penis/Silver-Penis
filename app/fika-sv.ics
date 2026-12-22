@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Statens Huvudladeinstitut//Fika//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fika-sv@silver-penis.github.io
+DTSTAMP:20261222T000000Z
+DTSTART:20261223T100000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY;LANGUAGE=sv:Fika med Tuppen
+DESCRIPTION;LANGUAGE=sv:Kaffe\, något sött och en runda med tuppen. Ta bo
+ rt den här när du vill. Han säger inget.
+URL:https://silver-penis.github.io/Silver-Penis/sv/app/?go=round
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:Fika med Tuppen
+END:VALARM
+END:VEVENT
+END:VCALENDAR
