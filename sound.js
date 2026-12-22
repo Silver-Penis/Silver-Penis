@@ -4,11 +4,17 @@
    SPSound.button(parent, {sv, cls})  adds a Sound on/off button */
 (function () {
   const KEY = 'sp-sound';
-  let ctx = null, master = null, unlocked = false;
+  let ctx = null, master = null, meter = null, unlocked = false;
   let on = true; try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
   function unlock() {
     unlocked = true;
-    if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination); }
+    if (!ctx) {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      ctx = new A(); master = ctx.createGain(); master.gain.value = 0.9;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 6;
+      meter = ctx.createAnalyser(); meter.fftSize = 1024;
+      master.connect(comp); comp.connect(ctx.destination); comp.connect(meter);
+    }
     if (ctx.state === 'suspended') ctx.resume();
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
@@ -67,7 +73,7 @@
   function set(v) { on = v; try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} btns.forEach(label); if (v) { unlock(); play('tap'); } }
   function button(parent, opt) {
     if (!parent) return null; opt = opt || {};
-    if (!document.getElementById('snd-css')) { const st = document.createElement('style'); st.id = 'snd-css'; st.textContent = '.snd{cursor:pointer;gap:4px}.snd .sndt{font-size:13px}@media(max-width:600px){.snd .sndt{display:none}}'; document.head.appendChild(st); }
+    if (!document.getElementById('snd-css')) { const st = document.createElement('style'); st.id = 'snd-css'; st.textContent = '.snd{cursor:pointer;gap:4px}.snd .sndt{font-size:13px}@media(max-width:400px){.snd .sndt{display:none}}'; document.head.appendChild(st); }
     const b = document.createElement('button'); b.type = 'button'; b.className = opt.cls || 'snd'; b.dataset.nosnd = '1'; b._sv = !!opt.sv;
     b.addEventListener('click', () => set(!on)); label(b); btns.push(b);
     if (opt.before) parent.insertBefore(b, opt.before); else parent.appendChild(b);
@@ -79,5 +85,7 @@
     if (!b || b.closest('[data-nosnd], .spp, .spr-b, .roo, .bigroo, .sbox, .opts, .lbrow')) return;
     play('tap');
   });
-  window.SPSound = { play, button, get on() { return on; } };
+  // For checking: SPSound._peak(ms) listens for ms milliseconds and gives the loudest level heard (0 to 1).
+  function peak(ms) { return new Promise(res => { if (!meter) return res(-1); const a = new Float32Array(meter.fftSize); let p = 0; const t = setInterval(() => { meter.getFloatTimeDomainData(a); for (const v of a) p = Math.max(p, Math.abs(v)); }, 10); setTimeout(() => { clearInterval(t); res(p); }, ms || 600); }); }
+  window.SPSound = { play, button, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
 })();

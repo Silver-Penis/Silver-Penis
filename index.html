@@ -290,7 +290,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#play" data-sv="Spela">Play</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
+      <a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#play" data-sv="Spela">Play</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
     <button class="count" id="count" type="button" aria-label="Hidden roosters found" data-sv-aria="Hittade gömda tuppar"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
@@ -365,6 +365,22 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <button class="roo" data-r="1" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
 </section>
 
+<section class="band playband" id="play">
+  <div class="wrap">
+    <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
+    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><img class="strut" src="media/rooster.png" alt=""></span></h2>
+    <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
+    <div id="round"></div>
+    <p class="spl-cta" data-sv="Gå rundan varje dag för att bygga en svit. Utmärkelserna samlas här och i appen.">Walk the round every day to build a streak. Your medals collect here and in the app.</p>
+    <div class="medalsite" id="medalsite">
+      <p class="kick" data-sv="Institutets register">The Institute's records</p>
+      <h3 data-sv="Dina utmärkelser och dagar i rad">Your medals and streaks</h3>
+      <div id="medals"></div>
+    </div>
+    <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen:">More games, with scoreboards, are in the app:</span> <a href="app/" data-sv="Fånga lådorna, Vilken låda? och bandquizet">Catch the boxes, Which box? and the band quiz</a>.</p>
+  </div>
+</section>
+
 <section class="listen band" id="listen">
   <div class="wrap split">
     <div>
@@ -425,22 +441,6 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   </div>
 </section>
 
-<section class="band playband" id="play">
-  <div class="wrap">
-    <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
-    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><img class="strut" src="media/rooster.png" alt=""></span></h2>
-    <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
-    <div id="round"></div>
-    <p class="spl-cta" data-sv="Gå rundan varje dag för att bygga en svit. Utmärkelserna samlas här och i appen.">Walk the round every day to build a streak. Your medals collect here and in the app.</p>
-    <div class="medalsite" id="medalsite">
-      <p class="kick" data-sv="Institutets register">The Institute's records</p>
-      <h3 data-sv="Dina utmärkelser och dagar i rad">Your medals and streaks</h3>
-      <div id="medals"></div>
-    </div>
-    <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen:">More games, with scoreboards, are in the app:</span> <a href="app/" data-sv="Fånga lådorna, Vilken låda? och bandquizet">Catch the boxes, Which box? and the band quiz</a>.</p>
-  </div>
-</section>
-
 <section class="band" id="shop">
   <div class="wrap">
     <h2 data-sv="Presentbutiken">The gift shop</h2>
@@ -470,7 +470,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="sound.js?v=1"></script>
+<script src="sound.js?v=2"></script>
 <script src="loyalty.js?v=2"></script>
 <script src="pet.js?v=5"></script>
 <script src="scores.js?v=1"></script>
