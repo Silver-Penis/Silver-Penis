@@ -98,10 +98,43 @@
 .spl-pop.on{transform:none;opacity:1}
 .spl-pop b{display:block;font:italic 900 15px Montserrat,sans-serif;color:#ffd23f;letter-spacing:.02em;text-transform:uppercase;font-size:12px}
 .spl-pop strong{display:block;font:italic 900 17px Montserrat,sans-serif;color:#fff;margin:1px 0 2px}
-.spl-md{flex:none;position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:italic 900 19px Montserrat,sans-serif;color:#2a1650;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#e6e9f2 30%,#9aa3b8 62%,#eef1f7 80%,#7d859b);box-shadow:inset 0 -3px 6px #0005,0 0 0 3px #ff2d9c,0 3px 10px #0008}
-.spl-md::before,.spl-md::after{content:"";position:absolute;top:44px;width:14px;height:18px;background:#ff2d9c;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
-.spl-md::before{left:10px;transform:rotate(14deg)}.spl-md::after{right:10px;transform:rotate(-14deg);background:#22e1ff}
-.spl-pop .spl-md{animation:splspin 1s ease-out}
+.spl-md{--z:54px;flex:none;position:relative;display:block;width:var(--z);height:var(--z);margin-bottom:calc(var(--z)*.2);isolation:isolate}
+.spl-md svg{position:absolute;left:0;top:0;width:100%;height:128%;overflow:visible}
+.spl-md .b{filter:drop-shadow(0 3px 4px #0009)}
+.spl-md .q{font:italic 900 36px Montserrat,sans-serif;text-anchor:middle}
+.spl-md .ry{position:absolute;inset:-26%;z-index:-1;border-radius:50%;background:repeating-conic-gradient(var(--c0) 0 7deg,transparent 11deg 26deg,var(--c0) 30deg);-webkit-mask:radial-gradient(closest-side,#000 45%,transparent);mask:radial-gradient(closest-side,#000 45%,transparent);opacity:.6}
+.spl-md .gl{position:absolute;inset:5%;border-radius:50%;overflow:hidden}
+.spl-md .gl i{position:absolute;inset:-20% 0;background:linear-gradient(90deg,transparent 32%,#fff6 44%,#fffd 50%,#fff6 56%,transparent 68%);transform:translateX(-120%) rotate(22deg)}
+.spl-md.off .gl i{opacity:.16}
+.spl-md .l1,.spl-md .l2{opacity:.25}
+.spl-md .sp{position:absolute;width:26%;height:26%;background:#fff;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);opacity:0;transform:scale(0)}
+.spl-md .s1{left:-6%;top:6%}.spl-md .s2{right:-8%;top:30%;width:20%;height:20%}.spl-md .s3{left:16%;bottom:-2%;width:17%;height:17%}
+.spl-md.holo .b{animation:splhue 5s ease-in-out infinite alternate paused}
+.spl-md .ry{animation:splturn 14s linear infinite paused}
+.spl-md .l1{animation:spllit 1.6s ease-in-out var(--d,0s) infinite paused}
+.spl-md .l2{animation:spllit 1.6s ease-in-out calc(var(--d,0s) - .8s) infinite paused}
+.spl-md .gl i{animation:splglint 5s ease-in-out var(--d,0s) infinite paused}
+.spl-md .sp{animation:splstar 3.6s ease-in-out var(--d,0s) infinite paused}
+.spl-md .s2{animation-delay:calc(var(--d,0s) - 1.3s)}.spl-md .s3{animation-delay:calc(var(--d,0s) - 2.4s)}
+.spl-md.go .b,.spl-md.go .ry,.spl-md.go .l1,.spl-md.go .l2,.spl-md.go .gl i,.spl-md.go .sp{animation-play-state:running}
+@keyframes splturn{to{transform:rotate(360deg)}}
+@keyframes spllit{0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes splglint{0%,55%{transform:translateX(-120%) rotate(22deg)}85%,100%{transform:translateX(120%) rotate(22deg)}}
+@keyframes splstar{0%,60%,100%{opacity:0;transform:scale(0) rotate(0)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes splhue{0%{filter:drop-shadow(0 3px 4px #0009) hue-rotate(-35deg)}100%{filter:drop-shadow(0 3px 4px #0009) hue-rotate(35deg)}}
+.spl-pop .spl-md{--z:62px;animation:splspin 1s ease-out}
+.spl-box{border:0;padding:16px;margin:auto;background:none;color:#f3eefe;max-width:min(94vw,380px);width:100%;overflow:visible;touch-action:none;font:16px/1.45 Jost,system-ui,sans-serif}
+.spl-box::backdrop{background:#08021aea}
+.spl-bx{text-align:center}
+.spl-sg{perspective:700px;display:grid;place-items:center;padding:44px 0 26px}
+.spl-st{transition:transform .25s ease-out;transform-style:preserve-3d}
+.spl-box .spl-md{--z:190px}
+.spl-box[open] .spl-md{animation:splspin 1.1s cubic-bezier(.2,.8,.3,1)}
+.spl-box h4{margin:0 0 6px;font:italic 900 24px/1.15 Montserrat,sans-serif;color:#fff}
+.spl-box p{margin:0 0 6px;color:#e2daf7}
+.spl-box small{color:#ffd23f;font-size:14px}
+.spl-box .spl-x{display:block;margin:20px auto 0;padding:11px 30px;border-radius:999px;border:2px solid #22e1ff;background:#1b0c40;color:#fff;font:italic 800 16px Montserrat,sans-serif;cursor:pointer}
+.spl-box .spl-x:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @keyframes splspin{0%{transform:rotateY(0) scale(.4)}70%{transform:rotateY(540deg) scale(1.1)}100%{transform:rotateY(720deg) scale(1)}}
 .spl-cf{position:fixed;z-index:9998;width:9px;height:9px;pointer-events:none;border-radius:2px;animation:splcf 1.6s ease-out forwards}
 @keyframes splcf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
@@ -115,7 +148,7 @@
 .spl .spl-none{grid-column:1/-1;margin:0;color:#c9bfe6;font-size:14.5px}
 .spl .spl-more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s .45s}
 .spl .spl-more.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease}
-.spl .spl-in{overflow:hidden;min-height:0}
+.spl .spl-in{margin:0 -18px;padding:0 18px;overflow:hidden;min-height:0}
 .spl .spl-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px 14px;border-radius:999px;border:2px solid #22e1ff;color:#f3eefe;font:italic 800 15px Montserrat,sans-serif;text-align:center}
 .spl .spl-tg:hover,.spl .spl-tg:focus-visible{background:#22e1ff22}
 .spl .spl-tg:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
@@ -129,14 +162,14 @@
 .spl tr+tr th,.spl tr+tr td{border-top:1px solid #3a2470}
 .spl .spl-k{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;line-height:1.35;color:#c9bfe6}
 .spl .spl-k b{flex:none;font:italic 900 15px Montserrat,sans-serif;color:#22e1ff;letter-spacing:.12em}
-.spl .spl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 8px}
+.spl .spl-g{padding-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:20px 8px}
 .spl .spl-m{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12.5px;line-height:1.25;color:#f3eefe;padding:6px 2px;border-radius:12px}
 .spl .spl-m:focus-visible{outline:3px solid #ffd23f}
-.spl .spl-m .spl-md{width:46px;height:46px;font-size:16px}
-.spl .spl-m .spl-md::before,.spl .spl-m .spl-md::after{top:37px;width:12px;height:15px}
+.spl .spl-m .spl-md{--z:min(74px,19vw);transition:transform .2s}
+.spl .spl-recent .spl-md{--z:min(84px,21vw)}
+.spl .spl-m:hover .spl-md{transform:scale(1.07)}
+.spl .spl-m:active .spl-md{transform:scale(.93)}
 .spl .spl-m.no{color:#8f84b3}
-.spl .spl-m.no .spl-md{background:#2a1a55;color:#6d5f9b;box-shadow:inset 0 0 0 2px #3a2470}
-.spl .spl-m.no .spl-md::before,.spl .spl-m.no .spl-md::after{background:#3a2470}
 .spl .spl-say{min-height:2.6em;margin:12px 0 0;color:#c9bfe6;font-size:14.5px}
 .spl .spl-say strong{color:#fff}
 .spl-fika{margin:12px 0 0;padding:10px 12px 11px;border-radius:14px;background:#fff6e4;color:#33205c;text-align:center;font-family:Jost,system-ui,sans-serif}
@@ -151,8 +184,9 @@
 .spl-streak{margin:8px 0 0;font-size:14px;color:#c9bfe6}
 .spl-streak b{color:#ffd23f}
 .spl-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.spl-pop,.spl-pop .spl-md{transition:none;animation:none}.spl-cf{display:none}}`;
-  function css() { if (document.getElementById('spl-css')) return; const s = document.createElement('style'); s.id = 'spl-css'; s.textContent = CSS; document.head.appendChild(s); }
+@media(prefers-reduced-motion:reduce){.spl-pop,.spl-pop .spl-md{transition:none;animation:none}.spl-cf{display:none}.spl-md *,.spl-box[open] .spl-md{animation:none!important}.spl-md .l1,.spl-md .l2{opacity:.8}}`;
+  function css() { if (document.getElementById('spl-css')) return; const s = document.createElement('style'); s.id = 'spl-css'; s.textContent = CSS; document.head.appendChild(s);
+    const v = document.createElement('div'); v.setAttribute('aria-hidden', 'true'); v.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; v.innerHTML = `<svg width="0" height="0"><defs>${DEFS()}</defs></svg>`; document.body.appendChild(v); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // The pops wait for the visitor's first tap (so the jingle can be heard) and never cover a game that is being played.
   const q = []; let busy = false, held = 0, awake = false, wt = 0;
@@ -160,29 +194,118 @@
   ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, wake, { capture: true, passive: true }));
   function hold(v) { held = Math.max(0, held + (v ? 1 : -1)); if (!held) setTimeout(go, 350); }
   function go() { if (!busy && !held && awake && q.length) next(); }
-  function pop(kicker, title, line, glyph) { q.push([kicker, title, line, glyph]); if (!awake && !wt) wt = setTimeout(wake, 5000); go(); }
+  function pop(kicker, title, line, id) { q.push([kicker, title, line, id]); if (!awake && !wt) wt = setTimeout(wake, 5000); go(); }
   function next() {
     const it = held ? null : q.shift(); if (!it) { busy = false; return; }
     busy = true; css();
     const [k, t, l, g] = it;
     const el = document.createElement('div'); el.className = 'spl-pop'; el.setAttribute('role', 'status');
-    el.innerHTML = `${g != null ? `<span class="spl-md" aria-hidden="true">${esc(g)}</span>` : ''}<span><b>${esc(k)}</b><strong>${esc(t)}</strong>${esc(l)}</span>`;
-    document.body.appendChild(el);
+    el.innerHTML = `${g != null ? `${disc(g, 1)}` : ''}<span><b>${esc(k)}</b><strong>${esc(t)}</strong>${esc(l)}</span>`;
+    document.body.appendChild(el); el.querySelectorAll('.spl-md').forEach(m => m.classList.add('go'));
     if (window.SPSound) SPSound.play(g != null ? 'medal' : 'chime');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
     if (g != null && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(el);
     setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); next(); }, 400); }, g != null ? 4800 : 4000);
   }
-  function confetti(el) {
-    const r = el.getBoundingClientRect(), cols = ['#ffd23f', '#ff2d9c', '#22e1ff', '#e6e9f2', '#9aa3b8'];
+  function confetti(el, into) {
+    const r = el.getBoundingClientRect(), mid = into ? r.width / 2 : 30, far = into ? 2 : 1, cols = ['#ffd23f', '#ff2d9c', '#22e1ff', '#e6e9f2', '#9aa3b8'];
     for (let i = 0; i < 26; i++) {
       const c = document.createElement('i'); c.className = 'spl-cf';
-      c.style.left = (r.left + 30) + 'px'; c.style.top = (r.top + 30) + 'px'; c.style.background = cols[i % cols.length];
-      const a = Math.PI * (1 + Math.random()), d = 60 + Math.random() * 120;
+      c.style.left = (r.left + mid) + 'px'; c.style.top = (r.top + mid) + 'px'; c.style.background = cols[i % cols.length];
+      const a = Math.PI * (1 + Math.random()), d = (60 + Math.random() * 120) * far;
       c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', (Math.sin(a) * d - 30) + 'px');
-      document.body.appendChild(c); setTimeout(() => c.remove(), 1700);
+      (into || document.body).appendChild(c); setTimeout(() => c.remove(), 1700);
     }
   }
+
+  // ---- The medals themselves: drawn here, so they look the same on every phone.
+  // [shape, metal, enamel colour, picture]. Pictures sit in a 40 x 40 square around 0,0. A number or letter is set as type.
+  const ART = {
+    welcome: ['round', 'silver', 'pink', 'tick'], v3: ['round', 'bronze', 'blue'], v7: ['hex', 'silver', 'blue'], v30: ['burst', 'gold', 'blue'], v100: ['star', 'holo', 'blue'],
+    r1: ['round', 'bronze', 'pink', 'tick'], rfast: ['gear', 'silver', 'cyan', 'watch'], rflash: ['burst', 'gold', 'violet', 'bolt'], r3: ['round', 'bronze', 'pink'], r7: ['hex', 'silver', 'pink'], r14: ['flower', 'silver', 'violet'], r30: ['burst', 'gold', 'pink'], r100: ['star', 'holo', 'pink'],
+    c1: ['flower', 'silver', 'red', 'heart'], cA: ['burst', 'gold', 'green'], c3: ['round', 'bronze', 'green'], c7: ['hex', 'silver', 'green'], c14: ['flower', 'silver', 'blue'], c30: ['burst', 'gold', 'green'], c100: ['star', 'holo', 'green'],
+    catch50: ['hex', 'silver', 'orange', 'box'], catch150: ['burst', 'gold', 'red', 'box'], shell5: ['round', 'silver', 'violet', 'eye'], shell10: ['burst', 'gold', 'cyan', 'eye'], quiz8: ['flower', 'gold', 'violet'], allround: ['star', 'holo', 'violet', 'star'], hunt: ['burst', 'gold', 'red', 'cock'],
+    fika: ['flower', 'gold', 'brown', 'cup'], klam: ['hex', 'silver', 'green', 'sofa'], name: ['flower', 'gold', 'pink', 'cake'], r312: ['gear', 'holo', 'night', 'alarm'],
+    semla: ['flower', 'silver', 'brown', 'semla'], vaffel: ['flower', 'gold', 'red', 'waffle'], valborg: ['burst', 'gold', 'night', 'flame'], klackt: ['burst', 'gold', 'green', 'chick'], spdag: ['star', 'holo', 'pink', 'crown'], midsommar: ['flower', 'gold', 'blue', 'frog'], krafta: ['gear', 'gold', 'blue', 'cray'], bulle: ['flower', 'gold', 'orange', 'bun'], lucia: ['burst', 'gold', 'red', 'candles'], xmas: ['hex', 'silver', 'cyan', 'flake']
+  };
+  const INK = { pink: ['#ff8fd0', '#ff1f93', '#8a0050'], cyan: ['#a8f7ff', '#0fc4e6', '#045a80'], blue: ['#9cc4ff', '#2f6bff', '#142a9c'], violet: ['#d9b0ff', '#8d3bff', '#3b0f96'], red: ['#ff9d94', '#f5283c', '#86001f'], green: ['#a6ffcf', '#0fbf74', '#045240'], orange: ['#ffd79a', '#ff8412', '#983000'], brown: ['#e8b98c', '#a3552a', '#4a1d0c'], night: ['#8f8cff', '#3a2bb0', '#120a4a'] };
+  const METAL = { bronze: ['#ffe3c4', '#e08a4c', '#8a3f17', '#ffc392', '#6b2c0e'], silver: ['#ffffff', '#c3cbe0', '#6f7a99', '#f6f8ff', '#59627f'], gold: ['#fffbd6', '#ffd23f', '#c47a00', '#fff0a0', '#8f5200'], holo: ['#ff8fd6', '#ffe27a', '#6ff5e0', '#7aa8ff', '#d07bff'] };
+  const W = 'fill="#fff"', LN = 'fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"';
+  const flakeArm = '<path d="M0 0V-18M-5 -15 0 -10 5 -15M-4 -7.5 0 -4 4 -7.5"/>';
+  const PIC = {
+    tick: `<path ${LN} stroke-width="7.5" d="M-14 1 -4 11 14 -10"/>`,
+    watch: `<path ${LN} stroke-width="4" d="M-4 -18H4M0 -17V-12M12 -10 15 -13"/><circle cy="3" r="14" ${W}/><circle cy="3" r="10" fill="#0b3558"/><path ${LN} stroke-width="3" d="M0 3 5 -3"/><path d="M0 3V-7A10 10 0 0 1 10 3Z" fill="#ffd23f"/>`,
+    bolt: `<path d="M5 -20 -13 4H-2L-6 20 13 -5H2Z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
+    heart: `<path d="M0 17C-28 -1 -15 -18 -5 -14 -2 -13 0 -9 0 -9S2 -13 5 -14C15 -18 28 -1 0 17Z" ${W}/><path d="M-11 -4C-11 -8 -8 -10 -6 -9.5" fill="none" stroke="#ff7ab0" stroke-width="3" stroke-linecap="round"/>`,
+    box: `<path d="M0 -17 16 -9 0 -1 -16 -9Z" fill="#fff"/><path d="M-16 -9 0 -1V18L-16 9Z" fill="#c9d2e8"/><path d="M16 -9 0 -1V18L16 9Z" fill="#8d98b8"/><circle cx="-11" cy="3" r="2" fill="#1b0c40"/><circle cx="-5" cy="6" r="2" fill="#1b0c40"/><path d="M-8 -13 8 -5" stroke="#8d98b8" stroke-width="2"/>`,
+    eye: `<path d="M-19 0Q0 -19 19 0 0 19 -19 0Z" ${W}/><circle r="8" fill="#ff8412"/><circle r="4.5" fill="#1b0c40"/><circle cx="3" cy="-3" r="2" ${W}/>`,
+    star: `<path d="M0 -19 5.5 -6.5 19 -5 9 4 12 18 0 11 -12 18 -9 4 -19 -5 -5.5 -6.5Z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
+    cock: `<path d="M-9 -8C-13 -15 -7 -18 -5 -13 -5 -21 3 -21 2 -13 6 -19 12 -15 7 -8Z" fill="#ff2d4a" stroke="#fff" stroke-width="1.5"/><path d="M-9 -7C-7 -13 8 -13 9 -4 10 4 13 10 16 18H-13C-9 10 -10 2 -9 -7Z" ${W}/><path d="M-9 -4 -19 0 -9 3Z" fill="#ffd23f"/><path d="M-8 4C-13 7 -11 14 -7 12 -4 10 -5 6 -8 4Z" fill="#ff2d4a"/><circle cx="-2" cy="-4" r="2.400" fill="#1b0c40"/><path d="M3 5C6 9 8 13 9 17M-1 10C1 12 2 15 2 17" fill="none" stroke="#9aa3b8" stroke-width="2" stroke-linecap="round"/>`,
+    cup: `<path ${LN} stroke-width="3" d="M-6 -10C-10 -14 -2 -15 -6 -19M3 -10C-1 -14 7 -15 3 -19"/><path d="M-14 -5H11V5C11 12 6 15 -1.5 15S-14 12 -14 5Z" ${W}/><path ${LN} stroke-width="3.5" d="M11 -1C19 -2 19 9 10 8"/><path d="M-11 -5H8V-2H-11Z" fill="#6b2a10"/><path ${LN} stroke-width="3" d="M-16 19H14"/>`,
+    sofa: `<path d="M-13 -11Q-13 -15 -9 -15H9Q13 -15 13 -11V2H-13Z" fill="#dfe6f8"/><path d="M-19 -3Q-19 -7 -15.5 -7T-12 -3V3H12V-3Q12 -7 15.5 -7T19 -3V12H-19Z" ${W}/><path d="M0 -14V3M-12 7H12" stroke="#8d98b8" stroke-width="2"/><path ${LN} stroke-width="3.5" d="M-14 13V17M14 13V17"/>`,
+    cake: `<path d="M0 -20C4 -15 2 -12 0 -12S-4 -15 0 -20Z" fill="#ffe14d"/><path d="M-1.5 -11H1.5V-4H-1.5Z" ${W}/><path d="M-15 0Q-15 -4 -11 -4H11Q15 -4 15 0V17H-15Z" ${W}/><path d="M-15 3Q-11 9 -7.5 3 -4 9 0 3 4 9 7.5 3 11 9 15 3V0Q15 -4 11 -4H-11Q-15 -4 -15 0Z" fill="#ffd23f"/>`,
+    alarm: `<circle cx="-11" cy="-12" r="6" fill="#ffd23f"/><circle cx="11" cy="-12" r="6" fill="#ffd23f"/><path ${LN} stroke-width="4" d="M-9 14 -13 19M9 14 13 19"/><circle cy="2" r="15" ${W}/><circle cy="2" r="11" fill="#1b0c40"/><path ${LN} stroke-width="3" d="M7 1 0 2 3.5 -5"/>`,
+    semla: `<path d="M-16 5H16Q15 17 0 17T-16 5Z" fill="#e39a4c"/><path d="M-17 5C-21 -2 -13 -4 -11 -2 -8 -7 -2 -6 0 -3 3 -7 9 -6 11 -2 15 -4 21 -1 17 5Z" ${W}/><path d="M-11 -4Q-9 -16 1 -17T13 -6Q1 -10 -11 -4Z" fill="#d88436"/><circle cx="-2" cy="-12" r="1.300" ${W}/><circle cx="4" cy="-13" r="1.300" ${W}/><circle cx="6" cy="-9.5" r="1.100" ${W}/>`,
+    waffle: `<path d="M0 17C-28 -1 -15 -18 -5 -14 -2 -13 0 -9 0 -9S2 -13 5 -14C15 -18 28 -1 0 17Z" fill="#ffc65c" stroke="#fff" stroke-width="2.5"/><path d="M-13 -9 6 11M-6 -12 11 5M-16 0 -5 11M13 -9 -6 11M6 -12 -11 5M16 0 5 11" stroke="#b8640f" stroke-width="2"/><path d="M-4 -3H4V4H-4Z" fill="#fff6c9"/>`,
+    flame: `<path d="M1 -20C3 -10 15 -6 14 6 13 14 7 18 0 18S-14 13 -14 5C-14 -1 -10 -4 -9 -9 -6 -7 -5 -5 -5 -3 0 -7 1 -13 1 -20Z" fill="#ff8412" stroke="#ffe14d" stroke-width="2" stroke-linejoin="round"/><path d="M1 -4C2 2 8 4 7 10 6 14 3 16 0 16S-7 14 -7 9C-7 5 0 3 1 -4Z" fill="#fff3a8"/>`,
+    chick: `<circle cy="-5" r="12" fill="#ffe14d"/><circle cx="-4.5" cy="-7" r="2" fill="#1b0c40"/><circle cx="4.5" cy="-7" r="2" fill="#1b0c40"/><path d="M-3.5 -3.5H3.5L0 1.5Z" fill="#ff8412"/><path d="M-16 2 -10 7 -5 1 0 7 5 1 10 7 16 2C16 13 9 19 0 19S-16 13 -16 2Z" ${W}/>`,
+    crown: `<path d="M-17 12 -19 -9 -9 0 0 -16 9 0 19 -9 17 12Z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="-17" r="3" ${W}/><circle cx="-19" cy="-10" r="2.5" ${W}/><circle cx="19" cy="-10" r="2.5" ${W}/><circle cy="6" r="3" fill="#ff2d9c"/><circle cx="-9" cy="6" r="2.300" fill="#22e1ff"/><circle cx="9" cy="6" r="2.300" fill="#22e1ff"/>`,
+    frog: `<circle cx="-9" cy="-10" r="7" fill="#8ff06a"/><circle cx="9" cy="-10" r="7" fill="#8ff06a"/><ellipse cy="3" rx="18" ry="13" fill="#8ff06a"/><circle cx="-9" cy="-11" r="4" ${W}/><circle cx="9" cy="-11" r="4" ${W}/><circle cx="-8.5" cy="-10.5" r="2" fill="#1b0c40"/><circle cx="8.5" cy="-10.5" r="2" fill="#1b0c40"/><path d="M-11 4Q0 13 11 4" fill="none" stroke="#14602c" stroke-width="2.5" stroke-linecap="round"/><circle cx="-13" cy="2" r="2.300" fill="#ff9dbd"/><circle cx="13" cy="2" r="2.300" fill="#ff9dbd"/>`,
+    cray: `<path fill="none" stroke="#ff5a3c" stroke-width="3.5" stroke-linecap="round" d="M-5 -2 -12 -6V-10M5 -2 12 -6V-10M-6 3H-13M6 3H13M-5 8 -11 11M5 8 11 11"/><path d="M-12 -9C-20 -10 -18 -20 -12 -19L-13 -14 -8 -18C-5 -13 -8 -9 -12 -9ZM12 -9C20 -10 18 -20 12 -19L13 -14 8 -18C5 -13 8 -9 12 -9Z" fill="#ff5a3c"/><path d="M0 -11C6 -11 7 -4 6 3L4 13H-4L-6 3C-7 -4 -6 -11 0 -11Z" fill="#ff5a3c"/><path d="M-4 13H4L9 19H-9Z" fill="#ff8a66"/><path d="M-5 4H5M-4.5 8.5H4.5" stroke="#fff" stroke-width="1.700"/><circle cx="-2.5" cy="-7" r="1.5" ${W}/><circle cx="2.5" cy="-7" r="1.5" ${W}/>`,
+    bun: `<circle r="17" fill="#f0a850" stroke="#fff" stroke-width="2"/><path d="M1 1C-3 1 -3 -5 2 -5 9 -5 9 6 1 7 -10 8 -11 -10 1 -11 15 -11 17 10 3 13" fill="none" stroke="#8a3f12" stroke-width="3.200" stroke-linecap="round"/><g ${W}><circle cx="-10" cy="-8" r="1.5"/><circle cx="-12" cy="4" r="1.5"/><circle cx="-4" cy="12" r="1.5"/><circle cx="11" cy="7" r="1.5"/><circle cx="8" cy="-10" r="1.5"/></g>`,
+    candles: `<path d="M-14 -4H-10V8H-14ZM-7 -6H-3V8H-7ZM3 -6H7V8H3ZM10 -4H14V8H10Z" ${W}/><path d="M-12 -14C-9 -9 -10 -6 -12 -6S-15 -9 -12 -14ZM-5 -17C-2 -12 -3 -8 -5 -8S-8 -12 -5 -17ZM5 -17C8 -12 7 -8 5 -8S2 -12 5 -17ZM12 -14C15 -9 14 -6 12 -6S9 -9 12 -14Z" fill="#ffe14d"/><path d="M-18 8Q0 15 18 8V14Q0 21 -18 14Z" fill="#17a35a"/><g fill="#ffd23f"><circle cx="-11" cy="13.5" r="2"/><circle cy="15.5" r="2"/><circle cx="11" cy="13.5" r="2"/></g>`,
+    flake: `<g ${LN} stroke-width="3">${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})">${flakeArm}</g>`).join('')}</g>`
+  };
+  const pt = (r, a) => `${(50 + r * Math.sin(a)).toFixed(2)} ${(50 - r * Math.cos(a)).toFixed(2)}`;
+  const zig = (n, a, b) => 'M' + Array.from({ length: n * 2 }, (_, i) => pt(i % 2 ? b : a, Math.PI * i / n)).join('L') + 'Z';
+  const lobes = (n, r, k) => 'M' + pt(r, 0) + Array.from({ length: n }, (_, i) => `A${k} ${k} 0 0 1 ${pt(r, 2 * Math.PI * (i + 1) / n)}`).join('') + 'Z';
+  const cogs = n => 'M' + Array.from({ length: n }, (_, i) => [[41, -.5], [48.5, -.3], [48.5, .3], [41, .5]].map(([r, o]) => pt(r, 2 * Math.PI * (i + o * .95) / n)).join('L')).join('L') + 'Z';
+  const SHAPE = { round: 'M50 3A47 47 0 1 1 49.990 3Z', hex: zig(4, 49, 45.300), burst: zig(18, 49.5, 43.5), star: zig(10, 51.5, 41), flower: lobes(12, 44.5, 12), gear: cogs(14) };
+  const DEFS = () => {
+    const g = (id, cs, at, x) => `<${x || 'linearGradient'} id="${id}" ${at}>${cs.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</${x || 'linearGradient'}>`;
+    return Object.entries(METAL).map(([k, c]) => k === 'holo'
+      ? g('splm-holo', c.map((x, i) => [i / 4, x]), 'x1="0" y1="0" x2="1" y2="1"') + g('spln-holo', c.map((x, i) => [i / 4, x]).reverse().map(([o, x]) => [1 - o, x]), 'x1="0" y1="0" x2="1" y2="1"')
+      : g('splm-' + k, [[0, c[0]], [.28, c[1]], [.5, c[2]], [.62, c[3]], [.8, c[1]], [1, c[4]]], 'x1=".1" y1="0" x2=".9" y2="1"') + g('spln-' + k, [[0, c[4]], [.4, c[1]], [.7, c[0]], [1, c[2]]], 'x1=".1" y1="0" x2=".9" y2="1"')).join('')
+      + Object.entries(INK).map(([k, c]) => g('sple-' + k, [[0, c[0]], [.45, c[1]], [1, c[2]]], 'cx=".42" cy=".28" r=".8"', 'radialGradient')).join('')
+      + g('spl-gl', [[0, '#ffffffb0'], [1, '#ffffff00']], 'x1="0" y1="0" x2="0" y2="1"') + g('spl-no', [[0, '#4a3488'], [1, '#22124c']], 'x1="0" y1="0" x2="0" y2="1"');
+  };
+  const BULB = Array.from({ length: 16 }, (_, i) => pt(37.200, Math.PI * i / 8).split(' '));
+  const FINE = Array.from({ length: 24 }, (_, i) => `M50 50L${pt(32, Math.PI * i / 12)}`).join('');
+  const svg = (cls, s) => `<svg class="${cls}" viewBox="0 0 100 128" focusable="false">${s}</svg>`;
+  // One medal. h: earned or not.
+  function disc(id, h) {
+    const [shape, metal, ink, pic] = ART[id] || ['round', 'silver', 'pink'], c = INK[ink], g = String(BY[id][1]);
+    const tails = (a, b, x) => `<path d="M30 74 14 116 28 112 36 124 52 82Z" fill="${a}"/><path d="M36.5 77 22 113.5 28 112 31 116.5 45 80Z" fill="${x}" opacity=".85"/><path d="M70 74 86 116 72 112 64 124 48 82Z" fill="${b}"/><path d="M63.5 77 78 113.5 72 112 69 116.5 55 80Z" fill="${x}" opacity=".85"/>`;
+    if (!h) return `<span class="spl-md off" aria-hidden="true">${svg('b', `${tails('#2b1a5c', '#251552', '#38246f')}<path d="${SHAPE[shape]}" fill="url(#spl-no)" stroke="#5a429c" stroke-width="1.5"/><circle cx="50" cy="50" r="32.5" fill="#1a0c3e" stroke="#4a3488" stroke-width="2"/><text class="q" x="49" y="63" font-size="36" fill="#8a78c4">?</text>`)}<i class="gl"><i></i></i></span>`;
+    const face = pic ? `<g transform="translate(50 50)${pic === 'tick' ? '' : ' scale(1.080)'}">${PIC[pic]}</g>` : (() => { const s = g.length > 2 ? 24 : g.length > 1 ? 34 : 42; return `<text class="q" x="49" y="${50 + s * .36}" font-size="${s}" fill="#fff" stroke="${c[2]}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${esc(g)}</text>`; })();
+    const lit = n => BULB.filter((_, i) => i % 2 === n).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.600" fill="#fff6b0" opacity=".45"/><circle cx="${x}" cy="${y}" r="2.300" fill="#fff"/>`).join('');
+    const seed = Object.keys(ART).indexOf(id);
+    return `<span class="spl-md on ${metal}" aria-hidden="true" style="--c:${c[1]};--c0:${c[0]};--d:-${(seed * 1.370 % 5).toFixed(2)}s"><i class="ry"></i>${svg('b', `${tails(c[1], c[2], metal === 'holo' ? '#ffe27a' : METAL[metal][1])}<path d="${SHAPE[shape]}" fill="url(#splm-${metal})" stroke="#0006" stroke-width=".8"/><circle cx="50" cy="50" r="41" fill="url(#spln-${metal})"/><circle cx="50" cy="50" r="37.200" fill="none" stroke="${c[2]}" stroke-width="6.400"/>${BULB.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.100" fill="${c[0]}" opacity=".75"/>`).join('')}<circle cx="50" cy="50" r="33.200" fill="url(#splm-${metal})"/><circle cx="50" cy="50" r="31" fill="url(#sple-${ink})"/><path d="${FINE}" stroke="#fff" stroke-width=".7" opacity=".16"/><g class="ic">${face}</g><path d="M22 43A29 29 0 0 1 78 43Q50 31 22 43Z" fill="url(#spl-gl)"/>`)}${svg('l1', lit(0))}${svg('l2', lit(1))}<i class="gl"><i></i></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></span>`;
+  }
+  // Medals that are off the screen stand still, to spare the battery.
+  const seen0 = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('go', e.isIntersecting)), { rootMargin: '40px' }) : null;
+  const wakeUp = root => root.querySelectorAll('.spl-md').forEach(m => seen0 ? seen0.observe(m) : m.classList.add('go'));
+
+  // Tap a medal: it comes forward, spins once and can be tilted with a finger.
+  let box = null;
+  function show(id, h) {
+    const m = BY[id];
+    if (!box) {
+      box = document.createElement('dialog'); box.className = 'spl-box';
+      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.spl-x')) box.close(); });
+      const st = () => box.querySelector('.spl-st');
+      box.addEventListener('pointermove', e => { const s = st(); if (!s || calm()) return; const r = s.getBoundingClientRect(), f = (v, n) => Math.max(-1, Math.min(1, v / n)) * 32; s.style.transform = `rotateY(${f(e.clientX - r.left - r.width / 2, 150)}deg) rotateX(${-f(e.clientY - r.top - r.height / 2, 150)}deg)`; });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => box.addEventListener(ev, () => { const s = st(); if (s) s.style.transform = ''; }));
+      document.body.appendChild(box);
+    }
+    const name = h ? L(m[2], m[4]) : L('Not earned yet', 'Inte tilldelad än');
+    box.setAttribute('aria-label', name);
+    box.innerHTML = `<div class="spl-bx"><div class="spl-sg"><div class="spl-st">${disc(id, h)}</div></div><h4>${esc(name)}</h4><p>${esc(h ? L(m[3], m[5]) : L(m[6], m[7]))}</p>${h ? `<small>${esc(L('Awarded', 'Tilldelad'))} ${esc(h)}</small>` : ''}<button type="button" class="spl-x">${esc(L('Close', 'Stäng'))}</button></div>`;
+    box.querySelector('.spl-md').classList.add('go');
+    box.showModal();
+    if (h) { if (window.SPSound) SPSound.play('medal'); if (!calm()) setTimeout(() => { if (box.open) confetti(box.querySelector('.spl-md'), box); }, 550); }
+  }
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Medals and streaks
   function award(id, d) {
@@ -191,7 +314,7 @@
     d.b[id] = today();
     if (own) save(d);
     const m = BY[id];
-    pop(L('New medal from the Institute', 'Ny utmärkelse från Institutet'), L(m[2], m[4]), L(m[3], m[5]), m[1]);
+    pop(L('New medal from the Institute', 'Ny utmärkelse från Institutet'), L(m[2], m[4]), L(m[3], m[5]), m[0]);
     changed();
     return true;
   }
@@ -353,7 +476,7 @@
   const OPEN = 'sp-loyal-open';
   const isOpen = () => { try { return localStorage.getItem(OPEN) === '1'; } catch (e) { return false; } };
   function medal(m, h, cls) {
-    return `<button type="button" class="spl-m${h ? '' : ' no'}${cls || ''}" data-m="${m[0]}" aria-label="${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än') + '. ' + L(m[6], m[7]))}"><span class="spl-md" aria-hidden="true">${esc(h ? m[1] : '?')}</span>${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än'))}</button>`;
+    return `<button type="button" class="spl-m${h ? '' : ' no'}${cls || ''}" data-m="${m[0]}" aria-label="${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än') + '. ' + L(m[6], m[7]))}">${disc(m[0], h)}${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än'))}</button>`;
   }
   function draw(el) {
     const d = load(), got = M.filter(m => d.b[m[0]]).length, open = isOpen(), kn = typeof d.kn === 'number' ? Math.max(0, Math.min(2, d.kn)) : 1;
@@ -375,13 +498,11 @@
 <p class="spl-rl">${esc(L('Every other medal', 'Alla andra utmärkelser'))}</p>
 <div class="spl-g">${M.filter(m => !YEAR.includes(m[0])).map(m => medal(m, d.b[m[0]])).join('')}</div>
 </div></div>
-<p class="spl-say" aria-live="polite">${esc(L('Tap a medal to read what it is for. Medals stay on this device.', 'Tryck på en utmärkelse för att läsa vad den gäller. Utmärkelserna stannar på den här enheten.'))}</p>
+<p class="spl-say">${esc(L('Tap a medal to read what it is for. Medals stay on this device.', 'Tryck på en utmärkelse för att läsa vad den gäller. Utmärkelserna stannar på den här enheten.'))}</p>
 <button type="button" class="spl-tg" aria-expanded="${open}">${esc(open ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${open ? '▲' : '▼'}</span></button>`;
+    wakeUp(el);
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
-      const m = BY[b.dataset.m], h = d.b[m[0]];
-      el.querySelector('.spl-say').innerHTML = h
-        ? `<strong>${esc(L(m[2], m[4]))}.</strong> ${esc(L(m[3], m[5]))} <small>${esc(L('Awarded', 'Tilldelad'))} ${esc(h)}</small>`
-        : `<strong>${esc(L('Not earned yet', 'Inte tilldelad än'))}.</strong> ${esc(L(m[6], m[7]))}`;
+      show(b.dataset.m, d.b[b.dataset.m]);
     }));
     el.querySelector('.spl-tg').addEventListener('click', () => {
       const o = !isOpen(); try { localStorage.setItem(OPEN, o ? '1' : '0'); } catch (e) {}
