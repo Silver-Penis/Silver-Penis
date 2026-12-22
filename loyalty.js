@@ -82,6 +82,19 @@
 .spl-cf{position:fixed;z-index:9998;width:9px;height:9px;pointer-events:none;border-radius:2px;animation:splcf 1.6s ease-out forwards}
 @keyframes splcf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
 .spl{color:#f3eefe}
+.spl .spl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:6px}
+.spl .spl-sum{display:flex;gap:8px;flex-wrap:wrap}
+.spl .spl-sum span{background:#2a1a55;border:1px solid #3a2470;border-radius:999px;padding:4px 12px;font-size:14px;color:#c9bfe6}
+.spl .spl-sum b{color:#ffd23f;font:italic 900 16px Montserrat,sans-serif;margin-right:2px}
+.spl .spl-rl{margin:12px 0 8px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;font-weight:700}
+.spl .spl-recent{grid-template-columns:repeat(3,minmax(0,1fr))}
+.spl .spl-none{grid-column:1/-1;margin:0;color:#c9bfe6;font-size:14.5px}
+.spl .spl-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.spl .spl-more.open{grid-template-rows:1fr}
+.spl .spl-in{overflow:hidden;min-height:0}
+.spl .spl-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px 14px;border-radius:999px;border:2px solid #22e1ff;color:#f3eefe;font:italic 800 15px Montserrat,sans-serif;text-align:center}
+.spl .spl-tg:hover,.spl .spl-tg:focus-visible{background:#22e1ff22}
+@media(prefers-reduced-motion:reduce){.spl .spl-more{transition:none}}
 .spl .spl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px}
 .spl .spl-n{color:#c9bfe6;font-size:14px}
 .spl table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}
@@ -223,21 +236,43 @@
     if (r.streak === 1) return L('You walked it yesterday. Walk it today to start a streak.', 'Du gick den i går. Gå den i dag för att starta en svit.');
     return L('A new round is waiting. Same for everyone, every day.', 'En ny runda väntar. Samma för alla, varje dag.');
   }
+  const OPEN = 'sp-loyal-open';
+  const isOpen = () => { try { return localStorage.getItem(OPEN) === '1'; } catch (e) { return false; } };
+  function medal(m, h, cls) {
+    return `<button type="button" class="spl-m${h ? '' : ' no'}${cls || ''}" data-m="${m[0]}" aria-label="${esc(h ? L(m[2], m[4]) : L('Not earned yet', 'Inte tilldelad än') + '. ' + L(m[6], m[7]))}"><span class="spl-md" aria-hidden="true">${esc(h ? m[1] : '?')}</span>${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än'))}</button>`;
+  }
   function draw(el) {
-    const d = load(), got = M.filter(m => d.b[m[0]]).length;
+    const d = load(), got = M.filter(m => d.b[m[0]]).length, open = isOpen();
+    // Most recent first: by date, and among the same day the one awarded last.
+    const recent = Object.keys(d.b).filter(id => BY[id]).map((id, i) => [id, d.b[id], i]).sort((x, y) => y[1] < x[1] ? -1 : y[1] > x[1] ? 1 : y[2] - x[2]).slice(0, 3);
+    const sum = ['round', 'care', 'visit'].map(k => `<span><b>${live(d.s[k])}</b> ${esc(L(['Round', 'Care', 'Visits'][['round', 'care', 'visit'].indexOf(k)], ['Runda', 'Vård', 'Besök'][['round', 'care', 'visit'].indexOf(k)]))}</span>`).join('');
     const rows = KINDS.filter(k => k === 'visit' || k === 'round' || k === 'care' || (d.s[k] && d.s[k].best)).map(k => {
       const st = d.s[k]; return `<tr><th scope="row">${esc(L(NAME[k][0], NAME[k][1]))}</th><td><b>${live(st)}</b> · ${esc(L('best', 'bäst'))} ${st ? st.best : 0}</td></tr>`;
     }).join('');
-    el.innerHTML = `<div class="spl-h"><span class="spl-n">${esc(L(`${got} of ${M.length} medals earned`, `${got} av ${M.length} utmärkelser`))}</span><span class="spl-n">${esc(L('Days in a row', 'Dagar i rad'))}</span></div>
+    el.innerHTML = `<div class="spl-top"><div class="spl-sum" aria-label="${esc(L('Days in a row', 'Dagar i rad'))}">${sum}</div><span class="spl-n">${esc(L(`${got} of ${M.length} medals`, `${got} av ${M.length} utmärkelser`))}</span></div>
+<p class="spl-rl">${esc(L('Most recent', 'Senast'))}</p>
+<div class="spl-g spl-recent">${recent.length ? recent.map(r => medal(BY[r[0]], r[1])).join('') : `<p class="spl-none">${esc(L('No medals yet. Walk today\'s round to earn your first.', 'Inga utmärkelser än. Gå dagens runda för att få din första.'))}</p>`}</div>
+<div class="spl-more${open ? ' open' : ''}"><div class="spl-in">
+<p class="spl-rl">${esc(L('Days in a row', 'Dagar i rad'))}</p>
 <table>${rows}</table>
-<div class="spl-g">${M.map(m => { const h = !!d.b[m[0]]; return `<button type="button" class="spl-m${h ? '' : ' no'}" data-m="${m[0]}" aria-label="${esc(h ? L(m[2], m[4]) : L('Not earned yet', 'Inte tilldelad än') + '. ' + L(m[6], m[7]))}"><span class="spl-md" aria-hidden="true">${esc(h ? m[1] : '?')}</span>${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än'))}</button>`; }).join('')}</div>
-<p class="spl-say" aria-live="polite">${esc(L('Tap a medal to read what it is for. Medals stay on this device.', 'Tryck på en utmärkelse för att läsa vad den gäller. Utmärkelserna stannar på den här enheten.'))}</p>`;
+<p class="spl-rl">${esc(L('Every medal', 'Alla utmärkelser'))}</p>
+<div class="spl-g">${M.map(m => medal(m, d.b[m[0]])).join('')}</div>
+</div></div>
+<p class="spl-say" aria-live="polite">${esc(L('Tap a medal to read what it is for. Medals stay on this device.', 'Tryck på en utmärkelse för att läsa vad den gäller. Utmärkelserna stannar på den här enheten.'))}</p>
+<button type="button" class="spl-tg" aria-expanded="${open}">${esc(open ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${open ? '▲' : '▼'}</span></button>`;
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
       const m = BY[b.dataset.m], h = d.b[m[0]];
       el.querySelector('.spl-say').innerHTML = h
         ? `<strong>${esc(L(m[2], m[4]))}.</strong> ${esc(L(m[3], m[5]))} <small>${esc(L('Awarded', 'Tilldelad'))} ${esc(h)}</small>`
         : `<strong>${esc(L('Not earned yet', 'Inte tilldelad än'))}.</strong> ${esc(L(m[6], m[7]))}`;
     }));
+    el.querySelector('.spl-tg').addEventListener('click', () => {
+      const o = !isOpen(); try { localStorage.setItem(OPEN, o ? '1' : '0'); } catch (e) {}
+      const mo = el.querySelector('.spl-more'), tg = el.querySelector('.spl-tg');
+      mo.classList.toggle('open', o); tg.setAttribute('aria-expanded', String(o));
+      tg.innerHTML = `${esc(o ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${o ? '▲' : '▼'}</span>`;
+      if (!o) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
   }
   function shelf(el) { if (!el) return; css(); el.classList.add('spl'); shelves.add(el); draw(el); }
   window.addEventListener('storage', e => { if (e.key === KEY) changed(); });
