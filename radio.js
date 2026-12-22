@@ -2,12 +2,18 @@
    It pauses for films, for the other players on the page and for the rooster's own tune ('sp-tune'), and then carries on.
    Shared by the website and the app. Use: SPRadio.mount(element, {sv, base: 'media/'})  draws a card with a switch. SPRadio.toggle() */
 (function () {
-  const SONGS = [['midnight-light', 'The Midnight Light', '2:56'], ['tonal-dump', 'Tonal Dump', '5:17'], ['i-dont-wanna', "I Don't Wanna Sing This Song", '3:23'], ['please-touch', 'Please Touch My', '1:53']];
+  // [file in media/, title, length, optional: joins the radio by itself at this time (same as the cinema's 'from')]
+  const ALL = [['midnight-light', 'The Midnight Light', '2:56'], ['tonal-dump', 'Tonal Dump', '5:17'], ['i-dont-wanna', "I Don't Wanna Sing This Song", '3:23'], ['please-touch', 'Please Touch My', '1:53'],
+    ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z']];
+  const live = () => ALL.filter(s => !s[3] || Date.now() >= Date.parse(s[3]));
+  let SONGS = live();
+  const COUNT = { en: ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], sv: ['Inga', 'En', 'Två', 'Tre', 'Fyra', 'Fem', 'Sex', 'Sju', 'Åtta', 'Nio', 'Tio'] };
+  const many = (w, n) => w[n] || String(n);
   const T = {
     en: { on: 'Turn on the radio', off: 'Turn off the radio', play: 'Play', pause: 'Pause', next: 'Next song', close: 'Turn off the radio', bar: 'Radio Tuppen', now: s => `Now playing: ${s}`,
-      lines: ['Four songs from the restored tapes. The rooster decides the order.', 'It keeps playing while you walk the round, play games or read the news.'], wait: 'Tuning in.', err: 'The radio cannot find the station. It needs the internet.' },
+      lines: [n => `${many(COUNT.en, n)} songs from the restored tapes. The rooster decides the order.`, 'It keeps playing while you walk the round, play games or read the news.'], wait: 'Tuning in.', err: 'The radio cannot find the station. It needs the internet.' },
     sv: { on: 'Slå på radion', off: 'Stäng av radion', play: 'Spela', pause: 'Pausa', next: 'Nästa låt', close: 'Stäng av radion', bar: 'Radio Tuppen', now: s => `Nu spelas: ${s}`,
-      lines: ['Fyra låtar från de restaurerade banden. Tuppen bestämmer ordningen.', 'Den fortsätter medan du går rundan, spelar eller läser nyheterna.'], wait: 'Söker in stationen.', err: 'Radion hittar inte stationen. Den behöver internet.' }
+      lines: [n => `${many(COUNT.sv, n)} låtar från de restaurerade banden. Tuppen bestämmer ordningen.`, 'Den fortsätter medan du går rundan, spelar eller läser nyheterna.'], wait: 'Söker in stationen.', err: 'Radion hittar inte stationen. Den behöver internet.' }
   };
   const CSS = `
 .spa{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;color:#f3eefe;font-family:Jost,system-ui,sans-serif}
@@ -56,6 +62,7 @@
   }
   function start(fresh) {
     build(); open = true; failed = false; ducked = false;
+    SONGS = live(); i %= SONGS.length;
     const s = SONGS[i], src = base + s[0] + '.mp3';
     if (fresh || au.getAttribute('src') !== src) { au.src = src; bar.querySelector('img').src = base + s[0] + '.jpg'; }
     if (navigator.mediaSession && window.MediaMetadata) try { navigator.mediaSession.metadata = new MediaMetadata({ title: s[1], artist: 'Silver Penis', album: 'Radio Tuppen', artwork: [{ src: new URL(base + s[0] + '.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }] }); } catch (e) {}
@@ -70,15 +77,15 @@
       const p = bar.querySelector('[data-b="p"]'); p.innerHTML = going ? ICON.pause : ICON.play; p.setAttribute('aria-label', going ? t.pause : t.play);
       const m = failed ? t.err : s[1], e = bar.querySelector('span'); if (e.textContent !== m) e.textContent = m;
     }
-    cards.forEach(c => { c.classList.toggle('on', !!going && !failed); c.querySelector('.go').textContent = open ? t.off : t.on; c.querySelector('[data-l]').textContent = failed ? t.err : open ? t.now(s[1]) : t.lines[0]; });
+    cards.forEach(c => { c.classList.toggle('on', !!going && !failed); c.querySelector('.go').textContent = open ? t.off : t.on; c.querySelector('[data-l]').textContent = failed ? t.err : open ? t.now(s[1]) : t.lines[0](SONGS.length); });
   }
   function mount(el, opt) {
     if (!el) return; opt = opt || {}; t = T[opt.sv ? 'sv' : 'en']; base = opt.base || base;
     if (!document.getElementById('spa-css')) { const s = document.createElement('style'); s.id = 'spa-css'; s.textContent = CSS; document.head.appendChild(s); }
     el.classList.add('spa');
-    el.innerHTML = `${SET}<div><p class="t">Radio Tuppen</p><p data-l aria-live="polite">${t.lines[0]}</p><button type="button" class="go" data-nosnd>${t.on}</button></div>`;
+    el.innerHTML = `${SET}<div><p class="t">Radio Tuppen</p><p data-l aria-live="polite">${t.lines[0](SONGS.length)}</p><button type="button" class="go" data-nosnd>${t.on}</button></div>`;
     el.querySelector('.go').addEventListener('click', () => open ? stop() : start(true));
     cards.add(el); paint();
   }
-  window.SPRadio = { mount, toggle: () => open ? stop() : start(true), _songs: SONGS, get on() { return open; } };
+  window.SPRadio = { mount, toggle: () => open ? stop() : start(true), get _songs() { return SONGS; }, get on() { return open; } };
 })();
