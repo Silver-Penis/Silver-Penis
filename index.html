@@ -173,6 +173,13 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 
 .news{background:linear-gradient(180deg,#170838,#0d0424)}
 .news .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.playband{background:linear-gradient(180deg,#170838,#0d0424);color:#f3eefe}
+.playband h2{color:#fff}
+.playband .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.playband .lede{color:#c9bfe6;max-width:640px}
+#round{margin-top:18px}
+.playband .more{margin:18px auto 0;max-width:460px;color:#c9bfe6;font-size:15px}
+.playband .more a{color:#22e1ff}
 .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
 .clip{background:#f4ead6;color:#1d1530;border-radius:6px;padding:16px 18px 18px;box-shadow:0 6px 0 rgb(0 0 0/.35);border-top:6px solid var(--pink)}
 .clip:nth-child(3n+2){rotate:.4deg}.clip:nth-child(3n){rotate:-.5deg}
@@ -253,7 +260,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
+      <a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokis">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#play" data-sv="Spela">Play</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
     <button class="count" id="count" type="button" aria-label="Hidden roosters found" data-sv-aria="Hittade gömda tuppar"><img src="media/rooster.png" alt=""><span id="cnum">0/7</span></button>
   </div>
@@ -386,6 +393,16 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   </div>
 </section>
 
+<section class="band playband" id="play">
+  <div class="wrap">
+    <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
+    <h2 data-sv="Tuppens runda">The rooster's round</h2>
+    <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
+    <div id="round"></div>
+    <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen:">More games, with scoreboards, are in the app:</span> <a href="app/" data-sv="Fånga lådorna, Vilken låda? och bandquizet">Catch the boxes, Which box? and the band quiz</a>.</p>
+  </div>
+</section>
+
 <section class="band" id="shop">
   <div class="wrap">
     <h2 data-sv="Presentbutiken">The gift shop</h2>
@@ -415,6 +432,8 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 </footer>
 
 <script src="pet.js?v=4"></script>
+<script src="scores.js?v=1"></script>
+<script src="round.js?v=1"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -564,6 +583,7 @@ $('count').addEventListener('click',()=>say(got.length===roos.length?(SV?'Alla s
 upd();
 $('toastc').addEventListener('click',()=>toast.classList.remove('on'));
 if(window.SPPet)SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser'});
+if(window.SPRound)SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'});
 
 $('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});
 const navs=[...document.querySelectorAll('#navl a[href^="#"]')];
