@@ -281,7 +281,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
       <button class="dir" type="button" data-sl="sv" data-tl="en" aria-pressed="false">Svenska → English</button>
     </div>
     <div class="row"><button class="btn" id="trgo" type="button" data-sv="Översätt">Translate</button></div>
-    <p class="small fine" data-sv="Översättningen öppnas hos Google Översätt. Institutet ansvarar inte för vad tuppen säger på något språk.">The translation opens in Google Translate. The Institute takes no responsibility for what the rooster says in any language.</p>
+    <p class="small fine" data-sv="Översättningen öppnas på DeepLs webbplats. Institutet ansvarar inte för vad tuppen säger på något språk.">The translation opens on DeepL's website. The Institute takes no responsibility for what the rooster says in any language.</p>
   </div>
 
   <div class="card advice" id="welcome">
@@ -455,14 +455,16 @@ $('tgo').addEventListener('click',toRound);
 $('tmed').addEventListener('click',()=>goTo($('medalcard')));
 if(window.SPScores){document.querySelectorAll('[data-lb]').forEach(h=>SPScores.toggle(h,h.dataset.lb,{sv:SV,cls:'btn gh'}));['catch','shell','quiz'].forEach(g=>{const b=store.get('best'+g,0);if(b>0)SPScores.submit(g,b);});}
 
-/* The Institute's official translator: opens Google Translate with the text filled in */
+/* The Institute's official translator: passes the line on to DeepL, with both languages and the text in the address.
+   Not to Google Translate: some phones hand that address to the Google Translate app, which drops the text and shows the two languages it was used for last. */
 {let sl=SV?'sv':'en',tl=SV?'en':'sv';
  const dirs=[...document.querySelectorAll('.trans .dir')],tx=$('trtext');
  const setDir=()=>dirs.forEach(d=>d.setAttribute('aria-pressed',String(d.dataset.sl===sl)));
  dirs.forEach(d=>d.addEventListener('click',()=>{sl=d.dataset.sl;tl=d.dataset.tl;setDir();}));setDir();
  tx.placeholder=L('Example: Where is the rooster?','Till exempel: Var är tuppen?');
  $('trgo').addEventListener('click',()=>{const t=tx.value.trim();if(!t){say(L('Type something first. The rooster is waiting.','Skriv något först. Tuppen väntar.'));tx.focus();return;}
-  window.open(`https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(t)}&op=translate`,'_blank','noopener');});}
+  // DeepL divides its address at slashes, so a slash in the text itself gets a backslash in front of it.
+  window.open(`https://www.deepl.com/translator#${sl}/${tl}/${encodeURIComponent(t.replace(/[\\/|]/g,'\\$&'))}`,'_blank','noopener');});}
 
 /* Toast */
 let tt;
