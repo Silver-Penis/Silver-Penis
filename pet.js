@@ -116,7 +116,7 @@
 .spp .k{font:italic 800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff2d9c;margin:0 0 4px}
 .spp h3{font:italic 900 21px Montserrat,sans-serif;margin:0 0 2px;color:#f3eefe}
 .spp .d{font-size:13px;color:#c9bfe6;margin:0 0 10px}
-.spp .stage{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.spp .pstage{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
 .spp .pet{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#2a1a5e,#0d0424 70%);display:grid;place-items:center}
 .spp .pet img{width:78px;height:78px;object-fit:contain;transition:filter .4s,transform .4s}
 .spp .fx{position:absolute;inset:0;pointer-events:none;font-size:18px}
@@ -149,7 +149,7 @@
 @keyframes spp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
 @keyframes spp-up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
 @media(prefers-reduced-motion:reduce){.spp .pet img{animation:none!important}}
-@media(max-width:380px){.spp .stage{grid-template-columns:80px minmax(0,1fr)}.spp .pet{width:80px;height:80px}.spp .pet img{width:64px;height:64px}}`;
+@media(max-width:380px){.spp .pstage{grid-template-columns:80px minmax(0,1fr)}.spp .pet{width:80px;height:80px}.spp .pet img{width:64px;height:64px}}`;
 
   const ICON = {
     feed: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0z" fill="#ffd23f"/><circle cx="9" cy="10" r="1.4" fill="#ffd23f"/><circle cx="13" cy="9" r="1.4" fill="#ffd23f"/><circle cx="16" cy="11" r="1.4" fill="#ffd23f"/></svg>',
@@ -167,7 +167,7 @@
     let s = load(); save(s);
     el.classList.add('spp');
     el.innerHTML = `<p class="k">${t.kick}</p><h3>${t.title}</h3><p class="d" data-r="day"></p>
-<div class="stage"><div class="pet"><img src="${opt.img || 'media/rooster.png'}" alt=""><div class="fx" data-r="fx"></div></div>
+<div class="pstage"><div class="pet"><img src="${opt.img || 'media/rooster.png'}" alt=""><div class="fx" data-r="fx"></div></div>
 <div><p class="st" data-r="st"></p><p class="ln" data-r="ln" aria-live="polite"></p></div></div>
 <div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span>${t[k]}</span><i><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n"></em></div>`).join('')}</div>
 <div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
