@@ -74,8 +74,8 @@
       kick: 'Tuppen is in your care', title: 'Visit Tuppen',
       day: n => `Day ${n} in your care`,
       food: 'Food', water: 'Water', mood: 'Mood', st: 'State',
-      bFeed: 'Feed', bWater: 'Water', bLove: 'Love', bHate: 'Hate',
-      aFeed: 'Feed Tuppen', aWater: 'Give Tuppen water', aLove: 'Show Tuppen love', aHate: 'Show Tuppen hate',
+      bFeed: 'Feed', bWater: 'Water', bLove: 'Love', bHate: 'Sulk',
+      aFeed: 'Feed Tuppen', aWater: 'Give Tuppen water', aLove: 'Show Tuppen love', aHate: 'Sulk at Tuppen',
       states: { meh: 'Very unimpressed', angry: 'Angry', thirsty: 'Thirsty', hungry: 'Hungry', happy: 'Happy, for a rooster', content: 'Content', tolerant: 'Tolerating you' },
       lines: {
         meh: 'No food, no water. He is not dead. He is unimpressed.',
@@ -113,8 +113,8 @@
       kick: 'Tuppen är i din vård', title: 'Besök Tuppen',
       day: n => `Dag ${n} i din vård`,
       food: 'Mat', water: 'Vatten', mood: 'Humör', st: 'Tillstånd',
-      bFeed: 'Mata', bWater: 'Vatten', bLove: 'Kärlek', bHate: 'Hat',
-      aFeed: 'Mata Tuppen', aWater: 'Ge Tuppen vatten', aLove: 'Visa Tuppen kärlek', aHate: 'Visa Tuppen hat',
+      bFeed: 'Mata', bWater: 'Vatten', bLove: 'Kärlek', bHate: 'Sura',
+      aFeed: 'Mata Tuppen', aWater: 'Ge Tuppen vatten', aLove: 'Visa Tuppen kärlek', aHate: 'Sura på Tuppen',
       states: { meh: 'Mycket oimponerad', angry: 'Arg', thirsty: 'Törstig', hungry: 'Hungrig', happy: 'Lycklig, för att vara en tupp', content: 'Nöjd', tolerant: 'Står ut med dig' },
       lines: {
         meh: 'Ingen mat, inget vatten. Han är inte död. Han är oimponerad.',
@@ -269,7 +269,6 @@
 .spp .btns button{min-height:48px;border-radius:14px;border:1px solid #3a2470;background:#22104a;color:#f3eefe;font:italic 800 14px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px 4px}
 .spp .btns button svg{width:20px;height:20px}
 .spp .btns button:active{transform:translateY(2px)}
-.spp .btns .h{border-color:#7a2a4a}
 .spp .f{font-size:13px;color:#c9bfe6;margin:12px 0 0}
 .spp .gr{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#0d0424;border:1px solid #3a2470}
 .spp .gr b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:italic 900 22px Montserrat,sans-serif;background:#ffd23f;color:#1a0626}
@@ -297,7 +296,7 @@
     feed: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0z" fill="#ffd23f"/><circle cx="9" cy="10" r="1.4" fill="#ffd23f"/><circle cx="13" cy="9" r="1.4" fill="#ffd23f"/><circle cx="16" cy="11" r="1.4" fill="#ffd23f"/></svg>',
     water: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#22e1ff"/></svg>',
     love: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#ff2d9c"/></svg>',
-    hate: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l14 12M19 6L5 18" stroke="#ff5a5a" stroke-width="3" stroke-linecap="round"/></svg>'
+    hate: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.5a3.9 3.9 0 0 1-.3-7.8A5.4 5.4 0 0 1 17 6.2a4.2 4.2 0 0 1 .3 8.3z" fill="#b9a7e6"/><path d="M6.5 19.2q1.8-2.4 3.7 0t3.7 0 3.7 0" fill="none" stroke="#b9a7e6" stroke-width="2" stroke-linecap="round"/></svg>'
   };
   const COL = { food: '#ffd23f', water: '#22e1ff', mood: '#ff2d9c' };
 
@@ -374,7 +373,7 @@
 <div class="pstage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet">${inner}</div>`}
 <div>${opt.tag ? `<p class="tag">${opt.tag}</p>` : ''}<p class="st" data-r="st"></p><p class="ln" data-r="ln" aria-live="polite"></p></div></div>
 <div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span aria-hidden="true">${t[k]}</span><i role="meter" aria-label="${t[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n" aria-hidden="true"></em></div>`).join('')}</div>
-<div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
+<div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
 <div class="fi" data-r="fi"></div>
 <div class="gr" data-r="gr"></div>
 <p class="spl-streak" data-streak="care" hidden></p>

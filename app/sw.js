@@ -1,7 +1,7 @@
 // Silver Penis app: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v29';
+const V = 'sp-app-v30';
 const SHELL = ['./', './index.html', './games.js?v=1', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg',
-  '../sound.js?v=5', '../days.js?v=1', '../share.js?v=1', '../loyalty.js?v=4', '../pet.js?v=6', '../scores.js?v=2', '../round.js?v=5', '../almanac.js?v=1', '../radio.js?v=1'];
+  '../sound.js?v=5', '../days.js?v=1', '../share.js?v=1', '../loyalty.js?v=4', '../pet.js?v=7', '../scores.js?v=3', '../round.js?v=5', '../almanac.js?v=1', '../radio.js?v=1'];
 const PAGE = new URL('./', self.location).pathname;
 const WAIT = 3500;   // on a slow connection the saved copy is shown after this long
 

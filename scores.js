@@ -4,7 +4,8 @@
    Use: SPScores.submit(game, score); SPScores.panel(element, game, {sv}). Games: catch, shell, quiz, round_YYYYMMDD (time in seconds, lower is better).
    SPScores.place(game, {sv})   Promise of { place, versus }: two finished sentences, your place and how Sweden is doing against the rest of the world
    SPScores.crowd(game, {sv})   Promise of one sentence: how many people have been here today
-   A score made without a connection is kept and sent the next time there is one. */
+   A score made without a connection is kept and sent the next time there is one.
+   The database itself refuses other people's entries, made-up boards and impossible scores (asked 22 Dec 2026). */
 (function () {
   const FB = { key: 'AIzaSyAuBpc7x3hvJl1ReYZDpoexLVuWEo5ahZo', project: 'silver-penis-tuppen' };
   const SE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Stockholm'; } catch (e) { return false; } })();
@@ -14,6 +15,8 @@
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const low = g => g.indexOf('round_') === 0;               // lower is better
   const better = (g, a, b) => low(g) ? a < b : a > b;
+  const MOST = { catch: 5000, shell: 500 };                 // half an hour of perfect play: the lists leave out anything above it
+  const fit = (g, s) => low(g) ? Math.min(36000, Math.max(5, s)) : s;   // the database takes no Round under five seconds or over ten hours
   const fmt = (g, s) => low(g) ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
   function vol(uid) { let h = 2166136261; for (let i = 0; i < uid.length; i++) { h ^= uid.charCodeAt(i); h = Math.imul(h, 16777619); } return 1000 + ((h >>> 0) % 9000); }
 
@@ -48,11 +51,11 @@
   const tidy = o => { Object.keys(o).filter(k => low(k)).sort().slice(0, -7).forEach(k => delete o[k]); return o; };
   // Send a score only when it beats what this browser already sent.
   async function submit(g, s) {
-    s = Math.round(+s);
+    s = fit(g, Math.round(+s));
     if (!isFinite(s) || (!low(g) && s <= 0)) return;
     const sent = jget(SENT) || {}, wait = jget(WAIT) || {};
     if (sent[g] != null && !better(g, s, sent[g])) return;
-    if (wait[g] != null && better(g, wait[g], s)) s = wait[g];
+    if (wait[g] != null && better(g, fit(g, wait[g]), s)) s = fit(g, wait[g]);
     wait[g] = s; jset(WAIT, tidy(wait));                     // kept until it has arrived
     try {
       const a = await token(), body = JSON.stringify({ fields: { s: { integerValue: String(s) } } });
@@ -67,15 +70,21 @@
   // Scores that never arrived: try again a little after opening, and when the connection comes back.
   async function resend() { const w = jget(WAIT) || {}; for (const g of Object.keys(w)) await submit(g, w[g]); }
   setTimeout(resend, 5000); addEventListener('online', resend);
+  // A Firestore condition on the score: f if there is one, and the ceiling if the game has one.
+  const is = (op, v) => ({ fieldFilter: { field: { fieldPath: 's' }, op, value: { integerValue: String(v) } } });
+  function where(q, g, f) {
+    const all = [f, MOST[g] && is('LESS_THAN_OR_EQUAL', MOST[g])].filter(Boolean);
+    if (all.length) q.where = all.length > 1 ? { compositeFilter: { op: 'AND', filters: all } } : all[0];
+    return q;
+  }
   async function top(a, c, g) {
-    const r = await get(`${DB}:runQuery`, { method: 'POST', headers: H(a), body: JSON.stringify({ structuredQuery: { from: [{ collectionId: c }], orderBy: [{ field: { fieldPath: 's' }, direction: low(g) ? 'ASCENDING' : 'DESCENDING' }], limit: 10 } }) });
+    const r = await get(`${DB}:runQuery`, { method: 'POST', headers: H(a), body: JSON.stringify({ structuredQuery: where({ from: [{ collectionId: c }], orderBy: [{ field: { fieldPath: 's' }, direction: low(g) ? 'ASCENDING' : 'DESCENDING' }], limit: 10 }, g) }) });
     if (!r.ok) throw new Error('top');
     return (await r.json()).filter(x => x.document).map(x => { const id = x.document.name.split('/').pop(); return { id, n: vol(id), s: +x.document.fields.s.integerValue }; });
   }
   // How many scores are better than s, or how many there are at all when s is left out.
   async function ahead(a, c, g, s) {
-    const query = { from: [{ collectionId: c }] };
-    if (s != null) query.where = { fieldFilter: { field: { fieldPath: 's' }, op: low(g) ? 'LESS_THAN' : 'GREATER_THAN', value: { integerValue: String(s) } } };
+    const query = where({ from: [{ collectionId: c }] }, g, s != null && is(low(g) ? 'LESS_THAN' : 'GREATER_THAN', s));
     const r = await get(`${DB}:runAggregationQuery`, { method: 'POST', headers: H(a), body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: query, aggregations: [{ alias: 'n', count: {} }] } }) });
     if (!r.ok) throw new Error('count');
     const j = await r.json(); return +(((j[0] || {}).result || {}).aggregateFields || {}).n?.integerValue || 0;

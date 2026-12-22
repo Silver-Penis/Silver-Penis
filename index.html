@@ -135,6 +135,8 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .now h3{margin:2px 0 6px;font-size:24px}
 .now p{color:var(--soft);margin:0}
 .now .warn{color:var(--cyan);font-size:15px;margin-top:6px}
+.now .cn{margin:0 0 10px;padding:9px 12px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:#0d0424;color:var(--ink);font-size:15px;line-height:1.45}
+.now .cn a{color:#fff;font-weight:700}
 .list{display:grid;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px}
 @media(max-width:900px){.list{max-height:none}}
 .pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px;border-radius:12px;background:var(--bg2);border:2px solid transparent;cursor:pointer;width:100%}
@@ -407,7 +409,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <div class="cinema">
       <div class="screen">
         <div class="box" id="cinebox"></div>
-        <div class="now"><div class="no" id="nno"></div><h3 id="nt"></h3><p id="nd"></p><p class="warn" id="nw"></p></div>
+        <div class="now"><div class="no" id="nno"></div><h3 id="nt"></h3><p class="cn" id="ncn" hidden></p><p id="nd"></p><p class="warn" id="nw"></p></div>
       </div>
       <div class="list swipe" id="list"></div>
     </div>
@@ -537,8 +539,8 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="days.js?v=1"></script>
 <script src="share.js?v=1"></script>
 <script src="loyalty.js?v=4"></script>
-<script src="pet.js?v=6"></script>
-<script src="scores.js?v=2"></script>
+<script src="pet.js?v=7"></script>
+<script src="scores.js?v=3"></script>
 <script src="round.js?v=5"></script>
 <script src="almanac.js?v=1"></script>
 <script src="radio.js?v=1"></script>
@@ -546,7 +548,9 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 
 <script>
 {
+// from: the film joins the cinema by itself at that time. cn/scn: a content note, shown before the film can be played.
 const films=[
+ {y:'QdPCFHuZgrk',from:'2026-12-24T08:05:00Z',no:'Stockholm, 12 May 1969',t:'Mind Blast',len:'',d:'A chrome rooster walked into a studio. Nobody asked where he came from. Until now.',w:'Please watch it seated. No roosters were opened.',sno:'Stockholm, 12 maj 1969',sd:'En kromtupp klev in i en studio. Ingen frågade var han kom ifrån. Förrän nu.',sw:'Titta sittande. Inga tuppar har öppnats.'},
  {f:'tonal-dump',no:'Film no. 14, Håret (The Hair)',t:'Tonal Dump',len:'5:17',d:'Once, a country was ruled by a hair. Boxes were forbidden. Two men in a basement folded their way out of it. One person was given a present.',w:'Please watch it seated. Do not salute anything.',sno:'Film nr 14, Håret',sd:'En gång styrdes ett land av ett hårstrå. Lådor var förbjudna. Två män i en källare vek sig ut ur det. En person fick en present.',sw:'Titta sittande. Gör inte honnör åt något.'},
  {f:'midnight-light',y:'Up4mCABGaHY',no:'Film no. 16',t:'The Midnight Light',len:'2:56',d:'In this city, it is always midnight, if you wait long enough. Rikko Smjorden had one case left: the meaning of life. The only clue was a light.',w:'Watch it with the lights off. Leave one on.',sno:'Film nr 16',sd:'I den här staden är det alltid midnatt, om man väntar tillräckligt länge. Rikko Smjorden hade ett fall kvar: meningen med livet. Den enda ledtråden var ett ljus.',sw:'Titta med lamporna släckta. Låt en vara tänd.'},
  {f:'i-dont-wanna',no:'Study no. 7, Uppsala 1958',t:"I Don't Wanna Sing This Song",len:'3:23',d:'Can a man be made to sing correctly? One volunteer, one chair, one Royal Singing Corrector. Some results have been removed.',w:'Please watch it seated. Do not pick up the phone.',sno:'Studie nr 7, Uppsala 1958',sd:'Kan en man fås att sjunga korrekt? En frivillig, en stol, en Kunglig Sångkorrigerare. Vissa resultat har tagits bort.',sw:'Titta sittande. Svara inte i telefon.'},
@@ -557,11 +561,11 @@ const films=[
  {y:'ALYvVAn3Dng',no:'Livet på botten (Life at the Bottom)',t:'I Feel My Bottom in the Shower',len:'2:45',d:'A Swedish nature documentary from the bottom of the sea. The whale wears a box, and also feels it.',w:'The rooster pulls the plug.',sno:'Livet på botten',sd:'En svensk naturdokumentär från havets botten. Valen bär låda, och känner den också.',sw:'Tuppen drar ur proppen.'},
  {y:'Ry7jz8ZdBrE',no:'Played straight',t:'Blue VW',len:'3:32',d:'Two mates drive one blue car through one day that is also their whole lives.',w:'For your oldest friend.',sno:'Helt allvarlig',sd:'Två kompisar kör en blå bil genom en dag som också är hela deras liv.',sw:'Till din äldsta vän.'},
  {y:'xh3sO0Xf6do',no:'Christmas',t:'Merry Christmas from Silver Penis',len:'2:37',d:'A pastel storybook of snow, unicorns and chicks in tiny foil boxes. The carols have been changed. Nobody notices anything wrong.',w:'God Jul.',sno:'Jul',sd:'En pastellfärgad sagobok med snö, enhörningar och kycklingar i små folielådor. Julsångerna har ändrats. Ingen märker att något är fel.',sw:'God Jul.'},
- {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.',sno:'Den första reduxen',sd:'En neonsolnedgång, ett disco och en soffa. Var är tuppen?',sw:'Bakom soffan är ett bra ställe att börja.'},
+ {y:'x6X8eRPj6pY',no:'The first redux',t:'Cock Suicide',len:'3:56',d:'A neon sunset, a disco and a couch. Where is the rooster?',w:'Behind the couch is a good place to start.',cn:'The title has the word suicide in it. The film is about looking for a rooster behind a couch, and nobody is hurt.',scn:'Ordet självmord finns i titeln. Filmen handlar om att leta efter en tupp bakom en soffa, och ingen kommer till skada.',sno:'Den första reduxen',sd:'En neonsolnedgång, ett disco och en soffa. Var är tuppen?',sw:'Bakom soffan är ett bra ställe att börja.'},
  {y:'Z2wE107cdCE',no:'Silver Shopping',t:'My Fake Plastic Vagina',len:'2:52',d:'An 80s shopping channel on VHS. The product is never named or shown.',w:'Operators are standing by.',sno:'Silver Shopping',sd:'En shoppingkanal från 80-talet på VHS. Produkten nämns eller visas aldrig.',sw:'Telefonisterna väntar på ditt samtal.'},
  {y:'qz6FEE_4mNY',no:'Short',t:'Satisfied Customers',len:'0:35',d:'A word from the people who bought it.',w:'',sno:'Short',sd:'Några ord från dem som köpte den.',sw:''},
  {y:'YLiKYIij904',no:'Short',t:"I Don't Wanna Sing This Song",len:'0:24',d:'Ten, nine, eight. He did not want to sing this song.',w:'',sno:'Short',sd:'Tio, nio, åtta. Han ville inte sjunga den här låten.',sw:''}
-];
+].filter(f=>!f.from||Date.now()>=Date.parse(f.from));
 const soon=[];
 const disc=[['All Hail Silver Penis','2019'],['The Long Shadows of Dawn','2020'],['Silver Penis','2021'],['Greatest Shits EP','2021'],["Can't Help Being Legends (single)",'2024']];
 const timeline_sv=[['1967','Rikko och Sinret kommer hem till Stockholm från San Francisco, byter sina nordiska instrument mot tidiga syntar och börjar spela in i oktober.'],['1968','Inspelningen avslutas i mars. Albumet säljer 50 000 exemplar i Sverige.'],['Senare','Kungen utlyser Silver Penis-dagen.'],['Nu','Listade i Adelaide, South Australia. Institutet kan inte kommentera varför.']];
@@ -640,14 +644,15 @@ $('list').innerHTML=films.map((f,i)=>`<button class="pick" type="button" data-i=
 $('soon').textContent=soon.join(', ');if(!soon.length)$('soonp').hidden=true;
 function show(i,play){
   const f=films[i];
-  $('nno').textContent=`${tr(f.no,f.sno)} · ${f.len}`;$('nt').textContent=f.t;$('nd').textContent=tr(f.d,f.sd);$('nw').textContent=SV&&f.sd?(f.sw||''):f.w;
+  $('nno').textContent=[tr(f.no,f.sno),f.len].filter(Boolean).join(' · ');$('nt').textContent=f.t;$('nd').textContent=tr(f.d,f.sd);$('nw').textContent=SV&&f.sd?(f.sw||''):f.w;
   document.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-current',String(p.dataset.i==i)));
-  const box=$('cinebox');
-  if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="${SV?'Spela':'Play'} ${esc(f.t)}"><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
+  const box=$('cinebox'),cn=$('ncn');cn.hidden=!f.cn;
+  cn.innerHTML=f.cn?`<b>${SV?'Om innehållet':'Content note'}:</b> ${esc(tr(f.cn,f.scn))} ${SV?'Behöver du prata med någon? Ring Självmordslinjen: <a href="tel:90101">90101</a>.':'Need to talk to someone? <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>'}`:'';
+  if(!play){box.innerHTML=`<button class="poster" type="button" aria-label="${SV?'Spela':'Play'} ${esc(f.t)}"${f.cn?' aria-describedby="ncn"':''}><img src="${thumb(f)}" alt=""><b></b></button>`;box.firstChild.addEventListener('click',()=>show(i,true));return;}
   document.querySelectorAll('audio').forEach(a=>a.pause());
   box.innerHTML=(f.f&&!f.y)?`<video controls autoplay playsinline poster="media/${f.f}.jpg"><source src="media/${f.f}.mp4" type="video/mp4"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${f.y}?autoplay=1&rel=0" title="${esc(f.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
-document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{show(+p.dataset.i,true);if(innerWidth<900)$('cinebox').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});}));
+document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{const i=+p.dataset.i,note=films[i].cn;show(i,!note);if(innerWidth<900)(note?$('cinebox').parentNode:$('cinebox')).scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});if(note)$('cinebox').firstChild.focus({preventScroll:true});}));
 show(0,false);
 $('dplay').addEventListener('click',()=>{document.querySelectorAll('audio,video').forEach(a=>a.pause());$('dbox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/UxDvFx3vp30?autoplay=1&rel=0" title="Mystery or Myth" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
 
