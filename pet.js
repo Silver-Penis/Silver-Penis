@@ -7,8 +7,10 @@
   const CAP_H = 24 * 21;                        // never count more than three weeks away
   const clamp = v => Math.max(0, Math.min(100, v));
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  // Worldwide ranking (Firebase, free plan). Empty until the project exists; the ranking line stays hidden.
-  const FB = { key: '', project: '' };
+  // Worldwide and Swedish ranking (Firebase project silver-penis-tuppen, free plan). The web key is public by design; the database rules do the guarding.
+  const FB = { key: 'AIzaSyAuBpc7x3hvJl1ReYZDpoexLVuWEo5ahZo', project: 'silver-penis-tuppen' };
+  // A keeper counts as Swedish when the browser is set to Swedish time. Only that yes or no is used, never a location.
+  const SE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Stockholm'; } catch (e) { return false; } })();
 
   function load() {
     let s = null;
@@ -81,7 +83,10 @@
       fine: w => `He lives in this ${w}. Every visitor has their own Tuppen. He never dies. He just gets very unimpressed.`,
       phone: 'phone', browser: 'browser',
       rk: x => `Your care beats ${x}% of Tuppen keepers worldwide.`,
-      rkFew: n => `You are one of the first ${n} Tuppen keepers in the world. The Institute is still counting.`
+      rkFew: n => n < 2 ? 'You are the first Tuppen keeper in the world. The Institute is still counting.' : `You are one of the first ${n} Tuppen keepers in the world. The Institute is still counting.`,
+      rkSe: x => `Your care beats ${x}% of Tuppen keepers in Sweden.`,
+      rkSeFew: n => `Sweden has only ${n} Tuppen ${n === 1 ? 'keeper' : 'keepers'} so far.`,
+      rkSeNone: 'Nobody in Sweden is looking after a Tuppen yet. The Institute is concerned.'
     },
     sv: {
       kick: 'Tuppen är i din vård', title: 'Besök Tuppen',
@@ -113,7 +118,10 @@
       fine: w => `Han bor i den här ${w}. Varje besökare har sin egen Tuppen. Han dör aldrig. Han blir bara mycket oimponerad.`,
       phone: 'mobilen', browser: 'webbläsaren',
       rk: x => `Din vård slår ${x} % av alla tuppskötare i världen.`,
-      rkFew: n => `Du är en av de första ${n} tuppskötarna i världen. Institutet räknar fortfarande.`
+      rkFew: n => n < 2 ? 'Du är den första tuppskötaren i världen. Institutet räknar fortfarande.' : `Du är en av de första ${n} tuppskötarna i världen. Institutet räknar fortfarande.`,
+      rkSe: x => `Din vård slår ${x} % av alla tuppskötare i Sverige.`,
+      rkSeFew: n => `Sverige har bara ${n} tuppskötare än så länge.`,
+      rkSeNone: 'Ingen i Sverige tar hand om en Tuppen än. Institutet är bekymrat.'
     }
   };
 
@@ -144,7 +152,9 @@
 .spp .gr b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:italic 900 22px Montserrat,sans-serif;background:#ffd23f;color:#1a0626}
 .spp .gr p{margin:0;font-size:14px;line-height:1.35}
 .spp .gr small{display:block;color:#c9bfe6;font-size:13px}
-.spp .rk{margin:8px 0 0;font-size:14px;color:#ffd23f;font-style:italic}
+.spp .rk{margin:8px 0 0;font-size:14px;line-height:1.4;color:#ffd23f;font-style:italic}
+.spp .rk span{display:block}
+.spp .rk span+span{margin-top:3px;color:#c9bfe6}
 .spp .rk[hidden]{display:none}
 .spp[data-s="happy"] .pet img{filter:drop-shadow(0 0 10px #ff2d9c);animation:spp-bob 1.8s ease-in-out infinite}
 .spp[data-s="content"] .pet img{filter:drop-shadow(0 0 6px #22e1ff)}
@@ -191,8 +201,8 @@
     jset(AK, a);
     return a;
   }
-  async function count(a, below) {
-    const q = { from: [{ collectionId: 'keepers' }] };
+  async function count(a, col, below) {
+    const q = { from: [{ collectionId: col }] };
     if (below != null) q.where = { fieldFilter: { field: { fieldPath: 'pct' }, op: 'LESS_THAN', value: { integerValue: String(below) } } };
     const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents:runAggregationQuery`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: q, aggregations: [{ alias: 'n', count: {} }] } }) });
     if (!res.ok) throw new Error('count');
@@ -207,10 +217,13 @@
     busy = true;
     try {
       const a = await token();
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/keepers/${a.uid}?updateMask.fieldPaths=pct&updateMask.fieldPaths=hrs`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify({ fields: { pct: { integerValue: String(g.p) }, hrs: { integerValue: String(Math.max(1, Math.min(200000, Math.round(hrs)))) } } }) });
-      if (!res.ok) throw new Error('save');
-      const [n, below] = await Promise.all([count(a, null), count(a, g.p)]);
-      jset(RK, { at: Date.now(), p: g.p, n, x: n > 1 ? Math.round(100 * below / (n - 1)) : 0 });
+      const body = JSON.stringify({ fields: { pct: { integerValue: String(g.p) }, hrs: { integerValue: String(Math.max(1, Math.min(200000, Math.round(hrs)))) } } });
+      const put = col => fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/${col}/${a.uid}?updateMask.fieldPaths=pct&updateMask.fieldPaths=hrs`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body }).then(r => { if (!r.ok) throw new Error('save'); });
+      await Promise.all(SE ? [put('keepers'), put('sweden')] : [put('keepers')]);
+      const [n, below, sn, sbelow] = await Promise.all([count(a, 'keepers', null), count(a, 'keepers', g.p), count(a, 'sweden', null), count(a, 'sweden', g.p)]);
+      const others = (tot, me) => Math.max(0, tot - (me ? 1 : 0));
+      const pc = (b, tot) => tot > 0 ? Math.round(100 * b / tot) : 0;
+      jset(RK, { at: Date.now(), p: g.p, n, x: pc(below, others(n, true)), sn, sx: pc(sbelow, others(sn, SE)) });
     } finally { busy = false; }
   }
 
@@ -227,7 +240,7 @@
 <div class="bars">${['food', 'water', 'mood'].map(k => `<div class="bar"><span>${t[k]}</span><i><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n"></em></div>`).join('')}</div>
 <div class="btns"><button type="button" data-a="feed" aria-label="${t.aFeed}">${ICON.feed}<span>${t.bFeed}</span></button><button type="button" data-a="water" aria-label="${t.aWater}">${ICON.water}<span>${t.bWater}</span></button><button type="button" data-a="love" aria-label="${t.aLove}">${ICON.love}<span>${t.bLove}</span></button><button type="button" class="h" data-a="hate" aria-label="${t.aHate}">${ICON.hate}<span>${t.bHate}</span></button></div>
 <div class="gr" data-r="gr"></div>
-<p class="rk" data-r="rk" aria-live="polite" hidden></p>
+<div class="rk" data-r="rk" aria-live="polite" hidden></div>
 <p class="f">${t.fine(t[opt.where === 'phone' ? 'phone' : 'browser'])}</p>`;
     const r = n => el.querySelector(`[data-r="${n}"]`);
     let said = null;
@@ -245,7 +258,9 @@
     function showRank() {
       const c = rankCache(), e = r('rk');
       if (!c || !grade(s)) { e.hidden = true; return; }
-      e.textContent = c.n < 5 ? t.rkFew(c.n) : t.rk(c.x);
+      const lines = [c.n < 5 ? t.rkFew(c.n) : t.rk(c.x)];
+      if (typeof c.sn === 'number') lines.push(c.sn === 0 ? t.rkSeNone : c.sn < 5 ? t.rkSeFew(c.sn) : t.rkSe(c.sx));
+      e.replaceChildren(...lines.map(x => { const sp = document.createElement('span'); sp.textContent = x; return sp; }));
       e.hidden = false;
     }
     function pop(ch) { const b = document.createElement('b'); b.textContent = ch; r('fx').appendChild(b); setTimeout(() => b.remove(), 1500); }
