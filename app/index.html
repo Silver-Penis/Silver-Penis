@@ -92,6 +92,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(var(--tabh) + env(safe
 .tile .ico{width:40px;height:40px}
 .tile:hover,.tile:focus-visible{border-color:var(--cyan)}
 #install[hidden]{display:none}
+#install.glow{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink),0 0 30px #ff2d9c88}
 
 /* Hidden roosters */
 .roo{position:absolute;z-index:4;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;opacity:.8}
@@ -471,6 +472,8 @@ if(!standalone){
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false;$('insttext').textContent=L('It is free and works without the internet. The rooster comes with it.','Den är gratis och fungerar utan internet. Tuppen följer med.');});
 $('instbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('instbtn').hidden=true;if(r.outcome==='accepted')say(L('Installed. The rooster is now in your phone.','Installerad. Tuppen bor nu i din mobil.'));});
 addEventListener('appinstalled',()=>{$('install').hidden=true;});
+// Arriving from the website's big rooster button: bring the install card to the top and point at it.
+if(!standalone&&new URLSearchParams(location.search).get('install')==='1'){const c=$('install'),h=document.querySelector('#s-home .hero')||$('s-home').firstElementChild;if(c&&h){h.insertAdjacentElement('afterend',c);c.classList.add('glow');setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),300);}}
 
 /* Hidden roosters */
 const found=SV?['Du hittade tuppen. Han var inte bjuden.','Så det var där han var.','Den vet var du bor.','Vänd dig inte om. För sent.','Han var där hela tiden. Det är han alltid.']:['You found the cock. It was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.'];

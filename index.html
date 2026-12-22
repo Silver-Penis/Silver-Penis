@@ -57,6 +57,17 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .stage-duo{position:relative;width:min(100%,760px);align-self:start;margin-top:6px}
 .duo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.getapp{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 12px;border-radius:999px;text-decoration:none;color:#1a0626;background:linear-gradient(135deg,#ffffff,#b9bac6 30%,#f4f4f8 48%,#8f909e 70%,#e6e6ee);border:3px solid #ff2d9c;box-shadow:0 6px 0 #8a0f52,0 0 28px #ff2d9c88;transform-origin:50% 60%;animation:ga-pulse 2.4s ease-in-out infinite}
+.getapp img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #0006);transition:transform .2s}
+.getapp b{display:block;font:italic 900 clamp(20px,4.6vw,28px)/1.05 Montserrat,sans-serif}
+.getapp small{display:block;font-size:14px;color:#3a2460;margin-top:2px}
+.getapp span{text-align:left}
+.getapp:hover,.getapp:focus-visible{animation:ga-wobble .5s ease-in-out}
+.getapp:hover img,.getapp:focus-visible img{transform:rotate(-12deg) scale(1.1)}
+.getapp:active{transform:translateY(4px);box-shadow:0 2px 0 #8a0f52}
+@keyframes ga-pulse{0%,100%{box-shadow:0 6px 0 #8a0f52,0 0 18px #ff2d9c66}50%{box-shadow:0 6px 0 #8a0f52,0 0 36px #ff2d9ccc}}
+@keyframes ga-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.getapp,.getapp:hover{animation:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.pk{background:var(--pink);color:#fff;box-shadow:0 4px 0 #8a0f52}
 .btn.gh{background:rgb(13 4 36/.6);color:var(--ink);border-color:var(--cyan)}
@@ -273,6 +284,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <h1><img src="media/logo.png" alt="Silver Penis" width="1200" height="157"></h1>
     <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
     <div class="cta"><a class="btn pk" href="#doc" data-sv="Se dokumentären">Watch the documentary</a><a class="btn gh" href="#films" data-sv="Alla filmer">All the films</a></div>
+    <a class="getapp" href="app/?install=1" aria-label="Get the free Silver Penis app" data-sv-aria="Hämta Silver Penis-appen gratis"><img src="media/rooster.png" alt="" width="64" height="64"><span><b data-sv="Hämta appen gratis">Get the free app</b><small data-sv="Mobil eller dator. Tuppen följer med.">Phone or computer. The rooster comes with it.</small></span></a>
     <div class="stage-duo">
       <img class="duo" src="media/duo.jpg?v=3" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
       <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
