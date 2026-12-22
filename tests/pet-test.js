@@ -9,4 +9,8 @@ care('feed', 'water', 'love', 'love', 'love', 'love'); for (let d = 25; d <= 31;
 clear(); day(5); store['sp-pet'] = JSON.stringify({ food: 60, water: 60, mood: 60, t: Date.now() - 36e5, born: Date.now() - 864e6, good: 100, total: 240 }); s = P._load(); ok(P._grade(s).p > 38 && P._grade(s).p < 46, 'an older rooster keeps his grade', P._grade(s));
 // Every gift is written in both languages.
 ok(P._finds.length > 40 && new Set(P._finds.map(f => f[0])).size === P._finds.length, 'all gifts are different'); P._finds.forEach(f => ok(f[1] && f[2] && f[3] && f[4] && f[5], 'both languages', f));
+// Tapping him: he lets one go every two to four taps, and never on a counted tap.
+clear(); let since = 0, farts = 0; const gapsSeen = new Set();
+for (let i = 1; i <= 600; i++) { const x = P._tap(i % 2 === 0); since++; if (x.fart) { farts++; ok(i % 10 && i % 25, 'not on a counted tap', i); ok(x.line, 'he has a line'); ok(since >= 2 && since <= 5, 'two to four taps apart, one more if he holds it in', since); gapsSeen.add(since); since = 0; } }
+ok(farts > 140 && farts < 260 && gapsSeen.size >= 3, 'now and again, not in a pattern', [farts, [...gapsSeen]]);
 end();

@@ -1,7 +1,8 @@
 /* The Institute's sounds. Small synthesised blips, made in the browser (no files).
    Nothing plays until the visitor has tapped or pressed a key once. Off switch is remembered on the device ('sp-sound').
    SPSound.play(name, x)   names: tap, step, box, err, plonk, win, medal, chime, cluck, crow, feed, water, love, hate, gift, catch, egg, thud, ding, sad,
-                           paper, stamp, whoosh (x: -1 left to 1 right), slow, level
+                           paper, stamp, whoosh (x: -1 left to 1 right), slow, level,
+                           fart (a new one every time; x: a kind from FARTS, or nothing for any)
    SPSound.tune(id, {onNote, onEnd})  plays a short old Swedish tune, one call of onNote per note. Returns {stop}. Silent, but still timed, when sound is off.
    SPSound.tuneFor(date)              which tune belongs to a day: Christmas tunes at Christmas, the frogs at midsummer
    SPSound.button(parent, {sv, cls})  adds a Sound on/off button */
@@ -64,6 +65,44 @@
     s.connect(bp); bp.connect(g); g.connect(master); s.start(t0);
     tone((f || 1400) * 0.42, t0, 0.07, 'triangle', 0.25, (f || 1400) * 0.28);
   }
+  // ---- Tuppen lets one go. Every one is built from scratch, so no two are the same: a flapping pulse with a wandering pitch, through a small box.
+  // kinds: [chance, shortest, longest (seconds), lowest, highest pitch, pitch at the end (times the start), flutter, wetness, gaps]
+  const FARTS = {
+    parp: [4, 0.28, 0.6, 85, 135, 0.72, 0.1, 0.12, 0],
+    ripper: [3, 0.9, 1.7, 62, 95, 0.8, 0.22, 0.2, 0],
+    squeak: [3, 0.25, 0.75, 230, 400, 1.45, 0.07, 0.05, 0],
+    putter: [3, 0.7, 1.3, 75, 120, 0.85, 0.16, 0.15, 1],
+    wet: [2, 0.5, 1.1, 58, 90, 0.9, 0.38, 0.55, 0],
+    question: [2, 0.45, 0.8, 80, 120, 2.1, 0.09, 0.1, 0],
+    pip: [2, 0.09, 0.16, 150, 260, 0.8, 0.05, 0.08, 0]
+  };
+  function fartKind() { const k = Object.keys(FARTS); let n = Math.random() * k.reduce((a, x) => a + FARTS[x][0], 0); return k.find(x => (n -= FARTS[x][0]) < 0) || 'parp'; }
+  function fartWave(rate, kind) {
+    const [, d1, d2, f1, f2, end, flut, wet, gaps] = FARTS[kind] || FARTS.parp, R = (a, b) => a + Math.random() * (b - a);
+    const dur = R(d1, d2), n = Math.ceil(rate * (dur + 0.06)), out = new Float32Array(n), base = R(f1, f2), last = end * R(0.88, 1.12), bump = R(-0.12, 0.2);
+    // Two hollow notes give it a body that a phone's small speaker can still play.
+    const res = [[R(300, 460), 3, 1], [R(780, 1250), 4, 0.6], [R(1900, 2600), 3, 0.22]].map(([f, q, g]) => { const w = 2 * Math.PI * f / rate, a = Math.sin(w) / (2 * q); return { b: a / (1 + a), a1: -2 * Math.cos(w) / (1 + a), a2: (1 - a) / (1 + a), g, x1: 0, x2: 0, y1: 0, y2: 0 }; });
+    const gap = R(6, 11), gapAt = R(0, 6), sag = R(0.3, 0.6);
+    let ph = 0, wob = 0, aim = 0, amp = 1, open = R(0.3, 0.45), top = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, p = Math.min(1, t / dur);
+      wob += (aim - wob) * 0.004;
+      ph += base * Math.pow(last, p) * (1 + bump * Math.sin(Math.PI * p)) * (1 + wob) / rate;
+      if (ph >= 1) { ph -= 1; aim = R(-flut, flut); amp = R(1 - flut * 1.6, 1); open = R(0.28, 0.48); }     // each flap is a little different
+      let v = ph < open ? Math.sin(Math.PI * ph / open) * amp * (1 + wet * R(-1.6, 1.6)) : -0.12;
+      if (gaps) v *= Math.sin(2 * Math.PI * gap * (1 - sag * p * 0.5) * t + gapAt) > -0.25 ? 1 : 0.03;
+      const env = Math.min(1, t / 0.012) * (p < 1 ? Math.min(1, (1 - p) / 0.14) : 0) * (1 - 0.3 * p);
+      v *= env; let y = v * 0.25;
+      for (const r of res) { const z = r.b * (v - r.x2) - r.a1 * r.y1 - r.a2 * r.y2; r.x2 = r.x1; r.x1 = v; r.y2 = r.y1; r.y1 = z; y += z * r.g; }
+      out[i] = y = Math.tanh(y * 2.4); top = Math.max(top, Math.abs(y));
+    }
+    if (top) for (let i = 0; i < n; i++) out[i] /= top;
+    return out;
+  }
+  function fart(t0, kind) {
+    const w = fartWave(ctx.sampleRate, FARTS[kind] ? kind : fartKind()), b = ctx.createBuffer(1, w.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
+    b.getChannelData(0).set(w); s.buffer = b; g.gain.value = 0.7; s.connect(g); g.connect(master); s.start(t0);
+  }
   const N = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, C6: 1046.5, E6: 1318.5, G6: 1568, A5: 880, D6: 1174.7 };
   const S = {
     tap: t => tone(720, t, 0.05, 'sine', 0.25, 980),
@@ -78,6 +117,7 @@
     // Each box caught in a row is one note higher.
     catch: (t, x) => { const f = 523.25 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][Math.min(10, Math.max(0, Math.round(x || 0)))] / 12); tone(f, t, 0.1, 'triangle', 0.32, f * 1.02); tone(f * 2, t + 0.015, 0.12, 'sine', 0.14); },
     crow: t => crow(t),
+    fart: (t, x) => fart(t, x),
     paper: t => { hiss(t, 0.42, 1.5, 1500, 5200, 0.8, p => Math.sin(Math.PI * Math.min(1, p * 1.15)) * (Math.random() < 0.55 ? 1 : 0.25)); hiss(t + 0.4, 0.1, 0.8, 3200, 1200, 1, p => 1 - p); },
     stamp: t => { tone(120, t, 0.16, 'sine', 0.8, 48); hiss(t, 0.05, 1.4, 900, 300, 0.7, p => 1 - p); },
     whoosh: (t, x) => hiss(t, 0.2, 0.7, 420, 1300, 1.1, p => Math.sin(Math.PI * p), x),
@@ -192,5 +232,5 @@
   });
   // For checking: SPSound._peak(ms) listens for ms milliseconds and gives the loudest level heard (0 to 1).
   function peak(ms) { return new Promise(res => { if (!meter) return res(-1); const a = new Float32Array(meter.fftSize); let p = 0; const t = setInterval(() => { meter.getFloatTimeDomainData(a); for (const v of a) p = Math.max(p, Math.abs(v)); }, 10); setTimeout(() => { clearInterval(t); res(p); }, ms || 600); }); }
-  window.SPSound = { play, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _tunes: TUNES, _parse: parseTune, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
+  window.SPSound = { play, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
 })();

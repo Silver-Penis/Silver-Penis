@@ -254,6 +254,16 @@
 .spp .fi li.no button{color:#8f84b3;font:italic 900 18px Montserrat,sans-serif;background:#170838}
 .spp .fi .fs{min-height:2.7em;margin-top:8px;color:#c9bfe6}
 .spp .fi .fs b{color:#fff}
+.spp .puff{position:absolute;left:27%;top:66%;width:0;height:0}
+.spp .puff u{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6ff8f,#9fd63a 60%,#6fa82055);opacity:0;animation:spp-puff 1.5s ease-out forwards}
+.spp .puff u:nth-child(2){--x:-62px;--y:-26px;--z:2.3;animation-delay:.09s}
+.spp .puff u:nth-child(3){--x:-40px;--y:20px;--z:1.5;animation-delay:.18s}
+.spp[data-s="tolerant"] .puff{left:73%;scale:-1 1}
+.spp.big .pet.toot{animation:spp-toot .6s ease}
+@keyframes spp-puff{0%{opacity:0;transform:scale(.2)}18%{opacity:.85}100%{opacity:0;transform:translate(var(--x,-52px),var(--y,-4px)) scale(var(--z,1.9))}}
+@keyframes spp-toot{0%{transform:none}15%{transform:translateY(3%) scale(1.04,.94)}30%{transform:translate(3%,-6%) rotate(5deg)}45%{transform:translate(1%,-2%) rotate(-3deg)}60%{transform:translate(2%,-3%) rotate(3deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.spp .puff u{animation-name:spp-fade}}
+@keyframes spp-fade{0%,60%{opacity:.7}100%{opacity:0}}
 @keyframes spp-peck{0%{transform:none}40%{transform:rotate(-14deg) translateY(4%)}100%{transform:none}}
 @keyframes spp-drop{0%{transform:translateY(-60px) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
 .spp .fx{position:absolute;inset:0;pointer-events:none;font-size:18px}
@@ -288,7 +298,7 @@
 @keyframes spp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes spp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
 @keyframes spp-up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
-@media(prefers-reduced-motion:reduce){.spp .pet img,.spp.big .pet.peck,.spp .fi.new .it>span:first-child{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.spp .pet img,.spp.big .pet.peck,.spp.big .pet.toot,.spp .fi.new .it>span:first-child{animation:none!important}}
 @media(max-width:380px){.spp:not(.big) .pstage{grid-template-columns:80px minmax(0,1fr)}.spp:not(.big) .pet{width:80px;height:80px}.spp:not(.big) .pet img{width:64px;height:64px}}`;
   const HAT = '<svg class="spp-hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>';
 
@@ -350,9 +360,22 @@
     } finally { busy = false; }
   }
 
+  // Now and again a tap makes him let one go: two, three or four taps after the last one, never announced.
+  const nextFart = () => 2 + Math.floor(Math.random() * 3);
+  let toGo = nextFart();
+  const FART = {
+    en: ['That was the floor.', 'He looks at you, as if it was you.', 'The Institute has opened a window.', 'He denies it.', 'It has been noted in your file.', 'He does not say sorry.', 'That one had been waiting since 1967.', 'He is as surprised as you are. He is not.', 'Please keep your box on.', 'It is a compliment, in Borlänge.', 'He has nothing to add.'],
+    sv: ['Det var golvet.', 'Han tittar på dig, som om det var du.', 'Institutet har öppnat ett fönster.', 'Han nekar.', 'Det har antecknats i din akt.', 'Han ber inte om ursäkt.', 'Den hade väntat sedan 1967.', 'Han är lika förvånad som du. Det är han inte.', 'Behåll lådan på.', 'I Borlänge är det en komplimang.', 'Han har inget att tillägga.']
+  };
   // Tapping him. Most of the time he says nothing, which is also an answer.
   function tapped(sv) {
     let n = 1; try { n = (JSON.parse(localStorage.getItem('sp.pecks') || '0') || 0) + 1; localStorage.setItem('sp.pecks', JSON.stringify(n)); } catch (e) {}
+    if (--toGo <= 0 && n % 10 && n % 25) {   // the counted taps keep their own lines, so he holds it in until the next one
+      toGo = nextFart();
+      if (window.SPSound) SPSound.play('fart');
+      if (navigator.vibrate) navigator.vibrate([30, 20, 45, 20, 60]);
+      return { fart: true, line: pick(FART[sv ? 'sv' : 'en']) };
+    }
     if (window.SPSound) SPSound.play(n % 25 === 0 ? 'crow' : 'cluck');
     if (navigator.vibrate && n % 5 === 1) navigator.vibrate(18);
     if (n === 100) return sv ? 'Hundra tryck. Institutet vill gärna växla några ord med dig.' : 'One hundred taps. The Institute would like a word.';
@@ -424,6 +447,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       setTimeout(() => { said = t.fNew; draw(); drawFinds(true); if (window.SPSound) SPSound.play('gift'); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} }, 700);
     }
     function pop(ch) { const b = document.createElement('b'); b.textContent = ch; r('fx').appendChild(b); setTimeout(() => b.remove(), 1500); }
+    function puff() { const b = document.createElement('i'); b.className = 'puff'; b.innerHTML = '<u></u><u></u><u></u>'; r('fx').appendChild(b); setTimeout(() => b.remove(), 1700); }
     el.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       s = load();
       const a = b.dataset.a;
@@ -436,8 +460,10 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000);
     }));
     if (opt.big) r('pet').addEventListener('click', () => {
-      const b = r('pet'); b.classList.remove('peck'); void b.offsetWidth; b.classList.add('peck');
-      const line = tapped(!!opt.sv); if (line) { said = line; draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000); }
+      const b = r('pet'), x = tapped(!!opt.sv), line = x.fart ? x.line : x;
+      b.classList.remove('peck', 'toot'); void b.offsetWidth; b.classList.add(x.fart ? 'toot' : 'peck');
+      if (x.fart) puff();
+      if (line) { said = line; draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, 5000); }
     });
     draw(); drawFinds(); showRank();
     addEventListener('sp-newday', () => { s = load(); save(s); draw(); drawFinds(); });
@@ -447,5 +473,5 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     setInterval(() => { s = load(); save(s); draw(); sync(); }, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { s = load(); save(s); draw(); sync(); } });
   }
-  window.SPPet = { mount, _finds: F, _load: load, _save: save, _give: give, _grade: grade, _find: findToday };
+  window.SPPet = { mount, _finds: F, _load: load, _save: save, _give: give, _grade: grade, _find: findToday, _tap: tapped };
 })();
