@@ -4,7 +4,7 @@
 (function () {
   // [file in media/, title, length, optional: joins the radio by itself at this time (same as the cinema's 'from')]
   const ALL = [['midnight-light', 'The Midnight Light', '2:56'], ['tonal-dump', 'Tonal Dump', '5:17'], ['i-dont-wanna', "I Don't Wanna Sing This Song", '3:23'], ['please-touch', 'Please Touch My', '1:53'],
-    ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z']];
+    ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z'], ['odyssen', 'Odyssén', '4:41']];
   const live = () => ALL.filter(s => !s[3] || Date.now() >= Date.parse(s[3]));
   let SONGS = live();
   const COUNT = { en: ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], sv: ['Inga', 'En', 'Två', 'Tre', 'Fyra', 'Fem', 'Sex', 'Sju', 'Åtta', 'Nio', 'Tio'] };
