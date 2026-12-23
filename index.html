@@ -612,6 +612,9 @@ const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate(
 if(xmas){
  document.body.classList.add('xmas');
  lines.push(...(SV?['God Jul','Granen har också fått en låda','Till och med tuppen är festlig','Gott nytt år']:['God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive','Gott nytt år (Happy New Year)']));
+ {const m=now.getMonth(),d=now.getDate();
+  if(m===11&&d===24)lines.unshift(SV?'Julafton. Tuppen har fått en låda. Han bad om två':'Julafton (Christmas Eve). The rooster has been given one box. He asked for two');
+  if((m===11&&d===31)||(m===0&&d===1))lines.unshift(SV?'Nyårsafton. Institutet räknar ner från tolv. Tuppen börjar på nio':'Nyårsafton (New Year\'s Eve). The Institute will count down from twelve. The rooster will start at nine');}
  const sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
  const n=innerWidth<600?14:30;let h='';
  for(let k=0;k<n;k++){const sz=(3+Math.random()*5).toFixed(1),bx=k%5===0;h+=`<i class="${bx?'bx':''}" style="left:${(Math.random()*100).toFixed(1)}%;width:${bx?+sz+3:sz}px;height:${bx?+sz+3:sz}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*26).toFixed(1)}s"></i>`;}
