@@ -16,6 +16,9 @@ ok(farts > 140 && farts < 260 && gapsSeen.size >= 3, 'now and again, not in a pa
 // The deeper care programme. Shine wears off by itself and never touches the grade; polish brings it back.
 clear(); day(1); s = P._load(); ok(s.shine === 75 && s.bond === 0 && P._pers[s.pers], 'a new rooster: some shine, no bond, a temperament', s); P._save(s);
 day(2); s = P._load(); ok(s.shine > 20 && s.shine < 30, 'a day away and he starts to rust', s.shine); const before = P._grade(s), sh = s.shine; P._give(s, 'polish'); ok(s.shine === sh + 15, 'polish adds shine', s.shine); ok(JSON.stringify(P._grade(s)) === JSON.stringify(before), 'shine does not change the grade');
+// Once he gleams the job is done: the bar goes all the way to 100 like the others, whatever it stood at.
+[75, 79.4, 80, 81.6, 83, 84.9, 95, 98, 99.4].forEach(x => { s.shine = x; P._give(s, 'polish'); if (s.shine < 95) P._give(s, 'polish'); ok(s.shine === 100, 'polish goes all the way to 100', [x, s.shine]); });
+s.shine = 60; P._give(s, 'polish'); ok(s.shine === 75, 'but no sooner', s.shine);
 // The same care with and without the new things gives the same grade.
 clear(); day(1); let a = care('feed', 'water'); for (let d = 2; d <= 8; d++) { day(d); a = care('feed', 'water'); } const g1 = P._grade(a);
 clear(); day(1); a = care('feed', 'water', 'treat', 'polish', 'play', 'read'); for (let d = 2; d <= 8; d++) { day(d); a = care('feed', 'water', 'treat', 'polish', 'play', 'read', 'tuck'); } ok(P._grade(a).g === g1.g && g1.g === 'A', 'the new things do not move the grade', [g1, P._grade(a)]);

@@ -14,6 +14,7 @@
   const clamp = v => Math.max(0, Math.min(100, v));
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const SHINE = 2;                              // chrome lost per hour: he starts to rust after about a day and is fully rusty after two. Shine is for looks: it never counts towards the care grade
+  const GLEAM = 95;                             // from here he gleams, and then the job is done: the bar goes all the way to 100
   // Bond: grows a little every day you look after him, at most 10 points a day, and never goes down.
   const LV = [0, 6, 16, 30, 50, 75, 105, 140, 185, 240], DAYCAP = 10;
   const level = b => { let i = 0; while (i + 1 < LV.length && b >= LV[i + 1]) i++; return i; };
@@ -67,12 +68,13 @@
   }
   function save(s) { s.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
+  const buff = (s, n) => { const v = clamp((s.shine || 0) + n); s.shine = v < GLEAM ? v : 100; };
   // What a button does to him. However hungry he was, one meal and one bowl of water always last him a whole day.
   function give(s, a) {
     if (a === 'feed') s.food = clamp(Math.max(80, s.food + 50));
     if (a === 'water') s.water = clamp(Math.max(85, s.water + 60));
     if (a === 'treat') s.food = clamp(s.food + 6);
-    if (a === 'polish') s.shine = clamp((s.shine || 0) + 15);
+    if (a === 'polish') buff(s, 15);
     s.mood = clamp(s.mood + ({ feed: 2, water: 2, love: 12, hate: -15, treat: 4, polish: 3, play: 6, read: 4, tuck: 4 }[a] || 0));
   }
   function grade(s) {
@@ -761,7 +763,7 @@
     const newDay = s.vd !== ymd(new Date());
     el.classList.add('spp'); el.classList.toggle('big', !!opt.big);
     const src = opt.img || 'media/rooster.png';
-    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy"></span><span class="cloth" data-r="cloth" aria-hidden="true">🧽</span><span class="fx" data-r="fx"></span>`;
+    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="" draggable="false">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy"></span><span class="cloth" data-r="cloth" aria-hidden="true">🧽</span><span class="fx" data-r="fx"></span>`;
     const B = (a, ic, lab, aria, x) => `<button type="button" data-a="${a}" aria-label="${aria}"${x || ''}>${ic}<span>${lab}</span></button>`;
     el.innerHTML = `<div class="hd"><p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p></div>
 <div class="stage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet" data-r="pet">${inner}</div>`}<p class="chip" data-r="st"></p><span class="hap" data-r="hap" aria-hidden="true"></span></div>
@@ -938,13 +940,13 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       rubDist += Math.hypot(e.clientX - rubLast[0], e.clientY - rubLast[1]); rubLast = [e.clientX, e.clientY];
       if (rubDist < 70) return;
       rubDist = 0; rubbed = true; rubUntil = Math.max(rubUntil, Date.now() + 2500);
-      s.shine = clamp(s.shine + 5); save(s);
+      buff(s, 5); save(s);
       const b = pet.getBoundingClientRect(); pop('✦', 'tw', 100 * (e.clientX - b.left) / b.width, 100 * (e.clientY - b.top) / b.height);
       if (!RM) s.shine >= 70 && sparkle(1);
       snd('tap');
-      if (s.shine >= 95 && !fullSaid) { fullSaid = true; remember('gleam'); save(s); snd('chime'); sparkle(6); anim('fluff'); say(t.polFull); } else draw();
+      if (s.shine >= GLEAM && !fullSaid) { fullSaid = true; remember('gleam'); save(s); snd('chime'); sparkle(6); anim('fluff'); say(t.polFull); } else draw();
     }
-    pet.addEventListener('pointerdown', e => { if (Date.now() < rubUntil) { rubLast = [e.clientX, e.clientY]; try { pet.setPointerCapture(e.pointerId); } catch (x) {} } });
+    pet.addEventListener('pointerdown', e => { rubbed = false; if (Date.now() < rubUntil) { rubLast = [e.clientX, e.clientY]; try { pet.setPointerCapture(e.pointerId); } catch (x) {} } });
     const cloth = (x, y) => { const c = r('cloth'), b = pet.getBoundingClientRect(); c.style.left = (x - b.left) + 'px'; c.style.top = (y - b.top) + 'px'; };
     pet.addEventListener('pointermove', e => { if (Date.now() < rubUntil) { cloth(e.clientX, e.clientY); if (rubLast || e.pointerType === 'mouse') rubStep(e); } });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => pet.addEventListener(n, () => { rubLast = null; }));
@@ -984,8 +986,8 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
         say(line); if (a === 'feed' || a === 'water') maybeFind(); levelUp(lv); return;
       }
       if (a === 'polish') {
-        if (s.shine >= 96) { sparkle(3); say(t.polAgain); return; }
-        give(s, 'polish'); const wd = wished('polish'); line = (s.shine >= 95 ? t.polFull : t.rub) + liked('polish') + wd[1]; fullSaid = s.shine >= 95; if (fullSaid) remember('gleam');
+        if (Math.round(s.shine) >= 100) { sparkle(3); say(t.polAgain); return; }   // only when the bar says 100
+        give(s, 'polish'); const wd = wished('polish'); line = (s.shine >= GLEAM ? t.polFull : t.rub) + liked('polish') + wd[1]; fullSaid = s.shine >= GLEAM; if (fullSaid) remember('gleam');
         lv = earn(s, 'polish', 1) || wd[0]; save(s);
         const pb = pet.getBoundingClientRect(); cloth(pb.left + pb.width * 0.45, pb.top + pb.height * 0.6);
         rubUntil = Date.now() + 7000; el.classList.add('rubbing'); (function off() { setTimeout(() => { if (Date.now() >= rubUntil) el.classList.remove('rubbing'); else off(); }, 500); })();
@@ -1072,7 +1074,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     let hap = null;
     if (!firstEver && gap >= 20 * 6e4 && s.hap !== today() && !asleep() && Math.random() < 0.45) {
       const mo = new Date().getMonth() + 1; hap = pick(['pigeon', 'letter', 'sun'].concat(mo === 12 || mo <= 2 ? ['snow', 'snow'] : []));
-      s.hap = today(); if (hap === 'sun') s.shine = clamp(s.shine + 6);
+      s.hap = today(); if (hap === 'sun') buff(s, 6);
     }
     if (log) s.diary = log;
     const lv0 = newDay ? earn(s, 'visit', 1) : 0;
