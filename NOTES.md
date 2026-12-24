@@ -1,0 +1,24 @@
+# Notes for whoever changes this site next
+
+Website: `index.html`. App: `app/index.html`. They share the scripts in the top folder. Everything is plain HTML, CSS and JavaScript: no build step.
+
+Before a push to `main` (it is live a few minutes later):
+
+1. `git pull` first. News, new films and fixes arrive here from several places.
+2. Changed a shared script? Raise its `?v=` number in `index.html`, `app/index.html` and `app/sw.js`, and raise `V` in `app/sw.js`. Changed only `app/index.html`? Raise `V`.
+3. Run `for t in tests/*-test.js; do node $t; done`. All of them must pass. `words-test.js` finds a version number or a Swedish line that was forgotten.
+
+Where things are added:
+
+- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `ALL` in `radio.js` and `tracks` in `app/index.html`.
+- A quiz question: at the end of both `pool` and `poolSV` in `app/index.html`, in the same order.
+- News: `news.json`, newest first, both languages.
+- A new kind of record on the visitor's device: a rule in `guard.js` and a line in `tests/guard-test.js`.
+
+House rules:
+
+- Every new part of a page is started with `part('name', () => ..., element)`, so that one failure does not take the rest with it.
+- Move things with `transform` and `opacity` only. Animating `left`, `top`, `box-shadow` or `background-position` keeps a phone busy even when it is off the screen.
+- The app is updated as a whole version or not at all (`whole` in `app/sw.js`). That is why the numbers in step 2 matter: they are how it knows what belongs together.
+- Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
+- Never reset scores, streaks or medals.

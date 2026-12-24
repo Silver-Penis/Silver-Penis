@@ -141,9 +141,15 @@
     let W = 0, H = 0, G = 0, dpr = 1, raf = 0, last = 0, T = 0, running = false, bg = null, old = null, fade = 0;
     let F = 70, base = 0, drag = null, hint = 1, safe = 0, lost = [], stamp = null, close = 0, eggs = 0, run = 0, best0 = 0, bestShown = false, pulse = 0;
     let px = .5, face = 1, score = 0, lives = 3, items = [], bits = [], words = [], spawnT = 0, shower = 0, left = false, right = false, hitT = 0, slowT = 0, combo = 0, squash = 0, stop = 0, ban = 0, gaveHead = 0;
+    // Every falling thing is drawn once, in the size it has on this screen, and then only moved. The northern lights are soft, so they are painted small and stretched.
+    let spr = {}, aur = null, full = 1, late = 0, tried = 0;
+    const sprite = (k, s) => { const o = spr[k]; if (o && o.s === s) return o; const n = document.createElement('canvas'), d = Math.ceil(s * 1.5); n.width = n.height = Math.ceil(d * dpr); const c = n.getContext('2d'); c.scale(n.width / d, n.height / d); c.translate(d / 2, d / 2); (DRAW[k === 'f' ? fika[0] : k])(c, s); n.s = s; n.d = d; return (spr[k] = n); };
     const paint = () => { const o = document.createElement('canvas'); o.width = W * dpr; o.height = H * dpr; const c = o.getContext('2d'); c.scale(dpr, dpr); scenery(c, W, H, G, STOPS[stop]); return o; };
     const RS = () => Math.min(W * .2, 90);
-    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5 && bg) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; F = Math.round(Math.max(64, Math.min(110, H * .13))); base = H - F; G = base - RS() * 1.12; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; if (!running) draw(); };
+    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5 && bg) return; dpr = full = Math.min(devicePixelRatio || 1, 2); tried = 0; late = 0; W = r.width; H = r.height; F = Math.round(Math.max(64, Math.min(110, H * .13))); base = H - F; G = base - RS() * 1.12; sharp(dpr); if (!running) draw(); };
+    function sharp(d) { dpr = d; spr = {}; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; }
+    // A phone that cannot keep up gets a slightly coarser picture instead of a jerky game. If that does not help (some phones save battery by showing fewer pictures), the fine one comes back.
+    function pace(d) { if (tried > 1) return; late = late * .96 + d * .04; if (T < 1.5 || T - (pace.at || 0) < 1.6) return; if (!tried && late > .024 && dpr > 1) { pace.was = late; pace.at = T; tried = 1; sharp(Math.max(1, dpr * .6)); } else if (tried === 1) { tried = 2; if (late > pace.was * .88) sharp(full); } }
     addEventListener('resize', size); const ro = window.ResizeObserver ? new ResizeObserver(() => size()) : null; if (ro) ro.observe(cv);
     const hud = () => E.hud(`<span>${L('Boxes', 'Lådor')} <b>${score}</b></span><span aria-label="${L(`${lives} heads left`, `${lives} huvuden kvar`)}">${L('Heads', 'Huvuden')} <b>${'■'.repeat(lives)}${'□'.repeat(3 - lives)}</b></span><span>${L('Best', 'Rekord')} <b>${Math.max(score, store.get('bestcatch', 0))}</b></span>`);
     // A finger anywhere on the game moves Tuppen by as much as it moves, so it never has to sit on top of him. A mouse still leads him by the hand.
@@ -170,7 +176,10 @@
       const id = STOPS[stop].id;
       if (id === 'kiruna' || id === 'umea' || (id === 'sthlm' && snowy)) { // northern lights
         const f = id === 'kiruna' ? .5 : .2, tt = calm ? 0 : T;
-        for (let r = 0; r < 3; r++) { const y0 = G * (.2 + r * .11), hgt = G * .24; cx.beginPath(); for (let x = 0; x <= W; x += 14) cx.lineTo(x, y0 + Math.sin(x * .012 + tt * .5 + r * 2) * 20 + Math.sin(x * .027 - tt * .32 + r) * 11); for (let x = W; x >= 0; x -= 14) cx.lineTo(x, y0 + hgt + Math.sin(x * .012 + tt * .5 + r * 2) * 20); const g = cx.createLinearGradient(0, y0 - 24, 0, y0 + hgt); const c = ['109,255,176', '34,225,255', '190,120,255'][r]; g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(.3, `rgba(${c},${f * .5})`); g.addColorStop(1, `rgba(${c},0)`); cx.fillStyle = g; cx.fill(); }
+        const Q = .3, w = Math.max(1, Math.round(W * Q)), h = Math.max(1, Math.round(G * .75 * Q)); if (!aur) aur = document.createElement('canvas'); if (aur.width !== w || aur.height !== h) { aur.width = w; aur.height = h; }
+        const cx0 = cx, au = aur.getContext('2d'); au.setTransform(1, 0, 0, 1, 0, 0); au.clearRect(0, 0, w, h); au.scale(Q, Q); { const cx = au;
+        for (let r = 0; r < 3; r++) { const y0 = G * (.2 + r * .11), hgt = G * .24; cx.beginPath(); for (let x = 0; x <= W; x += 14) cx.lineTo(x, y0 + Math.sin(x * .012 + tt * .5 + r * 2) * 20 + Math.sin(x * .027 - tt * .32 + r) * 11); for (let x = W; x >= 0; x -= 14) cx.lineTo(x, y0 + hgt + Math.sin(x * .012 + tt * .5 + r * 2) * 20); const g = cx.createLinearGradient(0, y0 - 24, 0, y0 + hgt); const c = ['109,255,176', '34,225,255', '190,120,255'][r]; g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(.3, `rgba(${c},${f * .5})`); g.addColorStop(1, `rgba(${c},0)`); cx.fillStyle = g; cx.fill(); } }
+        cx0.drawImage(aur, 0, 0, w / Q, h / Q);
       }
       if (calm) return;
       if (id === 'gbg') { cx.strokeStyle = 'rgba(190,215,245,.28)'; cx.lineWidth = 1.2; cx.beginPath(); for (let i = 0; i < 46; i++) { const x = (i * 97.3 + T * 40) % (W + 40) - 20, y = (i * 61.7 + T * 620) % (H + 40) - 20; cx.moveTo(x, y); cx.lineTo(x + 2.5, y + 15); } cx.stroke(); }
@@ -185,7 +194,7 @@
       if (nx) { const at = STOPS[stop].at, k = Math.max(0, Math.min(1, (score - at) / (nx.at - at))); cx.fillStyle = 'rgba(255,255,255,.72)'; cx.font = '500 13.5px Jost,sans-serif'; cx.fillText(`${nx.n}: ${nx.at}`, 14, 45); cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(14, 52, 110, 4); cx.fillStyle = '#22e1ff'; cx.fillRect(14, 52, 110 * k, 4); }
       if (slowT > 0) { cx.fillStyle = 'rgba(255,180,80,.13)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffd23f'; cx.fillRect(0, 0, W * slowT / 5, 4); }
       strip();
-      for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
+      for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); const im = sprite(it.k, s); cx.drawImage(im, -im.d / 2, -im.d / 2, im.d, im.d); cx.restore(); }
       const rs = RS(), rx = px * W, ry = base - rs, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, base + 2, rs * .36, 5, 0, 0, 7); cx.fill();
       cx.save(); if (safe > 0) cx.globalAlpha = calm ? .5 : .4 + .45 * Math.abs(Math.sin(safe * 14)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
       bits.forEach(p => { cx.globalAlpha = Math.max(0, p.t / .7); cx.fillStyle = p.col; cx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5); }); cx.globalAlpha = 1;
@@ -248,7 +257,7 @@
     }
     function step(t) {
       if (!running) return;
-      const dt = Math.max(0, Math.min(.05, (t - last) / 1000 || 0)); last = Math.max(last, t); T += dt; if (!isFinite(px)) px = .5;
+      const gone = (t - last) / 1000 || 0, dt = Math.max(0, Math.min(.05, gone)); last = Math.max(last, t); if (gone > 0 && gone < .2) pace(gone); T += dt; if (!isFinite(px)) px = .5;
       if (left || right) hint = Math.min(hint, .99);
       if (left) { px = Math.max(0, px - dt * 1.4); face = -1; } if (right) { px = Math.min(1, px + dt * 1.4); face = 1; }
       const w = slowT > 0 ? .45 : 1; slowT = Math.max(0, slowT - dt); spawnT -= dt * (slowT > 0 ? .7 : 1); if (spawnT <= 0 && lives > 0) spawn();
@@ -290,7 +299,7 @@
       if (nb && window.SPScores) Promise.resolve(sent).then(() => SPScores.place('catch', { sv: SV })).then(r => { const e = q('cpl'); if (r && r.place && e) { e.textContent = r.place; e.hidden = false; } }).catch(() => {});
       hud();
     }
-    function go() { cover.hidden = true; size(); rretry(); if (!running && score === 0) { best0 = store.get('bestcatch', 0); hint = 1; } running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
+    function go() { cover.hidden = true; size(); rretry(); pace.at = T; if (!running && score === 0) { best0 = store.get('bestcatch', 0); hint = 1; } running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
     hud(); size(); q('cgo').onclick = go; E.focus(q('cgo')); rretry(); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
     E.stop(() => { if (running) halt(); if (ro) ro.disconnect(); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); });
   }
@@ -300,10 +309,15 @@
   function startShell(E) {
     const { SV, L, pick, store } = E, calm = still(), SLOT = [2, 35, 68];
     const body = E.open(L('Which box?', 'Vilken låda?'));
-    body.innerHTML = `<div class="shell"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="tier" id="tier" aria-hidden="true"></div><div class="stagew"><div class="spot" aria-hidden="true"></div><div class="stage" id="stage"></div><div class="sfx" id="sfx" aria-hidden="true"></div></div><div class="pips" id="pips" aria-hidden="true"></div><p class="msg" id="smsg" role="status">${L('The rooster will go into a box. Watch the box.', 'Tuppen går in i en låda. Håll ögonen på lådan.')}</p><div class="row"><button class="btn" id="sgo" type="button">${L('Begin', 'Börja')}</button><button class="btn gh" id="sshare" type="button" hidden>${L('Share', 'Dela')}</button></div></div>`;
+    body.innerHTML = `<div class="shell"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="tier" id="tier" aria-hidden="true"></div><div class="stagew"><div class="spot" aria-hidden="true"></div><div class="stage" id="stage"></div><div class="sfx" id="sfx" aria-hidden="true"></div></div><div class="pips" id="pips" aria-hidden="true"></div><p class="msg" id="smsg" role="status">${L('The rooster will go into a box. Watch the box.', 'Tuppen går in i en låda. Håll ögonen på lådan.')}</p><div class="row"><button class="btn" id="sgo" type="button">${L('Begin', 'Börja')}</button><button class="btn gh" id="sshare" type="button" hidden>${L('Share', 'Dela')}</button></div><div class="aud" id="aud" aria-hidden="true"></div></div>`;
     const q = id => body.querySelector('#' + id), stage = q('stage'), names = SV ? ['Vänstra lådan', 'Mittersta lådan', 'Högra lådan'] : ['Left box', 'Middle box', 'Right box'];
     let boxes = [], pos = [0, 1, 2], has = 0, round = 1, busy = true, dead = false, timers = [], moving = [], tick = 0;
     const shell = body.firstElementChild, sfx = q('sfx');
+    // The audience: two rows of head boxes, seen from behind. They hop when you are right, and sink a little when you are not.
+    (() => {
+      const w = Math.max(320, body.clientWidth || 400), seats = (n, c) => Array.from({ length: n }, (_, i) => { const tall = (i * 7 + n) % 3 === 0; return `<i style="--w:${tall ? 30 : 42 + (i * 5) % 9}px;--h:${tall ? 46 : 33 + (i * 3) % 6}px;--t:${((i * 37) % 9) - 4}deg;--d:${(i * 45 + (c ? 60 : 0)) % 900}ms;--s:${5 + (i * 13) % 5}s"${(i * 11 + (c ? 3 : 0)) % 4 === 0 ? ' class="sway"' : ''}><b></b></i>`; }).join('');
+      q('aud').innerHTML = `<div class="back">${seats(Math.ceil(w / 58) + 1, 0)}</div><div class="front">${seats(Math.ceil(w / 76) + 1, 1)}</div>`;
+    })();
     // Speeds, named. Every few rounds the stage gets a new name and brighter lights; the speed itself is the same as it always was.
     const TIER = [[1, 'Warm-up', 'Uppvärmning'], [4, 'Brisk', 'Raskt'], [7, 'Fast', 'Snabbt'], [10, 'Institute speed', 'Institutets fart'], [14, 'Rooster speed', 'Tuppfart']];
     const tierOf = r => TIER.reduce((a, t, i) => r >= t[0] ? i : a, 0);
@@ -321,7 +335,7 @@
     const slide = (i, to, dur, front, turn) => {
       const el = boxes[i], d = (SLOT[to] - SLOT[pos[i]]) / 100 * stage.clientWidth; el.style.zIndex = front ? 3 : front === false ? 1 : 2;
       const k = calm || front == null ? [{ transform: 'none' }, { transform: `translateX(${d}px)` }] : [{ transform: 'none' }, { transform: `translate(${d * (turn ? .3 : .5)}px,${front ? 16 : -20}px) scale(${front ? 1.12 : .86})`, offset: .5 }, { transform: turn ? 'none' : `translateX(${d}px)` }];
-      el.classList.add('mv'); const a = el.animate(k, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); moving.push(a); return a.finished.catch(() => {}).then(() => el.classList.remove('mv'));
+      el.classList.add('mv'); const a = el.animate(k, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); moving.push(a); return (a.finished || wait(dur)).catch(() => {}).then(() => el.classList.remove('mv'));
     };
     async function shift(to, dur, turn) { // to: the new place of every box
       const mv = [0, 1, 2].filter(i => to[i] !== pos[i]), far = mv.slice().sort((a, b) => Math.abs(to[b] - pos[b]) - Math.abs(to[a] - pos[a])), front = Math.random() < .5 ? far[0] : far[far.length - 1];
@@ -347,10 +361,10 @@
       say(L('Which box?', 'Vilken låda?')); boxes.forEach(b => { b.disabled = false; }); busy = false; stage.querySelector('.sbox').focus({ preventScroll: true });
     }
     async function choose(i) {
-      if (busy) return; busy = true; boxes.forEach(b => { b.disabled = true; b.classList.remove('pick'); }); boxes[i].classList.add('up'); play('pop');
+      if (busy) return; busy = true; const n = round; boxes.forEach(b => { b.disabled = true; b.classList.remove('pick'); }); boxes[i].classList.add('up'); play('pop');
       if (i === has) {
         play('ding'); play('cluck'); boxes[i].classList.add('hej', 'fly'); flash('ok'); confetti(boxes[i], 24, ['#e9eaf2', '#ffffff', '#ffd23f', '#ff2d9c', '#22e1ff']); float(boxes[i], '+1');
-        if (round === 5 || round === 10 || (round > 10 && round % 5 === 0)) { setTimeout(() => { if (!dead) { play('egg'); float(boxes[i], L(`${round} in a row`, `${round} i rad`), 'big'); } }, 380); }
+        if (round === 5 || round === 10 || (round > 10 && round % 5 === 0)) { setTimeout(() => { if (!dead) { play('egg'); float(boxes[i], L(`${n} in a row`, `${n} i rad`), 'big'); } }, 380); }
         say(round === 5 ? L('Five in a row. The rooster is uneasy about this.', 'Fem i rad. Tuppen är lite orolig.') : round === 10 ? L('Ten in a row. The Institute has started filming.', 'Tio i rad. Institutet har börjat filma.') : pick(SV ? ['Rätt. Det var lådan.', 'Ja. Han visste att du skulle välja den.', 'Rätt. Institutet är imponerat.'] : ['Correct. It was the box.', 'Yes. He knew you would.', 'Correct. The Institute is impressed.']));
         round++; hud(); await wait(1300); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); await wait(400); if (!dead) next();
       } else {

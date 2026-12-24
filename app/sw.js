@@ -1,7 +1,8 @@
 // Silver Penis app: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v41';
-const SHELL = ['./', './index.html', './games.js?v=4', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg',
-  '../sound.js?v=7', '../days.js?v=1', '../share.js?v=1', '../loyalty.js?v=6', '../pet.js?v=11', '../scores.js?v=3', '../round.js?v=5', '../almanac.js?v=1', '../radio.js?v=3'];
+const V = 'sp-app-v42';
+const SHELL = ['./', './index.html', './games.js?v=5', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/logo.png', './img/rikko.jpg', './img/sinret.jpg',
+  '../guard.js?v=1', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
+  '../sound.js?v=8', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=7', '../pet.js?v=12', '../scores.js?v=4', '../round.js?v=6', '../almanac.js?v=2', '../radio.js?v=4'];
 const PAGE = new URL('./', self.location).pathname;
 const WAIT = 3500;   // on a slow connection the saved copy is shown after this long
 
@@ -14,29 +15,43 @@ self.addEventListener('activate', e => {
 });
 
 // The newest copy when the network answers in time, otherwise the saved one. An error page is never saved and never shown in place of a saved copy.
-async function newest(r, key) {
-  const c = await caches.open(V), net = fetch(r).then(res => { if (res.ok) c.put(key, res.clone()); return res; });
-  net.catch(() => {});
-  const saved = await c.match(key); if (!saved) return net;
+async function newest(net, key) {
+  const c = await caches.open(V), saved = await c.match(key); if (!saved) return net;
   const late = new Promise(ok => setTimeout(() => ok(saved), WAIT));
   return Promise.race([net.then(res => res.ok ? res : saved, () => saved), late]);
+}
+
+// The page comes as a whole version or not at all: it is shown and saved only when every numbered file it asks for is saved too.
+// If the line is cut halfway through an update, the app still opens as the version before, which is complete.
+async function whole(net) {
+  const res = await net; if (!res.ok) throw 0;
+  const page = res.clone(), html = await res.clone().text(), c = await caches.open(V);
+  const need = [...html.matchAll(/(?:src|href)="([^"]+\?v=\d+)"/g)].map(m => new URL(m[1], self.location).href); if (!need.length) throw 0;
+  await Promise.all(need.map(async u => { if (await c.match(u)) return; const f = await fetch(u); if (!f.ok) throw 0; await c.put(u, f); }));
+  await c.put('./', page); return res;
+}
+async function show(net, done) {
+  const c = await caches.open(V), saved = await c.match('./'); if (!saved) return net;
+  return Promise.race([done.catch(() => saved), new Promise(ok => setTimeout(() => ok(saved), WAIT))]);
 }
 
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url), own = u.origin === self.location.origin;
-  if (own && u.pathname.endsWith('/news.json')) { e.respondWith(newest(r, '../news.json')); return; }
+  if (own && u.pathname.endsWith('/news.json')) {
+    const net = fetch(r), kept = net.then(res => { if (!res.ok) return; const copy = res.clone(); return caches.open(V).then(c => c.put('../news.json', copy)); });
+    e.waitUntil(kept.catch(() => {})); e.respondWith(newest(net, '../news.json')); return;
+  }
   if (r.mode === 'navigate') {
-    if (own && (u.pathname === PAGE || u.pathname === PAGE + 'index.html')) e.respondWith(newest(r, './'));
+    if (own && (u.pathname === PAGE || u.pathname === PAGE + 'index.html')) { const net = fetch(r), done = whole(net); e.waitUntil(done.catch(() => {})); e.respondWith(show(net, done)); }
     return;
   }
-  // Songs, films and anything from other sites (except fonts) go straight to the network.
-  const fonts = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
-  if (!fonts && (!own || /\.(mp3|mp4)$/i.test(u.pathname))) return;
-  // App files and fonts: from the saved copy at once. Numbered files never change, the others are refreshed in the background.
+  // Songs, films and anything from other sites go straight to the network.
+  if (!own || /\.(mp3|mp4)$/i.test(u.pathname)) return;
+  // App files and fonts: from the saved copy at once. Numbered files and fonts never change, the others are refreshed in the background.
   e.respondWith(caches.match(r).then(hit => {
-    if (hit && (fonts || u.searchParams.has('v'))) return hit;
+    if (hit && (u.searchParams.has('v') || /\.woff2$/.test(u.pathname))) return hit;
     const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; });
     if (!hit) return net;
     net.catch(() => {}); return hit;

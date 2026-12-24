@@ -4,6 +4,7 @@
    Use: SPScores.submit(game, score); SPScores.panel(element, game, {sv}). Games: catch, shell, quiz, round_YYYYMMDD (time in seconds, lower is better).
    SPScores.place(game, {sv})   Promise of { place, versus }: two finished sentences, your place and how Sweden is doing against the rest of the world
    SPScores.crowd(game, {sv})   Promise of one sentence: how many people have been here today
+   SPScores.signIn()            Promise of the anonymous sign-in, { id, uid }: also used for Tuppen's care grade in pet.js, so one visitor is one volunteer
    A score made without a connection is kept and sent the next time there is one.
    The database itself refuses other people's entries, made-up boards and impossible scores (asked 22 Dec 2026). */
 (function () {
@@ -34,7 +35,9 @@
       let j;
       if (a && a.rt) {
         const r = await get('https://securetoken.googleapis.com/v1/token?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.rt) });
-        if (r.ok) { j = await r.json(); a = { id: j.id_token, rt: j.refresh_token, uid: j.user_id, exp: Date.now() + (+j.expires_in || 3600) * 1e3 }; } else a = null;
+        if (r.ok) { j = await r.json(); a = { id: j.id_token, rt: j.refresh_token, uid: j.user_id, exp: Date.now() + (+j.expires_in || 3600) * 1e3 }; }
+        else if (r.status === 400) a = null;                      // only this answer means that the sign-in is gone. A server with hiccups must not cost anybody their number and their scores
+        else throw new Error('auth');
       }
       if (!a || !a.id) {
         const r = await get('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
@@ -190,5 +193,5 @@
     btnHost.appendChild(b); btnHost.insertAdjacentElement('afterend', box);
     return b;
   }
-  window.SPScores = { submit, panel, toggle, place, crowd, _versus: versus, volunteer: async () => vol((await token()).uid) };
+  window.SPScores = { submit, panel, toggle, place, crowd, signIn: token, _versus: versus, volunteer: async () => vol((await token()).uid) };
 })();

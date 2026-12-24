@@ -10,5 +10,10 @@ const en = cut('const pool=', ';\nconst poolSV='), sv = cut('const poolSV=', ';\
 // News, and the version numbers: page, app and offline copy must ask for the same files.
 JSON.parse(read('news.json')).forEach(n => ok(n.title && n.text && n.title_sv && n.text_sv, 'news in both languages', n.title));
 const v = (s, f) => (s.match(new RegExp(f.replace('.', '\\.') + '\\?v=(\\d+)')) || [])[1], site = read('index.html'), sw = read('app/sw.js');
-for (const f of ['almanac.js', 'days.js', 'loyalty.js', 'pet.js', 'radio.js', 'round.js', 'scores.js', 'share.js', 'sound.js']) ok(v(site, f) && v(site, f) === v(app, f) && v(site, f) === v(sw, f), 'same version everywhere: ' + f, [v(site, f), v(app, f), v(sw, f)]);
+for (const f of ['almanac.js', 'days.js', 'loyalty.js', 'pet.js', 'radio.js', 'round.js', 'scores.js', 'share.js', 'sound.js', 'guard.js', 'fonts/fonts.css']) ok(v(site, f) && v(site, f) === v(app, f) && v(site, f) === v(sw, f), 'same version everywhere: ' + f, [v(site, f), v(app, f), v(sw, f)]);
+const g = f => (read('app/index.html').match(/games\.js\?v=(\d+)/) || [])[1]; ok(g() && g() === v(sw, 'games.js'), 'same version everywhere: games.js', [g(), v(sw, 'games.js')]);
+// The lines that fetch a lost file again stand in both pages, word for word, before the first of our own files.
+const again = s => { const i = s.indexOf('/* If one of our own files is lost'), j = s.indexOf('</script>', i); return i > 0 && i < s.search(/<script src="[^"]*guard\.js/) ? s.slice(i, j) : ''; }; ok(again(site) && again(site) === again(app), 'the same lost-file lines in both pages');
+// Everything the offline copy promises to keep must exist, or the whole copy fails.
+(sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1).split('?')[0]).filter(x => x !== './').forEach(x => ok(fs.existsSync(path.join(root, 'app', x)), 'the offline copy finds ' + x));
 end();

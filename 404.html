@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Penis: this box is empty</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0424">
+<link rel="icon" href="/Silver-Penis/media/rooster.png">
+<link rel="stylesheet" href="/Silver-Penis/fonts/fonts.css?v=1">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;height:100%}
+body{margin:0;min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;padding:28px 18px;text-align:center;background:radial-gradient(70% 55% at 50% 42%,#4a1c86,transparent 75%),linear-gradient(#170838,#0d0424);color:#f3eefe;font:18px/1.5 Jost,system-ui,sans-serif}
+.logo{width:min(70vw,300px);height:auto;margin-bottom:6px}
+.k{margin:0;font:italic 800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f}
+h1{margin:0;font:italic 900 clamp(32px,9vw,54px)/1.05 Montserrat,Impact,sans-serif;text-wrap:balance}
+p{margin:0;max-width:36ch;text-wrap:balance}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(88vw,340px);margin:40px 0 10px}
+.bx{all:unset;box-sizing:border-box;position:relative;aspect-ratio:1/.95;cursor:pointer}
+.bx::after{content:"";position:absolute;left:6%;right:6%;bottom:-8px;height:12px;border-radius:50%;background:#0009;z-index:-1}
+.bx img{position:absolute;inset:4% 8% 0;width:84%;height:96%;object-fit:contain;visibility:hidden}
+.bx.open img.me{visibility:visible}
+.lid{position:absolute;inset:0;border-radius:8px;transform-origin:0 100%;transition:transform .55s cubic-bezier(.3,1.1,.5,1),opacity .3s .25s;background:linear-gradient(115deg,#8d8fa6 0%,#f4f5fb 18%,#b7b9c9 34%,#fff 48%,#9a9cb3 62%,#e8e9f2 80%,#a6a8bc 100%);box-shadow:inset 0 0 0 2px #fff5,0 8px 18px #0007}
+.bx.open .lid{transform:translateY(-105%) rotate(-24deg);opacity:0}
+.bx:focus-visible .lid,.go:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#say{min-height:3em;color:#c9bfe6}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;color:#fff;border:2px solid #ff2d9c;background:linear-gradient(180deg,#dc1482,#c40f6c)}
+.go.gh{background:transparent;border-color:#22e1ff}
+@media(prefers-reduced-motion:reduce){.lid{transition:none}}
+</style>
+</head>
+<body>
+<img class="logo" src="/Silver-Penis/media/logo.png" alt="Silver Penis" width="1200" height="157">
+<p class="k">Statens Huvudlådeinstitut · 404</p>
+<h1 data-sv="Den här lådan är tom">This box is empty</h1>
+<p data-sv="Sidan du frågade efter finns inte här. Tuppen har letat. Han letade inte särskilt noga.">The page you asked for is not here. The rooster has looked. He did not look very hard.</p>
+<div class="st" id="st"></div>
+<p id="say" role="status" data-sv="Du kan titta själv, om du vill.">You may look for yourself, if you like.</p>
+<div class="row"><a class="go" href="/Silver-Penis/" data-sv="Till Institutet">Back to the Institute</a><a class="go gh" href="/Silver-Penis/app/" data-sv="Öppna appen">Open the app</a></div>
+<script>
+(function(){
+  var lang='';try{lang=localStorage.getItem('sp-lang')||'';}catch(e){}
+  var sv=lang?lang==='sv':/^sv\b/i.test(navigator.language||''),L=function(a,b){return sv?b:a;};
+  if(sv){document.documentElement.lang='sv';document.title='Silver Penis: den här lådan är tom';document.querySelectorAll('[data-sv]').forEach(function(e){e.textContent=e.getAttribute('data-sv');});}
+  // He is in one of the three. It was always the box.
+  var at=Math.floor(Math.random()*3),empty=0,st=document.getElementById('st'),say=document.getElementById('say');
+  for(var i=0;i<3;i++)(function(i){
+    var b=document.createElement('button');b.type='button';b.className='bx';b.setAttribute('aria-label',L('Box ','Låda ')+(i+1));
+    b.innerHTML='<img alt="" src="/Silver-Penis/media/rooster.png"'+(i===at?' class="me"':'')+'><span class="lid"></span>';
+    b.addEventListener('click',function(){if(b.classList.contains('open'))return;b.classList.add('open');
+      say.textContent=i===at?L('There he is. He does not know where the page is either.','Där är han. Han vet inte heller var sidan är.'):empty++?L('Also empty. The Institute is not surprised.','Också tom. Institutet är inte förvånat.'):L('Empty.','Tom.');});
+    st.appendChild(b);
+  })(i);
+})();
+</script>
+</body>
+</html>

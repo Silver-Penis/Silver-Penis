@@ -152,7 +152,7 @@
   const put = (k, date, v) => { const all = load(k); if (v == null) delete all[date]; else all[date] = v; Object.keys(all).sort().slice(0, -30).forEach(x => delete all[x]); try { localStorage.setItem(k, JSON.stringify(all)); } catch (e) {} };
   const isCalm = () => { try { return localStorage.getItem(CALM) === '1'; } catch (e) { return false; } };
   // What this device has already done on a date: null, or {secs} (0 when it was walked without the clock).
-  const result = date => { const secs = load(STORE)[date] || 0, x = load(EXTRA)[date]; return secs || (x && x.c) ? { secs, g: (x && x.g) || '' } : null; };
+  const result = date => { const secs = load(STORE)[date] || 0, x = load(EXTRA)[date]; return secs || (x && x.c) ? { secs, g: x && typeof x.g === 'string' ? x.g : '' } : null; };
   const live = new Set();                       // the boards on this page, so that busy() can ask them
 
   const CSS = `
@@ -177,7 +177,7 @@
 .spr .spr-b svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .spr .spr-w{position:absolute;z-index:4;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(var(--d),#fdfdfd 0 6px,#111 6px 9px);box-shadow:0 0 0 2px #111}
 .spr .spr-w.hit{animation:spr-hit .34s linear}
-.spr .spr-h{position:absolute;z-index:5;pointer-events:none;transition:left .12s,top .12s}
+.spr .spr-h{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transition:transform .12s}
 .spr .spr-h img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #000a);transform:scaleX(var(--f,1)) rotate(var(--r,0deg));transition:transform .12s}
 .spr .spr-cover{position:absolute;inset:0;z-index:8;box-sizing:border-box;overflow:auto;display:grid;align-content:center;justify-items:center;gap:8px;padding:14px;text-align:center;border-radius:16px;border:2px solid #ff2d9c;background:radial-gradient(circle at 50% 30%,#4a1766,#190838 62%,#0d0424)}
 .spr .spr-cover[hidden]{display:none}
@@ -277,8 +277,10 @@
       path = [P.start]; nextNum = 2;
       // Half a round from earlier today: the rooster is still standing there, and so is the clock.
       const half = isFirst() && load(EXTRA)[pdate];
-      if (half && Array.isArray(half.p) && half.p[0] === P.start && half.p.every((c, i) => !i || nbrs(N, half.p[i - 1]).includes(c))) {
-        path = half.p; acc = half.t || 0; hints = half.h || 0; bumps = half.b || 0; legs = (half.g || '').split('').map(c => c === '-' ? '' : c); recount();
+      // Only a walk he could really have made is taken up again: one step at a time, no square twice, no pianos, and the boxes in order.
+      const real = p => { const on = new Set(); let n = 1; return p.every((c, i) => { if (on.has(c) || (i && (!nbrs(N, p[i - 1]).includes(c) || P.walls.has(key(p[i - 1], c)))) || (P.num[c] && P.num[c] !== n)) return false; on.add(c); if (P.num[c]) n++; return true; }); };
+      if (half && Array.isArray(half.p) && half.p[0] === P.start && half.p.length < N * N && real(half.p)) {
+        path = half.p.slice(); acc = +half.t || 0; hints = +half.h || 0; bumps = +half.b || 0; legs = String(half.g || '').split('').map(c => c === '-' ? '' : c); recount();
       }
       draw(); clock();
       if (daily) { say(''); cover(); } else begin();
@@ -346,8 +348,8 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       stand(path.length - 1);
     }
     function stand(i) {
-      const N = P.N, s = 100 / N, c = path[i], b = path[i - 1];
-      H.style.left = `calc(${(c % N) * s}% + 2px)`; H.style.top = `calc(${((c / N) | 0) * s}% + 2px)`;
+      const N = P.N, c = path[i], b = path[i - 1];
+      H.style.transform = `translate(calc(${c % N} * (100% + 4px) + 2px),calc(${(c / N) | 0} * (100% + 4px) + 2px))`;      // his own size plus four pixels is one square
       if (b === c + 1) H.style.setProperty('--f', -1); else if (b === c - 1) H.style.setProperty('--f', 1);
       H.style.setProperty('--r', still.matches || !i ? '0deg' : i % 2 ? '7deg' : '-7deg');
     }
@@ -376,7 +378,7 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       if (!running) run();
       path.push(c); const box = P.num[c]; if (box) nextNum++;
       draw(); snd(box ? 'box' : 'step', path.length / (P.N * P.N));
-      if (box) { const d = cells[c]; d.classList.remove('got'); void d.offsetWidth; d.classList.add('got'); }
+      if (box) { const d = cells[c]; d.classList.remove('got'); void d.offsetWidth; d.classList.add('got'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
       check(); return true;
     }
     function check() {
@@ -388,8 +390,9 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       else if (P.num[hd] || x('msg').textContent === t.stuck) say('');
     }
     function finish() {
-      const secs = Math.max(1, Math.round((acc + Date.now() - t0) / 1000) + hints * PRICE), first = isFirst();
-      acc += Date.now() - t0; phase = 'won'; running = false; wonAt = Date.now(); clearInterval(timer);
+      acc += Date.now() - t0; running = false; clearInterval(timer);
+      const secs = Math.max(1, elapsed()), first = isFirst();        // what is recorded is what the clock says
+      phase = 'won'; wonAt = Date.now();
       el.classList.add('win'); el.classList.remove('play'); buttons(); clock();
       if (!first) {
         say(mode === 'daily' ? t.winAgain(fmt(secs)) : `${t.win(fmt(secs))} ${t.winPractice}`);

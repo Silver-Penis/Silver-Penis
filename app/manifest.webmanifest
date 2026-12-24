@@ -15,6 +15,14 @@
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
+  "screenshots": [
+    {"src": "shots/1-page.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "A new page of the almanac every day"},
+    {"src": "shots/2-tuppen.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Tuppen, who is in your care"},
+    {"src": "shots/3-round.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "The Rooster's Round, the daily puzzle"},
+    {"src": "shots/4-catch.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Catch the boxes. Not the pianos"},
+    {"src": "shots/5-box.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Which box?"},
+    {"src": "shots/6-listen.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "The restored masters, on the tape recorder"}
+  ],
   "shortcuts": [
     {"name": "Dagens runda (Today's round)", "short_name": "Dagens runda", "url": "./?go=round", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
     {"name": "Mata Tuppen (Feed Tuppen)", "short_name": "Mata Tuppen", "url": "./?go=tuppen", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},

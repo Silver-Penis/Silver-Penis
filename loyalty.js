@@ -205,10 +205,11 @@
   function wake() { if (awake) return; awake = true; clearTimeout(wt); setTimeout(go, 450); }
   ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, wake, { capture: true, passive: true }));
   function hold(v) { held = Math.max(0, held + (v ? 1 : -1)); if (!held) setTimeout(go, 350); }
-  function go() { if (!busy && !held && awake && q.length) next(); }
+  function go() { if (!busy && !held && awake && q.length && !document.hidden) next(); }       // nobody is given a medal behind their back
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(go, 600); });
   function pop(kicker, title, line, id) { q.push([kicker, title, line, id]); if (!awake && !wt) wt = setTimeout(wake, 5000); go(); }
   function next() {
-    const it = held ? null : q.shift(); if (!it) { busy = false; return; }
+    const it = held || document.hidden ? null : q.shift(); if (!it) { busy = false; return; }
     busy = true; css();
     const [k, t, l, g] = it;
     const el = document.createElement('div'); el.className = 'spl-pop'; el.setAttribute('role', 'status');
@@ -217,7 +218,7 @@
     if (window.SPSound) SPSound.play(g != null ? 'medal' : 'chime');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
     if (g != null && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(el);
-    setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); next(); }, 400); }, g != null ? 4800 : 4000);
+    setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); next(); }, 400); }, q.length ? 2600 : g != null ? 4800 : 4000);       // several in a row: nobody has all day
   }
   function confetti(el, into) {
     const r = el.getBoundingClientRect(), mid = into ? r.width / 2 : 30, far = into ? 2 : 1, cols = ['#ffd23f', '#ff2d9c', '#22e1ff', '#e6e9f2', '#9aa3b8'];
@@ -312,7 +313,7 @@
     const m = BY[id];
     if (!box) {
       box = document.createElement('dialog'); box.className = 'spl-box';
-      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.spl-x')) box.close(); });
+      box.addEventListener('click', e => { if (e.target !== box && !e.target.closest('.spl-x')) return; if (box.close) box.close(); else { box.removeAttribute('open'); box.style.cssText = 'display:none'; } });
       const st = () => box.querySelector('.spl-st');
       box.addEventListener('pointermove', e => { const s = st(); if (!s || calm()) return; const r = s.getBoundingClientRect(), f = (v, n) => Math.max(-1, Math.min(1, v / n)) * 32; s.style.transform = `rotateY(${f(e.clientX - r.left - r.width / 2, 150)}deg) rotateX(${-f(e.clientY - r.top - r.height / 2, 150)}deg)`; });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => box.addEventListener(ev, () => { const s = st(); if (s) s.style.transform = ''; }));
@@ -320,12 +321,15 @@
     }
     const name = h ? L(m[2], m[4]) : L('Not earned yet', 'Inte tilldelad än');
     box.setAttribute('aria-label', name);
-    box.innerHTML = `<div class="spl-bx"><div class="spl-sg"><div class="spl-st">${disc(id, h)}</div></div><h4>${esc(name)}</h4><p>${esc(h ? L(m[3], m[5]) : L(m[6], m[7]))}</p>${h ? `<small>${esc(L('Awarded', 'Tilldelad'))} ${esc(h)}</small>` : ''}<button type="button" class="spl-x">${esc(L('Close', 'Stäng'))}</button></div>`;
+    box.innerHTML = `<div class="spl-bx"><div class="spl-sg"><div class="spl-st">${disc(id, h)}</div></div><h4>${esc(name)}</h4><p>${esc(h ? L(m[3], m[5]) : L(m[6], m[7]))}</p>${h ? `<small>${esc(L('Awarded', 'Tilldelad'))} ${esc(nice(h))}</small>` : ''}<button type="button" class="spl-x">${esc(L('Close', 'Stäng'))}</button></div>`;
     box.querySelector('.spl-md').classList.add('go');
-    box.showModal();
+    if (!box.showModal) { box.setAttribute('open', ''); box.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-content:center;max-width:none;background:#08021aea'; }      // an older browser: the same card, without the extras
+    else if (!box.open) box.showModal();
+    box.querySelector('.spl-x').focus({ preventScroll: true });
     if (h) { if (window.SPSound) SPSound.play('medal'); if (!calm()) setTimeout(() => { if (box.open) confetti(box.querySelector('.spl-md'), box); }, 550); }
   }
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nice = k => { const [y, m, d] = String(k).split('-').map(Number), n = new Date(y, m - 1, d); return isNaN(n) ? '' : n.toLocaleDateString(SV ? 'sv-SE' : 'en-AU', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
   // ---- Medals and streaks
   function award(id, d) {
@@ -477,7 +481,13 @@
     (root || document).querySelectorAll('[data-fika]').forEach(fika);
   }
   const shelves = new Set();
-  function changed() { fill(document); shelves.forEach(draw); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} }
+  // Several things often change at once (three medals for one round). The shelf is only drawn again when all of them are in.
+  let due = false;
+  function changed() {
+    if (due) return; due = true;
+    const f = () => { due = false; fill(document); shelves.forEach(draw); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} };
+    if (window.requestAnimationFrame && !document.hidden) requestAnimationFrame(f); else setTimeout(f, 30);
+  }
   const done = kind => { const st = load().s[kind]; return !!(st && st.last >= today()); };
   // Today's Rooster's Round, for the cards that invite people back: {done, secs (0 when walked without the clock), streak: days in a row}
   function roundToday() {
@@ -499,6 +509,7 @@
     return `<button type="button" class="spl-m${h ? '' : ' no'}${cls || ''}" data-m="${m[0]}" aria-label="${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än') + '. ' + L(m[6], m[7]))}">${disc(m[0], h)}${esc(h ? L(m[2], m[4]) : L('Not yet', 'Inte än'))}</button>`;
   }
   function draw(el) {
+    const at = el.contains && el.contains(document.activeElement) ? document.activeElement.dataset.m || 'more' : '';      // whoever was reading a medal keeps their place
     const d = load(), got = M.filter(m => d.b[m[0]]).length, open = isOpen(), kn = typeof d.kn === 'number' ? Math.max(0, Math.min(2, d.kn)) : 1;
     // Most recent first: by date, and among the same day the one awarded last.
     const recent = Object.keys(d.b).filter(id => BY[id]).map((id, i) => [id, d.b[id], i]).sort((x, y) => y[1] < x[1] ? -1 : y[1] > x[1] ? 1 : y[2] - x[2]).slice(0, 3);
@@ -529,8 +540,9 @@
       const mo = el.querySelector('.spl-more'), tg = el.querySelector('.spl-tg');
       mo.classList.toggle('open', o); tg.setAttribute('aria-expanded', String(o));
       tg.innerHTML = `${esc(o ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${o ? '▲' : '▼'}</span>`;
-      if (!o) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (!o) el.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
     });
+    if (at) { const b = el.querySelector(at === 'more' ? '.spl-tg' : `[data-m="${at}"]`); if (b) b.focus({ preventScroll: true }); }
   }
   function shelf(el) { if (!el) return; css(); el.classList.add('spl'); shelves.add(el); draw(el); }
   window.addEventListener('storage', e => { if (e.key === KEY) changed(); });

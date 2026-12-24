@@ -21,7 +21,8 @@ const early = '2026-12-23T12:00:00Z', late = '2099-01-01T00:00:00Z';
 t.ok(SPRadio._songs.length === due(early), 'only the released songs before the premiere', SPRadio._songs.map(s => s[0]));
 t.ok(!SPRadio._songs.some(s => s[0] === 'mind-blast'), 'Mind Blast waits for its premiere');
 t.ok(line().startsWith(says(due(early))), 'card counts the released songs', line());
-t.at(late);
+// A release while the radio is on does not change the song that is playing.
+SPRadio.toggle(); const now = SPRadio._now; t.at(late); SPRadio.soft(true); SPRadio.soft(false); SPRadio.toggle(); t.ok(SPRadio._now === now, 'the same song before and after a release', [now, SPRadio._now]);
 SPRadio.toggle();
 t.ok(SPRadio._songs.length === all.length, 'every song once all are released');
 t.ok(SPRadio._songs.some(s => s[0] === 'mind-blast'), 'Mind Blast joins by itself');

@@ -243,7 +243,7 @@
   function findVoice() { try { voice = speechSynthesis.getVoices().find(v => /^sv([-_]|$)/i.test(v.lang)) || null; } catch (e) {} return voice; }
 
   function mount(el, opt) {
-    const D = window.SPDays; if (!el || !D) return;
+    if (!el) return; const D = window.SPDays; if (!D) throw new Error('days.js has not arrived');
     opt = opt || {}; const sv = !!opt.sv, t = T[sv ? 'sv' : 'en'];
     if (!document.getElementById('alm-css')) { const s = document.createElement('style'); s.id = 'alm-css'; s.textContent = CSS; document.head.appendChild(s); }
     el.classList.add('alm');
