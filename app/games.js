@@ -130,9 +130,14 @@
   function startCatch(E) {
     const { SV, L, pick, esc, store } = E, calm = still(), fika = fikaNow(), snowy = (m => m === 11 || m < 2)(new Date().getMonth());
     const body = E.open(L('Catch the boxes', 'Fånga lådorna'));
-    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes with the rooster. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna med tuppen. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><p>${L('Drag along the strip at the bottom. Tuppen follows your finger from above, so you can always see him. Catch the boxes. A chrome egg is worth five.', 'Dra längs remsan längst ner. Tuppen följer fingret från ovan, så du ser honom hela tiden. Fånga lådorna. Ett kromägg är värt fem.')}</p><p>${L('A piano costs one of your three heads, shown in the top corner. A red mark shows where the next piano will drop.', 'Ett piano kostar ett av dina tre huvuden, som syns i hörnet. Ett rött märke visar var nästa piano faller.')}</p><p class="small">${L(`${fika[1]} means a break: everything slows down for a while. Start in Stockholm and see how far you get.`, `${fika[2]} betyder paus: allt går långsammare en stund. Börja i Stockholm och se hur långt du kommer.`)}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
+    // The key on the start card: what each falling thing does.
+    const KEY = [['b', L('Foil box', 'Folielåda'), L('1 point.', '1 poäng.')], ['e', L('Chrome egg', 'Kromägg'), L('5 points.', '5 poäng.')],
+      ['f', '', L('Everything slows down for a while.', 'Allt går långsammare en stund.')], ['h', L('Box with a heart', 'Låda med hjärta'), L('A spare head, up to three.', 'Ett reservhuvud, upp till tre.')],
+      ['p', L('Piano', 'Piano'), L('Costs one of your heads.', 'Kostar ett av dina huvuden.')]].map(k => [k[0], esc(k[0] === 'f' ? (SV ? fika[2] : fika[1]) : k[1]) + ':', esc(k[2])]);
+    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes with the rooster. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna med tuppen. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><p>${L('Drag along the strip at the bottom. Tuppen follows your finger from above, so you can always see him.', 'Dra längs remsan längst ner. Tuppen följer fingret från ovan, så du ser honom hela tiden.')}</p><ul class="ckey" style="list-style:none;padding:0;margin:0 auto 12px;text-align:left;display:grid;gap:6px;max-width:320px">${KEY.map(k => `<li style="display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3"><canvas data-k="${k[0]}" width="40" height="40" style="width:40px;height:40px;flex:none" aria-hidden="true"></canvas><span><b>${k[1]}</b> ${k[2]}</span></li>`).join('')}</ul><p class="small">${L('You have three heads, shown in the top corner. Start in Stockholm and see how far you get.', 'Du har tre huvuden, som syns i hörnet. Börja i Stockholm och se hur långt du kommer.')}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
     const q = id => body.querySelector('#' + id), cv = q('cv'), cx = cv.getContext('2d'), cover = q('cover');
     if (!cx.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+    body.querySelectorAll('canvas[data-k]').forEach(k => { const r = Math.min(devicePixelRatio || 1, 2), c = k.getContext('2d'); k.width = k.height = 40 * r; c.scale(r, r); c.translate(20, 20); const t = k.dataset.k; (DRAW[t === 'f' ? fika[0] : t])(c, t === 'p' ? 26 : 30); });
     let W = 0, H = 0, G = 0, dpr = 1, raf = 0, last = 0, T = 0, running = false, bg = null, old = null, fade = 0;
     let F = 70, base = 0, drag = null, hint = 1, safe = 0, lost = [], stamp = null, close = 0, eggs = 0, run = 0, best0 = 0, bestShown = false, pulse = 0;
     let px = .5, face = 1, score = 0, lives = 3, items = [], bits = [], words = [], spawnT = 0, shower = 0, left = false, right = false, hitT = 0, slowT = 0, combo = 0, squash = 0, stop = 0, ban = 0, gaveHead = 0;
@@ -180,7 +185,7 @@
       if (nx) { const at = STOPS[stop].at, k = Math.max(0, Math.min(1, (score - at) / (nx.at - at))); cx.fillStyle = 'rgba(255,255,255,.72)'; cx.font = '500 13.5px Jost,sans-serif'; cx.fillText(`${nx.n}: ${nx.at}`, 14, 45); cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(14, 52, 110, 4); cx.fillStyle = '#22e1ff'; cx.fillRect(14, 52, 110 * k, 4); }
       if (slowT > 0) { cx.fillStyle = 'rgba(255,180,80,.13)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffd23f'; cx.fillRect(0, 0, W * slowT / 5, 4); }
       strip();
-      for (const it of items) { const s = it.s; if (it.wait > 0) { warn(it); continue; } if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
+      for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
       const rs = RS(), rx = px * W, ry = base - rs, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, base + 2, rs * .36, 5, 0, 0, 7); cx.fill();
       cx.save(); if (safe > 0) cx.globalAlpha = calm ? .5 : .4 + .45 * Math.abs(Math.sin(safe * 14)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
       bits.forEach(p => { cx.globalAlpha = Math.max(0, p.t / .7); cx.fillStyle = p.col; cx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5); }); cx.globalAlpha = 1;
@@ -197,12 +202,6 @@
       const ty = y + F * .52; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(34,225,255,.22)'; cx.lineWidth = 8; cx.beginPath(); cx.moveTo(22, ty); cx.lineTo(W - 22, ty); cx.stroke(); cx.lineCap = 'butt';
       const kx = Math.max(22, Math.min(W - 22, px * W)); cx.fillStyle = '#ff2d9c'; cx.beginPath(); cx.roundRect(kx - 22, ty - 7, 44, 14, 7); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.75)'; for (let k = -1; k <= 1; k++) cx.fillRect(kx + k * 7 - 1, ty - 4, 2, 8);
       if (hint > 0) { cx.globalAlpha = Math.max(0, Math.min(1, hint)) * .9; cx.textAlign = 'center'; cx.fillStyle = '#f3eefe'; cx.font = '600 13px Jost,sans-serif'; cx.fillText(L('‹  drag here  ›', '‹  dra här  ›'), W / 2, Math.min(H - 6, ty + 24)); cx.globalAlpha = 1; }
-    }
-    // A piano is coming: a red mark at the top, where it will fall.
-    function warn(it) {
-      const x = it.x * W, a = calm ? 1 : .55 + .45 * Math.abs(Math.sin(it.wait * 18)), r = 13; cx.save(); cx.globalAlpha = a; cx.translate(x, 82);
-      cx.fillStyle = '#ff2d55'; cx.beginPath(); cx.moveTo(0, r); cx.lineTo(-r * 1.05, -r * .75); cx.lineTo(r * 1.05, -r * .75); cx.closePath(); cx.fill();
-      cx.fillStyle = '#fff'; cx.font = '900 15px Montserrat,sans-serif'; cx.textAlign = 'center'; cx.fillText('!', 0, 1); cx.restore();
     }
     // Three heads in the corner. A lost one flies off; the last one beats.
     function heads() {
@@ -233,7 +232,7 @@
     }
     const say = (txt, col, sub, d) => { stamp = { txt, col, sub, t: d || 1.7, d: d || 1.7 }; };
     const headAt = i => { const hs = Math.max(24, Math.min(32, W * .075)); return { x: W - 12 - (3 - i) * hs - (2 - i) * 6 + hs / 2, y: 12 + hs / 2, s: hs * .84 }; };
-    function add(k, x) { const s = Math.min(W * .13, 58) * (k === 'p' ? 1 : k === 'b' || k === 'e' ? .9 : 1.02); items.push({ k, x: x == null ? .08 + Math.random() * .84 : x, y: -s, s, r: (Math.random() - .5) * .4, vr: calm ? 0 : (Math.random() - .5) * (k === 'f' || k === 'h' ? .5 : 1.2), v: (.27 + Math.random() * .13) * base * Math.min(3.2, 1 + score / 55), wait: k === 'p' ? .6 : 0 }); }
+    function add(k, x) { const s = Math.min(W * .13, 58) * (k === 'p' ? 1 : k === 'b' || k === 'e' ? .9 : 1.02); items.push({ k, x: x == null ? .08 + Math.random() * .84 : x, y: -s, s, r: (Math.random() - .5) * .4, vr: calm ? 0 : (Math.random() - .5) * (k === 'f' || k === 'h' ? .5 : 1.2), v: (.27 + Math.random() * .13) * base * Math.min(3.2, 1 + score / 55) }); }
     function spawn() {
       if (shower > 0) { shower--; add('b', .5 + .38 * Math.sin(shower * .62 + stop)); spawnT = .17; return; }     // a new city: a shower of boxes and no pianos
       const r = Math.random(), pc = Math.min(.36, .16 + score / 320);
@@ -248,7 +247,6 @@
       const w = slowT > 0 ? .45 : 1; slowT = Math.max(0, slowT - dt); spawnT -= dt * (slowT > 0 ? .7 : 1); if (spawnT <= 0 && lives > 0) spawn();
       const rs = RS(), rx = px * W, top = base - rs;
       for (const it of items) {
-        if (it.wait > 0) { it.wait -= dt * w; continue; }
         it.y += it.v * w * dt; it.r += it.vr * w * dt;
         if (it.done) continue;
         if (lives > 0 && !(it.k === 'p' && (safe > 0 || it.passed)) && it.y + it.s * .35 > top + rs * .25 && it.y < top + rs * .7 && Math.abs(it.x * W - rx) < rs * .45 + it.s * .35) {
