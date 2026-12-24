@@ -130,18 +130,30 @@
   function startCatch(E) {
     const { SV, L, pick, esc, store } = E, calm = still(), fika = fikaNow(), snowy = (m => m === 11 || m < 2)(new Date().getMonth());
     const body = E.open(L('Catch the boxes', 'Fånga lådorna'));
-    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes with the rooster. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna med tuppen. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><p>${L('Move the rooster under the falling boxes. A chrome egg is worth five. A piano costs one of your three heads.', 'Flytta tuppen under de fallande lådorna. Ett kromägg är värt fem. Ett piano kostar ett av dina tre huvuden.')}</p><p class="small">${L(`${fika[1]} means a break: everything slows down for a while. Start in Stockholm and see how far you get.`, `${fika[2]} betyder paus: allt går långsammare en stund. Börja i Stockholm och se hur långt du kommer.`)}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
+    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes with the rooster. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna med tuppen. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><p>${L('Drag along the strip at the bottom. Tuppen follows your finger from above, so you can always see him. Catch the boxes. A chrome egg is worth five.', 'Dra längs remsan längst ner. Tuppen följer fingret från ovan, så du ser honom hela tiden. Fånga lådorna. Ett kromägg är värt fem.')}</p><p>${L('A piano costs one of your three heads, shown in the top corner. A red mark shows where the next piano will drop.', 'Ett piano kostar ett av dina tre huvuden, som syns i hörnet. Ett rött märke visar var nästa piano faller.')}</p><p class="small">${L(`${fika[1]} means a break: everything slows down for a while. Start in Stockholm and see how far you get.`, `${fika[2]} betyder paus: allt går långsammare en stund. Börja i Stockholm och se hur långt du kommer.`)}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
     const q = id => body.querySelector('#' + id), cv = q('cv'), cx = cv.getContext('2d'), cover = q('cover');
     if (!cx.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
     let W = 0, H = 0, G = 0, dpr = 1, raf = 0, last = 0, T = 0, running = false, bg = null, old = null, fade = 0;
+    let F = 70, base = 0, drag = null, hint = 1, safe = 0, lost = [], stamp = null, close = 0, eggs = 0, run = 0, best0 = 0, bestShown = false, pulse = 0;
     let px = .5, face = 1, score = 0, lives = 3, items = [], bits = [], words = [], spawnT = 0, shower = 0, left = false, right = false, hitT = 0, slowT = 0, combo = 0, squash = 0, stop = 0, ban = 0, gaveHead = 0;
     const paint = () => { const o = document.createElement('canvas'); o.width = W * dpr; o.height = H * dpr; const c = o.getContext('2d'); c.scale(dpr, dpr); scenery(c, W, H, G, STOPS[stop]); return o; };
     const RS = () => Math.min(W * .2, 90);
-    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5 && bg) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; G = H - RS() * 1.12; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; if (!running) draw(); };
+    const size = () => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5 && bg) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; F = Math.round(Math.max(64, Math.min(110, H * .13))); base = H - F; G = base - RS() * 1.12; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); bg = paint(); old = null; if (!running) draw(); };
     addEventListener('resize', size); const ro = window.ResizeObserver ? new ResizeObserver(() => size()) : null; if (ro) ro.observe(cv);
     const hud = () => E.hud(`<span>${L('Boxes', 'Lådor')} <b>${score}</b></span><span aria-label="${L(`${lives} heads left`, `${lives} huvuden kvar`)}">${L('Heads', 'Huvuden')} <b>${'■'.repeat(lives)}${'□'.repeat(3 - lives)}</b></span><span>${L('Best', 'Rekord')} <b>${Math.max(score, store.get('bestcatch', 0))}</b></span>`);
-    const move = e => { if (!running) return; const r = cv.getBoundingClientRect(); if (!r.width || !isFinite(e.clientX)) return; const n = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (Math.abs(n - px) > .004) face = n > px ? 1 : -1; px = n; };
-    cv.addEventListener('pointerdown', e => { move(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {} }); cv.addEventListener('pointermove', move);
+    // A finger anywhere on the game moves Tuppen by as much as it moves, so it never has to sit on top of him. A mouse still leads him by the hand.
+    const put = n => { if (!isFinite(n)) return; hint = Math.min(hint, .99); n = Math.max(0, Math.min(1, n)); if (Math.abs(n - px) > .004) face = n > px ? 1 : -1; px = n; };
+    const move = e => {
+      if (!running) return; const r = cv.getBoundingClientRect(); if (!r.width || !isFinite(e.clientX)) return;
+      if (e.pointerType === 'mouse') { put((e.clientX - r.left) / r.width); return; }
+      if (!drag || drag.id !== e.pointerId) return;
+      let n = drag.p + (e.clientX - drag.x) / r.width * 1.3;
+      if (n < 0 || n > 1) { n = Math.max(0, Math.min(1, n)); drag.x = e.clientX; drag.p = n; }   // at the edge, so turning back answers at once
+      put(n);
+    };
+    cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') drag = { id: e.pointerId, x: e.clientX, p: px }; move(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener('pointermove', move);
+    const unhold = e => { if (drag && drag.id === e.pointerId) drag = null; }; cv.addEventListener('pointerup', unhold); cv.addEventListener('pointercancel', unhold);
     const key = (e, v) => { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') left = v; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') right = v; }, kd = e => key(e, true), ku = e => key(e, false);
     addEventListener('keydown', kd); addEventListener('keyup', ku);
     const vis = () => { if (document.hidden && running) { halt(); over(`<h3>${L('Paused', 'Pausat')}</h3><p>${L('The rooster waited.', 'Tuppen väntade.')}</p><button class="btn" id="cgo" type="button">${L('Carry on', 'Fortsätt')}</button>`, go); } };
@@ -165,18 +177,63 @@
       cx.drawImage(bg, 0, 0, W, H); if (old && fade > 0) { cx.globalAlpha = fade; cx.drawImage(old, 0, 0, W, H); cx.globalAlpha = 1; }
       sky();
       const nx = STOPS[stop + 1]; cx.textAlign = 'left'; cx.fillStyle = 'rgba(255,255,255,.9)'; cx.font = 'italic 900 17px Montserrat,sans-serif'; cx.fillText(STOPS[stop].n, 14, 27);
-      if (nx) { cx.fillStyle = 'rgba(255,255,255,.72)'; cx.font = '500 13.5px Jost,sans-serif'; cx.fillText(`${nx.n}: ${nx.at}`, 14, 45); }
+      if (nx) { const at = STOPS[stop].at, k = Math.max(0, Math.min(1, (score - at) / (nx.at - at))); cx.fillStyle = 'rgba(255,255,255,.72)'; cx.font = '500 13.5px Jost,sans-serif'; cx.fillText(`${nx.n}: ${nx.at}`, 14, 45); cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(14, 52, 110, 4); cx.fillStyle = '#22e1ff'; cx.fillRect(14, 52, 110 * k, 4); }
       if (slowT > 0) { cx.fillStyle = 'rgba(255,180,80,.13)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffd23f'; cx.fillRect(0, 0, W * slowT / 5, 4); }
-      for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / H); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, H - 7, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
-      const rs = RS(), rx = px * W, ry = H - rs - 10, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, H - 8, rs * .36, 5, 0, 0, 7); cx.fill();
-      cx.save(); if (hitT > 0) cx.globalAlpha = calm ? .5 : .45 + .4 * Math.abs(Math.sin(hitT * 22)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
+      strip();
+      for (const it of items) { const s = it.s; if (it.wait > 0) { warn(it); continue; } if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); (DRAW[it.k === 'f' ? fika[0] : it.k])(cx, s); cx.restore(); }
+      const rs = RS(), rx = px * W, ry = base - rs, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, base + 2, rs * .36, 5, 0, 0, 7); cx.fill();
+      cx.save(); if (safe > 0) cx.globalAlpha = calm ? .5 : .4 + .45 * Math.abs(Math.sin(safe * 14)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
       bits.forEach(p => { cx.globalAlpha = Math.max(0, p.t / .7); cx.fillStyle = p.col; cx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5); }); cx.globalAlpha = 1;
       cx.textAlign = 'center'; words.forEach(w => { cx.globalAlpha = Math.min(1, w.t * 2); let fz = w.big ? 22 : 18; do { cx.font = `italic 900 ${fz}px Montserrat,sans-serif`; } while (cx.measureText(w.txt).width > W - 20 && --fz > 10); const tw = cx.measureText(w.txt).width / 2 + 6; cx.lineWidth = 4; cx.strokeStyle = '#0d0424'; const x = Math.max(tw, Math.min(W - tw, w.x)); cx.strokeText(w.txt, x, w.y); cx.fillStyle = w.col; cx.fillText(w.txt, x, w.y); }); cx.globalAlpha = 1;
       if (combo >= 5 && running) { cx.font = 'italic 900 15px Montserrat,sans-serif'; cx.fillStyle = '#6dffb0'; cx.strokeStyle = '#0d0424'; cx.lineWidth = 4; const m = L(`${combo} in a row`, `${combo} i rad`), x = Math.max(52, Math.min(W - 52, rx)); cx.strokeText(m, x, ry - 8); cx.fillText(m, x, ry - 8); }
       if (ban > 0) { const a = Math.min(1, ban * 2.5, (3.2 - ban) * 5), st = STOPS[stop]; cx.globalAlpha = Math.max(0, a); cx.fillStyle = 'rgba(13,4,36,.84)'; cx.fillRect(0, H * .26, W, 86); cx.fillStyle = '#ff2d9c'; cx.fillRect(0, H * .26, W, 3); cx.fillRect(0, H * .26 + 83, W, 3); cx.fillStyle = '#ffd23f'; cx.font = 'italic 900 30px Montserrat,sans-serif'; cx.fillText(st.n, W / 2, H * .26 + 40); cx.fillStyle = '#f3eefe'; let fs = 15.5; const m = L(st.en, st.sv); do { cx.font = `500 ${fs}px Jost,sans-serif`; fs -= .5; } while (cx.measureText(m).width > W - 24 && fs > 10); cx.fillText(m, W / 2, H * .26 + 65); cx.globalAlpha = 1; }
+      edges(); heads(); stamped();
       cx.restore();
     }
-    function add(k, x) { const s = Math.min(W * .13, 58) * (k === 'p' ? 1 : k === 'b' || k === 'e' ? .9 : 1.02); items.push({ k, x: x == null ? .08 + Math.random() * .84 : x, y: -s, s, r: (Math.random() - .5) * .4, vr: calm ? 0 : (Math.random() - .5) * (k === 'f' || k === 'h' ? .5 : 1.2), v: (.27 + Math.random() * .13) * H * Math.min(3.2, 1 + score / 55) }); }
+    // The strip Tuppen stands on: drag here. The pink knob is always right under him.
+    function strip() {
+      const y = base, g = cx.createLinearGradient(0, y, 0, H); g.addColorStop(0, 'rgba(13,4,36,.55)'); g.addColorStop(1, 'rgba(13,4,36,.9)'); cx.fillStyle = g; cx.fillRect(0, y, W, H - y);
+      const rail = cx.createLinearGradient(0, y - 2, 0, y + 3); rail.addColorStop(0, '#ffffff'); rail.addColorStop(.5, '#9a9cb3'); rail.addColorStop(1, '#4a4c66'); cx.fillStyle = rail; cx.fillRect(0, y - 1, W, 4);
+      const ty = y + F * .52; cx.lineCap = 'round'; cx.strokeStyle = 'rgba(34,225,255,.22)'; cx.lineWidth = 8; cx.beginPath(); cx.moveTo(22, ty); cx.lineTo(W - 22, ty); cx.stroke(); cx.lineCap = 'butt';
+      const kx = Math.max(22, Math.min(W - 22, px * W)); cx.fillStyle = '#ff2d9c'; cx.beginPath(); cx.roundRect(kx - 22, ty - 7, 44, 14, 7); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.75)'; for (let k = -1; k <= 1; k++) cx.fillRect(kx + k * 7 - 1, ty - 4, 2, 8);
+      if (hint > 0) { cx.globalAlpha = Math.max(0, Math.min(1, hint)) * .9; cx.textAlign = 'center'; cx.fillStyle = '#f3eefe'; cx.font = '600 13px Jost,sans-serif'; cx.fillText(L('‹  drag here  ›', '‹  dra här  ›'), W / 2, Math.min(H - 6, ty + 24)); cx.globalAlpha = 1; }
+    }
+    // A piano is coming: a red mark at the top, where it will fall.
+    function warn(it) {
+      const x = it.x * W, a = calm ? 1 : .55 + .45 * Math.abs(Math.sin(it.wait * 18)), r = 13; cx.save(); cx.globalAlpha = a; cx.translate(x, 82);
+      cx.fillStyle = '#ff2d55'; cx.beginPath(); cx.moveTo(0, r); cx.lineTo(-r * 1.05, -r * .75); cx.lineTo(r * 1.05, -r * .75); cx.closePath(); cx.fill();
+      cx.fillStyle = '#fff'; cx.font = '900 15px Montserrat,sans-serif'; cx.textAlign = 'center'; cx.fillText('!', 0, 1); cx.restore();
+    }
+    // Three heads in the corner. A lost one flies off; the last one beats.
+    function heads() {
+      const hs = Math.max(24, Math.min(32, W * .075)), gap = 6, y = 12;
+      for (let i = 0; i < 3; i++) {
+        const x = W - 12 - (3 - i) * hs - (2 - i) * gap, on = i < lives; cx.save(); cx.translate(x + hs / 2, y + hs / 2);
+        if (on && lives === 1 && running) { const b = calm ? 1.06 : 1 + .12 * Math.max(0, Math.sin(T * 6.5)); cx.scale(b, b); }
+        cx.fillStyle = on ? 'rgba(255,45,156,.22)' : 'rgba(255,255,255,.07)'; cx.beginPath(); cx.arc(0, 0, hs / 2 + 2, 0, 7); cx.fill();
+        cx.strokeStyle = on ? (lives === 1 ? '#ff2d55' : '#ff2d9c') : 'rgba(255,255,255,.25)'; cx.lineWidth = 2; cx.stroke();
+        cx.globalAlpha = on ? 1 : .2; cx.translate(0, hs * .42); if (rok()) cx.drawImage(rimg, -hs * .42, -hs * .84, hs * .84, hs * .84); else roo(cx, hs * .84); cx.restore();
+      }
+      lost.forEach(h => { cx.save(); cx.globalAlpha = Math.max(0, h.t); cx.translate(h.x, h.y); cx.rotate(h.r); if (rok()) cx.drawImage(rimg, -h.s / 2, -h.s / 2, h.s, h.s); else roo(cx, h.s); cx.restore(); });
+    }
+    // A big notice in the middle: how many heads are left, or a new best.
+    function stamped() {
+      if (!stamp) return; const k = stamp.t / stamp.d, inn = Math.min(1, (1 - k) * 8), a = Math.min(1, k * 3), sc = calm ? 1 : 1 + (1 - inn) * .6;
+      cx.save(); cx.globalAlpha = Math.max(0, a); cx.translate(W / 2, H * .44); cx.rotate(-.06); cx.scale(sc, sc);
+      let fz = 34; do { cx.font = `italic 900 ${fz}px Montserrat,sans-serif`; } while (cx.measureText(stamp.txt).width > W - 70 && --fz > 14);
+      const tw = cx.measureText(stamp.txt).width / 2 + 18; cx.fillStyle = 'rgba(13,4,36,.78)'; cx.beginPath(); cx.roundRect(-tw, -fz * .95, tw * 2, fz * 1.5, 8); cx.fill(); cx.strokeStyle = stamp.col; cx.lineWidth = 3; cx.stroke();
+      cx.textAlign = 'center'; cx.fillStyle = stamp.col; cx.fillText(stamp.txt, 0, fz * .28);
+      if (stamp.sub) { cx.font = '500 14px Jost,sans-serif'; cx.fillStyle = '#f3eefe'; cx.fillText(stamp.sub, 0, fz * 1.25); }
+      cx.restore();
+    }
+    // Red at the edges when a piano lands, and a slow red beat while only one head is left.
+    function edges() {
+      let a = hitT * .38; if (lives === 1 && running) a = Math.max(a, calm ? .16 : .1 + .1 * (1 + Math.sin(T * 6.5)) / 2);
+      if (a <= .01) return; const g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .32, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(255,30,70,0)'); g.addColorStop(1, `rgba(255,30,70,${a.toFixed(3)})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    }
+    const say = (txt, col, sub, d) => { stamp = { txt, col, sub, t: d || 1.7, d: d || 1.7 }; };
+    const headAt = i => { const hs = Math.max(24, Math.min(32, W * .075)); return { x: W - 12 - (3 - i) * hs - (2 - i) * 6 + hs / 2, y: 12 + hs / 2, s: hs * .84 }; };
+    function add(k, x) { const s = Math.min(W * .13, 58) * (k === 'p' ? 1 : k === 'b' || k === 'e' ? .9 : 1.02); items.push({ k, x: x == null ? .08 + Math.random() * .84 : x, y: -s, s, r: (Math.random() - .5) * .4, vr: calm ? 0 : (Math.random() - .5) * (k === 'f' || k === 'h' ? .5 : 1.2), v: (.27 + Math.random() * .13) * base * Math.min(3.2, 1 + score / 55), wait: k === 'p' ? .6 : 0 }); }
     function spawn() {
       if (shower > 0) { shower--; add('b', .5 + .38 * Math.sin(shower * .62 + stop)); spawnT = .17; return; }     // a new city: a shower of boxes and no pianos
       const r = Math.random(), pc = Math.min(.36, .16 + score / 320);
@@ -186,27 +243,35 @@
     function step(t) {
       if (!running) return;
       const dt = Math.max(0, Math.min(.05, (t - last) / 1000 || 0)); last = Math.max(last, t); T += dt; if (!isFinite(px)) px = .5;
+      if (left || right) hint = Math.min(hint, .99);
       if (left) { px = Math.max(0, px - dt * 1.4); face = -1; } if (right) { px = Math.min(1, px + dt * 1.4); face = 1; }
-      const w = slowT > 0 ? .45 : 1; slowT = Math.max(0, slowT - dt); spawnT -= dt * (slowT > 0 ? .7 : 1); if (spawnT <= 0) spawn();
-      const rs = RS(), rx = px * W, top = H - rs - 10;
+      const w = slowT > 0 ? .45 : 1; slowT = Math.max(0, slowT - dt); spawnT -= dt * (slowT > 0 ? .7 : 1); if (spawnT <= 0 && lives > 0) spawn();
+      const rs = RS(), rx = px * W, top = base - rs;
       for (const it of items) {
+        if (it.wait > 0) { it.wait -= dt * w; continue; }
         it.y += it.v * w * dt; it.r += it.vr * w * dt;
         if (it.done) continue;
-        if (it.y + it.s * .35 > top + rs * .25 && it.y < top + rs * .7 && Math.abs(it.x * W - rx) < rs * .45 + it.s * .35) {
+        if (lives > 0 && !(it.k === 'p' && (safe > 0 || it.passed)) && it.y + it.s * .35 > top + rs * .25 && it.y < top + rs * .7 && Math.abs(it.x * W - rx) < rs * .45 + it.s * .35) {
           it.done = true; const x = it.x * W, y = top;
-          if (it.k === 'b') { score++; combo++; squash = 1; word(x, y - 4, '+1', '#fff'); burst(x, y + 14, ['#fff', '#c9cbe0', '#22e1ff'], 6); play('catch', Math.min(10, combo)); }
-          else if (it.k === 'e') { score += 5; combo++; squash = 1; word(x, y - 4, '+5', '#ffd23f', true); word(W / 2, H * .22, L('A chrome egg. Do not use it as a lamp.', 'Ett kromägg. Använd det inte som lampa.'), '#ffd23f'); burst(x, y + 14, ['#ffd23f', '#fff', '#ff2d9c'], 16); play('egg'); }
+          if (it.k === 'b') { score++; combo++; run = Math.max(run, combo); squash = 1; word(x, y - 4, '+1', '#fff'); burst(x, y + 14, ['#fff', '#c9cbe0', '#22e1ff'], 6); play('catch', Math.min(10, combo)); }
+          else if (it.k === 'e') { score += 5; combo++; eggs++; run = Math.max(run, combo); squash = 1; word(x, y - 4, '+5', '#ffd23f', true); word(W / 2, H * .22, L('A chrome egg. Do not use it as a lamp.', 'Ett kromägg. Använd det inte som lampa.'), '#ffd23f'); burst(x, y + 14, ['#ffd23f', '#fff', '#ff2d9c'], 16); play('egg'); }
           else if (it.k === 'f') { slowT = 5; squash = 1; word(W / 2, H * .22, L(`${fika[1]}. Everybody slows down.`, `${fika[2]}. Alla tar det lugnt.`), '#ffb35c'); burst(x, y + 14, ['#ffb35c', '#fff'], 12); play('slow'); }
-          else if (it.k === 'h') { lives = Math.min(3, lives + 1); word(W / 2, H * .22, L('A spare head. Put it somewhere safe.', 'Ett reservhuvud. Ställ det på ett säkert ställe.'), '#ff8cc8'); burst(x, y + 14, ['#ff2d9c', '#fff'], 14); play('gift'); }
-          else { lives--; hitT = 1; combo = 0; word(W / 2, H * .22, pick(SV ? ['Ett piano. Vi ber så mycket om ursäkt.', 'Kliv åt sidan nästa gång.', 'De flesta återhämtade sig.'] : ['A piano. We are very sorry.', 'Step aside next time.', 'Most of them recovered.']), '#ff8cc8'); burst(x, y + 14, ['#141018', '#f6f2e8', '#ff2d9c'], 18); play('crash'); if (navigator.vibrate) navigator.vibrate(60); }
+          else if (it.k === 'h') { lives = Math.min(3, lives + 1); say(L(`${lives} heads again`, `${lives} huvuden igen`), '#6dffb0', L('A spare head. Put it somewhere safe.', 'Ett reservhuvud. Ställ det på ett säkert ställe.')); burst(x, y + 14, ['#ff2d9c', '#fff'], 14); play('gift'); }
+          else { lives--; hitT = 1; safe = 1.4; combo = 0; const hp = headAt(Math.max(0, lives)); lost.push({ x: hp.x, y: hp.y, s: hp.s, vx: -60 - Math.random() * 80, vy: -160, r: 0, vr: -4 - Math.random() * 3, t: 1.2 });
+            if (lives === 2) say(L('2 heads left', '2 huvuden kvar'), '#ff8cc8'); else if (lives === 1) say(L('Last head', 'Sista huvudet'), '#ff2d55', L('One more piano and it is over.', 'Ett piano till så är det slut.'), 2); word(W / 2, H * .22, pick(SV ? ['Ett piano. Vi ber så mycket om ursäkt.', 'Kliv åt sidan nästa gång.', 'De flesta återhämtade sig.'] : ['A piano. We are very sorry.', 'Step aside next time.', 'Most of them recovered.']), '#ff8cc8'); burst(x, y + 14, ['#141018', '#f6f2e8', '#ff2d9c'], 18); play('crash'); if (navigator.vibrate) navigator.vibrate(60); }
+          if (!bestShown && best0 > 0 && score > best0) { bestShown = true; say(L('New best', 'Nytt rekord'), '#ffd23f', L(`Past your old ${best0}`, `Förbi ditt gamla ${best0}`)); play('medal'); }
           hud();
           const n = stopFor(score); if (n > stop) { stop = n; old = bg; bg = paint(); fade = 1; ban = 3.2; shower = 8; items = items.filter(i => i.k !== 'p' || i.y > H * .5); play('level'); }
-        } else if (it.y > H - it.s * .2) { it.done = true; if (it.k === 'b' || it.k === 'e') combo = 0; if (it.k === 'p') { if (Math.abs(it.x * W - rx) < rs * 1.5) play('thud'); burst(it.x * W, H - 12, ['#141018', '#f6f2e8'], 6); } }
+        } else if (it.y > base - it.s * .15) { it.done = true; if (it.k === 'b' || it.k === 'e') combo = 0; if (it.k === 'p') { const d = Math.abs(it.x * W - rx);
+            if (safe <= 0 && d < rs * .45 + it.s * .35 + rs * .5) { close++; word(rx, top - 18, L('Close one', 'Nära ögat'), '#22e1ff'); play('whoosh', Math.max(-1, Math.min(1, (it.x * W - rx) / rs))); } else if (d < rs * 1.5) play('thud');
+            burst(it.x * W, base - 4, ['#141018', '#f6f2e8'], 6); } }
+        if (it.k === 'p' && safe > 0 && it.y + it.s * .35 > top + rs * .25) it.passed = true;   // a piano that fell through during the grace stays harmless
       }
       items = items.filter(i => !i.done); bits.forEach(p => { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; }); bits = bits.filter(p => p.t > 0);
       words.forEach(p => { p.t -= dt * .85; if (!calm) p.y -= 34 * dt; }); words = words.filter(p => p.t > 0);
-      hitT = Math.max(0, hitT - dt * 1.3); squash = Math.max(0, squash - dt * 6); fade = Math.max(0, fade - dt); if (!fade) old = null; ban = Math.max(0, ban - dt);
-      draw(); if (lives <= 0) { halt(); end(); return; } raf = requestAnimationFrame(step);
+      hitT = Math.max(0, hitT - dt * 1.3); safe = Math.max(0, safe - dt); if (hint < 1) hint = Math.max(0, hint - dt * .8);
+      if (stamp) { stamp.t -= dt; if (stamp.t <= 0) stamp = null; } lost.forEach(h => { h.t -= dt; h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 520 * dt; h.r += h.vr * dt; }); lost = lost.filter(h => h.t > 0 && h.y < H + 40); squash = Math.max(0, squash - dt * 6); fade = Math.max(0, fade - dt); if (!fade) old = null; ban = Math.max(0, ban - dt);
+      draw(); if (lives <= 0) { pulse += dt; if (pulse > (calm ? .2 : .75)) { halt(); end(); return; } } raf = requestAnimationFrame(step);
     }
     function halt() { running = false; cancelAnimationFrame(raf); left = right = false; E.hold(false); }
     function over(html, f) { cover.hidden = false; cover.querySelector('.card').innerHTML = html; q('cgo').onclick = f; E.focus(q('cgo')); }
@@ -215,12 +280,12 @@
       const nb = score > store.get('bestcatch', 0); let sent = null; if (nb) { store.set('bestcatch', score); if (window.SPScores) sent = SPScores.submit('catch', score); } if (window.SPLoyal) SPLoyal.mark('catch', { score });
       const line = SV ? (score === 0 ? 'Inga huvuden räddades. Institutet är besviket men inte förvånat.' : score < 15 ? `${score} huvuden är säkrare i kväll. Det är en början.` : score < 40 ? `${score} huvuden är säkrare i kväll. Institutet har lagt märke till dig.` : `${score} huvuden är säkrare i kväll. Du får nu bära en något större låda.`) : (score === 0 ? 'No heads were kept safe. The Institute is disappointed but not surprised.' : score < 15 ? `${score} heads are safer tonight. It is a start.` : score < 40 ? `${score} heads are safer tonight. The Institute has noticed you.` : `${score} heads are safer tonight. You may now wear a slightly larger box.`);
       const st = STOPS[stop], nx = STOPS[stop + 1], road = nx ? L(`You got as far as ${st.n}. ${nx.n} is ${nx.at - score} ${nx.at - score === 1 ? 'point' : 'points'} away.`, `Du kom till ${st.n}. Det är ${nx.at - score} poäng till ${nx.n}.`) : L('You got all the way to Adelaide. The Institute cannot discuss why.', 'Du kom ända till Adelaide. Institutet kan inte kommentera varför.');
-      over(`<p class="kick">${nb ? L('New best', 'Nytt rekord') : L('Three pianos', 'Tre pianon')}</p><p class="big">${score}</p><p>${esc(line)}</p><p class="small">${esc(road)}</p><p class="small" id="cpl" hidden></p><div class="row" style="justify-content:center"><button class="btn" id="cgo" type="button">${L('Play again', 'Spela igen')}</button><button class="btn gh" id="cshare" type="button">${L('Share score', 'Dela resultatet')}</button></div>`, () => { score = 0; lives = 3; items = []; bits = []; words = []; spawnT = 0; shower = 0; slowT = 0; combo = 0; gaveHead = 0; ban = 0; hitT = 0; squash = 0; fade = 0; old = null; px = .5; face = 1; T = 0; if (stop) { stop = 0; bg = paint(); } hud(); go(); });
+      over(`<p class="kick">${nb ? L('New best', 'Nytt rekord') : L('Three pianos', 'Tre pianon')}</p><p class="big">${score}</p><p>${esc(line)}</p><p class="small">${esc(road)}</p><p class="small">${esc(L(`Chrome eggs ${eggs} · Longest run ${run} · Close ones ${close}`, `Kromägg ${eggs} · Längsta rad ${run} · Nära ögat ${close}`))}</p><p class="small" id="cpl" hidden></p><div class="row" style="justify-content:center"><button class="btn" id="cgo" type="button">${L('Play again', 'Spela igen')}</button><button class="btn gh" id="cshare" type="button">${L('Share score', 'Dela resultatet')}</button></div>`, () => { score = 0; lives = 3; items = []; bits = []; words = []; spawnT = 0; shower = 0; slowT = 0; combo = 0; gaveHead = 0; ban = 0; hitT = 0; squash = 0; fade = 0; old = null; safe = 0; lost = []; stamp = null; close = 0; eggs = 0; run = 0; bestShown = false; pulse = 0; drag = null; px = .5; face = 1; T = 0; if (stop) { stop = 0; bg = paint(); } hud(); go(); });
       q('cshare').onclick = e => E.share(L(`I kept ${score} heads safe in Catch the boxes, and got as far as ${st.n}. Bär din låda. (Wear your box.)`, `Jag räddade ${score} huvuden i Fånga lådorna och kom till ${st.n}. Bär din låda.`), e.currentTarget, 'catch');
       if (nb && window.SPScores) Promise.resolve(sent).then(() => SPScores.place('catch', { sv: SV })).then(r => { const e = q('cpl'); if (r && r.place && e) { e.textContent = r.place; e.hidden = false; } }).catch(() => {});
       hud();
     }
-    function go() { cover.hidden = true; size(); rretry(); running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
+    function go() { cover.hidden = true; size(); rretry(); if (!running && score === 0) { best0 = store.get('bestcatch', 0); hint = 1; } running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
     hud(); size(); q('cgo').onclick = go; E.focus(q('cgo')); rretry(); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
     E.stop(() => { if (running) halt(); if (ro) ro.disconnect(); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); });
   }
