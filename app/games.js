@@ -211,9 +211,9 @@
         if (on && lives === 1 && running) { const b = calm ? 1.06 : 1 + .12 * Math.max(0, Math.sin(T * 6.5)); cx.scale(b, b); }
         cx.fillStyle = on ? 'rgba(255,45,156,.22)' : 'rgba(255,255,255,.07)'; cx.beginPath(); cx.arc(0, 0, hs / 2 + 2, 0, 7); cx.fill();
         cx.strokeStyle = on ? (lives === 1 ? '#ff2d55' : '#ff2d9c') : 'rgba(255,255,255,.25)'; cx.lineWidth = 2; cx.stroke();
-        cx.globalAlpha = on ? 1 : .2; cx.translate(0, hs * .42); if (rok()) cx.drawImage(rimg, -hs * .42, -hs * .84, hs * .84, hs * .84); else roo(cx, hs * .84); cx.restore();
+        cx.globalAlpha = on ? 1 : .2; head(cx, hs + 4); cx.restore();
       }
-      lost.forEach(h => { cx.save(); cx.globalAlpha = Math.max(0, h.t); cx.translate(h.x, h.y); cx.rotate(h.r); if (rok()) cx.drawImage(rimg, -h.s / 2, -h.s / 2, h.s, h.s); else roo(cx, h.s); cx.restore(); });
+      lost.forEach(h => { cx.save(); cx.globalAlpha = Math.max(0, h.t); cx.translate(h.x, h.y); cx.rotate(h.r); head(cx, h.s * 1.2); cx.restore(); });
     }
     // A big notice in the middle: how many heads are left, or a new best.
     function stamped() {
@@ -229,6 +229,13 @@
     function edges() {
       let a = hitT * .38; if (lives === 1 && running) a = Math.max(a, calm ? .16 : .1 + .1 * (1 + Math.sin(T * 6.5)) / 2);
       if (a <= .01) return; const g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .32, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(255,30,70,0)'); g.addColorStop(1, `rgba(255,30,70,${a.toFixed(3)})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    }
+    // Just Tuppen's head (comb, eye, beak, wattle), cut from his picture into a round, centred on 0,0.
+    function head(c, d) {
+      c.save(); c.beginPath(); c.arc(0, 0, d / 2, 0, 7); c.clip();
+      if (rok()) { const k = rimg.naturalWidth / 240; c.drawImage(rimg, 128 * k, 6 * k, 94 * k, 94 * k, -d / 2, -d / 2, d, d); }
+      else { c.translate(d * .3, d * 1.1); roo(c, d * 1.5); }
+      c.restore();
     }
     const say = (txt, col, sub, d) => { stamp = { txt, col, sub, t: d || 1.7, d: d || 1.7 }; };
     const headAt = i => { const hs = Math.max(24, Math.min(32, W * .075)); return { x: W - 12 - (3 - i) * hs - (2 - i) * 6 + hs / 2, y: 12 + hs / 2, s: hs * .84 }; };
