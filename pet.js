@@ -784,7 +784,16 @@
     const prev = {};
     r('pose').style.setProperty('--m', `url("${new URL(src, location.href).href}")`);
     const today = () => ymd(new Date()), wishOpen = () => s.cv !== today();
-    function remember(key, arg) { s.mem = s.mem || []; if (key !== 'lv' && s.mem.some(x => x[1] === key)) return; s.mem.push([today(), key, arg]); if (s.mem.length > 40) s.mem.shift(); }
+    // Medals from the Institute for the deeper care (shown on the medal shelf).
+    const medal = id => { if (window.SPLoyal && SPLoyal.award) SPLoyal.award(id); };
+    const MEM = { gleam: 'shine', wish: 'wish', back: 'ball', makeup: 'makeup' };
+    function medals() {   // anything already done earns its medal, also for keepers from before the medals
+      (s.mem || []).forEach(m => { if (MEM[m[1]]) medal(MEM[m[1]]); });
+      if ((s.mem || []).length >= 10) medal('mem10');
+      if (s.kn && s.kn.fav) medal('fav'); if (s.ac && s.ac.read) medal('read'); if (s.tuck) medal('tuck'); if (s.wear) medal('dress');
+      const L = level(s.bond); if (L >= 5) medal('lv5'); if (L >= 9) medal('lv9');
+    }
+    function remember(key, arg) { if (MEM[key]) medal(MEM[key]); if (key === 'lv' && arg >= 5) medal('lv5'); if (key === 'lv' && arg >= 9) medal('lv9'); s.mem = s.mem || []; if (key !== 'lv' && s.mem.some(x => x[1] === key)) return; s.mem.push([today(), key, arg]); if (s.mem.length >= 10) medal('mem10'); if (s.mem.length > 40) s.mem.shift(); }
     const asleep = () => Date.now() - wokeAt > 3 * 6e4 && (isNight() || (s.tuck === nightKey() && bedtime()));
     function vstate() {
       const k = state(s);
@@ -959,7 +968,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (a === 'treat') { openTray = !openTray; openFile = false; drawTray(); drawFile(); draw(); if (openTray) { const c = r('tray').querySelector('.cv') || r('tray').querySelector('button'); if (c) c.focus({ preventScroll: true }); } return; }
       if (a === 'tuck') {
         if (s.tuck === nightKey()) { say(t.tucked); return; }
-        s.tuck = nightKey(); wokeAt = 0; give(s, 'tuck'); lv = earn(s, 'tuck', 2); save(s); snd('chime'); emote('💤'); say(pick(t.tuck), 7000); levelUp(lv); return;
+        s.tuck = nightKey(); wokeAt = 0; give(s, 'tuck'); medal('tuck'); lv = earn(s, 'tuck', 2); save(s); snd('chime'); emote('💤'); say(pick(t.tuck), 7000); levelUp(lv); return;
       }
       if (sleeping && a !== 'feed' && a !== 'water') { wokeAt = Date.now(); s.mood = clamp(s.mood - 1); save(s); anim('shudder'); snd('cluck'); say(t.woke); return; }
       if (a === 'feed' || a === 'water' || a === 'love' || a === 'hate') {
@@ -992,7 +1001,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       }
       if (a === 'read') {
         if (spam('read', 4)) { say(t.tooMuch.read); return; }
-        give(s, 'read'); const wd = wished('read'), extra = liked('read') + wd[1]; lv = earn(s, 'read', 1) || wd[0]; save(s);
+        give(s, 'read'); medal('read'); const wd = wished('read'), extra = liked('read') + wd[1]; lv = earn(s, 'read', 1) || wd[0]; save(s);
         const i = Math.floor(Math.random() * t.bull.length);
         const o = wpick({ byr: { nod: 4, argue: 3, keen: 1, sleep: 1 }, poet: { keen: 4, nod: 2, sleep: 1, argue: 1 }, diva: { argue: 3, sleep: 2, nod: 2, keen: 1 }, filo: { keen: 3, argue: 3, nod: 2, sleep: 1 }, sport: { sleep: 4, nod: 2, argue: 1, keen: 1 } }[s.pers]);
         snd('paper'); say('“' + t.bull[i] + '”', 3000); busy = Date.now() + 5000;
@@ -1010,7 +1019,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       s.tq.n++; give(s, 'treat');
       const w = wish(s), k = taste(s, id), crave = w[0] === 'treat' && w[1] === id && s.cv !== d;
       let line, lv = 0;
-      if (k === 'fav') { s.mood = clamp(s.mood + 6); s.kn.fav = 1; line = t.tFav(t.treats[id]); anim('dance'); emote('♥'); }
+      if (k === 'fav') { s.mood = clamp(s.mood + 6); s.kn.fav = 1; medal('fav'); line = t.tFav(t.treats[id]); anim('dance'); emote('♥'); }
       else if (k === 'no') { s.kn.no = 1; line = pick(t.tNo); anim('shudder'); face('brow', 1400); }
       else { line = pick(t.tOk); anim('peck'); }
       if (crave) { s.cv = d; remember('wish'); if (k !== 'fav') line = t.tCrave; lv = earn(s, 'crave', 3); if (k !== 'fav') { anim('hop'); emote('♥'); } }
@@ -1026,7 +1035,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (b === r('log')) { openFile = true; openTray = false; drawTray(); drawFile(); draw(); const h = r('file').querySelectorAll('.fh'); const lg = h[h.length - 1]; if (lg) lg.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); return; }
       if (b.dataset.w !== undefined) {
         s = load(); const was = wearing(); s.wear = b.dataset.w; save(s);
-        if (s.wear !== was) { snd(s.wear ? 'ding' : 'tap'); anim('fluff'); say(s.wear ? pick(t.wearOn) : t.wearOff); }
+        if (s.wear !== was) { if (s.wear) medal('dress'); snd(s.wear ? 'ding' : 'tap'); anim('fluff'); say(s.wear ? pick(t.wearOn) : t.wearOff); }
         drawFile(); const nb = r('file').querySelector(`[data-w="${s.wear}"]`); if (nb) nb.focus({ preventScroll: true });
       }
     });
@@ -1058,6 +1067,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     }
     const hello = greeting(), log = !firstEver && raw ? diary(raw.t, Date.now(), s.food < 25 || s.water < 25) : null;
     if (firstEver) remember('first');
+    setTimeout(medals, 1200);
     // Now and then something happens on its own when you arrive, at most once a day.
     let hap = null;
     if (!firstEver && gap >= 20 * 6e4 && s.hap !== today() && !asleep() && Math.random() < 0.45) {

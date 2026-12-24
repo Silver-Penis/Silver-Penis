@@ -300,29 +300,41 @@
   function startShell(E) {
     const { SV, L, pick, store } = E, calm = still(), SLOT = [2, 35, 68];
     const body = E.open(L('Which box?', 'Vilken låda?'));
-    body.innerHTML = `<div class="shell"><div class="stage" id="stage"></div><p class="msg" id="smsg" role="status">${L('The rooster will go into a box. Watch the box.', 'Tuppen går in i en låda. Håll ögonen på lådan.')}</p><div class="row"><button class="btn" id="sgo" type="button">${L('Begin', 'Börja')}</button><button class="btn gh" id="sshare" type="button" hidden>${L('Share', 'Dela')}</button></div></div>`;
+    body.innerHTML = `<div class="shell"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="tier" id="tier" aria-hidden="true"></div><div class="stagew"><div class="spot" aria-hidden="true"></div><div class="stage" id="stage"></div><div class="sfx" id="sfx" aria-hidden="true"></div></div><div class="pips" id="pips" aria-hidden="true"></div><p class="msg" id="smsg" role="status">${L('The rooster will go into a box. Watch the box.', 'Tuppen går in i en låda. Håll ögonen på lådan.')}</p><div class="row"><button class="btn" id="sgo" type="button">${L('Begin', 'Börja')}</button><button class="btn gh" id="sshare" type="button" hidden>${L('Share', 'Dela')}</button></div></div>`;
     const q = id => body.querySelector('#' + id), stage = q('stage'), names = SV ? ['Vänstra lådan', 'Mittersta lådan', 'Högra lådan'] : ['Left box', 'Middle box', 'Right box'];
-    let boxes = [], pos = [0, 1, 2], has = 0, round = 1, busy = true, dead = false, timers = [], moving = [];
-    const hud = () => E.hud(`<span>${L('Round', 'Omgång')} <b>${round}</b></span><span>${L('Best run', 'Bästa svit')} <b>${Math.max(round - 1, store.get('bestshell', 0))}</b></span>`), say = t => { q('smsg').textContent = t; };
+    let boxes = [], pos = [0, 1, 2], has = 0, round = 1, busy = true, dead = false, timers = [], moving = [], tick = 0;
+    const shell = body.firstElementChild, sfx = q('sfx');
+    // Speeds, named. Every few rounds the stage gets a new name and brighter lights; the speed itself is the same as it always was.
+    const TIER = [[1, 'Warm-up', 'Uppvärmning'], [4, 'Brisk', 'Raskt'], [7, 'Fast', 'Snabbt'], [10, 'Institute speed', 'Institutets fart'], [14, 'Rooster speed', 'Tuppfart']];
+    const tierOf = r => TIER.reduce((a, t, i) => r >= t[0] ? i : a, 0);
+    const pips = () => { const run = round - 1, n = run % 10, laps = Math.floor(run / 10); q('pips').innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? 'on' : ''}${i === n - 1 ? ' new' : ''}"></i>`).join('') + (laps ? `<b>×${laps + 1}</b>` : ''); };
+    const hud = () => { E.hud(`<span>${L('Round', 'Omgång')} <b>${round}</b></span><span>${L('Best run', 'Bästa svit')} <b>${Math.max(round - 1, store.get('bestshell', 0))}</b></span>`); pips(); }, say = t => { const m = q('smsg'); m.textContent = t; m.classList.remove('new'); void m.offsetWidth; m.classList.add('new'); };
+    // Little bits of foil and confetti out of a box, and a word that floats up.
+    const centre = el => { const a = el.getBoundingClientRect(), b = sfx.getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height * .45]; };
+    function confetti(el, n, cols) { if (calm) return; const [x, y] = centre(el); for (let i = 0; i < n; i++) { const c = document.createElement('i'), a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 70 + Math.random() * 130; c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.background = cols[i % cols.length]; c.style.setProperty('--x', Math.cos(a) * v + 'px'); c.style.setProperty('--y', Math.sin(a) * v + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); sfx.appendChild(c); setTimeout(() => c.remove(), 1200); } }
+    function float(el, txt, cls) { const [x, y] = centre(el), w = document.createElement('b'); w.textContent = txt; w.className = cls || ''; w.style.left = x + 'px'; w.style.top = (y - 40) + 'px'; sfx.appendChild(w); setTimeout(() => w.remove(), 1300); }
+    const flash = c => { shell.classList.remove('ok', 'no'); void shell.offsetWidth; shell.classList.add(c); };
+    function banner(i) { const b = q('tier'); b.textContent = L(TIER[i][1], TIER[i][2]); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); shell.dataset.tier = i; play('level'); }
     for (let i = 0; i < 3; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sbox'; b.dataset.nosnd = ''; b.setAttribute('aria-label', names[i]); b.innerHTML = '<div class="tr"><img src="img/rooster.png" alt=""></div><div class="lid"></div>'; b.disabled = true; b.addEventListener('click', () => choose(i)); stage.appendChild(b); boxes.push(b); }
-    const place = () => boxes.forEach((b, i) => { b.style.left = SLOT[pos[i]] + '%'; }); place(); hud();
+    const place = () => boxes.forEach((b, i) => { b.style.left = SLOT[pos[i]] + '%'; }); place(); hud(); shell.dataset.tier = 0;
     const wait = ms => new Promise(r => timers.push(setTimeout(r, ms)));
     const slide = (i, to, dur, front, turn) => {
       const el = boxes[i], d = (SLOT[to] - SLOT[pos[i]]) / 100 * stage.clientWidth; el.style.zIndex = front ? 3 : front === false ? 1 : 2;
       const k = calm || front == null ? [{ transform: 'none' }, { transform: `translateX(${d}px)` }] : [{ transform: 'none' }, { transform: `translate(${d * (turn ? .3 : .5)}px,${front ? 16 : -20}px) scale(${front ? 1.12 : .86})`, offset: .5 }, { transform: turn ? 'none' : `translateX(${d}px)` }];
-      const a = el.animate(k, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); moving.push(a); return a.finished.catch(() => {});
+      el.classList.add('mv'); const a = el.animate(k, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); moving.push(a); return a.finished.catch(() => {}).then(() => el.classList.remove('mv'));
     };
     async function shift(to, dur, turn) { // to: the new place of every box
       const mv = [0, 1, 2].filter(i => to[i] !== pos[i]), far = mv.slice().sort((a, b) => Math.abs(to[b] - pos[b]) - Math.abs(to[a] - pos[a])), front = Math.random() < .5 ? far[0] : far[far.length - 1];
-      play('whoosh', (to[front] - pos[front]) > 0 ? .5 : -.5);
+      play('whoosh', (to[front] - pos[front]) > 0 ? .5 : -.5); play('step', Math.min(1, tick++ / 12));
       await Promise.race([Promise.all(mv.map(i => slide(i, to[i], dur, i === front, turn))), wait(dur + 260)]);   // never wait for ever if the page is hidden
       if (!turn) pos = to; moving.forEach(a => a.cancel()); moving = []; place(); boxes.forEach(b => { b.style.zIndex = ''; });
     }
     async function next() {
       q('sgo').hidden = true; q('sshare').hidden = true; busy = true; has = Math.floor(Math.random() * 3); E.hold(true);
-      boxes.forEach((b, i) => { b.classList.toggle('has', i === has); b.classList.add('up'); b.disabled = true; }); play('cluck');
+      const ti = tierOf(round); if (round > 1 && TIER[ti][0] === round) banner(ti);
+      boxes.forEach((b, i) => { b.classList.toggle('has', i === has); b.classList.remove('pick', 'no', 'fly'); b.classList.add('up'); b.disabled = true; }); play('pop'); setTimeout(() => { if (!dead) { play('cluck'); boxes[has].classList.add('hej'); } }, 260);
       say(round === 1 ? L('He is in that one. For now.', 'Han är i den där. Än så länge.') : pick(SV ? ['Titta noga.', 'Han är där inne. Förmodligen.', 'Vänd dig inte om.'] : ['Watch closely.', 'He is in there. Probably.', 'Do not turn around.']));
-      await wait(1100); if (dead) return; boxes.forEach(b => b.classList.remove('up')); await wait(450); if (dead) return;
+      await wait(1100); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); play('stamp'); await wait(450); if (dead) return; tick = 0;
       const swaps = Math.min(13, 2 + round), dur = Math.max(170, 520 - round * 35); say(L('The boxes are moving.', 'Lådorna flyttas.'));
       for (let k = 0; k < swaps; k++) {
         const r = Math.random(), to = pos.slice();
@@ -331,20 +343,22 @@
         if (dead) return; await wait(40); if (dead) return;
       }
       [0, 1, 2].sort((a, b) => pos[a] - pos[b]).forEach(i => { boxes[i].setAttribute('aria-label', names[pos[i]]); stage.appendChild(boxes[i]); });
-      say(L('Which box?', 'Vilken låda?')); boxes.forEach(b => { b.disabled = false; }); busy = false; stage.firstElementChild.focus({ preventScroll: true });
+      play('roll'); boxes.forEach(b => b.classList.add('pick'));
+      say(L('Which box?', 'Vilken låda?')); boxes.forEach(b => { b.disabled = false; }); busy = false; stage.querySelector('.sbox').focus({ preventScroll: true });
     }
     async function choose(i) {
-      if (busy) return; busy = true; boxes.forEach(b => { b.disabled = true; }); boxes[i].classList.add('up');
+      if (busy) return; busy = true; boxes.forEach(b => { b.disabled = true; b.classList.remove('pick'); }); boxes[i].classList.add('up'); play('pop');
       if (i === has) {
-        play('ding'); play('cluck'); boxes[i].classList.add('hej');
+        play('ding'); play('cluck'); boxes[i].classList.add('hej', 'fly'); flash('ok'); confetti(boxes[i], 24, ['#e9eaf2', '#ffffff', '#ffd23f', '#ff2d9c', '#22e1ff']); float(boxes[i], '+1');
+        if (round === 5 || round === 10 || (round > 10 && round % 5 === 0)) { setTimeout(() => { if (!dead) { play('egg'); float(boxes[i], L(`${round} in a row`, `${round} i rad`), 'big'); } }, 380); }
         say(round === 5 ? L('Five in a row. The rooster is uneasy about this.', 'Fem i rad. Tuppen är lite orolig.') : round === 10 ? L('Ten in a row. The Institute has started filming.', 'Tio i rad. Institutet har börjat filma.') : pick(SV ? ['Rätt. Det var lådan.', 'Ja. Han visste att du skulle välja den.', 'Rätt. Institutet är imponerat.'] : ['Correct. It was the box.', 'Yes. He knew you would.', 'Correct. The Institute is impressed.']));
         round++; hud(); await wait(1300); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); await wait(400); if (!dead) next();
       } else {
-        play('sad'); await wait(500); if (dead) return; boxes[has].classList.add('up'); E.hold(false);
+        play('err'); boxes[i].classList.add('no'); flash('no'); if (navigator.vibrate) navigator.vibrate(50); await wait(500); if (dead) return; play('sad'); boxes[has].classList.add('up', 'hej'); float(boxes[has], L('Here!', 'Här!'), 'here'); E.hold(false);
         const run = round - 1; if (run > store.get('bestshell', 0)) { store.set('bestshell', run); if (window.SPScores) SPScores.submit('shell', run); } if (window.SPLoyal) SPLoyal.mark('shell', { run });
         say(run === 0 ? L('He was in the other one. It was always the other one.', 'Han var i den andra. Det var alltid den andra.') : L(`It was the box. Just not that box. You followed him for ${run} round${run === 1 ? '' : 's'}.`, `Det var lådan. Bara inte den lådan. Du följde honom i ${run} ${run === 1 ? 'omgång' : 'omgångar'}.`)); hud();
         const g = q('sgo'); g.textContent = L('Try again', 'Försök igen'); g.hidden = false; E.focus(g);
-        g.onclick = () => { round = 1; boxes.forEach(b => b.classList.remove('up')); hud(); setTimeout(() => { if (!dead) next(); }, 380); };
+        g.onclick = () => { round = 1; shell.dataset.tier = 0; boxes.forEach(b => b.classList.remove('up', 'hej', 'no', 'fly')); hud(); setTimeout(() => { if (!dead) next(); }, 380); };
         const s = q('sshare'); s.hidden = run < 3; s.onclick = e => E.share(L(`I followed the rooster for ${run} rounds in Which box? It was always the box.`, `Jag följde tuppen i ${run} omgångar i Vilken låda? Det var alltid lådan.`), e.currentTarget, 'shell');
       }
     }

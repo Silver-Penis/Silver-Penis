@@ -1,7 +1,7 @@
 /* The Institute's sounds. Small synthesised blips, made in the browser (no files).
    Nothing plays until the visitor has tapped or pressed a key once. Off switch is remembered on the device ('sp-sound').
    SPSound.play(name, x)   names: tap, step, box, err, plonk, win, medal, chime, cluck, crow, feed, water, love, hate, gift, catch, egg, thud, ding, sad,
-                           paper, stamp, whoosh (x: -1 left to 1 right), slow, level,
+                           paper, stamp, whoosh (x: -1 left to 1 right), slow, level, roll, pop,
                            fart (a new one every time; x: a kind from FARTS, or nothing for any)
    SPSound.tune(id, {onNote, onEnd})  plays a short old Swedish tune, one call of onNote per note. Returns {stop}. Silent, but still timed, when sound is off.
    SPSound.tuneFor(date)              which tune belongs to a day: Christmas tunes at Christmas, the frogs at midsummer
@@ -130,6 +130,10 @@
     chime: t => { ding(N.A5, t, 0.5, 0.3); ding(N.D6, t + 0.12, 0.6, 0.3); },
     sad: t => { tone(392, t, 0.25, 'triangle', 0.25, 370); tone(330, t + 0.22, 0.4, 'triangle', 0.25, 300); },
     cluck: t => { cluck(t, 1450); cluck(t + 0.12, 1200); },
+    // A short drum roll on a foil box, getting louder: the moment before you choose.
+    roll: t => { for (let i = 0; i < 14; i++) hiss(t + i * 0.042, 0.05, 0.18 + i * 0.022, 2400, 1500, 1.3, p => 1 - p); tone(150, t + 0.6, 0.16, 'sine', 0.5, 60); },
+    // A lid flying off: a quick rising pop.
+    pop: t => { tone(320, t, 0.09, 'triangle', 0.35, 920); hiss(t, 0.06, 0.4, 3000, 5200, 1, p => 1 - p); },
     feed: t => { tone(300, t, 0.07, 'triangle', 0.3, 220); tone(330, t + 0.09, 0.07, 'triangle', 0.3, 240); },
     water: t => { tone(500, t, 0.09, 'sine', 0.3, 1100); tone(650, t + 0.1, 0.08, 'sine', 0.22, 1300); },
     love: t => { tone(N.E5, t, 0.16, 'sine', 0.3); tone(N.A5, t + 0.12, 0.28, 'sine', 0.3); },
