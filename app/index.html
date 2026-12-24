@@ -777,7 +777,7 @@ function seenNews(){$('ndot').hidden=true;if(news&&news[0])store.set('newsseen',
 addEventListener('load',()=>setTimeout(()=>{if(news)return;fetch('../news.json').then(r=>r.json()).then(j=>{const top=j.map(n=>String(n.date)).sort().pop(),seen=store.get('newsseen','');if(!seen)store.set('newsseen',top);else if(top>seen&&!news)$('ndot').hidden=false;}).catch(()=>{});},1500));
 
 /* Watch: restored masters */
-const tracks=[['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
+const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
 $('tracks').innerHTML=tracks.map(([f,t,l])=>`<div class="trk"><img src="../media/${f}.jpg" alt="" loading="lazy"><div><div class="t">${esc(t)}</div><div class="small">${L('Restored master','Restaurerad master')} · ${l}</div><audio controls preload="none" src="../media/${f}.mp3" aria-label="${esc(t)}"></audio></div></div>`).join('');
 document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause();});},true);
 
