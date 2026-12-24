@@ -595,8 +595,7 @@
 .spp.big .hd .k{display:none}.spp.big .hd .t{margin:0}
 .spp.big .pet{width:min(50vw,206px)}
 .spp:not(.big) .stage{justify-items:start}
-.spp .chip{position:absolute;left:0;bottom:6px;margin:0;padding:4px 10px;border-radius:999px;background:#22104a;border:1px solid #3a2470;font:italic 800 12px/1.25 Montserrat,sans-serif;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;z-index:1}
-.spp[data-s="happy"] .chip{border-color:#ff2d9c}.spp[data-s="angry"] .chip,.spp[data-s="meh"] .chip{border-color:#ff6b6b}.spp[data-s="hungry"] .chip,.spp[data-s="thirsty"] .chip,.spp[data-s="dull"] .chip{border-color:#ffd23f}.spp[data-s="asleep"] .chip{border-color:#22e1ff}
+.spp .chip{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .spp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .spp .say{position:relative;margin:12px 0 0;padding:9px 12px;border-radius:14px;background:#22104a;border:1px solid #3a2470;min-height:calc(2.7em + 20px);display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.35;color:#f3eefe}
 .spp .say::before{content:'';position:absolute;left:50%;top:-8px;width:13px;height:13px;background:#22104a;border-left:1px solid #3a2470;border-top:1px solid #3a2470;transform:translateX(-50%) rotate(45deg)}
