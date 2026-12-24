@@ -77,6 +77,29 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 @keyframes strut{0%{left:0;transform:scaleX(1)}47%{left:calc(100% - 30px);transform:scaleX(1)}50%{left:calc(100% - 30px);transform:scaleX(-1)}97%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
 @keyframes bob{from{translate:0 0}to{translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){.rtitle .strut{animation:none}}
+/* Catch the boxes title: Tuppen walks the rail, catches three boxes and steps out from under a piano. Which box? title: three boxes swap places and Tuppen peeks out of his. */
+.rtitle .rtx{position:relative;z-index:1}
+.ctitle .rt{padding-top:14px;min-width:min(240px,100%)}
+.ctitle .fall{position:absolute;top:-2px;width:14px;height:12px;margin-left:-7px;border-radius:2px;opacity:0;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 30%,#b7b9c9 50%,#fff 62%,#9a9cb3)}
+.ctitle .fall.p{width:20px;height:14px;margin-left:-10px;background:linear-gradient(#141018 0 52%,#f6f2e8 52%);border:2px solid #ff2d9c;border-radius:3px}
+.ctitle .f1{left:8%;animation:fa1 6s linear infinite}.ctitle .f2{left:62%;animation:fa2 6s linear infinite}.ctitle .f3{left:30%;animation:fa3 6s linear infinite}.ctitle .p{left:62%;animation:fap 6s linear infinite}
+.ctitle .tup{position:absolute;bottom:2px;left:8%;width:30px;height:30px;margin-left:-15px;object-fit:contain;animation:ctup 6s ease-in-out infinite,cflip 6s linear infinite,bob .32s ease-in-out infinite alternate}
+@keyframes ctup{0%,16%{left:8%}25%,44%{left:62%}54%,80%{left:30%}92%,100%{left:8%}}
+@keyframes cflip{0%,15.5%{transform:scaleX(-1)}16%,45.5%{transform:scaleX(1)}46%,100%{transform:scaleX(-1)}}
+@keyframes fa1{0%{top:-4px;opacity:1;transform:rotate(-10deg)}12%{top:calc(100% - 46px);opacity:1;transform:rotate(8deg) scale(1)}14%,100%{top:calc(100% - 46px);opacity:0;transform:scale(.2)}}
+@keyframes fa2{0%,26%{top:-4px;opacity:0}27%{opacity:1;transform:rotate(10deg)}38%{top:calc(100% - 46px);opacity:1;transform:rotate(-6deg) scale(1)}40%,100%{top:calc(100% - 46px);opacity:0;transform:scale(.2)}}
+@keyframes fap{0%,52%{top:-6px;opacity:0;transform:rotate(-8deg)}53%{opacity:1}67%{top:calc(100% - 18px);opacity:1;transform:rotate(14deg)}69%{transform:rotate(-6deg) translateY(-3px)}72%{opacity:1}76%,100%{top:calc(100% - 18px);opacity:0;transform:rotate(0)}}
+@keyframes fa3{0%,62%{top:-4px;opacity:0}63%{opacity:1;transform:rotate(-8deg)}76%{top:calc(100% - 46px);opacity:1;transform:rotate(6deg) scale(1)}78%,100%{top:calc(100% - 46px);opacity:0;transform:scale(.2)}}
+.stitle .rt{padding-bottom:38px;min-width:min(190px,100%)}.stitle .rt::after{background:radial-gradient(closest-side,#ff2d9c66,transparent);height:8px;bottom:0;opacity:1}
+.stitle .bx,.stitle .tpk{position:absolute;bottom:4px;width:26px;height:22px;margin-left:-13px}
+.stitle .bx{border-radius:3px;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 26%,#b7b9c9 46%,#fff 58%,#9a9cb3 80%,#e8e9f2);box-shadow:0 3px 0 #ff2d9c55}
+.stitle .tpk{width:24px;height:24px;margin-left:-12px;left:50%;bottom:10px;object-fit:contain;opacity:0;animation:tpk 6s ease-in-out infinite}
+.stitle .ba{left:50%;animation:bxa 6s ease-in-out infinite}.stitle .bb{left:15%;animation:bxb 6s ease-in-out infinite}.stitle .bc{left:85%;animation:bxc 6s ease-in-out infinite}
+@keyframes tpk{0%{opacity:0;translate:0 8px}2%{opacity:1;translate:0 8px}5%,9%{opacity:1;translate:0 -6px}12%{opacity:1;translate:0 8px}13%,81%{opacity:0;translate:0 8px}82%{opacity:1;translate:0 8px}86%,90%{opacity:1;translate:0 -6px}94%{opacity:1;translate:0 8px}95%,100%{opacity:0;translate:0 8px}}
+@keyframes bxa{0%,16%{left:50%;translate:0 0}22%{translate:0 -9px}28%,48%{left:15%;translate:0 0}54%{translate:0 -9px}60%,64%{left:85%;translate:0 0}70%{translate:0 -9px}76%,100%{left:50%;translate:0 0}}
+@keyframes bxb{0%,16%{left:15%;translate:0 0}22%{translate:0 3px}28%,32%{left:50%;translate:0 0}38%{translate:0 -9px}44%,48%{left:85%;translate:0 0}54%{translate:0 3px}60%,100%{left:15%;translate:0 0}}
+@keyframes bxc{0%,32%{left:85%;translate:0 0}38%{translate:0 3px}44%,64%{left:50%;translate:0 0}70%{translate:0 3px}76%,100%{left:85%;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.ctitle .tup,.stitle .bx,.stitle .tpk{animation:none}.ctitle .fall{display:none}.stitle .tpk{opacity:1;translate:0 -6px}}
 .today{text-align:center;border:2px solid var(--sun);background:radial-gradient(120% 90% at 50% 0%,#3a1a6e,var(--bg2) 70%);box-shadow:0 0 26px #ffd23f33}
 .today .kick{color:var(--sun)}
 .today .rtitle{font-size:clamp(28px,8vw,40px)}
@@ -319,7 +342,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
   </div>
   <div class="card">
     <p class="kick" data-sv="Spel nr 2">Game no. 2</p>
-    <h3 data-sv="Fånga lådorna">Catch the boxes</h3>
+    <h3 class="rtitle ctitle"><span class="rt"><i class="fall f1" aria-hidden="true"></i><i class="fall f2" aria-hidden="true"></i><i class="fall p" aria-hidden="true"></i><i class="fall f3" aria-hidden="true"></i><span class="rtx" data-sv="Fånga lådorna">Catch the boxes</span><img class="tup" src="img/rooster.png" alt=""></span></h3>
     <p data-sv="Lådor faller över Sverige. Varje låda du fångar är ett huvud till i säkerhet. Pianon faller också. Tuppen kliver åt sidan för pianon, och det bör du också göra. Hur långt från Stockholm kommer du?">Boxes are falling over Sweden. Every box you catch is one more head kept safe. Pianos are also falling. The rooster steps aside from pianos, and so should you. How far from Stockholm can you get?</p>
     <p class="small" data-sv-html="Dra, eller använd piltangenterna. Rekord: &lt;b id=&quot;bestcatch&quot;&gt;0&lt;/b&gt;">Drag or use the arrow keys. Best: <b id="bestcatch">0</b></p>
     <p class="spl-streak" data-streak="catch" hidden></p>
@@ -328,7 +351,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
   </div>
   <div class="card">
     <p class="kick" data-sv="Spel nr 3">Game no. 3</p>
-    <h3 data-sv="Vilken låda?">Which box?</h3>
+    <h3 class="rtitle stitle"><span class="rt"><span class="rtx" data-sv="Vilken låda?">Which box?</span><img class="tpk" src="img/rooster.png" alt=""><i class="bx ba" aria-hidden="true"></i><i class="bx bb" aria-hidden="true"></i><i class="bx bc" aria-hidden="true"></i></span></h3>
     <p data-sv="Tuppen går in i en låda. Lådorna flyttas. Välj rätt låda. Det går fortare och fortare. Det var alltid lådan.">The rooster goes into a box. The boxes move. Pick the box. It gets faster. It was always the box.</p>
     <p class="small" data-sv-html="Bästa svit: &lt;b id=&quot;bestshell&quot;&gt;0&lt;/b&gt;">Best run: <b id="bestshell">0</b></p>
     <p class="spl-streak" data-streak="shell" hidden></p>
