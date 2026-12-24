@@ -792,7 +792,8 @@
       if (asleep()) return 'asleep';
       return s.shine < 25 ? 'dull' : k;
     }
-    const wearing = () => { const w = s.wear === undefined ? (opt.hat ? 'santa' : '') : s.wear; if (w === 'santa') return opt.hat ? w : ''; const x = WEAR.find(v => v[0] === w); return x && level(s.bond) >= x[1] ? w : ''; };
+    // No Christmas hat in Visit Tuppen since 24 Dec (Chris asked); opt.hat is no longer used here.
+    const wearing = () => { const w = s.wear || ''; if (w === 'santa') return ''; const x = WEAR.find(v => v[0] === w); return x && level(s.bond) >= x[1] ? w : ''; };
     function say(line, ms) { said = line; saidAt = Date.now(); const e = r('ln'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, ms || 5500); }
 
     function draw() {
@@ -838,7 +839,7 @@
       const e = r('file'); e.hidden = !openFile; if (!openFile) return;
       const L = level(s.bond), P = PERS[s.pers], tn = id => `${TICON[id]} ${t.treats[id]}`, row = (h, v) => `<div><dt>${h}</dt><dd>${v}</dd></div>`;
       const facts = t.facts.slice(0, L), cur = wearing();
-      const wl = [['', 0]].concat(opt.hat ? [['santa', 0]] : [], WEAR);
+      const wl = [['', 0]].concat(WEAR);
       e.innerHTML = `<dl>${row(t.persT, L >= 2 ? `<b>${t.pers[s.pers][0]}</b> ${t.pers[s.pers][1]}` : t.persWait(t.lv[2]))}${row(t.favT, s.kn.fav ? tn(P.fav) : t.unknown)}${row(t.noT, s.kn.no ? tn(P.no) : t.unknown)}${row(t.actT, s.kn.act ? t.acts[P.act] : t.unknown)}</dl>
 <p class="fh">${t.factsT}</p>${facts.length ? `<ul class="facts">${facts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="dim">${t.factsNone}</p>`}
 <p class="fh">${t.wardT}</p><div class="ward">${wl.map(([id, lv]) => { const ok = L >= lv; return `<button type="button" data-w="${id}" aria-pressed="${cur === id}"${ok ? '' : ' disabled'}><span aria-hidden="true">${ok ? WICON[id] : '🔒'}</span><small>${ok ? (id ? t.wear[id] : t.wNone) : t.wLock(t.lv[lv])}</small></button>`; }).join('')}</div>
