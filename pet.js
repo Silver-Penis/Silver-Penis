@@ -13,14 +13,14 @@
   const CAP_H = 24 * 21;                        // never count more than three weeks away
   const clamp = v => Math.max(0, Math.min(100, v));
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const SHINE = 3;                              // chrome lost per hour. A polish a day keeps him gleaming. Shine is for looks: it never counts towards the care grade
+  const SHINE = 2;                              // chrome lost per hour: he starts to rust after about a day and is fully rusty after two. Shine is for looks: it never counts towards the care grade
   // Bond: grows a little every day you look after him, at most 10 points a day, and never goes down.
   const LV = [0, 6, 16, 30, 50, 75, 105, 140, 185, 240], DAYCAP = 10;
   const level = b => { let i = 0; while (i + 1 < LV.length && b >= LV[i + 1]) i++; return i; };
   // Five temperaments. fav: favourite treat, no: the one he will not have, act: favourite pastime.
   const PERS = { byr: { fav: 'knacke', no: 'kanel', act: 'polish' }, poet: { fav: 'lingon', no: 'kottbulle', act: 'read' }, diva: { fav: 'kanel', no: 'sill', act: 'polish' }, filo: { fav: 'salmiak', no: 'lingon', act: 'read' }, sport: { fav: 'kottbulle', no: 'salmiak', act: 'play' } };
   const TREATS = ['kottbulle', 'sill', 'kanel', 'knacke', 'salmiak', 'lingon'];
-  const TICON = { kottbulle: '🧆', sill: '🐟', kanel: '🥐', knacke: '🍘', salmiak: '⬛', lingon: '🍒' };
+  const TICON = { kottbulle: '🧆', sill: '🐟', kanel: '🥐', knacke: '🍘', salmiak: '🍬', lingon: '🍒' };
   // What he can wear, and the bond level that unlocks it. The Christmas hat comes with the season.
   const WEAR = [['box', 1], ['bow', 2], ['beret', 4], ['shades', 6], ['crown', 8]];
   // Worldwide and Swedish ranking (Firebase project silver-penis-tuppen, free plan). The web key is public by design; the database rules do the guarding.
@@ -112,6 +112,12 @@
     const p = PERS[s.pers]; if (h % 5 < 2) return p.fav;
     const ok = TREATS.filter(x => x !== p.no); return ok[(h >>> 3) % ok.length];
   }
+  // Today's wish: usually a treat (the craving), now and then something to do with him.
+  const ACTS = ['polish', 'play', 'read'];
+  function wish(s) {
+    let h = 11; for (const c of ymd(new Date()) + s.pers + 'w') h = (h * 33 + c.charCodeAt(0)) >>> 0;
+    return h % 7 < 2 ? ['act', h % 3 === 0 ? PERS[s.pers].act : ACTS[(h >>> 4) % 3]] : ['treat', craving(s)];
+  }
   const taste = (s, id) => id === PERS[s.pers].fav ? 'fav' : id === PERS[s.pers].no ? 'no' : 'ok';
   // A few lines from his logbook for the hours you were away (the last day of them). Kept as [time, list, index] so it reads in either language.
   function diary(from, to, hungry) {
@@ -133,7 +139,7 @@
       food: 'Food', water: 'Water', mood: 'Mood', st: 'State',
       bFeed: 'Feed', bWater: 'Water', bLove: 'Love', bHate: 'Sulk',
       aFeed: 'Feed Tuppen', aWater: 'Give Tuppen water', aLove: 'Show Tuppen love', aHate: 'Sulk at Tuppen',
-      states: { meh: 'Very unimpressed', angry: 'Angry', thirsty: 'Thirsty', hungry: 'Hungry', happy: 'Happy, for a rooster', content: 'Content', tolerant: 'Tolerating you', asleep: 'Asleep', dull: 'Dull' },
+      states: { meh: 'Very unimpressed', angry: 'Angry', thirsty: 'Thirsty', hungry: 'Hungry', happy: 'Happy, for a rooster', content: 'Content', tolerant: 'Tolerating you', asleep: 'Asleep', dull: 'Rusty' },
       lines: {
         meh: 'No food, no water. He is not dead. He is unimpressed.',
         angry: 'He is angry. He has been through a lot.',
@@ -143,7 +149,7 @@
         content: 'He is content. Please do not make a fuss.',
         tolerant: 'He is tolerating you.',
         asleep: 'He is asleep. He sleeps like a rooster: badly, and on one leg.',
-        dull: 'He has lost his shine. He blames the weather.'
+        dull: 'He has gone rusty. He blames the weather.'
       },
       feed: ['He eats. He does not say thank you.', 'He eats it in a dignified way.'],
       full: 'He is full. He eats it anyway, to make a point.',
@@ -215,7 +221,7 @@
       logT: 'While you were away',
       log: ['Looked at a wall. The wall looked back.', 'Walked to the window. Walked back.', 'Counted the foil boxes. One is missing. It is on your head.', 'Practised crowing. Quietly, so nobody would know.', 'Pecked at a crumb. It was not a crumb.', 'Stood on one leg for no reason.', 'Wrote a complaint. Ate the complaint.', 'Looked for you behind the sofa.', 'Listened to the radio. Disagreed with it.', 'Had a long think. Nothing came of it.', 'Sat in your spot, to keep it warm.', 'Watched a pigeon. Did not approve.', 'Sorted his finds by colour, then by fear.', 'Waited by the door. Briefly. Then for longer.'],
       logHungry: ['Looked at the empty bowl. The bowl looked back.', 'Thought about eating the Allen key. Did not.'],
-      logNight: ['Slept. Dreamed of a very large crispbread.', 'Woke at three. Checked the box was still there. Slept.', 'Clucked in his sleep.'],
+      logNight: ['Slept. Dreamed of a very large crispbread.', 'Woke in the night. Checked the box was still there. Slept.', 'Clucked in his sleep.'],
       logMore: n => `And ${n} more ${n === 1 ? 'day' : 'days'}. The Institute has the rest on file.`,
       bondT: 'Your standing', lv: ['Stranger', 'Acquaintance', 'Tolerated', 'Regular', 'Colleague', 'Trusted', 'Confidant', 'Friend of the rooster', 'Almost family', 'Fellow rooster'],
       next: n => `Next: ${n}`, top: 'The highest standing there is.',
@@ -234,7 +240,15 @@
       wear: { box: 'A foil box', bow: 'A bow tie', beret: 'A beret', shades: 'Sunglasses', crown: 'A crown', santa: 'A Christmas hat' },
       wearOn: ['He wears it as if he had always worn it.', 'He looks at his reflection. He approves, quietly.'],
       wearOff: 'He is himself again. He always was.',
-      radio: 'He is listening to the radio. He moves his head. He is not dancing.'
+      radio: 'He is listening to the radio. He moves his head. He is not dancing.',
+      wishH: { polish: 'He keeps looking at the polishing cloth.', play: 'He keeps looking at the foil ball.', read: 'He keeps looking at the rulebook. He wants a paragraph.' },
+      wishOk: 'It was what he wanted today.',
+      hap: { pigeon: 'A pigeon visits. He does not approve. The pigeon does not care.', letter: 'A letter from the Institute: “Your rooster is in order. Carry on.”', sun: 'A sunbeam finds him. He gleams on purpose.', snow: 'It is snowing. He has never seen snow. He pretends he has.' },
+      makeUp: ['He holds out for exactly one second. Then he forgives you. Mostly.', 'He has missed you. He will never say it. He just did.'],
+      muse: ['He looks at you as if he is about to say something. He does not.', 'He is thinking about 1967 again.', 'He hums something. It is a Silver Penis song. He denies it.', 'He checks that you are still there. You are. He looks away.'],
+      museHi: ['He has decided you can stay.', 'He sits a little closer to you than before. Nobody mentions it.'],
+      memH: 'Memories', memT: { first: 'Tuppen came into your care.', lv: n => `Your standing became ${n}.`, gleam: 'You polished him until he gleamed.', wish: 'You gave him exactly what he wanted.', back: 'He brought the ball back. Once.', makeup: 'He forgave you after a long time away.' },
+      share: 'Show someone', shareText: (n, lv) => `Day ${n} with my Tuppen. My standing with him: ${lv}. He will not say so.`
     },
     sv: {
       kick: 'Tuppen är i din vård', title: 'Besök Tuppen',
@@ -242,7 +256,7 @@
       food: 'Mat', water: 'Vatten', mood: 'Humör', st: 'Tillstånd',
       bFeed: 'Mata', bWater: 'Vatten', bLove: 'Kärlek', bHate: 'Sura',
       aFeed: 'Mata Tuppen', aWater: 'Ge Tuppen vatten', aLove: 'Visa Tuppen kärlek', aHate: 'Sura på Tuppen',
-      states: { meh: 'Mycket oimponerad', angry: 'Arg', thirsty: 'Törstig', hungry: 'Hungrig', happy: 'Lycklig, för att vara en tupp', content: 'Nöjd', tolerant: 'Står ut med dig', asleep: 'Sover', dull: 'Matt' },
+      states: { meh: 'Mycket oimponerad', angry: 'Arg', thirsty: 'Törstig', hungry: 'Hungrig', happy: 'Lycklig, för att vara en tupp', content: 'Nöjd', tolerant: 'Står ut med dig', asleep: 'Sover', dull: 'Rostig' },
       lines: {
         meh: 'Ingen mat, inget vatten. Han är inte död. Han är oimponerad.',
         angry: 'Han är arg. Han har varit med om mycket.',
@@ -252,7 +266,7 @@
         content: 'Han är nöjd. Gör ingen stor sak av det.',
         tolerant: 'Han står ut med dig.',
         asleep: 'Han sover. Han sover som en tupp: dåligt, och på ett ben.',
-        dull: 'Han har tappat glansen. Han skyller på vädret.'
+        dull: 'Han har rostat. Han skyller på vädret.'
       },
       feed: ['Han äter. Han säger inte tack.', 'Han äter, med värdighet.'],
       full: 'Han är mätt. Han äter ändå, för att markera.',
@@ -324,7 +338,7 @@
       logT: 'Medan du var borta',
       log: ['Tittade på en vägg. Väggen tittade tillbaka.', 'Gick till fönstret. Gick tillbaka.', 'Räknade folielådorna. En saknas. Den sitter på ditt huvud.', 'Övade på att gala. Tyst, så att ingen skulle märka det.', 'Hackade på en smula. Det var ingen smula.', 'Stod på ett ben utan anledning.', 'Skrev ett klagomål. Åt upp klagomålet.', 'Letade efter dig bakom soffan.', 'Lyssnade på radion. Höll inte med.', 'Funderade länge. Det blev ingenting av det.', 'Satt på din plats, för att hålla den varm.', 'Tittade på en duva. Godkände den inte.', 'Sorterade sina fynd efter färg, sedan efter rädsla.', 'Väntade vid dörren. En kort stund. Sedan längre.'],
       logHungry: ['Tittade på den tomma skålen. Skålen tittade tillbaka.', 'Funderade på att äta insexnyckeln. Gjorde det inte.'],
-      logNight: ['Sov. Drömde om ett mycket stort knäckebröd.', 'Vaknade klockan tre. Kollade att lådan fanns kvar. Sov.', 'Kluckade i sömnen.'],
+      logNight: ['Sov. Drömde om ett mycket stort knäckebröd.', 'Vaknade i natten. Kollade att lådan fanns kvar. Sov.', 'Kluckade i sömnen.'],
       logMore: n => `Och ${n} ${n === 1 ? 'dag' : 'dagar'} till. Institutet har resten i akten.`,
       bondT: 'Din ställning', lv: ['Främling', 'Bekant', 'Tolererad', 'Stamgäst', 'Kollega', 'Betrodd', 'Förtrogen', 'Tuppens vän', 'Nästan familj', 'Medtupp'],
       next: n => `Nästa: ${n}`, top: 'Den högsta ställning som finns.',
@@ -343,7 +357,15 @@
       wear: { box: 'En folielåda', bow: 'En fluga', beret: 'En basker', shades: 'Solglasögon', crown: 'En krona', santa: 'En tomteluva' },
       wearOn: ['Han bär den som om han alltid hade burit den.', 'Han tittar på sin spegelbild. Han godkänner, tyst.'],
       wearOff: 'Han är sig själv igen. Det var han hela tiden.',
-      radio: 'Han lyssnar på radion. Han rör på huvudet. Han dansar inte.'
+      radio: 'Han lyssnar på radion. Han rör på huvudet. Han dansar inte.',
+      wishH: { polish: 'Han tittar hela tiden på putsduken.', play: 'Han tittar hela tiden på foliebollen.', read: 'Han tittar hela tiden på regelboken. Han vill höra en paragraf.' },
+      wishOk: 'Det var vad han ville i dag.',
+      hap: { pigeon: 'En duva kommer på besök. Han godkänner den inte. Duvan bryr sig inte.', letter: 'Ett brev från Institutet: ”Er tupp är i ordning. Fortsätt.”', sun: 'En solstråle hittar honom. Han glänser med flit.', snow: 'Det snöar. Han har aldrig sett snö. Han låtsas att han har det.' },
+      makeUp: ['Han håller emot i exakt en sekund. Sedan förlåter han dig. Nästan helt.', 'Han har saknat dig. Han kommer aldrig att säga det. Det gjorde han nyss.'],
+      muse: ['Han tittar på dig som om han tänkte säga något. Det gör han inte.', 'Han tänker på 1967 igen.', 'Han nynnar på något. Det är en Silver Penis-låt. Han förnekar det.', 'Han kollar att du fortfarande är kvar. Det är du. Han tittar bort.'],
+      museHi: ['Han har bestämt att du får stanna.', 'Han sitter lite närmare dig än förut. Ingen nämner det.'],
+      memH: 'Minnen', memT: { first: 'Tuppen kom i din vård.', lv: n => `Din ställning blev ${n}.`, gleam: 'Du putsade honom tills han sken.', wish: 'Du gav honom precis vad han ville ha.', back: 'Han kom tillbaka med bollen. En gång.', makeup: 'Han förlät dig efter lång bortavaro.' },
+      share: 'Visa någon', shareText: (n, lv) => `Dag ${n} med min Tuppen. Min ställning hos honom: ${lv}. Han kommer inte att säga det.`
     }
   };
 
@@ -565,7 +587,65 @@
 @keyframes spp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
 @keyframes spp-up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
 @media(prefers-reduced-motion:reduce){.spp .pose,.spp .want,.spp.big .pet.peck,.spp.big .pet.toot,.spp .fi.new .it>span:first-child{animation:none!important}.spp .zz i{animation:none!important;opacity:1}.spp .zz i+i{display:none}}
-@media(max-width:380px){.spp:not(.big) .pstage{grid-template-columns:80px minmax(0,1fr)}.spp:not(.big) .pet{width:80px;height:80px}.spp:not(.big) .pet .bod{width:64px;height:64px}}`;
+@media(max-width:380px){.spp:not(.big) .pstage{grid-template-columns:80px minmax(0,1fr)}.spp:not(.big) .pet{width:80px;height:80px}.spp:not(.big) .pet .bod{width:64px;height:64px}}
+.spp,.spp button{-webkit-tap-highlight-color:transparent}
+.spp .pet:focus:not(:focus-visible),.spp button:focus:not(:focus-visible){outline:none}
+.spp .hd .k{margin:0 0 2px}.spp .hd .d{margin:0}
+.spp .stage{position:relative;display:grid;justify-items:center;margin:0;padding-top:32px}
+.spp.big .hd .k{display:none}.spp.big .hd .t{margin:0}
+.spp.big .pet{width:min(50vw,206px)}
+.spp:not(.big) .stage{justify-items:start}
+.spp .chip{position:absolute;left:0;bottom:6px;margin:0;padding:4px 10px;border-radius:999px;background:#22104a;border:1px solid #3a2470;font:italic 800 12px/1.25 Montserrat,sans-serif;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.spp[data-s="happy"] .chip{border-color:#ff2d9c}.spp[data-s="angry"] .chip,.spp[data-s="meh"] .chip{border-color:#ff6b6b}.spp[data-s="hungry"] .chip,.spp[data-s="thirsty"] .chip,.spp[data-s="dull"] .chip{border-color:#ffd23f}.spp[data-s="asleep"] .chip{border-color:#22e1ff}
+.spp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.spp .say{position:relative;margin:12px 0 0;padding:9px 12px;border-radius:14px;background:#22104a;border:1px solid #3a2470;min-height:calc(2.7em + 20px);display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.35;color:#f3eefe}
+.spp .say::before{content:'';position:absolute;left:50%;top:-8px;width:13px;height:13px;background:#22104a;border-left:1px solid #3a2470;border-top:1px solid #3a2470;transform:translateX(-50%) rotate(45deg)}
+.spp .say.new{animation:spp-say .35s ease-out}
+.spp .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;margin:12px 0 10px}
+.spp .meters[hidden],.spp .tray[hidden]{display:none}
+.spp .m{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;align-items:end;font-size:13px;line-height:1.2}
+.spp .m em{font-style:normal;color:#c9bfe6;font-variant-numeric:tabular-nums}
+.spp .m i{grid-column:1/-1;display:block;height:8px;border-radius:6px;background:#0d0424;border:1px solid #3a2470;overflow:hidden}
+.spp .m i span{display:block;height:100%;border-radius:6px;transition:width .5s}
+.spp .m .dl{position:absolute;right:30px;top:0;font:italic 800 13px/1.2 Montserrat,sans-serif;color:#ffd23f;text-shadow:0 1px 3px #000;animation:spp-dl 1.2s ease-out forwards;pointer-events:none}
+.spp .tray{margin:12px 0 10px}
+.spp .tray button{padding:5px 3px}.spp .tray button span{font-size:21px}
+.spp .btns{gap:7px}
+.spp .btns button{min-height:52px;font-size:13.5px;padding:5px 2px;border-radius:13px}
+.spp .btns.b2{margin-top:7px}
+.spp .btns button:active{transform:translateY(2px) scale(.97)}
+.spp .tick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:7px 10px;border-radius:12px;background:#0d0424;border:1px dashed #ffd23f77;font-size:13.5px;line-height:1.3;white-space:nowrap}
+.spp .tick[hidden]{display:none}
+.spp .tick>b{flex:none;font:italic 800 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#ffd23f}
+.spp .tick>span{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.spp .tick i{display:inline-block;font-style:normal;padding-left:100%;animation:spp-tick var(--d,24s) linear infinite}
+.spp .tick time{color:#22e1ff;margin-right:5px;font-variant-numeric:tabular-nums}
+.spp .tick em{font-style:normal;color:#8f84b3;margin:0 8px}
+.spp .tick:focus-visible{outline:3px solid #ffd23f}
+.spp .think{position:absolute;left:84%;top:-21%;min-width:2.15em;height:1.8em;padding:0 .4em;display:grid;place-items:center;border-radius:50%;background:#fff;color:#ff2d9c;box-shadow:0 0 0 2px #c9bfe6,0 5px 14px rgb(0 0 0/.45);font-size:clamp(17px,5vw,23px);line-height:1;animation:spp-want 2.6s ease-in-out infinite;pointer-events:none;z-index:2}
+.spp .think:empty{display:none}
+.spp .think::before,.spp .think::after{content:'';position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #c9bfe6}
+.spp .think::before{width:.42em;height:.42em;left:.05em;bottom:-.42em}
+.spp .think::after{width:.24em;height:.24em;left:-.32em;bottom:-.8em}
+.spp[data-s="tolerant"] .think{left:auto;right:84%}
+.spp[data-s="tolerant"] .think::before{left:auto;right:.05em}.spp[data-s="tolerant"] .think::after{left:auto;right:-.32em}
+.spp:not(.big) .think{font-size:13px}
+.spp .rust,.spp .rusp,.spp .gleam{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.spp .rust{background:linear-gradient(160deg,#c46d2c,#7a3b12 55%,#a5551f);mix-blend-mode:multiply;opacity:var(--rust,0);transition:opacity 1.2s}
+.spp .rusp{background:radial-gradient(circle at 30% 62%,#3f1a06 0 5%,transparent 6.5%),radial-gradient(circle at 63% 50%,#4d2208 0 4%,transparent 5.5%),radial-gradient(circle at 46% 78%,#3f1a06 0 5.5%,transparent 7%),radial-gradient(circle at 22% 38%,#4d2208 0 3%,transparent 4.5%),radial-gradient(circle at 70% 72%,#3f1a06 0 3.5%,transparent 5%),radial-gradient(circle at 40% 50%,#5b280a 0 2.5%,transparent 4%),radial-gradient(circle at 74% 33%,#4d2208 0 2%,transparent 3.5%),radial-gradient(circle at 55% 64%,#5b280a 0 2.2%,transparent 3.5%);mix-blend-mode:multiply;opacity:var(--spots,0);transition:opacity 1.2s}
+.spp .gleam{background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.95) 50%,transparent 58%) no-repeat;background-size:300% 100%;mix-blend-mode:screen;opacity:var(--gleam,0);transition:opacity 1.2s;animation:spp-gleam 4.5s ease-in-out infinite}
+.spp .cloth{position:absolute;left:50%;top:55%;font-size:30px;line-height:1;transform:translate(-30%,-70%) rotate(-12deg);pointer-events:none;display:none;z-index:3;filter:drop-shadow(0 3px 4px rgb(0 0 0/.5))}
+.spp.rubbing .cloth{display:block}
+.spp .hap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spp .hap b{position:absolute;left:0;top:0;font-style:normal;font-size:28px;line-height:1}
+.spp .hap b.sun{inset:-10% -10% auto auto;width:70%;height:90%;background:radial-gradient(circle at 80% 15%,rgb(255 230 140/.75),rgb(255 210 63/.25) 40%,transparent 70%)}
+.spp .bond .bl{display:flex;flex-wrap:wrap;gap:4px 18px}
+@keyframes spp-gleam{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+@keyframes spp-tick{to{transform:translateX(-100%)}}
+@keyframes spp-say{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}
+@keyframes spp-dl{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.spp .think,.spp .gleam,.spp .say.new{animation:none!important}.spp .tick i{animation:none;padding-left:0}}
+@media(max-width:360px){.spp .btns button{font-size:12.5px}.spp .say{font-size:14.5px}}`;
   const HAT = '<svg class="w w-santa" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>';
 
   const ICON = {
@@ -681,26 +761,31 @@
     let s = load();
     const newDay = s.vd !== ymd(new Date());
     el.classList.add('spp'); el.classList.toggle('big', !!opt.big);
-    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${opt.img || 'media/rooster.png'}" alt="">${LID}<span data-r="wear"></span><span class="towel" data-r="towel"></span></span></span><span class="want" data-r="want" aria-hidden="true"></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy"></span><span class="fx" data-r="fx"></span>`;
+    const src = opt.img || 'media/rooster.png';
+    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy"></span><span class="cloth" data-r="cloth" aria-hidden="true">🧽</span><span class="fx" data-r="fx"></span>`;
     const B = (a, ic, lab, aria, x) => `<button type="button" data-a="${a}" aria-label="${aria}"${x || ''}>${ic}<span>${lab}</span></button>`;
-    el.innerHTML = `<p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p>
-<div class="pstage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet" data-r="pet">${inner}</div>`}
-<div>${opt.tag ? `<p class="tag">${opt.tag}</p>` : ''}<p class="st" data-r="st"></p><p class="ln" data-r="ln" aria-live="polite"></p></div></div>
-<div class="lgb" data-r="log" hidden></div>
-<div class="bars">${['food', 'water', 'shine', 'mood'].map(k => `<div class="bar"><span aria-hidden="true">${t[k]}</span><i role="meter" aria-label="${t[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-r="${k}" style="background:${COL[k]}"></span></i><em data-r="${k}n" aria-hidden="true"></em></div>`).join('')}</div>
+    el.innerHTML = `<div class="hd"><p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p></div>
+<div class="stage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet" data-r="pet">${inner}</div>`}<p class="chip" data-r="st"></p><span class="hap" data-r="hap" aria-hidden="true"></span></div>
+<button type="button" class="tick" data-r="log" hidden></button>
+<p class="say" data-r="ln" aria-live="polite"></p>
+<div class="meters" data-r="meters">${['food', 'water', 'shine', 'mood'].map(k => `<div class="m" data-r="${k}m"><span aria-hidden="true">${t[k]}</span><em data-r="${k}n" aria-hidden="true"></em><i role="meter" aria-label="${t[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-r="${k}" style="background:${COL[k]}"></span></i></div>`).join('')}</div>
+<div class="tray" data-r="tray" hidden></div>
 <div class="btns">${B('feed', ICON.feed, t.bFeed, t.aFeed)}${B('water', ICON.water, t.bWater, t.aWater)}${B('love', ICON.love, t.bLove, t.aLove)}${B('hate', ICON.hate, t.bHate, t.aHate)}</div>
 <div class="btns b2">${B('treat', ICON2.treat, t.bTreat, t.aTreat, ' aria-expanded="false"')}${B('polish', ICON2.polish, t.bPolish, t.aPolish)}${B('play', ICON2.play, t.bPlay, t.aPlay)}${B('read', ICON2.read, t.bRead, t.aRead)}${B('tuck', ICON2.tuck, t.bTuck, t.aTuck)}</div>
-<div class="tray" data-r="tray" hidden></div>
 <div class="bond" data-r="bond"></div>
 <div class="file" data-r="file" hidden></div>
 <div class="fi" data-r="fi"></div>
 <div class="gr" data-r="gr"></div>
 <p class="spl-streak" data-streak="care" hidden></p>
 <div class="rk" data-r="rk" aria-live="polite" hidden></div>
-<p class="f">${t.fine(t[opt.where === 'phone' ? 'phone' : 'browser'])}</p>`;
+<p class="f">${opt.tag ? opt.tag + ' ' : ''}${t.fine(t[opt.where === 'phone' ? 'phone' : 'browser'])}</p>`;
     const r = n => el.querySelector(`[data-r="${n}"]`);
     const snd = n => { if (window.SPSound) SPSound.play(n); };
-    let said = null, wokeAt = 0, openTray = false, openFile = false, blinkT = 0, busy = 0;
+    let said = null, saidAt = 0, wokeAt = 0, openTray = false, openFile = false, blinkT = 0, busy = 0, makeUp = !firstEver && gap >= 2 * 864e5;
+    const prev = {};
+    r('pose').style.setProperty('--m', `url("${new URL(src, location.href).href}")`);
+    const today = () => ymd(new Date()), wishOpen = () => s.cv !== today();
+    function remember(key, arg) { s.mem = s.mem || []; if (key !== 'lv' && s.mem.some(x => x[1] === key)) return; s.mem.push([today(), key, arg]); if (s.mem.length > 40) s.mem.shift(); }
     const asleep = () => Date.now() - wokeAt > 3 * 6e4 && (isNight() || (s.tuck === nightKey() && bedtime()));
     function vstate() {
       const k = state(s);
@@ -709,26 +794,35 @@
       return s.shine < 25 ? 'dull' : k;
     }
     const wearing = () => { const w = s.wear === undefined ? (opt.hat ? 'santa' : '') : s.wear; if (w === 'santa') return opt.hat ? w : ''; const x = WEAR.find(v => v[0] === w); return x && level(s.bond) >= x[1] ? w : ''; };
-    function say(line, ms) { said = line; draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, ms || 5500); }
+    function say(line, ms) { said = line; saidAt = Date.now(); const e = r('ln'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, ms || 5500); }
 
     function draw() {
       const k = vstate(), L = level(s.bond);
       el.dataset.s = k;
-      r('st').textContent = `${t.st}: ${t.states[k]}`;
-      r('ln').textContent = said || t.lines[k];
-      ['food', 'water', 'shine', 'mood'].forEach(x => { const v = Math.round(s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-valuenow', v); });
+      r('st').innerHTML = `<span class="sr">${t.st}: </span>${t.states[k]}`;
+      const w0 = wish(s), calm = k === 'content' || k === 'happy' || k === 'tolerant' || k === 'dull';
+      r('ln').textContent = said || (calm && wishOpen() ? (w0[0] === 'treat' ? t.crave(TICON[w0[1]] + ' ' + t.treats[w0[1]]) : t.wishH[w0[1]]) : t.lines[k]);
+      ['food', 'water', 'shine', 'mood'].forEach(x => {
+        const v = Math.round(s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-valuenow', v);
+        if (prev[x] != null && v - prev[x] >= 3) { const d = document.createElement('b'); d.className = 'dl'; d.textContent = '+' + (v - prev[x]); r(x + 'm').appendChild(d); setTimeout(() => d.remove(), 1300); }
+        prev[x] = v;
+      });
       const n = Math.floor((Date.now() - (s.born || Date.now())) / 864e5) + 1;
       r('day').textContent = t.day(n);
       const g = grade(s);
       if (g && g.g === 'A' && window.SPLoyal) SPLoyal.award('cA');
       r('gr').innerHTML = g ? `<b aria-hidden="true">${g.g}</b><p>${t.grade}: ${g.g}. ${t.gl[g.g]}<small>${t.gp(g.p)}</small></p>` : `<p><small>${t.gnew}</small></p>`;
       // How he looks: shine, eyes, what he wears, what he wants.
-      r('pose').style.setProperty('--dull', s.shine < 30 ? 'saturate(.3) brightness(.8) contrast(.92)' : s.shine < 60 ? 'saturate(.7) brightness(.93)' : 'saturate(1)');
+      // Shine: rust creeps in below 65 and spots below 40; above 70 a gleam runs over him.
+      const rust = Math.max(0, Math.min(1, (65 - s.shine) / 65)), P0 = r('pose').style;
+      P0.setProperty('--rust', (0.85 * rust).toFixed(2)); P0.setProperty('--spots', Math.max(0, Math.min(1, (40 - s.shine) / 40)).toFixed(2));
+      P0.setProperty('--gleam', Math.max(0, Math.min(0.9, (s.shine - 70) / 30)).toFixed(2));
+      P0.setProperty('--dull', `saturate(${(1 - 0.5 * rust).toFixed(2)}) brightness(${(1 - 0.12 * rust).toFixed(2)})`);
       if (!blinkT) r('bod').dataset.face = k === 'asleep' || k === 'meh' ? 'shut' : k === 'angry' ? 'brow' : k === 'happy' ? 'joy' : '';
       const w = wearing(); if (r('wear').dataset.w !== w) { r('wear').innerHTML = w ? WSVG[w] : ''; r('wear').dataset.w = w; }
       r('towel').classList.toggle('on', s.tuck === nightKey());
-      const cv = craving(s);
-      r('want').textContent = k === 'asleep' ? '' : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '✨' : s.cv !== ymd(new Date()) ? TICON[cv] : L >= 4 && k === 'happy' ? '♥' : '';
+      const think = k === 'asleep' ? '' : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: '⚪', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
+      if (r('want').textContent !== think) r('want').textContent = think;
       const night = bedtime();
       el.querySelector('[data-a="read"]').hidden = night; el.querySelector('[data-a="tuck"]').hidden = !night;
       el.querySelector('[data-a="treat"]').setAttribute('aria-expanded', String(openTray));
@@ -736,7 +830,7 @@
     }
     function drawBond() {
       const L = level(s.bond), nx = LV[L + 1], pc = nx ? Math.round(100 * (s.bond - LV[L]) / (nx - LV[L])) : 100, e = r('bond');
-      const html = `<p><span>${t.bondT}: <b>${t.lv[L]}</b></span><small>${nx ? t.next(t.lv[L + 1]) : t.top}</small></p><i role="meter" aria-label="${t.bondT}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></i><button type="button" class="fm" data-x="file" aria-expanded="${openFile}">${openFile ? t.fileClose : t.file}</button>`;
+      const html = `<p><span>${t.bondT}: <b>${t.lv[L]}</b></span><small>${nx ? t.next(t.lv[L + 1]) : t.top}</small></p><i role="meter" aria-label="${t.bondT}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></i><span class="bl"><button type="button" class="fm" data-x="file" aria-expanded="${openFile}">${openFile ? t.fileClose : t.file}</button>${window.SPShare ? `<button type="button" class="fm" data-x="share">${t.share}</button>` : ''}</span>`;
       if (e._h !== html) { const f = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.x === 'file'; e.innerHTML = html; e._h = html; if (f) e.querySelector('[data-x="file"]').focus({ preventScroll: true }); }
     }
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -749,14 +843,22 @@
       e.innerHTML = `<dl>${row(t.persT, L >= 2 ? `<b>${t.pers[s.pers][0]}</b> ${t.pers[s.pers][1]}` : t.persWait(t.lv[2]))}${row(t.favT, s.kn.fav ? tn(P.fav) : t.unknown)}${row(t.noT, s.kn.no ? tn(P.no) : t.unknown)}${row(t.actT, s.kn.act ? t.acts[P.act] : t.unknown)}</dl>
 <p class="fh">${t.factsT}</p>${facts.length ? `<ul class="facts">${facts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="dim">${t.factsNone}</p>`}
 <p class="fh">${t.wardT}</p><div class="ward">${wl.map(([id, lv]) => { const ok = L >= lv; return `<button type="button" data-w="${id}" aria-pressed="${cur === id}"${ok ? '' : ' disabled'}><span aria-hidden="true">${ok ? WICON[id] : '🔒'}</span><small>${ok ? (id ? t.wear[id] : t.wNone) : t.wLock(t.lv[lv])}</small></button>`; }).join('')}</div>
-${s.diary ? `<p class="fh">${t.logT}</p>${logHtml(s.diary)}` : ''}<p class="dim">${t.grow}</p>`;
+${(s.mem || []).length ? `<p class="fh">${t.memH}</p><ul class="lg">${s.mem.slice().reverse().map(x => `<li><time>${esc(x[0].slice(5).split('-').reverse().join('/'))}</time>${esc(x[1] === 'lv' ? t.memT.lv(t.lv[x[2]] || '') : t.memT[x[1]] || '')}</li>`).join('')}</ul>` : ''}
+${s.diary ? `<p class="fh" id="${el.id || 'spp'}-log">${t.logT}</p>${logHtml(s.diary)}` : ''}<p class="dim">${t.grow}</p>`;
     }
     function drawTray() {
-      const e = r('tray'); e.hidden = !openTray; if (!openTray) return;
-      const cv = craving(s), done = s.cv === ymd(new Date());
+      const e = r('tray'); e.hidden = !openTray; r('meters').hidden = openTray; if (!openTray) return;
+      const w = wish(s), done = !wishOpen() || w[0] !== 'treat', cv = w[1];
       e.innerHTML = `<p>${t.trayH}${done ? '' : ' ' + t.crave(TICON[cv] + ' ' + t.treats[cv])}</p><div>${TREATS.map(id => `<button type="button" data-t="${id}"${!done && id === cv ? ' class="cv"' : ''}><span aria-hidden="true">${TICON[id]}</span><small>${t.treats[id]}</small></button>`).join('')}</div>`;
     }
-    function drawLog(d) { const e = r('log'); if (!d) { e.hidden = true; return; } e.innerHTML = `<p class="fh">${t.logT}</p>${logHtml(d)}`; e.hidden = false; }
+    // The logbook for your time away runs as a one-line ticker under him; tap it for the whole page in his file.
+    function drawLog(d) {
+      const e = r('log'); if (!d) { e.hidden = true; return; }
+      const items = d.i.filter(x => t[x[1]] && t[x[1]][x[2]]).map(x => `<time>${x[0]}</time>${esc(t[x[1]][x[2]])}`).concat(d.more ? [esc(t.logMore(d.more))] : []);
+      const len = items.join('').replace(/<[^>]+>/g, '').length;
+      e.innerHTML = `<b>${t.logT}</b><span><i style="--d:${Math.max(12, Math.round(len / 5.5))}s">${items.join(' <em aria-hidden="true">·</em> ')}</i></span>`;
+      e.setAttribute('aria-label', t.logT + '. ' + t.file); e.hidden = false;
+    }
     function showRank() {
       const c = rankCache(), e = r('rk');
       if (!c || !grade(s)) { e.hidden = true; return; }
@@ -829,11 +931,13 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       rubDist = 0; rubbed = true; rubUntil = Math.max(rubUntil, Date.now() + 2500);
       s.shine = clamp(s.shine + 5); save(s);
       const b = pet.getBoundingClientRect(); pop('✦', 'tw', 100 * (e.clientX - b.left) / b.width, 100 * (e.clientY - b.top) / b.height);
+      if (!RM) s.shine >= 70 && sparkle(1);
       snd('tap');
-      if (s.shine >= 95 && !fullSaid) { fullSaid = true; snd('chime'); sparkle(5); say(t.polFull); } else draw();
+      if (s.shine >= 95 && !fullSaid) { fullSaid = true; remember('gleam'); save(s); snd('chime'); sparkle(6); anim('fluff'); say(t.polFull); } else draw();
     }
     pet.addEventListener('pointerdown', e => { if (Date.now() < rubUntil) { rubLast = [e.clientX, e.clientY]; try { pet.setPointerCapture(e.pointerId); } catch (x) {} } });
-    pet.addEventListener('pointermove', e => { if (Date.now() < rubUntil && (rubLast || e.pointerType === 'mouse')) rubStep(e); });
+    const cloth = (x, y) => { const c = r('cloth'), b = pet.getBoundingClientRect(); c.style.left = (x - b.left) + 'px'; c.style.top = (y - b.top) + 'px'; };
+    pet.addEventListener('pointermove', e => { if (Date.now() < rubUntil) { cloth(e.clientX, e.clientY); if (rubLast || e.pointerType === 'mouse') rubStep(e); } });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => pet.addEventListener(n, () => { rubLast = null; }));
 
     // ---- What a button does.
@@ -841,8 +945,11 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     const spam = (a, n) => { const now = Date.now(); recent[a] = (recent[a] || []).filter(x => now - x < 6e4); recent[a].push(now); return recent[a].length > n; };
     function levelUp(L) {
       if (!L) return;
+      remember('lv', L); save(s);
       setTimeout(() => { const wn = WEAR.find(w => w[1] === L); say(t.lvUp(t.lv[L]) + ' ' + (wn ? t.newWear(t.wear[wn[0]]) : t.newFact), 9000); snd('stamp'); setTimeout(() => snd('medal'), 260); ['♥', '✦', '♥', '✦', '♥'].forEach((c, i) => setTimeout(() => pop(c, 'tw', 15 + i * 17, 12 + (i % 2) * 18), i * 110)); anim('hop'); drawFile(); }, 1500);
     }
+    // Doing what he wished for today counts once, and he says so.
+    function wished(a) { const w = wish(s); if (w[0] !== 'act' || w[1] !== a || !wishOpen()) return [0, '']; s.cv = today(); remember('wish'); return [earn(s, 'crave', 3), ' ' + t.wishOk]; }
     function liked(a) { s.ac[a] = (s.ac[a] || 0) + 1; const fav = PERS[s.pers].act === a; if (fav) s.mood = clamp(s.mood + 4); if (fav && !s.kn.act && s.ac[a] >= 3) { s.kn.act = 1; return ' ' + t.actFound; } return ''; }
     const wpick = w => { let x = Math.random() * Object.values(w).reduce((a, b) => a + b, 0); for (const k in w) if ((x -= w[k]) < 0) return k; return Object.keys(w)[0]; };
     function act(a) {
@@ -858,6 +965,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (a === 'feed' || a === 'water' || a === 'love' || a === 'hate') {
         line = { feed: () => s.food > 92 ? t.full : pick(t.feed), water: () => s.water > 92 ? t.wet : pick(t.drink), love: () => s.mood < 25 ? t.loveAngry : L <= 1 && Math.random() < .5 ? pick(t.loveLo) : L >= 4 && Math.random() < .45 ? pick(t.loveHi) : pick(t.love), hate: () => pick(t.hate) }[a]();
         if (spam(a, a === 'hate' ? 2 : 4)) line = t.tooMuch[a];
+        if (a === 'love' && makeUp) { makeUp = false; line = pick(t.makeUp); remember('makeup'); setTimeout(() => { anim('hop'); ['♥', '♥', '♥'].forEach((c, i) => setTimeout(() => pop(c, 'tw', 30 + i * 18, 20 + (i % 2) * 12), i * 140)); }, 250); }
         pop({ feed: '·', water: '💧', love: '♥', hate: '!' }[a]);
         give(s, a);
         if (a === 'hate') { s.sulk = Date.now(); anim('shudder'); } else if (a === 'love') { anim(L >= 4 ? 'lean' : 'fluff'); if (L >= 4) emote('♥'); } else anim('peck');
@@ -868,21 +976,23 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       }
       if (a === 'polish') {
         if (s.shine >= 96) { sparkle(3); say(t.polAgain); return; }
-        give(s, 'polish'); line = (s.shine >= 95 ? t.polFull : t.rub) + liked('polish'); fullSaid = s.shine >= 95;
-        lv = earn(s, 'polish', 1); save(s);
-        rubUntil = Date.now() + 7000; el.classList.add('rubbing'); setTimeout(() => { if (Date.now() >= rubUntil) el.classList.remove('rubbing'); }, 7100);
+        give(s, 'polish'); const wd = wished('polish'); line = (s.shine >= 95 ? t.polFull : t.rub) + liked('polish') + wd[1]; fullSaid = s.shine >= 95; if (fullSaid) remember('gleam');
+        lv = earn(s, 'polish', 1) || wd[0]; save(s);
+        const pb = pet.getBoundingClientRect(); cloth(pb.left + pb.width * 0.45, pb.top + pb.height * 0.6);
+        rubUntil = Date.now() + 7000; el.classList.add('rubbing'); (function off() { setTimeout(() => { if (Date.now() >= rubUntil) el.classList.remove('rubbing'); else off(); }, 500); })();
         sparkle(3); snd('ding'); say(line, 7000); levelUp(lv); return;
       }
       if (a === 'play') {
         if (spam('play', 5)) { anim('look'); say(t.tooMuch.play); return; }
-        give(s, 'play'); const extra = liked('play'); lv = earn(s, 'play', 1); save(s);
+        give(s, 'play'); const wd = wished('play'), extra = liked('play') + wd[1]; lv = earn(s, 'play', 1) || wd[0];
         const fav = P.act === 'play', o = wpick({ chase: fav ? 5 : 3, ignore: fav ? 0.6 : s.mood < 40 ? 4 : 2, sit: 2, peck: 2, back: L >= 5 ? 1.3 : 0.35 });
+        if (o === 'back') remember('back'); save(s);
         busy = Date.now() + 2400; const late = toss(o) ? 1300 : 0;
         setTimeout(() => { if (o === 'back') { snd('egg'); emote('!'); } say(pick(t.play[o]) + extra, 6500); levelUp(lv); }, late); return;
       }
       if (a === 'read') {
         if (spam('read', 4)) { say(t.tooMuch.read); return; }
-        give(s, 'read'); const extra = liked('read'); lv = earn(s, 'read', 1); save(s);
+        give(s, 'read'); const wd = wished('read'), extra = liked('read') + wd[1]; lv = earn(s, 'read', 1) || wd[0]; save(s);
         const i = Math.floor(Math.random() * t.bull.length);
         const o = wpick({ byr: { nod: 4, argue: 3, keen: 1, sleep: 1 }, poet: { keen: 4, nod: 2, sleep: 1, argue: 1 }, diva: { argue: 3, sleep: 2, nod: 2, keen: 1 }, filo: { keen: 3, argue: 3, nod: 2, sleep: 1 }, sport: { sleep: 4, nod: 2, argue: 1, keen: 1 } }[s.pers]);
         snd('paper'); say('“' + t.bull[i] + '”', 3000); busy = Date.now() + 5000;
@@ -898,12 +1008,12 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (s.tq.n >= 3) { openTray = false; drawTray(); say(t.tMany); return; }
       if (asleep()) wokeAt = Date.now();
       s.tq.n++; give(s, 'treat');
-      const k = taste(s, id), crave = craving(s) === id && s.cv !== d;
+      const w = wish(s), k = taste(s, id), crave = w[0] === 'treat' && w[1] === id && s.cv !== d;
       let line, lv = 0;
       if (k === 'fav') { s.mood = clamp(s.mood + 6); s.kn.fav = 1; line = t.tFav(t.treats[id]); anim('dance'); emote('♥'); }
       else if (k === 'no') { s.kn.no = 1; line = pick(t.tNo); anim('shudder'); face('brow', 1400); }
       else { line = pick(t.tOk); anim('peck'); }
-      if (crave) { s.cv = d; line = (k === 'fav' ? line + ' ' : '') + t.tCrave; lv = earn(s, 'crave', 3); if (k !== 'fav') { anim('hop'); emote('♥'); } }
+      if (crave) { s.cv = d; remember('wish'); if (k !== 'fav') line = t.tCrave; lv = earn(s, 'crave', 3); if (k !== 'fav') { anim('hop'); emote('♥'); } }
       save(s); snd(k === 'fav' || crave ? 'love' : 'feed');
       openTray = false; drawTray(); say(line, 7000); levelUp(lv);
     }
@@ -912,6 +1022,8 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (b.dataset.a) { act(b.dataset.a); return; }
       if (b.dataset.t) { treat(b.dataset.t); return; }
       if (b.dataset.x === 'file') { openFile = !openFile; openTray = false; drawTray(); drawFile(); draw(); return; }
+      if (b.dataset.x === 'share') { const n = Math.floor((Date.now() - (s.born || Date.now())) / 864e5) + 1; SPShare.send(t.shareText(n, t.lv[level(s.bond)]), SPShare.link('app/', !!opt.sv), { sv: !!opt.sv, btn: b }); return; }
+      if (b === r('log')) { openFile = true; openTray = false; drawTray(); drawFile(); draw(); const h = r('file').querySelectorAll('.fh'); const lg = h[h.length - 1]; if (lg) lg.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); return; }
       if (b.dataset.w !== undefined) {
         s = load(); const was = wearing(); s.wear = b.dataset.w; save(s);
         if (s.wear !== was) { snd(s.wear ? 'ding' : 'tap'); anim('fluff'); say(s.wear ? pick(t.wearOn) : t.wearOff); }
@@ -945,6 +1057,13 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       return pick(L >= 6 ? t.gHi : L >= 3 ? t.gMid : t.gLo);
     }
     const hello = greeting(), log = !firstEver && raw ? diary(raw.t, Date.now(), s.food < 25 || s.water < 25) : null;
+    if (firstEver) remember('first');
+    // Now and then something happens on its own when you arrive, at most once a day.
+    let hap = null;
+    if (!firstEver && gap >= 20 * 6e4 && s.hap !== today() && !asleep() && Math.random() < 0.45) {
+      const mo = new Date().getMonth() + 1; hap = pick(['pigeon', 'letter', 'sun'].concat(mo === 12 || mo <= 2 ? ['snow', 'snow'] : []));
+      s.hap = today(); if (hap === 'sun') s.shine = clamp(s.shine + 6);
+    }
     if (log) s.diary = log;
     const lv0 = newDay ? earn(s, 'visit', 1) : 0;
     s.vd = ymd(new Date()); save(s);
@@ -954,6 +1073,16 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (!asleep()) setTimeout(() => { anim(level(s.bond) >= 6 ? 'hop' : 'fluff'); if (hello === t.gMorn) snd('crow'); }, 500);
     }
     levelUp(lv0);
+    if (hap) setTimeout(() => happen(hap), hello ? 6500 : 1500);
+    function happen(h) {
+      const L0 = r('hap'), wd = L0.clientWidth, ht = L0.clientHeight, add = (ch, cls) => { const b = document.createElement('b'); b.textContent = ch; if (cls) b.className = cls; L0.appendChild(b); return b; };
+      say(t.hap[h], 7000);
+      if (RM || !L0.animate) return;
+      if (h === 'pigeon') { const b = add('🐦'); b.style.top = (ht - 34) + 'px'; b.animate([{ transform: `translateX(-40px) scaleX(-1)` }, { transform: `translateX(${wd * 0.22}px) translateY(-8px) scaleX(-1)`, offset: .3 }, { transform: `translateX(${wd * 0.28}px) scaleX(-1)`, offset: .55 }, { transform: `translateX(${wd * 0.28}px) scaleX(1)`, offset: .62 }, { transform: `translateX(-40px) scaleX(1)` }], { duration: 5200, easing: 'linear' }).onfinish = () => b.remove(); setTimeout(() => anim('look'), 1400); }
+      if (h === 'letter') { const b = add('✉️'); b.style.left = '22%'; b.animate([{ transform: 'translateY(-40px) rotate(-30deg)', opacity: 0 }, { transform: `translateY(${ht * 0.72}px) rotate(8deg)`, opacity: 1, offset: .5 }, { transform: `translateY(${ht * 0.72}px) rotate(0)`, opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 4500, easing: 'ease-out' }).onfinish = () => b.remove(); snd('paper'); }
+      if (h === 'sun') { const b = add('', 'sun'); b.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 4000 }).onfinish = () => b.remove(); sparkle(4); snd('chime'); }
+      if (h === 'snow') for (let i = 0; i < 16; i++) { const b = add('❄'); b.style.left = (Math.random() * 95) + '%'; b.style.fontSize = (10 + Math.random() * 10) + 'px'; b.animate([{ transform: 'translateY(-20px)', opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `translateY(${ht + 10}px) translateX(${(Math.random() - .5) * 40}px)`, opacity: .6 }], { duration: 3500 + Math.random() * 2500, delay: i * 220, easing: 'linear' }).onfinish = () => b.remove(); }
+    }
     addEventListener('sp-newday', () => { s = load(); save(s); draw(); drawFinds(); });
     const sync = () => window.SPPetNoRank ? Promise.resolve() : syncRank(grade(s), s.total).then(showRank, () => {});
     sync();
@@ -964,6 +1093,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       const k = vstate(); if (k === 'asleep') return;
       blink();
       const x = Math.random();
+      if (!said && Date.now() - saidAt > 25000 && x < 0.08) { saidAt = Date.now(); say(pick(level(s.bond) >= 3 && Math.random() < 0.5 ? t.museHi : t.muse), 6000); anim('look'); return; }
       if (window.SPRadio && SPRadio.on && x < 0.5) anim('dance');
       else if (s.shine > 85 && x < 0.3) sparkle(1);
       else if (x < 0.55) anim(k === 'angry' ? 'shudder' : pick(['peck', 'look', 'fluff', 'peck', L2()]));
@@ -973,5 +1103,5 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     setInterval(() => { s = load(); save(s); draw(); sync(); }, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { s = load(); save(s); draw(); sync(); } });
   }
-  window.SPPet = { mount, _finds: F, _load: load, _save: save, _give: give, _grade: grade, _find: findToday, _tap: tapped, _earn: earn, _level: level, _craving: craving, _taste: taste, _diary: diary, _pers: PERS, _treats: TREATS, _wear: WEAR };
+  window.SPPet = { mount, _finds: F, _load: load, _save: save, _give: give, _grade: grade, _find: findToday, _tap: tapped, _earn: earn, _level: level, _craving: craving, _wish: wish, _taste: taste, _diary: diary, _pers: PERS, _treats: TREATS, _wear: WEAR };
 })();
