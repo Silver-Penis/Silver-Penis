@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The desk</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0424;color:#f3eefe;font:17px/1.5 Jost,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1,h2{font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;line-height:1.1}
+h2{margin-top:34px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+li{background:#170838;border:1px solid #3a2470;border-radius:14px;padding:12px}
+li img{display:block;width:100%;border-radius:6px;margin-bottom:8px}
+.r{display:flex;gap:8px;margin-top:10px}
+button{flex:1;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid #22e1ff;background:#0d0424;color:#f3eefe;font:italic 800 15px Montserrat,sans-serif;cursor:pointer}
+button.y{background:#c40f6c;border-color:#ff2d9c}
+button:disabled{opacity:.5}
+code{display:block;background:#170838;border:1px solid #3a2470;border-radius:10px;padding:14px;font-size:16px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>The desk</h1>
+<p id="say" role="status">Looking for your key.</p>
+<div id="key" hidden>
+  <p>This phone or computer has no key to the desk. This is its code:</p>
+  <code id="code"></code>
+  <button type="button" id="copy">Copy the code</button>
+</div>
+<div id="in" hidden>
+  <h2>Waiting</h2><ul id="new"></ul>
+  <h2>On the wall</h2><ul id="wall"></ul>
+  <div class="r"><button type="button" id="more" hidden>Older pictures</button></div>
+</div>
+</main>
+<script src="scores.js?v=5"></script>
+<script src="volunteers.js?v=1"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),A=window.deskApi||SPVolunteers.api,say=t=>{$('say').textContent=t;};
+const b=(t,c,f)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.className=c;e.onclick=f;return e;};
+function card(x,wall){
+  const li=document.createElement('li'),im=new Image(),p=document.createElement('div'),r=document.createElement('div');r.className='r';
+  im.alt='';im.src=SPVolunteers.pic(x.img);p.textContent=`Volunteer ${x.n}. ${SPVolunteers.land(x.c)||'No country given'}.`;
+  const act=async f=>{r.querySelectorAll('button').forEach(k=>k.disabled=true);try{await f();li.remove();await fill();}catch(e){say('That did not work. Try again in a moment.');r.querySelectorAll('button').forEach(k=>k.disabled=false);}};
+  let sure=false;const off=b(wall?'Take it down':'Throw it away','',()=>{if(!sure){sure=true;off.textContent='Sure?';return;}act(()=>A.bin(x,wall));});
+  if(!wall)r.append(b('Hang it','y',()=>act(()=>A.hang(x))));r.append(off);li.append(im,p,r);return li;
+}
+let last='';
+async function fill(){
+  const [n,w]=await Promise.all([A.waiting(''),A.list('')]);last=w.length?w[w.length-1].at:'';
+  $('new').replaceChildren(...n.map(x=>card(x)));$('wall').replaceChildren(...w.map(x=>card(x,true)));$('more').hidden=w.length<12;
+  say(n.length?(n.length>=12?'Twelve or more pictures are waiting. The oldest are first.':n.length===1?'One picture is waiting.':`${n.length} pictures are waiting.`):'Nothing is waiting. Have a fika.');
+}
+$('more').onclick=async()=>{try{const w=await A.list(last);if(w.length)last=w[w.length-1].at;$('wall').append(...w.map(x=>card(x,true)));$('more').hidden=w.length<12;}catch(e){say('The older pictures could not be reached.');}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied';}catch(e){getSelection().selectAllChildren($('code'));}};
+try{
+  if(!await A.isDesk()){$('code').textContent=(await SPScores.signIn()).uid;$('key').hidden=false;say('Staff only.');return;}
+  $('in').hidden=false;await fill();
+}catch(e){say('The desk could not be reached. Check the connection and open the page again.');}
+})();
+</script>
+</body>
+</html>

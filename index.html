@@ -233,6 +233,9 @@ nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
 .news .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
 .gcnote{font-size:13px;opacity:.75;margin-top:10px}
 .playband{background:linear-gradient(180deg,#170838,#0d0424);color:#f3eefe}
+.volband{background:radial-gradient(80% 60% at 50% 0%,#3a1a6e,#0d0424 75%)}
+.volband .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
+.volband .wrap>p:not(.kick){max-width:62ch}
 .playband h2{color:#fff}
 .playband .kick{color:var(--sun);font-weight:700;font-size:15px;margin-bottom:6px}
 .playband .kick,.playband h2{text-align:center}
@@ -363,7 +366,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
-      <a href="#tuppen" data-sv="I dag">Today</a><a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokumentär">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#play" data-sv="Spela">Play</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
+      <a href="#tuppen" data-sv="I dag">Today</a><a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokumentär">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#play" data-sv="Spela">Play</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#volunteers" data-sv="Volontärer">Volunteers</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
     <button class="count" id="count" type="button"><img src="media/rooster.png" alt=""><span class="vh" data-sv="Hittade gömda tuppar: ">Hidden roosters found: </span><span id="cnum">0/7</span></button>
   </div>
@@ -526,6 +529,10 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <button class="roo" data-r="4" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
 </section>
 
+<section class="volband band" id="volunteers">
+  <div class="wrap" id="vols"></div>
+</section>
+
 <section class="news band" id="news">
   <div class="wrap">
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Nyheter">Statens Huvudlådeinstitut · Nyheter (News)</p>
@@ -563,7 +570,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <footer>
   <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span data-sv="Till toppen">Back to the top</span></button>
   <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
-  <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng och vårdbetyg skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores and care grades are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
+  <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
 <script src="sound.js?v=8"></script>
@@ -571,10 +578,11 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="share.js?v=2"></script>
 <script src="loyalty.js?v=7"></script>
 <script src="pet.js?v=12"></script>
-<script src="scores.js?v=4"></script>
+<script src="scores.js?v=5"></script>
 <script src="round.js?v=6"></script>
 <script src="almanac.js?v=2"></script>
 <script src="radio.js?v=4"></script>
+<script src="volunteers.js?v=1"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -749,6 +757,7 @@ part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play'
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'}),$('round'));
+part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
 part('medals',()=>{SPLoyal.shelf($('medals'));const rl=()=>{$('rpline').textContent=SPLoyal.roundLine();$('rpill').classList.toggle('done',!!SPLoyal.roundToday().done);};rl();addEventListener('sp-loyal',rl);addEventListener('sp-newday',rl);},$('medals'));
 
 $('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});

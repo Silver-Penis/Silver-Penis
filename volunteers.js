@@ -1,0 +1,388 @@
+/* The Volunteers. A selfie with a foil box over the head, and the gallery where the pictures hang.
+   Everything that recognises anything happens on the visitor's own phone (the vision/ folder: MediaPipe, Apache 2.0, fetched only when the camera is opened).
+   What leaves the phone, and only when "Hand it in" is pressed: the finished picture, and a country if one was chosen.
+
+   How a face is kept out of the picture. Each of these is enough on its own:
+   1. The box is drawn into the picture. There is no picture without it underneath.
+   2. The head is never drawn at all: everything from the top of the picture to below the chin is cut away before the box goes on (cut).
+   3. The room is replaced, and people further away from a found head than an arm's length are left out.
+   4. No head found means no picture. What is left is searched again, in close-up too. A face that turns up gets a box of its own, and if that does not help the picture is thrown away (safe).
+   5. Nothing is shown to others until somebody in the band has looked at it (desk.html).
+
+   SPVolunteers.mount(el, {sv, base, api})   the card with the button and the gallery. base is the way to the top folder ('' or '../')
+   SPVolunteers.api                          the database: send, mine, remove, list, and for the desk: waiting, hang, bin, isDesk
+   The database rules are in NOTES.md. */
+(function () {
+  const W = 720, H = 900, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=1';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const snd = (n, x) => { try { window.SPSound && SPSound.play(n, x); } catch (e) {} };
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const T = {
+    en: {
+      kick: 'The gallery', h: 'The Volunteers', p: 'Have your picture taken for the Institute. You will be given a foil box. Nobody will know that it was you, and you will look better.',
+      go: 'Get your box', priv: 'Your face never leaves your phone. The box goes on before the picture is taken, and the room behind you is removed. Clothes and tattoos still show.',
+      load: 'The gallery is being hung.', err: 'The gallery could not be reached. The pictures are still on the wall, somewhere.', more: 'More volunteers', none: 'The wall is empty. Somebody has to be first.',
+      staff: 'Staff', se: 'Sweden', vol: n => `Volunteer ${n}`, alt: (n, c) => `Volunteer ${n}${c ? ', ' + c : ''}, with a foil box on the head`,
+      wait: 'Your picture has arrived. Somebody at the Institute will look at it before it goes on the wall.', hung: n => `Your picture is on the wall. You are Volunteer ${n}.`, del: 'Take my picture away', delSure: 'Take it away for good?', gone: 'Your picture is gone. The nail is still there.', delErr: 'That did not work. Your picture is still there. Try again in a moment.',
+      title: 'Portrait department', close: 'Close', prep: 'The Institute is unfolding the foil.', prepS: 'The first time takes a little longer.', loadErr: 'The foil did not arrive. Check the connection and try again.', again: 'Try again',
+      noCam: 'The camera did not answer. You may have said no to it, or this browser may not allow it.', file: 'Take the picture with the phone instead', wake: 'One moment.',
+      find: 'Show the Institute your head.', near: 'A little further back, please.', ok: 'Good. Hold still, or do not.', many: n => `${n} heads. ${n} boxes. This is a good day.`,
+      box: 'Box', tall: 'Tall', wide: 'Wide', paper: 'Change the paper', snap: 'Take the picture', noHead: 'No head was found, so no picture was taken. Face the camera and try again.', leak: 'The box did not fit properly, so the picture was thrown away. Try again, a little closer to the light.',
+      done: 'This is a head.', country: 'Country', noSay: 'I would rather not say', yes: 'Everyone in the picture is 18 or over and is happy for it to be shown on the band\'s website and in the app.', send: 'Hand it in', redo: 'Take another', save: 'Save it', sending: 'It is on its way.', sendErr: 'It did not arrive. Your picture is still here, so try again in a moment.', tick: 'Please tick the box first. The small one.',
+      saved: 'Hold a finger on the picture to save it.', thanks: 'Thank you for your service.', thanksP: 'The Institute has received your picture. Somebody will look at it before it goes on the wall. Your number is your only name here.', back: 'Back to the gallery'
+    },
+    sv: {
+      kick: 'Galleriet', h: 'Volontärerna', p: 'Låt Institutet ta din bild. Du får en folielåda. Ingen får veta att det var du, och du blir snyggare.',
+      go: 'Hämta din låda', priv: 'Ditt ansikte lämnar aldrig mobilen. Lådan sätts på innan bilden tas, och rummet bakom dig tas bort. Kläder och tatueringar syns fortfarande.',
+      load: 'Galleriet hängs just nu.', err: 'Det gick inte att nå galleriet. Bilderna hänger kvar, någonstans.', more: 'Fler volontärer', none: 'Väggen är tom. Någon måste vara först.',
+      staff: 'Personal', se: 'Sverige', vol: n => `Volontär ${n}`, alt: (n, c) => `Volontär ${n}${c ? ', ' + c : ''}, med en folielåda på huvudet`,
+      wait: 'Din bild har kommit fram. Någon på Institutet tittar på den innan den hängs upp.', hung: n => `Din bild hänger på väggen. Du är Volontär ${n}.`, del: 'Ta bort min bild', delSure: 'Ta bort den för gott?', gone: 'Din bild är borta. Spiken sitter kvar.', delErr: 'Det gick inte. Din bild är kvar. Försök igen om en stund.',
+      title: 'Porträttavdelningen', close: 'Stäng', prep: 'Institutet vecklar ut folien.', prepS: 'Första gången tar det lite längre tid.', loadErr: 'Folien kom inte fram. Kontrollera uppkopplingen och försök igen.', again: 'Försök igen',
+      noCam: 'Kameran svarade inte. Du kanske sa nej till den, eller så tillåter webbläsaren den inte.', file: 'Ta bilden med mobilen i stället', wake: 'Ett ögonblick.',
+      find: 'Visa Institutet ditt huvud.', near: 'Lite längre bak, tack.', ok: 'Bra. Stå still, eller låt bli.', many: n => `${n} huvuden. ${n} lådor. Det är en bra dag.`,
+      box: 'Låda', tall: 'Hög', wide: 'Bred', paper: 'Byt papper', snap: 'Ta bilden', noHead: 'Inget huvud hittades, så ingen bild togs. Titta mot kameran och försök igen.', leak: 'Lådan satt inte som den skulle, så bilden slängdes. Försök igen, lite närmare ljuset.',
+      done: 'Detta är ett huvud.', country: 'Land', noSay: 'Det vill jag inte säga', yes: 'Alla på bilden har fyllt 18 år och vill gärna att den visas på bandets webbplats och i appen.', send: 'Lämna in den', redo: 'Ta en ny', save: 'Spara den', sending: 'Den är på väg.', sendErr: 'Den kom inte fram. Bilden är kvar här, så försök igen om en stund.', tick: 'Kryssa i rutan först. Den lilla.',
+      saved: 'Håll fingret på bilden för att spara den.', thanks: 'Tack för din insats.', thanksP: 'Institutet har tagit emot din bild. Någon tittar på den innan den hängs upp. Ditt nummer är ditt enda namn här.', back: 'Tillbaka till galleriet'
+    }
+  };
+  const LANDS = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  const land = (c, sv) => { if (!LANDS.includes(c)) return ''; try { return new Intl.DisplayNames([sv ? 'sv' : 'en'], { type: 'region' }).of(c) || c; } catch (e) { return c; } };
+
+  // ---- The database: one picture for each visitor. It waits in volunteers_new until somebody at the desk moves it to volunteers.
+  const api = (() => {
+    const ROOT = 'projects/silver-penis-tuppen/databases/(default)/documents', DB = 'https://firestore.googleapis.com/v1/' + ROOT;
+    const NEW = 'volunteers_new', WALL = 'volunteers';
+    async function ask(path, body, method) {
+      const a = await SPScores.signIn(), c = window.AbortController ? new AbortController() : null, id = c && setTimeout(() => c.abort(), 25000);
+      try { return await fetch(DB + path, { method: method || (body ? 'POST' : 'GET'), signal: c ? c.signal : undefined, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: body ? JSON.stringify(body) : undefined }); } finally { clearTimeout(id); }
+    }
+    const good = async r => { if (!r.ok) throw new Error('db ' + r.status); return r.json(); };
+    const read = d => { const f = d.fields || {}, s = k => (f[k] && f[k].stringValue) || '', id = d.name.split('/').pop(); return { id, n: SPScores.number(id), img: s('img'), c: s('c'), at: (f.at && f.at.timestampValue) || '' }; };
+    const put = (col, id, img, c) => ({ update: { name: `${ROOT}/${col}/${id}`, fields: { img: { stringValue: img }, c: { stringValue: c } } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] });
+    const drop = (col, id) => ({ delete: `${ROOT}/${col}/${id}` });
+    const commit = w => ask(':commit', { writes: w }).then(good);
+    async function list(col, after, dir, n) {
+      const q = { from: [{ collectionId: col }], orderBy: [{ field: { fieldPath: 'at' }, direction: dir }], limit: n }; if (after) q.startAt = { values: [{ timestampValue: after }], before: false };
+      return (await good(await ask(':runQuery', { structuredQuery: q }))).filter(x => x.document).map(x => read(x.document));
+    }
+    const has = async (col, id) => { const r = await ask(`/${col}/${id}?mask.fieldPaths=c`); if (r.status === 404 || r.status === 403) return false; await good(r); return true; };
+    return {
+      send: async (img, c) => { const a = await SPScores.signIn(); await commit([put(NEW, a.uid, img, c)]); },
+      mine: async () => { const a = await SPScores.signIn(), [w, h] = await Promise.all([has(NEW, a.uid), has(WALL, a.uid)]); return w ? 'wait' : h ? 'hung' : ''; },
+      remove: async () => { const a = await SPScores.signIn(); await commit([drop(NEW, a.uid), drop(WALL, a.uid)]); },
+      list: after => list(WALL, after, 'DESCENDING', PAGE),
+      number: () => SPScores.volunteer(),
+      known: () => { try { return !!localStorage.getItem('sp-pet-auth'); } catch (e) { return false; } },
+      isDesk: async () => { const a = await SPScores.signIn(); return (await ask('/admins/' + a.uid)).ok; },
+      waiting: after => list(NEW, after, 'ASCENDING', PAGE),
+      hang: x => commit([put(WALL, x.id, x.img, x.c), drop(NEW, x.id)]),
+      bin: (x, wall) => commit([drop(wall ? WALL : NEW, x.id)])
+    };
+  })();
+  // A picture from the database is only ever used as a picture.
+  const pic = s => /^[A-Za-z0-9+/]+=*$/.test(s) ? 'data:image/jpeg;base64,' + s : '';
+
+  // ---- The eyes: find heads, and tell people from rooms
+  let eyesP = null;
+  function eyes(base) {
+    if (eyesP) return eyesP;
+    const at = new URL(base + 'vision/', document.baseURI).href;
+    eyesP = (async () => {
+      const m = await import(at + 'vision.mjs' + V), fs = { wasmLoaderPath: at + 'vision_wasm_internal.js' + V, wasmBinaryPath: at + 'vision_wasm_internal.wasm' + V };
+      const face = await m.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: at + 'face.tflite' + V, delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: .35 });
+      const body = await m.ImageSegmenter.createFromOptions(fs, { baseOptions: { modelAssetPath: at + 'person.tflite' + V, delegate: 'CPU' }, runningMode: 'IMAGE', outputConfidenceMasks: true, outputCategoryMask: false });
+      return { face, body };
+    })();
+    eyesP.catch(() => { eyesP = null; });
+    return eyesP;
+  }
+  // Heads in a canvas, in its own pixels: middle x, chin y, width of the face and how much it leans.
+  function heads(E, c, least) {
+    return E.face.detect(c).detections.filter(d => d.categories[0].score >= least).map(d => {
+      const b = d.boundingBox, k = d.keypoints, a = k[0], z = k[1], roll = a && z ? Math.atan2((z.y - a.y) * c.height, (z.x - a.x) * c.width) : 0;
+      return { x: b.originX + b.width / 2, y: b.originY + b.height, w: Math.max(b.width, b.height), roll: Math.abs(roll) < 1.2 ? clamp(roll * .8, -.45, .45) : 0, s: d.categories[0].score };
+    });
+  }
+  // The front of the box in each drawing (parts of the picture), and how wide the front is, counted in faces.
+  const BOX = { tall: { f: [.191, .2719, .7402, .6673], w: 1.95, r: 1.08 / .86 }, wide: { f: [.0529, .2896, .7675, .645], w: 2.45, r: .98 / 1.16 } };
+  const BELOW = .30, CUT = .24;                            // the box ends this far under the chin, and nothing above CUT is drawn. In faces
+
+  const PAPERS = [['#f0dfbd', '#d8402c', '#c23524', '#a6cbb6'], ['#a9d6c5', '#ff4fa3', '#e63a8d', '#f0dfbd'], ['#f3c334', '#2457c5', '#1d48a8', '#d8402c'], ['#ef9ac0', '#f6d24a', '#e9bd26', '#2457c5']];
+  const papers = {};
+  function paper(i) {
+    if (papers[i]) return papers[i];
+    const [bg, sun, ray, floor] = PAPERS[i], c = canvas(W, H), x = c.getContext('2d'), R = W * .47, cx = W / 2, cy = H * .42;
+    x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = floor; x.fillRect(0, H * .80, W, H * .2);
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.clip(); x.fillStyle = sun; x.fillRect(0, 0, W, H); x.fillStyle = ray;
+    for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R + 4, a, a + Math.PI / 18); x.fill(); }
+    x.restore();
+    for (let k = 0; k < 5200; k++) { x.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.055)' : 'rgba(40,20,10,.05)'; x.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 9, 1.4); }
+    return papers[i] = c;
+  }
+
+  const mSmall = canvas(MW, MH), mCut = canvas(MW, MH), layer = canvas(W, H), edge = canvas(W, H);
+  // The person, black and white, cut out of the room with scissors, without a head.
+  function person(E, src, hs) {
+    const s = mSmall.getContext('2d', { willReadFrequently: true }); s.drawImage(src, 0, 0, MW, MH);
+    const r = E.body.segment(mSmall), m = r.confidenceMasks[0], a = m.getAsFloat32Array(), mw = m.width, mh = m.height;
+    const g = mCut.getContext('2d', { willReadFrequently: true }), d = g.createImageData(MW, MH), k = MW / W;
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+      let v = a[(y * mh / MH | 0) * mw + (x * mw / MW | 0)], near = false;
+      if (v > .3) for (const h of hs) { const dx = Math.abs(x - h.x * k), f = h.w * k; if (dx < f * 2.7) near = true; }
+      const i = (y * MW + x) * 4; d.data[i] = d.data[i + 1] = d.data[i + 2] = 255; d.data[i + 3] = near ? clamp((v - .4) / .25, 0, 1) * 255 : 0;
+    }
+    if (r.close) r.close();
+    g.putImageData(d, 0, 0); cut(g, hs, k);
+    const e = edge.getContext('2d'); e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, W, H); e.imageSmoothingQuality = 'high'; e.drawImage(mCut, 0, 0, W, H);
+    const l = layer.getContext('2d'); l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, W, H); l.drawImage(src, 0, 0, W, H);
+    l.globalCompositeOperation = 'saturation'; l.fillStyle = '#808080'; l.fillRect(0, 0, W, H);
+    l.globalCompositeOperation = 'soft-light'; l.fillStyle = '#b9b9b9'; l.fillRect(0, 0, W, H);
+    l.globalCompositeOperation = 'destination-in'; l.drawImage(edge, 0, 0);
+    // once more in full size: the edge of the small one is soft, and here nothing soft will do
+    cut(l, hs, 1); cut(e, hs, 1);
+  }
+  // From the top of the picture to below the chin, a good deal wider than the head, is emptied.
+  // For a face found afterwards (extra), only the place where its box goes.
+  function cut(g, hs, k) { hs.forEach(h => { const r = h.w * (h.extra ? .8 : 1.62) * k, a = h.extra ? (h.y - h.w * 1.5) * k : 0; g.clearRect(h.x * k - r, a, r * 2, (h.y + h.w * CUT) * k - a); }); }
+
+  function drawBox(x, h, kind, art) {
+    const b = BOX[kind], im = art[kind], fw = h.w * b.w, iw = fw / b.f[2], ih = iw * im.naturalHeight / im.naturalWidth, fh = b.f[3] * ih;
+    x.save(); x.translate(h.x, h.y + h.w * BELOW); x.rotate(h.roll);
+    const X = -(b.f[0] + b.f[2] / 2) * iw, Y = -fh - b.f[1] * ih;
+    x.drawImage(im, X, Y, iw, ih); x.restore();
+  }
+  // Put the picture together. st: {kind, paper, side, name}
+  function compose(out, hs, st, art) {
+    const x = out.getContext('2d'), k = out.width / W; x.setTransform(k, 0, 0, k, 0, 0); x.imageSmoothingQuality = 'high';
+    x.drawImage(paper(st.paper), 0, 0);
+    if (hs.length) {
+      const sh = shade('#2a1420'), wh = shade('#fffaf0');
+      x.globalAlpha = .28; x.drawImage(sh, 12, 13); x.globalAlpha = 1;
+      for (let i = 0; i < 12; i++) x.drawImage(wh, Math.cos(i * Math.PI / 6) * 5, Math.sin(i * Math.PI / 6) * 5);
+      x.drawImage(layer, 0, 0);
+      hs.slice().sort((a, b) => a.w - b.w).forEach((h, i, all) => drawBox(x, h, h.extra ? 'wide' : all.length > 1 && i % 2 ? (st.kind === 'tall' ? 'wide' : 'tall') : st.kind, art));
+    }
+    {
+      const r = 168, rx = st.side ? W - r - 14 : 14, ry = H - r - 48; x.drawImage(st.side ? art.roL : art.roR, rx, ry, r, r);
+      x.font = '700 31px Jost,system-ui,sans-serif'; const w = x.measureText(st.name).width + 36, lx = st.side ? 22 : W - w - 22; x.fillStyle = '#1b1722'; x.fillRect(lx, H - 74, w, 50); x.fillStyle = '#f6ecd6'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText(st.name, lx + 18, H - 47);
+    }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  const shades = {};
+  function shade(col) { const c = shades[col] || (shades[col] = canvas(W, H)), g = c.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(edge, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, W, H); return c; }
+  // Is there still a face anywhere: somebody at the back, or on a T-shirt? Looks at the cut-out person on plain grey, whole and in nine parts from close up.
+  function facesLeft(E) {
+    const full = canvas(W, H), f = full.getContext('2d'), t = canvas(360, 450), g = t.getContext('2d'), found = []; f.fillStyle = '#9a9a9a'; f.fillRect(0, 0, W, H); f.drawImage(layer, 0, 0);
+    const look = (sx, sy, sw, sh) => {
+      g.drawImage(full, sx, sy, sw, sh, 0, 0, 360, 450); const k = sw / 360;
+      heads(E, t, .64).forEach(h => { const n = { x: sx + h.x * k, y: sy + h.y * k, w: h.w * k, roll: h.roll, s: h.s, extra: true }; if (!found.some(q => Math.hypot(q.x - n.x, q.y - n.y) < Math.max(q.w, n.w) * .7)) found.push(n); });
+    };
+    look(0, 0, W, H); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) look(c * W / 4, r * H / 4, W / 2, H / 2);
+    return found;
+  }
+  // The person without a face anywhere. Faces that turn up afterwards get a box of their own. Gives back all the heads, or null when it cannot be trusted.
+  function safe(E, src, hs) {
+    for (let n = 0; n < 3; n++) { person(E, src, hs); const more = facesLeft(E); if (!more.length) return hs; hs = hs.concat(more); }
+    return null;
+  }
+
+  let artP = null;
+  const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+  const getArt = base => artP || (artP = Promise.all(['media/box-tall.webp' + V, 'media/box-wide.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))).then(a => ({ tall: a[0], wide: a[1], roR: a[2], roL: a[3] })).catch(e => { artP = null; throw e; }));
+
+  // ---- The page
+  const CSS = `
+.spv{color:#f3eefe;font-family:Jost,system-ui,sans-serif}
+.spv p{margin:0 0 .8em}.spv .spv-f{font-size:14px;color:#c9bfe6}
+.spv h2,.spv h3{margin:0 0 .4em}
+.spv-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;border:2px solid #ff2d9c;cursor:pointer;background:linear-gradient(180deg,#dc1482,#c40f6c);color:#fff;box-shadow:0 4px 0 #8a0f52}
+.spv-b.g{background:#0d0424;border-color:#22e1ff;box-shadow:none;color:#f3eefe}
+.spv-b:disabled{opacity:.5;cursor:default}
+.spv-wall{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.spv-wall li{background:#fff8ea;color:#1d1530;padding:7px 7px 9px;border-radius:3px;box-shadow:0 5px 14px #0008;transform:rotate(var(--r))}
+.spv-wall img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d8402c}
+.spv-wall b{display:block;font:italic 900 14px/1.2 Montserrat,sans-serif;margin-top:8px}.spv-wall span{font-size:14px;line-height:1.3;color:#5a4f6e}
+.spv .spv-st{margin:16px 0 0;font-size:15px}.spv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.spv-lnk{background:none;border:0;padding:10px 0;min-height:44px;color:#22e1ff;text-decoration:underline;font:15px Jost,sans-serif;cursor:pointer}
+.spv-d{position:fixed;inset:0;z-index:60;background:#0d0424;color:#f3eefe;font:17px/1.45 Jost,system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+.spv-d *{box-sizing:border-box}.spv-d [hidden]{display:none!important}
+.spv-top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;border-bottom:2px solid #ff2d9c;flex:none}
+.spv-top img{width:34px;height:34px}.spv-top h2{margin:0;font:italic 900 18px Montserrat,sans-serif}
+.spv-x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid #3a2470;background:#22104a;color:#fff;font-size:22px;cursor:pointer}
+.spv-in{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 14px 18px;width:100%;max-width:560px;margin:0 auto}
+.spv-pic{position:relative;flex:none;width:min(100%,calc((100dvh - 270px)*.8));min-width:200px;aspect-ratio:4/5;border:5px solid #fff8ea;border-radius:4px;background:#d8402c;overflow:hidden}
+.spv-pic canvas,.spv-pic img{display:block;width:100%;height:100%}
+.spv-n{position:absolute;inset:0;display:grid;place-items:center;font:italic 900 130px Montserrat,sans-serif;color:#fff;-webkit-text-stroke:14px #0d0424;paint-order:stroke;pointer-events:none}
+.spv-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.spv-fl.on{animation:spvfl .7s ease-out}@keyframes spvfl{from{opacity:.9}to{opacity:0}}
+.spv-m{margin:0;text-align:center;font-weight:500;min-height:1.5em;text-wrap:balance}
+.spv-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;width:100%}
+.spv-seg{display:inline-flex;border:1px solid #22e1ff;border-radius:999px;overflow:hidden;justify-self:start}
+.spv-seg button{border:0;background:none;color:#c9bfe6;min-height:46px;padding:0 13px;font:700 15px Jost,sans-serif;cursor:pointer}.spv-seg button[aria-pressed=true]{background:#22e1ff;color:#0d0424}
+.spv-shut{width:76px;height:76px;border-radius:16px;border:4px solid #fff;cursor:pointer;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 26%,#b7b9c9 46%,#fff 58%,#9a9cb3 80%,#e8e9f2);box-shadow:0 0 0 4px #ff2d9c}
+.spv-shut:disabled{opacity:.4;cursor:default}
+.spv-pp{justify-self:end;width:50px;height:50px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+.spv-form{width:100%;display:grid;gap:12px}
+.spv-form select{width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border-radius:12px;border:1px solid #6a4fb0;background:#170838;color:#f3eefe;font:16px Jost,sans-serif}
+.spv-form .ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;line-height:1.35;cursor:pointer}.spv-form .ck input{width:26px;height:26px;margin:0;accent-color:#ff2d9c}
+.spv-form .spv-row{margin:0}.spv-form .spv-b{flex:1 1 auto}
+.spv-big{font:italic 900 30px/1.1 Montserrat,sans-serif;margin:0 0 10px;text-align:center}
+.spv-d :focus-visible,.spv :focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.spv-load{margin:auto;text-align:center;max-width:32ch}.spv-load i{display:block;width:86px;height:92px;margin:0 auto 18px;background:center/contain no-repeat;animation:spvwob 1.3s ease-in-out infinite alternate}
+@keyframes spvwob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.spv-load i,.spv-fl.on{animation:none}}`;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; };
+
+  function mount(host, opt) {
+    if (!host) return;
+    opt = opt || {}; const sv = !!opt.sv, t = T[sv ? 'sv' : 'en'], base = opt.base || '', db = opt.api || api;
+    if (!document.getElementById('spv-css')) { const s = el('style'); s.id = 'spv-css'; s.textContent = CSS; document.head.appendChild(s); }
+    host.classList.add('spv'); host.textContent = '';
+    const st = el('p', 'spv-st'), wall = el('ul', 'spv-wall'), foot = el('div', 'spv-row'), row = el('div', 'spv-row'), go = btn('spv-b', t.go);
+    st.setAttribute('aria-live', 'polite'); row.appendChild(go);
+    host.append(el('p', opt.kick || 'kick', t.kick), el(opt.h || 'h3', '', t.h), el('p', '', t.p), row, st, wall, foot, Object.assign(el('p', 'spv-f', t.priv), { style: 'margin:14px 0 0' }));
+    let last = '', begun = false;
+    const card = (src, name, where, alt, i) => { const li = el('li'), im = el('img'); li.style.setProperty('--r', [-1.3, .9, -.5, 1.4][i % 4] + 'deg'); im.alt = alt; im.loading = 'lazy'; im.src = src; li.append(im, el('b', '', name)); if (where) li.append(el('span', '', where)); return li; };
+    const staff = () => [['rikko', 'Rikko Smjorden'], ['sinret', 'Sinret Fjorddenson']].map(([f, n], i) => { const li = card(`${base}app/img/${f}.jpg`, n, `${t.staff}, ${t.se}`, n, i + 1); li.dataset.staff = '1'; return li; });
+    async function fill(more) {
+      foot.textContent = ''; if (!more) { last = ''; wall.replaceChildren(...staff()); }
+      const w = el('p', 'spv-f', t.load); foot.append(w);
+      try {
+        const a = await db.list(last); foot.textContent = ''; const before = wall.querySelector('[data-staff]');
+        a.forEach((x, i) => { const s = pic(x.img); if (s) wall.insertBefore(card(s, t.vol(x.n), land(x.c, sv), t.alt(x.n, land(x.c, sv)), i), before); });
+        if (a.length) last = a[a.length - 1].at; else if (!more) foot.append(el('p', 'spv-f', t.none));
+        if (a.length >= PAGE) foot.append(btn('spv-b g', t.more, () => fill(true)));
+      } catch (e) { foot.textContent = ''; foot.append(el('p', 'spv-f', t.err)); if (more) foot.append(btn('spv-b g', t.again, () => fill(true))); }
+    }
+    async function mine() {
+      st.textContent = ''; if (!db.known()) return;
+      try {
+        const s = await db.mine(); if (!s) return; st.textContent = s === 'wait' ? t.wait : t.hung(await db.number()); st.append(' ');
+        let sure = false; const b = btn('spv-lnk', t.del, async () => {
+          if (!sure) { sure = true; b.textContent = t.delSure; return; }
+          b.disabled = true; try { await db.remove(); st.textContent = t.gone; fill(); } catch (e) { b.disabled = false; sure = false; b.textContent = t.del; if (!b.nextSibling) st.append(el('span', '', ' ' + t.delErr)); }
+        }); st.append(b);
+      } catch (e) {}
+    }
+    // Nothing is fetched until somebody has scrolled here.
+    const begin = () => { if (begun) return; begun = true; fill(); mine(); };
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '120px' }); io.observe(host); } else begin();
+    go.addEventListener('click', () => camera({ t, sv, base, db, back: go, sent: () => { begin(); mine(); } }));
+    return { open: () => go.click(), refresh: () => { fill(); mine(); } };
+  }
+
+  // ---- The portrait department
+  function camera(o) {
+    if (document.querySelector('.spv-d')) return;
+    const { t, sv, base, db } = o, d = el('div', 'spv-d'), top = el('div', 'spv-top'), body = el('div', 'spv-in'), bird = el('img'), h = el('h2', '', t.title); h.id = 'spv-t';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'spv-t'); d.dataset.nosnd = '1'; bird.src = base + 'app/img/rooster.png'; bird.alt = '';
+    const x = btn('spv-x', '×', shut); x.setAttribute('aria-label', t.close); top.append(bird, h, x); d.append(top, body); document.body.appendChild(d);
+    const medals = v => { try { SPLoyal.hold(v); } catch (e) {} }, hold = document.documentElement.style.overflow; medals(1); document.documentElement.style.overflow = 'hidden'; x.focus();
+    const S = { kind: 'tall', paper: 0, side: 0, name: t.vol('').trim().toUpperCase() }; let open = true, stream = null, video = null, raf = 0, E = null, art = null, run = 0;
+    const src = canvas(W, H), out = canvas(W, H), view = canvas(480, 600);
+    function stop() { run++; cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; if (video) { video.srcObject = null; video = null; } }
+    function shut() { if (!open) return; open = false; stop(); medals(0); [src, out, view, layer, edge, mSmall, mCut, ...Object.values(shades)].forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height)); d.remove(); document.documentElement.style.overflow = hold; removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); o.back.focus(); }
+    function key(e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return shut(); } if (e.key !== 'Tab') return;
+      const f = [...d.querySelectorAll('button:not(:disabled),select,input')].filter(n => n.offsetParent !== null || n === document.activeElement), a = f[0], z = f[f.length - 1];
+      if (!d.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+    // The camera is never on when nobody is looking.
+    let paused = false; function away() { if (document.hidden && stream) { stop(); paused = true; } else if (!document.hidden && paused && open) { paused = false; live(); } }
+    addEventListener('keydown', key, true); document.addEventListener('visibilitychange', away);
+
+    const picker = again => { const i = el('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'user'); i.hidden = true; const b = btn('spv-b' + (again ? ' g' : ''), t.file, () => i.click()); i.addEventListener('change', () => { if (i.files[0]) fromFile(i.files[0]); }); const s = el('span'); s.append(b, i); return s; };
+    function note(text, ...more) { body.replaceChildren(); const w = el('div', 'spv-load'); w.append(el('p', '', text), ...more); body.append(w); return w; }
+    function waiting(a, b) { const w = note(a); if (b) w.append(el('p', 'spv-f', b)); const i = el('i'); i.style.backgroundImage = `url("${new URL(base + 'media/box-tall.webp' + V, document.baseURI).href}")`; w.prepend(i); w.setAttribute('role', 'status'); }
+
+    async function start() {
+      waiting(t.prep, t.prepS);
+      // The camera is asked for at once, while the press of the button still counts.
+      const cam = ask(); cam.catch(() => {});
+      db.number().then(n => { S.name = t.vol(n).toUpperCase(); }, () => {});
+      try { [E, art] = await Promise.all([eyes(base), getArt(base)]); } catch (e) { cam.then(s => s.getTracks().forEach(k => k.stop()), () => {}); if (open) note(t.loadErr, btn('spv-b', t.again, start)); return; }
+      try { const s = await cam; if (!open) return s.getTracks().forEach(k => k.stop()); live(s); } catch (e) { if (open) refused(); }
+    }
+    function refused(why) { stop(); const r = el('div', 'spv-row'); r.style.justifyContent = 'center'; r.append(picker(), btn('spv-b g', t.again, () => live())); note(why || t.noCam, r); }
+    const ask = () => navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } } }) : Promise.reject(new Error('none'));
+
+    // Fill the 4:5 frame from the middle of whatever comes in. The camera is mirrored, as people expect.
+    function grab(from, fw, fh, mirror) { const g = src.getContext('2d', { willReadFrequently: true }), k = Math.max(W / fw, H / fh), w = fw * k, hh = fh * k; g.save(); if (mirror) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(from, (W - w) / 2, (H - hh) / 2, w, hh); g.restore(); }
+
+    async function live(given) {
+      stop(); const me = run;
+      if (!given) { waiting(t.wake); try { given = await ask(); } catch (e) { if (open && me === run) refused(); return; } if (!open || me !== run) return given.getTracks().forEach(k => k.stop()); }
+      stream = given; const v = video = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.srcObject = stream;
+      stream.getVideoTracks()[0].addEventListener('ended', () => { if (open && me === run) refused(); });
+      try { await v.play(); } catch (e) { if (open && me === run) refused(); return; }
+      if (!open || me !== run) return;
+      const frame = el('div', 'spv-pic'), msg = el('p', 'spv-m', t.find), num = el('div', 'spv-n'), ctl = el('div', 'spv-ctl'), seg = el('div', 'spv-seg'), shot = btn('spv-shut', null, count), pp = btn('spv-pp', null, () => { S.paper = (S.paper + 1) % PAPERS.length; tint(); });
+      num.hidden = true; num.setAttribute('aria-live', 'assertive'); msg.setAttribute('aria-live', 'polite'); view.setAttribute('role', 'img'); view.setAttribute('aria-label', t.done);
+      seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', t.box); ['tall', 'wide'].forEach(k => { const b = btn('', t[k], () => { S.kind = k; seg.querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', String(z === b))); snd('box'); }); b.setAttribute('aria-pressed', String(S.kind === k)); seg.append(b); });
+      shot.setAttribute('aria-label', t.snap); shot.disabled = true; pp.setAttribute('aria-label', t.paper); const tint = () => { const p = PAPERS[(S.paper + 1) % PAPERS.length]; pp.style.background = `radial-gradient(circle,${p[1]} 45%,${p[0]} 47%)`; }; tint();
+      frame.append(view, num); ctl.append(seg, shot, pp); body.replaceChildren(frame, msg, ctl);
+      let seen = [], lost = 0, counting = false, sticky = 0; const say = s => { if (msg.textContent !== s) msg.textContent = s; };
+      const tick = () => {
+        if (me !== run) return; raf = requestAnimationFrame(tick);
+        if (v.readyState < 2 || !v.videoWidth) return;
+        grab(v, v.videoWidth, v.videoHeight, true);
+        let now; try { now = heads(E, src, .5); } catch (e) { return; }
+        // A little steadier than the eyes themselves, so that the box does not tremble.
+        if (now.length) { now.forEach(n => { const p = seen.find(q => Math.hypot(q.x - n.x, q.y - n.y) < n.w * .6); if (p) { const f = .55; ['x', 'y', 'w', 'roll'].forEach(k => { n[k] = p[k] + (n[k] - p[k]) * f; }); } }); seen = now; lost = 0; } else if (++lost > 5) seen = [];
+        if (seen.length) person(E, src, seen);
+        compose(view, seen, S, art);
+        const close = seen.some(q => q.w > W * .40); shot.disabled = counting || !seen.length;
+        if (!counting && Date.now() > sticky) say(!seen.length ? t.find : close ? t.near : seen.length > 1 ? t.many(seen.length) : t.ok);
+      };
+      tick();
+      function count() {
+        if (counting || !seen.length) return; counting = true; shot.disabled = true; let n = 3; num.hidden = false;
+        const step = () => {
+          if (me !== run) return;
+          if (n) { num.textContent = n--; snd('tap'); return setTimeout(step, 800); }
+          num.hidden = true; counting = false;
+          if (v.readyState >= 2 && v.videoWidth) grab(v, v.videoWidth, v.videoHeight, true);
+          const bad = shoot(); if (bad) { snd('err'); sticky = Date.now() + 4500; say(bad); } else { stop(); snd('pop'); result(false); }
+        }; step();
+      }
+    }
+    // One still picture out of src. Gives back what went wrong, or nothing when it is finished in out.
+    function shoot() {
+      try {
+        let hs = heads(E, src, .35); if (!hs.some(q => q.s >= .5)) return t.noHead;
+        S.side = Math.random() < .5 ? 0 : 1; hs = safe(E, src, hs); if (!hs) return t.leak;
+        compose(out, hs, S, art); return '';
+      } catch (e) { return t.noHead; } finally { src.getContext('2d').clearRect(0, 0, W, H); }
+    }
+    async function fromFile(f) {
+      waiting(t.wake); const u = URL.createObjectURL(f);
+      try { const i = await load(u); if (!open) return; grab(i, i.naturalWidth, i.naturalHeight, false); const bad = shoot(); if (bad) { snd('err'); return refused(bad); } snd('pop'); result(true); } catch (e) { if (open) refused(t.noHead); } finally { URL.revokeObjectURL(u); }
+    }
+    function result(file) {
+      const frame = el('div', 'spv-pic'), im = el('img'), fl = el('div', 'spv-fl on'), form = el('div', 'spv-form'), msg = el('p', 'spv-m');
+      im.alt = t.done; im.src = out.toDataURL('image/jpeg', .9); frame.append(im); if (!calm()) frame.append(fl); msg.setAttribute('aria-live', 'polite');
+      const lab = el('label', '', t.country), sel = el('select'); sel.id = 'spv-c'; sel.append(new Option(t.noSay, '')); LANDS.map(c => [land(c, sv), c]).sort((a, b) => a[0].localeCompare(b[0], sv ? 'sv' : 'en')).forEach(([n, c]) => sel.append(new Option(n, c))); lab.append(sel);
+      const ck = el('label', 'ck'), box = el('input'); box.type = 'checkbox'; box.id = 'spv-ok'; ck.append(box, el('span', '', t.yes));
+      const send = btn('spv-b', t.send, async () => {
+        if (!box.checked) { msg.textContent = t.tick; box.focus(); return; }
+        send.disabled = again.disabled = true; msg.textContent = t.sending;
+        const c = canvas(UP, UP * H / W), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(out, 0, 0, c.width, c.height);
+        try { let q = .8, s; do { s = c.toDataURL('image/jpeg', q).split(',')[1]; q -= .12; } while (s.length > 170000 && q > .3); await db.send(s, sel.value); } catch (e) { send.disabled = again.disabled = false; msg.textContent = t.sendErr; return; }
+        snd('stamp'); if (o.sent) o.sent(); if (!open) return;
+        const w = el('div', 'spv-load'); w.append(el('p', 'spv-big', t.thanks), el('p', '', t.thanksP), btn('spv-b', t.back, shut)); body.replaceChildren(frame, w);
+      });
+      const again = btn('spv-b g', t.redo, () => file ? refused(t.find) : live());
+      const save = btn('spv-b g', t.save, () => out.toBlob(async b => {
+        const f = new File([b], 'volunteer.jpg', { type: 'image/jpeg' });
+        try { if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'volunteer.jpg'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); msg.textContent = matchMedia('(pointer: coarse)').matches ? t.saved : '';
+      }, 'image/jpeg', .92));
+      const r = el('div', 'spv-row'); r.append(send, again, save); form.append(lab, ck, r); body.replaceChildren(frame, el('p', 'spv-big', t.done), form, msg);
+    }
+    start();
+  }
+
+  window.SPVolunteers = { mount, api, pic, land, _lands: LANDS, _core: { eyes, getArt, heads, person, compose, facesLeft, safe, canvas, layer, W, H } };
+})();

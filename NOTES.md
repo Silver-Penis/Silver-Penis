@@ -22,3 +22,34 @@ House rules:
 - The app is updated as a whole version or not at all (`whole` in `app/sw.js`). That is why the numbers in step 2 matter: they are how it knows what belongs together.
 - Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
 - Never reset scores, streaks or medals.
+
+## The Volunteers (selfies in a foil box)
+
+`volunteers.js` is the camera and the gallery, `desk.html` is where the band looks at new pictures, `vision/` is the part that finds heads (MediaPipe tasks-vision 0.10.21 and two of its models, Apache 2.0, with the input description added to the models). `vision/` is 10 MB and is fetched only when somebody opens the camera. Never fetch it with the page.
+
+- The top of `volunteers.js` lists the five ways a face is kept out. None of them may be removed to make something look better.
+- A picture waits in `volunteers_new` until it is hung from the desk. Nothing may go straight to the wall.
+- One picture per visitor. A new one waits while the old one hangs, and replaces it when it is hung.
+
+The database needs these rules, inside `match /databases/{database}/documents { ... }`, next to the ones that are there (Firebase console, project silver-penis-tuppen, Firestore Database, Rules):
+
+```
+function desk() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+match /admins/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }
+match /volunteers_new/{uid} {
+  allow read: if desk() || (request.auth != null && request.auth.uid == uid);
+  allow create, update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['img', 'c', 'at']) && request.resource.data.keys().hasAll(['img', 'c', 'at'])
+    && request.resource.data.img is string && request.resource.data.img.size() > 1000 && request.resource.data.img.size() < 200000
+    && request.resource.data.c is string && request.resource.data.c.size() <= 2
+    && request.resource.data.at == request.time;
+  allow delete: if desk() || (request.auth != null && request.auth.uid == uid);
+}
+match /volunteers/{uid} {
+  allow read: if request.auth != null;
+  allow create, update: if desk();
+  allow delete: if desk() || (request.auth != null && request.auth.uid == uid);
+}
+```
+
+Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.

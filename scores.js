@@ -5,6 +5,7 @@
    SPScores.place(game, {sv})   Promise of { place, versus }: two finished sentences, your place and how Sweden is doing against the rest of the world
    SPScores.crowd(game, {sv})   Promise of one sentence: how many people have been here today
    SPScores.signIn()            Promise of the anonymous sign-in, { id, uid }: also used for Tuppen's care grade in pet.js, so one visitor is one volunteer
+   SPScores.number(id)          the volunteer number that belongs to an anonymous id
    A score made without a connection is kept and sent the next time there is one.
    The database itself refuses other people's entries, made-up boards and impossible scores (asked 22 Dec 2026). */
 (function () {
@@ -193,5 +194,5 @@
     btnHost.appendChild(b); btnHost.insertAdjacentElement('afterend', box);
     return b;
   }
-  window.SPScores = { submit, panel, toggle, place, crowd, signIn: token, _versus: versus, volunteer: async () => vol((await token()).uid) };
+  window.SPScores = { submit, panel, toggle, place, crowd, signIn: token, _versus: versus, volunteer: async () => vol((await token()).uid), number: vol };
 })();

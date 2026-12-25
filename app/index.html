@@ -347,6 +347,8 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
     <button class="tile" type="button" data-go="who"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="12" height="16" rx="2" fill="#d9dbe8"/><rect x="21" y="8" width="16" height="12" rx="2" fill="#d9dbe8"/><rect x="5" y="22" width="12" height="14" rx="3" fill="#2f5bd8"/><rect x="21" y="22" width="16" height="14" rx="3" fill="#e3b21c"/></svg><b data-sv="Vem av dem är du?">Which one are you?</b><span data-sv="Rikko, Sinret, tuppen eller någon annan.">Rikko, Sinret, the rooster, or other.</span></button>
   </div>
 
+  <div class="card" id="volcard"><div id="vols"></div></div>
+
   <div class="card" id="radiocard"><div id="radio"></div></div>
 
   <div class="card vote" id="vote" hidden>
@@ -402,7 +404,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
     <p id="insttext">It is free and works without the internet. The rooster comes with it.</p>
     <div class="row"><button class="btn" id="instbtn" type="button" hidden data-sv="Lägg till på hemskärmen">Add to home screen</button></div>
   </div>
-  <p class="small" style="text-align:center"><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a><br><span data-sv="Appen räknar besök anonymt, utan kakor. Poäng och vårdbetyg skickas under ett anonymt nummer.">The app counts visits anonymously, with no cookies. Scores and care grades are sent under an anonymous number.</span></p>
+  <p class="small" style="text-align:center"><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a><br><span data-sv="Appen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer.">The app counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number.</span></p>
 </section>
 
 <!-- PLAY -->
@@ -510,10 +512,11 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../share.js?v=2"></script>
 <script src="../loyalty.js?v=7"></script>
 <script src="../pet.js?v=12"></script>
-<script src="../scores.js?v=4"></script>
+<script src="../scores.js?v=5"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=2"></script>
 <script src="../radio.js?v=4"></script>
+<script src="../volunteers.js?v=1"></script>
 <script src="games.js?v=5"></script>
 <script>
 (()=>{
@@ -549,6 +552,7 @@ part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster.png',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
+part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
 part('medals',()=>{SPLoyal.shelf($('medals'));const tl=()=>{const r=SPLoyal.roundToday();$('tline').textContent=SPLoyal.roundLine();$('tgo').textContent=r.done?L('Walk it again','Gå den igen'):L("Play today's round",'Spela dagens runda');$('today').classList.toggle('done',!!r.done);};tl();addEventListener('sp-loyal',tl);addEventListener('sp-newday',tl);},$('medals'));
 $('tgo').addEventListener('click',toRound);
 $('tmed').addEventListener('click',()=>goTo($('medalcard')));
@@ -823,10 +827,10 @@ part('songs',()=>SPRadio.songs($('tracks'),tracks,{sv:SV,base:'../media/',img:'i
 /* Nothing moves in the cards that are off the screen. It saves the battery, and nobody was looking. */
 if('IntersectionObserver' in window){const away=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('still',!e.isIntersecting)),{rootMargin:'100px 0px'});document.querySelectorAll('main .card,#pet,#almanac,#deck').forEach(e=>away.observe(e));}
 
-/* Links straight to one thing: app/?go=round, tuppen, almanac, radio, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
+/* Links straight to one thing: app/?go=round, tuppen, almanac, radio, box, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
 {const u=new URLSearchParams(location.search),g=u.get('go');
  if(g){u.delete('go');const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);
-  const to={round:toRound,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
+  const to={round:toRound,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
   if(to)setTimeout(to,80);}}
 
 /* Offline */
