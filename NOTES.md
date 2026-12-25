@@ -23,7 +23,7 @@ House rules:
 - Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
 - Never reset scores, streaks or medals.
 
-## The Volunteers (selfies in a foil box)
+## Tuppens Volunteers (selfies in a foil box)
 
 `volunteers.js` is the camera and the gallery, `desk.html` is where the band looks at new pictures, `vision/` is the part that finds heads (MediaPipe tasks-vision 0.10.21 and two of its models, Apache 2.0, with the input description added to the models). `vision/` is 10 MB and is fetched only when somebody opens the camera. Never fetch it with the page.
 

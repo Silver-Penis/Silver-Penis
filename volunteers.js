@@ -1,4 +1,4 @@
-/* The Volunteers. A selfie with a foil box over the head, and the gallery where the pictures hang.
+/* Tuppens Volunteers. A selfie with a foil box over the head, and the gallery where the pictures hang.
    Everything that recognises anything happens on the visitor's own phone (the vision/ folder: MediaPipe, Apache 2.0, fetched only when the camera is opened).
    What leaves the phone, and only when "Hand it in" is pressed: the finished picture, and a country if one was chosen.
 
@@ -21,7 +21,7 @@
 
   const T = {
     en: {
-      kick: 'The gallery', h: 'The Volunteers', p: 'Have your picture taken for the Institute. You will be given a foil box. Nobody will know that it was you, and you will look better.',
+      kick: 'The gallery', h: 'Tuppens Volunteers', p: 'Have your picture taken for the Institute. You will be given a foil box. Nobody will know that it was you, and you will look better.',
       go: 'Get your box', priv: 'Your face never leaves your phone. The box goes on before the picture is taken, and the room behind you is removed. Clothes and tattoos still show.',
       load: 'The gallery is being hung.', err: 'The gallery could not be reached. The pictures are still on the wall, somewhere.', more: 'More volunteers', none: 'The wall is empty. Somebody has to be first.',
       staff: 'Staff', se: 'Sweden', vol: n => `Volunteer ${n}`, alt: (n, c) => `Volunteer ${n}${c ? ', ' + c : ''}, with a foil box on the head`,
@@ -34,7 +34,7 @@
       saved: 'Hold a finger on the picture to save it.', thanks: 'Thank you for your service.', thanksP: 'The Institute has received your picture. Somebody will look at it before it goes on the wall. Your number is your only name here.', back: 'Back to the gallery'
     },
     sv: {
-      kick: 'Galleriet', h: 'Volontärerna', p: 'Låt Institutet ta din bild. Du får en folielåda. Ingen får veta att det var du, och du blir snyggare.',
+      kick: 'Galleriet', h: 'Tuppens volontärer', p: 'Låt Institutet ta din bild. Du får en folielåda. Ingen får veta att det var du, och du blir snyggare.',
       go: 'Hämta din låda', priv: 'Ditt ansikte lämnar aldrig mobilen. Lådan sätts på innan bilden tas, och rummet bakom dig tas bort. Kläder och tatueringar syns fortfarande.',
       load: 'Galleriet hängs just nu.', err: 'Det gick inte att nå galleriet. Bilderna hänger kvar, någonstans.', more: 'Fler volontärer', none: 'Väggen är tom. Någon måste vara först.',
       staff: 'Personal', se: 'Sverige', vol: n => `Volontär ${n}`, alt: (n, c) => `Volontär ${n}${c ? ', ' + c : ''}, med en folielåda på huvudet`,
