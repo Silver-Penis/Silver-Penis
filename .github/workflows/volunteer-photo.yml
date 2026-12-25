@@ -1,0 +1,71 @@
+# Tells the band by email when a volunteer photo waits at the desk.
+#
+# It reads the bell (signals/volunteers: only the time of the newest photo) and, when
+# that time is new, comments on one standing issue. GitHub then emails the owner.
+# It never sees a photo or who sent it. Nothing here is secret, and no address is needed.
+# Off switch: Actions > Volunteer photo > ... > Disable workflow.
+name: Volunteer photo
+
+on:
+  schedule:
+    - cron: '2-57/5 * * * *' # every five minutes, off the busy full hour. GitHub may run it late.
+  push:
+    paths: ['.github/workflows/volunteer-photo.yml']
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: volunteer-photo
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look at the bell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          # Any trouble ends quietly: a failed run would email the band every five minutes.
+          set -o pipefail # or a failed read looks like "no issue yet" and opens a second one
+          BELL='https://firestore.googleapis.com/v1/projects/silver-penis-tuppen/databases/(default)/documents/signals/volunteers'
+          DESK='https://silver-penis.github.io/Silver-Penis/desk.html'
+          TITLE='Tuppen is guarding the volunteer photos'
+          quiet() { echo "::warning::$1"; exit 0; }
+
+          at=$(curl -sf --max-time 30 --retry 2 "$BELL" | jq -r '.fields.at.timestampValue // empty') || quiet 'The bell could not be read.'
+          [[ "$at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$ ]] || quiet 'The bell gave no time.'
+          now=$(date -d "$at" +%s%3N) || quiet 'The time makes no sense.'
+
+          issue=$(gh api "repos/$REPO/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
+            | jq -c --arg t "$TITLE" '[.[] | select(.title == $t)] | last // empty') || quiet 'The issues could not be read.'
+
+          body() {
+            printf '%s\n' "@$OWNER GitHub sends you an email from here when somebody hands in a photo to Tuppens Volunteers." '' \
+              "Approve it at the desk, on your Pixel, in Chrome: $DESK" '' "<!-- last: $1 -->"
+          }
+
+          if [ -z "$issue" ]; then # the very first time: open the issue and remember where we are
+            n=$(gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$(body "$at")" --jq .number) || quiet 'The issue could not be opened.'
+            gh api -X PUT "repos/$REPO/issues/$n/lock" --silent || echo '::warning::The issue is not locked.'
+            exit 0
+          fi
+
+          n=$(jq -r .number <<<"$issue")
+          last=$(jq -r '.body // ""' <<<"$issue" | sed -n 's/^<!-- last: \([0-9TZ:.-]*\) -->.*/\1/p' | tail -1)
+          then=$(date -d "${last:-$at}" +%s%3N) || quiet 'The remembered time makes no sense.'
+          if [ -n "$last" ] && [ "$now" -le "$then" ]; then echo 'Nothing new.'; exit 0; fi
+
+          if [ -n "$last" ]; then
+            gh api "repos/$REPO/issues/$n/comments" --silent -f body="@$OWNER A new volunteer photo is waiting for you to approve.
+
+          Open the desk on your Pixel, in Chrome. Approving only works there: $DESK
+
+          Until then Tuppen stands in front of it, and it stays out of the gallery." || quiet 'The comment could not be sent. Trying again next time.'
+          fi
+          # Remembered only after the comment, so a failed one is tried again.
+          gh api -X PATCH "repos/$REPO/issues/$n" --silent -f body="$(body "$at")" || quiet 'The time could not be remembered.'

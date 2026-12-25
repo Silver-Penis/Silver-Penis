@@ -62,6 +62,8 @@ match /signals/volunteers {
 
 `signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
 
+`.github/workflows/volunteer-photo.yml` reads it every five minutes or so and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
+
 The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
