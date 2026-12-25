@@ -73,7 +73,7 @@ match /volunteer_reporters/{uid} {
 }
 ```
 
-NOT IN THE DATABASE YET: the second line of the bell, `volunteer_reports` and `volunteer_reporters`. They must go in before a version with the Report button goes live, or every report says that it did not arrive.
+The rules above went in on 26 December 2026, with the one for reports.
 
 Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
 
