@@ -9,10 +9,12 @@
    4. No head found means no picture. What is left is searched again, in close-up too. A face that turns up gets a box of its own, and if that does not help the picture is thrown away (safe).
    5. Nothing is shown to others until somebody in the band has looked at it (desk.html).
 
+   Nobody hands anything in without ticking the gallery rules (rules). Everybody can report a picture or a volunteer, which shows up at the desk, and hide a volunteer on their own phone ('sp-vol-hid').
+
    The props are drawn on top of the finished picture, box and all. They can hide more, never less.
 
    SPVolunteers.mount(el, {sv, base, api, door, sign})   the card with the button and the gallery. base is the way to the top folder ('' or '../'). door and sign: see the door below
-   SPVolunteers.api                          the database: send, mine, remove, list, and for the desk: waiting, hang, bin, isDesk
+   SPVolunteers.api                          the database: send, mine, remove, list, report, and for the desk: waiting, hang, bin, reports, settle, isDesk
    The database rules are in NOTES.md. */
 (function () {
   const W = 720, H = 900, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=2', MANY = 8;
@@ -32,8 +34,11 @@
       noCam: 'The camera did not answer. You may have said no to it, or this browser may not allow it.', file: 'Take the picture with the phone instead', wake: 'One moment.',
       find: 'Show the Institute your head.', near: 'A little further back, please.', ok: 'Good. Hold still, or do not.', many: n => `${n} heads. ${n} boxes. This is a good day.`,
       rooms: 'Background', room: { paper: 'Paper', sunset: 'Sunset', stage: 'The stage', bottom: 'The bottom of the sea' }, props: 'Props', prop: { comb: 'Comb', beak: 'Beak', shades: 'Sunglasses', cap: 'Shower cap', guitar: 'Guitar', keys: 'Keys', sax: 'Saxophone', mic: 'Microphone', fika: 'Coffee and a bun', duck: 'Duck', piano: 'Falling piano', badge: 'Badge', sign: 'Sign', tuppen: 'Another Tuppen' }, wear: 'Take what you need. Drag to move it, pull the corner to size and turn it.', full: 'That is enough things. Put one back first.', off: 'Put it back', size: 'Size and turn', next: 'It is finished', change: 'Change it', snap: 'Take the picture', noHead: 'No head was found, so no picture was taken. Face the camera and try again.', leak: 'The box did not fit properly, so the picture was thrown away. Try again, a little closer to the light.',
-      done: 'This is a head.', country: 'Country', noSay: 'I would rather not say', yes: 'Everyone in the picture is 18 or over and is happy for it to be shown on the band\'s website and in the app.', send: 'Hand it in', redo: 'Take another', save: 'Save it', sending: 'It is on its way.', sendErr: 'It did not arrive. Your picture is still here, so try again in a moment.', tick: 'Please tick the box first. The small one.',
-      saved: 'Hold a finger on the picture to save it.', back: 'Back to the gallery'
+      done: 'This is a head.', country: 'Country', noSay: 'I would rather not say', yes: 'Everyone in the picture is 18 or over and is happy for it to be shown on the band\'s website and in the app.', send: 'Hand it in', redo: 'Take another', save: 'Save it', sending: 'It is on its way.', sendErr: 'It did not arrive. Your picture is still here, so try again in a moment.', tick: 'Please tick both boxes first. The small ones.',
+      saved: 'Hold a finger on the picture to save it.', back: 'Back to the gallery',
+      rulesH: 'The gallery rules', agree: 'I have read the gallery rules and I will follow them.', read: 'Read the rules', rules: ['Only people who are 18 or over and have said yes.', 'Nothing naked, sexual, hateful, violent or cruel, and nobody is made fun of. The box is for everyone.', 'No names, addresses, phone numbers or advertising.', 'Somebody in the band looks at every picture before it is hung. What breaks the rules is not hung, or is taken down.', 'You can take your own picture down whenever you like, and report or hide the others.'],
+      opt: 'Report or hide', optOf: n => `Report or hide Volunteer ${n}`, hide: 'Hide this volunteer', hideP: 'You will not see them again on this phone. They are not told.', rep: 'Report', repP: 'What is wrong?', why: { rule: 'The picture breaks the gallery rules', no: 'Somebody in it has not said yes', young: 'Somebody in it may be under 18', person: 'This volunteer keeps misbehaving' },
+      repGo: 'Send the report', repPick: 'Choose what is wrong first.', repOk: 'Thank you. The band will look at it. You will not see this volunteer again.', repErr: 'The report did not arrive. Try again in a moment.', hid: n => n === 1 ? 'You have hidden one volunteer.' : `You have hidden ${n} volunteers.`, unhide: 'Show them again'
     },
     sv: {
       kick: 'Galleriet', h: 'Tuppens volontärer', p: 'Låt Institutet ta din bild. Du får en folielåda. Ingen får veta att det var du, och du blir snyggare.',
@@ -45,8 +50,11 @@
       noCam: 'Kameran svarade inte. Du kanske sa nej till den, eller så tillåter webbläsaren den inte.', file: 'Ta bilden med mobilen i stället', wake: 'Ett ögonblick.',
       find: 'Visa Institutet ditt huvud.', near: 'Lite längre bak, tack.', ok: 'Bra. Stå still, eller låt bli.', many: n => `${n} huvuden. ${n} lådor. Det är en bra dag.`,
       rooms: 'Bakgrund', room: { paper: 'Papper', sunset: 'Solnedgång', stage: 'Scenen', bottom: 'Havets botten' }, props: 'Rekvisita', prop: { comb: 'Kam', beak: 'Näbb', shades: 'Solglasögon', cap: 'Duschmössa', guitar: 'Gitarr', keys: 'Klaviatur', sax: 'Saxofon', mic: 'Mikrofon', fika: 'Kaffe och bulle', duck: 'Anka', piano: 'Fallande flygel', badge: 'Märke', sign: 'Skylt', tuppen: 'En Tuppen till' }, wear: 'Ta det du behöver. Dra för att flytta, dra i hörnet för storlek och lutning.', full: 'Det räcker med saker. Lägg tillbaka en först.', off: 'Lägg tillbaka', size: 'Storlek och lutning', next: 'Den är färdig', change: 'Ändra den', snap: 'Ta bilden', noHead: 'Inget huvud hittades, så ingen bild togs. Titta mot kameran och försök igen.', leak: 'Lådan satt inte som den skulle, så bilden slängdes. Försök igen, lite närmare ljuset.',
-      done: 'Detta är ett huvud.', country: 'Land', noSay: 'Det vill jag inte säga', yes: 'Alla på bilden har fyllt 18 år och vill gärna att den visas på bandets webbplats och i appen.', send: 'Lämna in den', redo: 'Ta en ny', save: 'Spara den', sending: 'Den är på väg.', sendErr: 'Den kom inte fram. Bilden är kvar här, så försök igen om en stund.', tick: 'Kryssa i rutan först. Den lilla.',
-      saved: 'Håll fingret på bilden för att spara den.', back: 'Tillbaka till galleriet'
+      done: 'Detta är ett huvud.', country: 'Land', noSay: 'Det vill jag inte säga', yes: 'Alla på bilden har fyllt 18 år och vill gärna att den visas på bandets webbplats och i appen.', send: 'Lämna in den', redo: 'Ta en ny', save: 'Spara den', sending: 'Den är på väg.', sendErr: 'Den kom inte fram. Bilden är kvar här, så försök igen om en stund.', tick: 'Kryssa i båda rutorna först. De små.',
+      saved: 'Håll fingret på bilden för att spara den.', back: 'Tillbaka till galleriet',
+      rulesH: 'Galleriets regler', agree: 'Jag har läst galleriets regler och följer dem.', read: 'Läs reglerna', rules: ['Bara personer som har fyllt 18 år och har sagt ja.', 'Inget naket, sexuellt, hatiskt, våldsamt eller elakt, och ingen görs till åtlöje. Lådan är för alla.', 'Inga namn, adresser, telefonnummer eller reklam.', 'Någon i bandet tittar på varje bild innan den hängs upp. Det som bryter mot reglerna hängs inte upp, eller tas ner.', 'Du kan ta ner din egen bild när du vill, och anmäla eller dölja de andra.'],
+      opt: 'Anmäl eller dölj', optOf: n => `Anmäl eller dölj Volontär ${n}`, hide: 'Dölj den här volontären', hideP: 'Du ser inte volontären igen på den här mobilen. Ingen får veta det.', rep: 'Anmäl', repP: 'Vad är fel?', why: { rule: 'Bilden bryter mot galleriets regler', no: 'Någon på bilden har inte sagt ja', young: 'Någon på bilden kan vara under 18', person: 'Volontären missköter sig gång på gång' },
+      repGo: 'Skicka anmälan', repPick: 'Välj först vad som är fel.', repOk: 'Tack. Bandet tittar på det. Du ser inte den här volontären igen.', repErr: 'Anmälan kom inte fram. Försök igen om en stund.', hid: n => n === 1 ? 'Du har dolt en volontär.' : `Du har dolt ${n} volontärer.`, unhide: 'Visa dem igen'
     }
   };
   const LANDS = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
@@ -55,7 +63,7 @@
   // ---- The database: one picture for each visitor. It waits in volunteers_new until somebody at the desk moves it to volunteers.
   const api = (() => {
     const ROOT = 'projects/silver-penis-tuppen/databases/(default)/documents', DB = 'https://firestore.googleapis.com/v1/' + ROOT;
-    const NEW = 'volunteers_new', WALL = 'volunteers';
+    const NEW = 'volunteers_new', WALL = 'volunteers', REP = 'volunteer_reports', WHO = 'volunteer_reporters';
     async function ask(path, body, method) {
       const a = await SPScores.signIn(), c = window.AbortController ? new AbortController() : null, id = c && setTimeout(() => c.abort(), 25000);
       try { return await fetch(DB + path, { method: method || (body ? 'POST' : 'GET'), signal: c ? c.signal : undefined, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: body ? JSON.stringify(body) : undefined }); } finally { clearTimeout(id); }
@@ -69,19 +77,30 @@
       const q = { from: [{ collectionId: col }], orderBy: [{ field: { fieldPath: 'at' }, direction: dir }], limit: n }; if (after) q.startAt = { values: [{ timestampValue: after }], before: false };
       return (await good(await ask(':runQuery', { structuredQuery: q }))).filter(x => x.document).map(x => read(x.document));
     }
+    const now = [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], ring = { update: { name: ROOT + '/signals/volunteers', fields: {} }, updateTransforms: now };
     const has = async (col, id) => { const r = await ask(`/${col}/${id}?mask.fieldPaths=c`); if (r.status === 404 || r.status === 403) return false; await good(r); return true; };
     return {
       // The bell: the time of the newest picture and nothing else, in a place anybody may read, so that the band can be told. A bell that does not ring never stops a picture.
-      send: async (img, c) => { const a = await SPScores.signIn(), w = put(NEW, a.uid, img, c), bell = { update: { name: ROOT + '/signals/volunteers', fields: {} }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }; try { await commit([w, bell]); } catch (e) { if (e.message !== 'db 403') throw e; await commit([w]); } },
+      send: async (img, c) => { const a = await SPScores.signIn(), w = put(NEW, a.uid, img, c); try { await commit([w, ring]); } catch (e) { if (e.message !== 'db 403') throw e; await commit([w]); } },
       mine: async () => { const a = await SPScores.signIn(), [w, h] = await Promise.all([has(NEW, a.uid), has(WALL, a.uid)]); return w ? 'wait' : h ? 'hung' : ''; },
       remove: async () => { const a = await SPScores.signIn(); await commit([drop(NEW, a.uid), drop(WALL, a.uid)]); },
       list: after => list(WALL, after, 'DESCENDING', PAGE),
+      // One report from each visitor about each volunteer. It rings the same bell, and only the desk can read it.
+      report: async (id, why) => { const a = await SPScores.signIn(), str = v => ({ stringValue: v }); await commit([{ update: { name: `${ROOT}/${REP}/${id}_${a.uid}`, fields: { t: str(id), why: str(why) } }, updateTransforms: now }, { update: { name: `${ROOT}/${WHO}/${a.uid}`, fields: { t: str(id) } }, updateTransforms: now }, ring]); },
       number: () => SPScores.volunteer(),
       known: () => { try { return !!localStorage.getItem('sp-pet-auth'); } catch (e) { return false; } },
       isDesk: async () => { const a = await SPScores.signIn(); return (await ask('/admins/' + a.uid)).ok; },
       waiting: after => list(NEW, after, 'ASCENDING', PAGE),
       hang: x => commit([put(WALL, x.id, x.img, x.c), drop(NEW, x.id)]),
-      bin: (x, wall) => commit([drop(wall ? WALL : NEW, x.id)])
+      bin: (x, wall) => commit([drop(wall ? WALL : NEW, x.id)]),
+      // The reported volunteers, each with the reasons, the reports themselves (ids) and the picture, or no picture when it is already down.
+      reports: async () => {
+        const rows = (await good(await ask(':runQuery', { structuredQuery: { from: [{ collectionId: REP }], orderBy: [{ field: { fieldPath: 'at' }, direction: 'ASCENDING' }], limit: 60 } }))).filter(x => x.document).map(x => x.document), by = new Map();
+        rows.forEach(d => { const f = d.fields || {}, id = f.t && f.t.stringValue; if (!id) return; if (!by.has(id)) by.set(id, { id, n: SPScores.number(id), img: '', c: '', why: [], ids: [] }); const e = by.get(id); e.why.push((f.why && f.why.stringValue) || ''); e.ids.push(d.name.split('/').pop()); });
+        return Promise.all([...by.values()].map(async e => { const q = await ask(`/${WALL}/${encodeURIComponent(e.id)}`); if (q.status !== 404) { const p = read(await good(q)); e.img = p.img; e.c = p.c; } return e; }));
+      },
+      // Dealt with: the picture comes down or stays, and the reports about it go.
+      settle: (x, down) => commit([...(down ? [drop(WALL, x.id)] : []), ...x.ids.map(i => drop(REP, i))])
     };
   })();
   // A picture from the database is only ever used as a picture.
@@ -250,6 +269,12 @@
 .spv-wall li{background:#fff8ea;color:#1d1530;padding:7px 7px 9px;border-radius:3px;box-shadow:0 5px 14px #0008;transform:rotate(var(--r))}
 .spv-wall img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d8402c}
 .spv-wall b{display:block;font:italic 900 14px/1.2 Montserrat,sans-serif;margin-top:8px}.spv-wall span{font-size:14px;line-height:1.3;color:#5a4f6e}
+
+.spv-wall .spv-op{display:block;width:100%;min-height:44px;margin:4px 0 -6px;padding:8px 0;border:0;background:none;color:#7a1150;font:14px/1.2 Jost,sans-serif;text-align:left;text-decoration:underline;cursor:pointer}
+.spv-q{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:2px solid #ff2d9c;border-radius:16px;background:#170838;color:#f3eefe;font:16px/1.4 Jost,system-ui,sans-serif}.spv-q::backdrop{background:#0d0424cc}
+.spv-q *{box-sizing:border-box}.spv-q h2{margin:0;font:italic 900 21px/1.15 Montserrat,sans-serif}.spv-q h3{margin:18px 0 6px;font:italic 900 17px/1.2 Montserrat,sans-serif}.spv-q p{margin:0 0 10px}.spv-q .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.spv-q label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer}.spv-q input{width:22px;height:22px;margin:0;accent-color:#ff2d9c}.spv-q .spv-b{width:100%;margin-top:8px}.spv-q :focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.spv-ru{margin:0;padding:0 0 0 20px;font-size:15px;line-height:1.4}.spv-ru li{margin:0 0 6px}
 .spv .spv-st{margin:16px 0 0;font-size:15px}.spv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .spv-lnk{background:none;border:0;padding:10px 0;min-height:44px;color:#22e1ff;text-decoration:underline;font:15px Jost,sans-serif;cursor:pointer}
 .spv-d{position:fixed;inset:0;z-index:60;background:#0d0424;color:#f3eefe;font:17px/1.45 Jost,system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -296,6 +321,26 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; };
 
+  // The gallery rules, as a list.
+  const rules = t => { const u = el('ol', 'spv-ru'); t.rules.forEach(x => u.append(el('li', '', x))); return u; };
+  // Those this visitor does not want to see. Kept on the phone, never sent anywhere.
+  const HID = 'sp-vol-hid', hidden = v => { try { if (v) localStorage.setItem(HID, JSON.stringify(v)); const a = JSON.parse(localStorage.getItem(HID)); return Array.isArray(a) ? a : []; } catch (e) { return v || []; } };
+  function sheet(t, title, back) {
+    const d = el('dialog', 'spv-q'), top = el('div', 'top'), h = el('h2', '', title), x = btn('spv-x', '×', () => d.close()); h.id = 'spv-qh'; d.setAttribute('aria-labelledby', 'spv-qh'); x.setAttribute('aria-label', t.close); top.append(h, x); d.append(top);
+    d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { d.remove(); if (back && back.isConnected) back.focus(); }); document.body.append(d); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); return d;
+  }
+  // Report or hide somebody on the wall. gone() is called when they should no longer be seen.
+  function complain(t, db, x, back, gone) {
+    const d = sheet(t, t.vol(x.n), back), form = el('form'), msg = el('p', 'spv-m'), send = btn('spv-b', t.repGo), hush = () => { const a = hidden(); if (!a.includes(x.id)) hidden(a.concat(x.id)); gone(); }; msg.setAttribute('role', 'status'); send.type = 'submit';
+    form.append(el('h3', '', t.rep), el('p', '', t.repP)); Object.keys(t.why).forEach(k => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'why'; i.value = k; l.append(i, el('span', '', t.why[k])); form.append(l); }); form.append(send, msg);
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); const c = form.querySelector('input:checked'); if (!c) { msg.textContent = t.repPick; return; }
+      send.disabled = true; msg.textContent = t.sending; try { await db.report(x.id, c.value); } catch (z) { send.disabled = false; msg.textContent = t.repErr; return; }
+      hush(); const p = el('p', '', t.repOk), b = btn('spv-b g', t.close, () => d.close()); p.setAttribute('role', 'status'); d.replaceChildren(d.firstChild, p, b); b.focus();
+    });
+    d.append(form, el('h3', '', t.hide), el('p', 'spv-f', t.hideP), btn('spv-b g', t.hide, () => { hush(); d.close(); }));
+  }
+
   // Tuppen, who never says anything, with a sign.
   function notice(t, base, big) {
     const w = el('div', 'spv-wait' + (big ? ' c' : '')), a = el('div', 'spv-hmm'), im = el('img'), b = el('div'); im.src = base + 'app/img/rooster.png'; im.alt = ''; a.append(el('i'), im, el('span', '', t.hmm)); a.setAttribute('aria-hidden', 'true');
@@ -314,12 +359,16 @@
     let last = '', begun = false;
     const card = (src, name, where, alt, i) => { const li = el('li'), im = el('img'); li.style.setProperty('--r', [-1.3, .9, -.5, 1.4][i % 4] + 'deg'); im.alt = alt; im.loading = 'lazy'; im.src = src; li.append(im, el('b', '', name)); if (where) li.append(el('span', '', where)); return li; };
     const staff = () => [['rikko', 'Rikko Smjorden'], ['sinret', 'Sinret Fjorddenson']].map(([f, n], i) => { const li = card(`${base}app/img/${f}.jpg`, n, `${t.staff}, ${t.se}`, n, i + 1); li.dataset.staff = '1'; return li; });
+    const again = el('div'), count = () => { const n = hidden().length; again.textContent = ''; if (n) again.append(el('span', 'spv-f', t.hid(n) + ' '), btn('spv-lnk', t.unhide, () => { hidden([]); count(); fill(); })); };
+    const law = btn('spv-lnk', t.rulesH, () => sheet(t, t.rulesH, law).append(rules(t)));
+    foot.after(again, law);
     async function fill(more) {
       foot.textContent = ''; if (!more) { last = ''; wall.replaceChildren(...staff()); }
       const w = el('p', 'spv-f', t.load); foot.append(w);
       try {
         const a = await db.list(last); foot.textContent = ''; const before = wall.querySelector('[data-staff]');
-        a.forEach((x, i) => { const s = pic(x.img); if (s) wall.insertBefore(card(s, t.vol(x.n), land(x.c, sv), t.alt(x.n, land(x.c, sv)), i), before); });
+        const not = hidden(); count();
+        a.forEach((x, i) => { const s = pic(x.img); if (!s || not.includes(x.id)) return; const li = card(s, t.vol(x.n), land(x.c, sv), t.alt(x.n, land(x.c, sv)), i), b = btn('spv-op', t.opt, () => complain(t, db, x, b, () => { li.remove(); count(); })); b.setAttribute('aria-label', t.optOf(x.n)); li.append(b); wall.insertBefore(li, before); });
         if (a.length) last = a[a.length - 1].at; else if (!more) foot.append(el('p', 'spv-f', t.none));
         if (a.length >= PAGE) foot.append(btn('spv-b g', t.more, () => fill(true)));
       } catch (e) { foot.textContent = ''; foot.append(el('p', 'spv-f', t.err)); if (more) foot.append(btn('spv-b g', t.again, () => fill(true))); }
@@ -492,8 +541,9 @@
       im.alt = t.done; im.src = out.toDataURL('image/jpeg', .9); frame.append(im); msg.setAttribute('aria-live', 'polite');
       const lab = el('label', '', t.country), sel = el('select'); sel.id = 'spv-c'; sel.append(new Option(t.noSay, '')); LANDS.map(c => [land(c, sv), c]).sort((a, b) => a[0].localeCompare(b[0], sv ? 'sv' : 'en')).forEach(([n, c]) => sel.append(new Option(n, c))); lab.append(sel);
       const ck = el('label', 'ck'), box = el('input'); box.type = 'checkbox'; box.id = 'spv-ok'; ck.append(box, el('span', '', t.yes));
+      const ck2 = el('label', 'ck'), box2 = el('input'), law = el('details'), sum = el('summary', 'spv-lnk', t.read); box2.type = 'checkbox'; box2.id = 'spv-ru'; ck2.append(box2, el('span', '', t.agree)); law.append(sum, rules(t));
       const send = btn('spv-b', t.send, async () => {
-        if (!box.checked) { msg.textContent = t.tick; box.focus(); return; }
+        const miss = [box, box2].find(b => !b.checked); if (miss) { msg.textContent = t.tick; miss.focus(); return; }
         send.disabled = again.disabled = true; msg.textContent = t.sending;
         const c = canvas(UP, UP * H / W), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(out, 0, 0, c.width, c.height);
         try { let q = .8, s; do { s = c.toDataURL('image/jpeg', q).split(',')[1]; q -= .12; } while (s.length > 170000 && q > .3); await db.send(s, sel.value); } catch (e) { send.disabled = again.disabled = false; msg.textContent = t.sendErr; return; }
@@ -506,7 +556,7 @@
         try { if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
         const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'volunteer.jpg'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); msg.textContent = matchMedia('(pointer: coarse)').matches ? t.saved : '';
       }, 'image/jpeg', .92));
-      const r = el('div', 'spv-row'); r.append(send, again, save); form.append(lab, ck, r); frame.style.setProperty('--b', '270px'); body.replaceChildren(frame, el('p', 'spv-big', t.done), form, msg); d.scrollTop = 0;
+      const r = el('div', 'spv-row'); r.append(send, again, save); form.append(lab, ck, ck2, law, r); frame.style.setProperty('--b', '270px'); body.replaceChildren(frame, el('p', 'spv-big', t.done), form, msg); d.scrollTop = 0;
     }
     start();
   }

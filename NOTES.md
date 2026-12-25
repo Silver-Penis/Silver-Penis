@@ -56,14 +56,35 @@ match /signals/volunteers {
   allow get: if true;
   allow create, update: if request.auth != null
     && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
-    && getAfter(/databases/$(database)/documents/volunteers_new/$(request.auth.uid)).data.at == request.time;
+    && (getAfter(/databases/$(database)/documents/volunteers_new/$(request.auth.uid)).data.at == request.time
+      || getAfter(/databases/$(database)/documents/volunteer_reporters/$(request.auth.uid)).data.at == request.time);
+}
+match /volunteer_reports/{id} {
+  allow read, delete: if desk();
+  allow create, update: if request.auth != null && id == request.resource.data.t + '_' + request.auth.uid
+    && request.resource.data.keys().hasOnly(['t', 'why', 'at']) && request.resource.data.at == request.time
+    && request.resource.data.why in ['rule', 'no', 'young', 'person']
+    && exists(/databases/$(database)/documents/volunteers/$(request.resource.data.t));
+}
+match /volunteer_reporters/{uid} {
+  allow create, update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['t', 'at']) && request.resource.data.at == request.time
+    && getAfter(/databases/$(database)/documents/volunteer_reports/$(request.resource.data.t + '_' + uid)).data.at == request.time;
 }
 ```
 
-`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
+NOT IN THE DATABASE YET: the second line of the bell, `volunteer_reports` and `volunteer_reporters`. They must go in before a version with the Report button goes live, or every report says that it did not arrive.
+
+Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
+
+`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture, or a report, in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
 
 `.github/workflows/volunteer-photo.yml` reads it every five minutes or so and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
 
 The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
+
+## Test pilots for Google Play
+
+`testers.js` is the card that asks people to join the closed test, on the app's Home and on the website. It stays away until both addresses in `JOIN` are filled in, and nobody is asked before the band has said yes to it. The top of the file says how the Google group must be set.

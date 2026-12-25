@@ -34,13 +34,14 @@ code{display:block;background:#170838;border:1px solid #3a2470;border-radius:10p
   <button type="button" id="copy">Copy the code</button>
 </div>
 <div id="in" hidden>
+  <div id="rep" hidden><h2>Reported</h2><ul id="bad"></ul></div>
   <h2>Waiting</h2><ul id="new"></ul>
   <h2>On the wall</h2><ul id="wall"></ul>
   <div class="r"><button type="button" id="more" hidden>Older pictures</button></div>
 </div>
 </main>
 <script src="scores.js?v=5"></script>
-<script src="volunteers.js?v=6"></script>
+<script src="volunteers.js?v=7"></script>
 <script>
 (async()=>{
 const $=id=>document.getElementById(id),A=window.deskApi||SPVolunteers.api,say=t=>{$('say').textContent=t;};
@@ -52,11 +53,18 @@ function card(x,wall){
   let sure=false;const off=b(wall?'Take it down':'Throw it away','',()=>{if(!sure){sure=true;off.textContent='Sure?';return;}act(()=>A.bin(x,wall));});
   if(!wall)r.append(b('Hang it','y',()=>act(()=>A.hang(x))));r.append(off);li.append(im,p,r);return li;
 }
+const WHY={rule:'It breaks the rules',no:'Somebody has not said yes',young:'Somebody may be under 18',person:'This volunteer keeps misbehaving'};
+function told(x){
+  const li=card(x,true),p=document.createElement('div'),r=li.querySelector('.r');p.textContent=[...new Set(x.why)].map(k=>`${WHY[k]||'No reason given'}: ${x.why.filter(z=>z===k).length}`).join('. ')+'.';r.before(p);
+  const go=(t,c,down)=>b(t,c,async()=>{r.querySelectorAll('button').forEach(k=>k.disabled=true);try{await A.settle(x,down);await fill();}catch(e){say('That did not work. Try again in a moment.');r.querySelectorAll('button').forEach(k=>k.disabled=false);}});
+  if(x.img)r.replaceChildren(go('Take it down','y',true),go('Leave it up','',false));else{li.querySelector('img').remove();r.replaceChildren(go('It is already down. Clear this','',false));}
+  return li;
+}
 let last='';
 async function fill(){
-  const [n,w]=await Promise.all([A.waiting(''),A.list('')]);last=w.length?w[w.length-1].at:'';
+  const [n,w,q]=await Promise.all([A.waiting(''),A.list(''),A.reports?A.reports().catch(()=>[]):[]]);$('bad').replaceChildren(...q.map(told));$('rep').hidden=!q.length;last=w.length?w[w.length-1].at:'';
   $('new').replaceChildren(...n.map(x=>card(x)));$('wall').replaceChildren(...w.map(x=>card(x,true)));$('more').hidden=w.length<12;
-  say(n.length?(n.length>=12?'Twelve or more pictures are waiting. The oldest are first.':n.length===1?'One picture is waiting.':`${n.length} pictures are waiting.`):'Nothing is waiting. Have a fika.');
+  say((q.length?(q.length===1?'One volunteer has been reported. ':`${q.length} volunteers have been reported. `):'')+(n.length?(n.length>=12?'Twelve or more pictures are waiting. The oldest are first.':n.length===1?'One picture is waiting.':`${n.length} pictures are waiting.`):'Nothing is waiting. Have a fika.'));
 }
 $('more').onclick=async()=>{try{const w=await A.list(last);if(w.length)last=w[w.length-1].at;$('wall').append(...w.map(x=>card(x,true)));$('more').hidden=w.length<12;}catch(e){say('The older pictures could not be reached.');}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied';}catch(e){getSelection().selectAllChildren($('code'));}};
