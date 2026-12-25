@@ -62,6 +62,8 @@ nav .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-widt
 nav .scroll::-webkit-scrollbar{display:none}
 nav .scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px clamp(8px,.72vw,11px);border-radius:8px;font-weight:500;font-size:15px}
 nav .scroll a:hover,nav .scroll a.on{background:var(--bg3);color:var(--cyan)}
+nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:17px;height:17px;margin-right:4px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M9.2 4 7.6 6.2H4.4A2.4 2.4 0 0 0 2 8.6v9A2.4 2.4 0 0 0 4.4 20h15.2a2.4 2.4 0 0 0 2.4-2.4v-9a2.4 2.4 0 0 0-2.4-2.4h-3.2L14.8 4zM12 8.3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 2.1a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M9.2 4 7.6 6.2H4.4A2.4 2.4 0 0 0 2 8.6v9A2.4 2.4 0 0 0 4.4 20h15.2a2.4 2.4 0 0 0 2.4-2.4v-9a2.4 2.4 0 0 0-2.4-2.4h-3.2L14.8 4zM12 8.3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 2.1a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(min-width:1024px) and (max-width:1240px){html[lang=sv] nav .scroll a[href="#volunteers"]::before{display:none}}
 .count{flex:none;display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
 .count img{width:30px;height:30px}
 @media(max-width:1180px){nav .scroll a{padding:10px 6px;font-size:14.5px}nav .home img{height:20px}nav .snd .sndt{display:none}}
@@ -582,7 +584,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="round.js?v=6"></script>
 <script src="almanac.js?v=2"></script>
 <script src="radio.js?v=4"></script>
-<script src="volunteers.js?v=2"></script>
+<script src="volunteers.js?v=3"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>

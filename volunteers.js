@@ -193,7 +193,12 @@
   const getArt = base => artP || (artP = Promise.all(['media/box-tall.webp' + V, 'media/box-wide.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))).then(a => ({ tall: a[0], wide: a[1], roR: a[2], roL: a[3] })).catch(e => { artP = null; throw e; }));
 
   // ---- The page
+  // The camera beside the heading, drawn like the radio, and the small one inside the button.
+  const CAM = '<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M40 20 47 7h26l7 13z" fill="#d9dbe8" stroke="#1a0626" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="12" width="17" height="10" rx="3" fill="#ff2d9c" stroke="#1a0626" stroke-width="3"/><rect x="4" y="19" width="112" height="69" rx="12" fill="#b9bdce"/><path d="M4 40V31a12 12 0 0 1 12-12h88a12 12 0 0 1 12 12v9z" fill="#eef0f7"/><rect x="4" y="19" width="112" height="69" rx="12" fill="none" stroke="#1a0626" stroke-width="3"/><circle cx="60" cy="54" r="27" fill="#1a0626"/><circle cx="60" cy="54" r="20" fill="none" stroke="#8d8fa6" stroke-width="3"/><circle cx="60" cy="54" r="14.5" fill="#22e1ff"/><circle cx="60" cy="54" r="7.5" fill="#0d0424"/><circle cx="54" cy="47.5" r="4" fill="#fff"/><rect x="92" y="27" width="16" height="11" rx="3" fill="#ffd23f" stroke="#1a0626" stroke-width="2.5"/></svg>';
+  const CAMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.2 4 7.6 6.2H4.4A2.4 2.4 0 0 0 2 8.6v9A2.4 2.4 0 0 0 4.4 20h15.2a2.4 2.4 0 0 0 2.4-2.4v-9a2.4 2.4 0 0 0-2.4-2.4h-3.2L14.8 4zM12 8.3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 2.1a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z"/></svg>';
   const CSS = `
+.spv-hd{display:flex;align-items:center;gap:14px;margin-bottom:10px}.spv-hd>svg{flex:none;width:92px;height:auto}.spv-hd>div{min-width:0}.spv-hd h2,.spv-hd h3{margin:0}
+.spv-b svg{flex:none;width:25px;height:25px;margin-right:9px}
 .spv-shutdoor{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .spv{color:#f3eefe;font-family:Jost,system-ui,sans-serif}
 .spv p{margin:0 0 .8em}.spv .spv-f{font-size:14px;color:#c9bfe6}
@@ -241,9 +246,10 @@
     opt = opt || {}; const sv = !!opt.sv, t = T[sv ? 'sv' : 'en'], base = opt.base || '', db = opt.api || api;
     if (!document.getElementById('spv-css')) { const s = el('style'); s.id = 'spv-css'; s.textContent = CSS; document.head.appendChild(s); }
     host.classList.add('spv'); host.textContent = '';
-    const st = el('p', 'spv-st'), wall = el('ul', 'spv-wall'), foot = el('div', 'spv-row'), row = el('div', 'spv-row'), go = btn('spv-b', t.go);
-    st.setAttribute('aria-live', 'polite'); row.appendChild(go);
-    host.append(el('p', opt.kick || 'kick', t.kick), el(opt.h || 'h3', '', t.h), el('p', '', t.p), row, st, wall, foot, Object.assign(el('p', 'spv-f', t.priv), { style: 'margin:14px 0 0' }));
+    const st = el('p', 'spv-st'), wall = el('ul', 'spv-wall'), foot = el('div', 'spv-row'), row = el('div', 'spv-row'), go = btn('spv-b', t.go), head = el('div', 'spv-hd'), name = el('div');
+    st.setAttribute('aria-live', 'polite'); row.appendChild(go); go.insertAdjacentHTML('afterbegin', CAMB);
+    head.innerHTML = CAM; name.append(el('p', opt.kick || 'kick', t.kick), el(opt.h || 'h3', '', t.h)); head.append(name);
+    host.append(head, el('p', '', t.p), row, st, wall, foot, Object.assign(el('p', 'spv-f', t.priv), { style: 'margin:14px 0 0' }));
     let last = '', begun = false;
     const card = (src, name, where, alt, i) => { const li = el('li'), im = el('img'); li.style.setProperty('--r', [-1.3, .9, -.5, 1.4][i % 4] + 'deg'); im.alt = alt; im.loading = 'lazy'; im.src = src; li.append(im, el('b', '', name)); if (where) li.append(el('span', '', where)); return li; };
     const staff = () => [['rikko', 'Rikko Smjorden'], ['sinret', 'Sinret Fjorddenson']].map(([f, n], i) => { const li = card(`${base}app/img/${f}.jpg`, n, `${t.staff}, ${t.se}`, n, i + 1); li.dataset.staff = '1'; return li; });
