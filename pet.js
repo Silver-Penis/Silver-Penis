@@ -843,7 +843,6 @@
       if (r('want').textContent !== think) r('want').textContent = think;
       const night = bedtime();
       el.querySelector('[data-a="read"]').hidden = night; el.querySelector('[data-a="tuck"]').hidden = !night;
-      el.querySelector('[data-a="treat"]').setAttribute('aria-expanded', String(openTray));
       drawBond();
     }
     function drawBond() {
@@ -865,7 +864,7 @@ ${(s.mem || []).length ? `<p class="fh">${t.memH}</p><ul class="lg">${s.mem.slic
 ${s.diary ? `<p class="fh" id="${el.id || 'spp'}-log">${t.logT}</p>${logHtml(s.diary)}` : ''}<p class="dim">${t.grow}</p>`;
     }
     function drawTray() {
-      const e = r('tray'); e.hidden = !openTray; r('meters').hidden = openTray; if (!openTray) return;
+      const e = r('tray'); e.hidden = !openTray; r('meters').hidden = openTray; el.querySelector('[data-a="treat"]').setAttribute('aria-expanded', String(openTray)); if (!openTray) return;
       const w = wish(s), done = !wishOpen() || w[0] !== 'treat', cv = w[1];
       e.innerHTML = `<p>${t.trayH}${done ? '' : ' ' + t.crave(TICON[cv] + ' ' + t.treats[cv])}</p><div>${TREATS.map(id => `<button type="button" data-t="${id}"${!done && id === cv ? ' class="cv"' : ''}><span aria-hidden="true">${TICON[id]}</span><small>${t.treats[id]}</small></button>`).join('')}</div>`;
     }
@@ -974,6 +973,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       s = load();
       const sleeping = asleep(), L = level(s.bond), P = PERS[s.pers];
       let lv = 0, line = '', ms;
+      if (openTray && a !== 'treat') { openTray = false; drawTray(); }   // any other button puts the treats away and does its own job
       if (a === 'treat') { openTray = !openTray; openFile = false; drawTray(); drawFile(); draw(); if (openTray) { const c = r('tray').querySelector('.cv') || r('tray').querySelector('button'); if (c) c.focus({ preventScroll: true }); } return; }
       if (a === 'tuck') {
         if (s.tuck === nightKey()) { say(t.tucked); return; }
