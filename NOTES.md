@@ -27,6 +27,7 @@ House rules:
 
 `volunteers.js` is the camera and the gallery, `desk.html` is where the band looks at new pictures, `vision/` is the part that finds heads (MediaPipe tasks-vision 0.10.21 and two of its models, Apache 2.0, with the input description added to the models). `vision/` is 10 MB and is fetched only when somebody opens the camera. Never fetch it with the page.
 
+- The box is `media/foil-box.webp`, close to a cube, with no tuft of foil on top: the band does not want one there. It is made by `foil_box.py`, which is kept with the band's film files. If the picture is changed, `FRONT` in `volunteers.js` must say where its front is.
 - The backgrounds and the props are drawn in `media/dress.mjs`, fetched when the camera is opened. A new prop also needs its name in both languages in `volunteers.js`. Props lie on top of the finished picture and never replace the box. `V` in `volunteers.js` is the version number of that file, the boxes and `vision/`.
 - The top of `volunteers.js` lists the five ways a face is kept out. None of them may be removed to make something look better.
 - A picture waits in `volunteers_new` until it is hung from the desk. Nothing may go straight to the wall.

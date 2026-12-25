@@ -15,7 +15,7 @@
    SPVolunteers.api                          the database: send, mine, remove, list, and for the desk: waiting, hang, bin, isDesk
    The database rules are in NOTES.md. */
 (function () {
-  const W = 720, H = 900, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=1', MANY = 8;
+  const W = 720, H = 900, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=2', MANY = 8;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const snd = (n, x) => { try { window.SPSound && SPSound.play(n, x); } catch (e) {} };
@@ -31,7 +31,7 @@
       title: 'Portrait department', close: 'Close', prep: 'The Institute is unfolding the foil.', prepS: 'The first time takes a little longer.', loadErr: 'The foil did not arrive. Check the connection and try again.', again: 'Try again',
       noCam: 'The camera did not answer. You may have said no to it, or this browser may not allow it.', file: 'Take the picture with the phone instead', wake: 'One moment.',
       find: 'Show the Institute your head.', near: 'A little further back, please.', ok: 'Good. Hold still, or do not.', many: n => `${n} heads. ${n} boxes. This is a good day.`,
-      box: 'Box', tall: 'Tall', wide: 'Wide', rooms: 'Background', room: { paper: 'Paper', sunset: 'Sunset', stage: 'The stage', bottom: 'The bottom of the sea' }, props: 'Props', prop: { comb: 'Comb', beak: 'Beak', shades: 'Sunglasses', cap: 'Shower cap', guitar: 'Guitar', keys: 'Keys', sax: 'Saxophone', mic: 'Microphone', fika: 'Coffee and a bun', duck: 'Duck', piano: 'Falling piano', badge: 'Badge', sign: 'Sign', tuppen: 'Another Tuppen' }, wear: 'Take what you need. Drag to move it, pull the corner to size and turn it.', full: 'That is enough things. Put one back first.', off: 'Put it back', size: 'Size and turn', next: 'It is finished', change: 'Change it', snap: 'Take the picture', noHead: 'No head was found, so no picture was taken. Face the camera and try again.', leak: 'The box did not fit properly, so the picture was thrown away. Try again, a little closer to the light.',
+      rooms: 'Background', room: { paper: 'Paper', sunset: 'Sunset', stage: 'The stage', bottom: 'The bottom of the sea' }, props: 'Props', prop: { comb: 'Comb', beak: 'Beak', shades: 'Sunglasses', cap: 'Shower cap', guitar: 'Guitar', keys: 'Keys', sax: 'Saxophone', mic: 'Microphone', fika: 'Coffee and a bun', duck: 'Duck', piano: 'Falling piano', badge: 'Badge', sign: 'Sign', tuppen: 'Another Tuppen' }, wear: 'Take what you need. Drag to move it, pull the corner to size and turn it.', full: 'That is enough things. Put one back first.', off: 'Put it back', size: 'Size and turn', next: 'It is finished', change: 'Change it', snap: 'Take the picture', noHead: 'No head was found, so no picture was taken. Face the camera and try again.', leak: 'The box did not fit properly, so the picture was thrown away. Try again, a little closer to the light.',
       done: 'This is a head.', country: 'Country', noSay: 'I would rather not say', yes: 'Everyone in the picture is 18 or over and is happy for it to be shown on the band\'s website and in the app.', send: 'Hand it in', redo: 'Take another', save: 'Save it', sending: 'It is on its way.', sendErr: 'It did not arrive. Your picture is still here, so try again in a moment.', tick: 'Please tick the box first. The small one.',
       saved: 'Hold a finger on the picture to save it.', back: 'Back to the gallery'
     },
@@ -44,7 +44,7 @@
       title: 'Porträttavdelningen', close: 'Stäng', prep: 'Institutet vecklar ut folien.', prepS: 'Första gången tar det lite längre tid.', loadErr: 'Folien kom inte fram. Kontrollera uppkopplingen och försök igen.', again: 'Försök igen',
       noCam: 'Kameran svarade inte. Du kanske sa nej till den, eller så tillåter webbläsaren den inte.', file: 'Ta bilden med mobilen i stället', wake: 'Ett ögonblick.',
       find: 'Visa Institutet ditt huvud.', near: 'Lite längre bak, tack.', ok: 'Bra. Stå still, eller låt bli.', many: n => `${n} huvuden. ${n} lådor. Det är en bra dag.`,
-      box: 'Låda', tall: 'Hög', wide: 'Bred', rooms: 'Bakgrund', room: { paper: 'Papper', sunset: 'Solnedgång', stage: 'Scenen', bottom: 'Havets botten' }, props: 'Rekvisita', prop: { comb: 'Kam', beak: 'Näbb', shades: 'Solglasögon', cap: 'Duschmössa', guitar: 'Gitarr', keys: 'Klaviatur', sax: 'Saxofon', mic: 'Mikrofon', fika: 'Kaffe och bulle', duck: 'Anka', piano: 'Fallande flygel', badge: 'Märke', sign: 'Skylt', tuppen: 'En Tuppen till' }, wear: 'Ta det du behöver. Dra för att flytta, dra i hörnet för storlek och lutning.', full: 'Det räcker med saker. Lägg tillbaka en först.', off: 'Lägg tillbaka', size: 'Storlek och lutning', next: 'Den är färdig', change: 'Ändra den', snap: 'Ta bilden', noHead: 'Inget huvud hittades, så ingen bild togs. Titta mot kameran och försök igen.', leak: 'Lådan satt inte som den skulle, så bilden slängdes. Försök igen, lite närmare ljuset.',
+      rooms: 'Bakgrund', room: { paper: 'Papper', sunset: 'Solnedgång', stage: 'Scenen', bottom: 'Havets botten' }, props: 'Rekvisita', prop: { comb: 'Kam', beak: 'Näbb', shades: 'Solglasögon', cap: 'Duschmössa', guitar: 'Gitarr', keys: 'Klaviatur', sax: 'Saxofon', mic: 'Mikrofon', fika: 'Kaffe och bulle', duck: 'Anka', piano: 'Fallande flygel', badge: 'Märke', sign: 'Skylt', tuppen: 'En Tuppen till' }, wear: 'Ta det du behöver. Dra för att flytta, dra i hörnet för storlek och lutning.', full: 'Det räcker med saker. Lägg tillbaka en först.', off: 'Lägg tillbaka', size: 'Storlek och lutning', next: 'Den är färdig', change: 'Ändra den', snap: 'Ta bilden', noHead: 'Inget huvud hittades, så ingen bild togs. Titta mot kameran och försök igen.', leak: 'Lådan satt inte som den skulle, så bilden slängdes. Försök igen, lite närmare ljuset.',
       done: 'Detta är ett huvud.', country: 'Land', noSay: 'Det vill jag inte säga', yes: 'Alla på bilden har fyllt 18 år och vill gärna att den visas på bandets webbplats och i appen.', send: 'Lämna in den', redo: 'Ta en ny', save: 'Spara den', sending: 'Den är på väg.', sendErr: 'Den kom inte fram. Bilden är kvar här, så försök igen om en stund.', tick: 'Kryssa i rutan först. Den lilla.',
       saved: 'Håll fingret på bilden för att spara den.', back: 'Tillbaka till galleriet'
     }
@@ -101,16 +101,24 @@
     eyesP.catch(() => { eyesP = null; });
     return eyesP;
   }
-  // Heads in a canvas, in its own pixels: middle x, chin y, width of the face and how much it leans.
+  // Heads in a canvas, in its own pixels: the middle of the face, its width, how much it leans, and low: how far below the middle nothing of the head is left, counted in faces.
+  const LOW = .64;   // the chin is at .5
   function heads(E, c, least) {
     return E.face.detect(c).detections.filter(d => d.categories[0].score >= least).map(d => {
-      const b = d.boundingBox, k = d.keypoints, a = k[0], z = k[1], roll = a && z ? Math.atan2((z.y - a.y) * c.height, (z.x - a.x) * c.width) : 0;
-      return { x: b.originX + b.width / 2, y: b.originY + b.height, w: Math.max(b.width, b.height), roll: Math.abs(roll) < 1.2 ? clamp(roll * .8, -.45, .45) : 0, s: d.categories[0].score };
+      const b = d.boundingBox, k = d.keypoints, w = Math.max(b.width, b.height), X = b.originX + b.width / 2, Y = b.originY + b.height / 2, h = { x: X, y: Y, w, roll: 0, low: LOW, s: d.categories[0].score };
+      if (k.length < 6) return h;
+      const lean = Math.atan2((k[1].y - k[0].y) * c.height, (k[1].x - k[0].x) * c.width); if (Math.abs(lean) < 1.2) h.roll = clamp(lean, -.75, .75);
+      // seen along the head itself: how far down the mouth is (an open one pushes the chin down), and where the ears are (a turned head has its back to one side)
+      const u = Math.cos(h.roll), v = Math.sin(h.roll), on = (q, a, z) => ((q.x * c.width - X) * a + (q.y * c.height - Y) * z) / w;
+      const eye = (on(k[0], -v, u) + on(k[1], -v, u)) / 2, mouth = on(k[3], -v, u), side = clamp((on(k[4], u, v) + on(k[5], u, v)) / 2 * .8, -.3, .3) * w;
+      h.low = clamp(mouth + (mouth - eye) * .95, LOW, .9); h.x += side * u; h.y += side * v;
+      return h;
     });
   }
-  // The front of the box in each drawing (parts of the picture), and how wide the front is, counted in faces.
-  const BOX = { tall: { f: [.191, .2719, .7402, .6673], w: 1.95, r: 1.08 / .86 }, wide: { f: [.0529, .2896, .7675, .645], w: 2.45, r: .98 / 1.16 } };
-  const BELOW = .30, CUT = .24;                            // the box ends this far under the chin, and nothing above CUT is drawn. In faces
+  // The box is close to a cube and sits on the head. FRONT is its front in the drawing (parts of the picture: left, top, width, height).
+  // The front ends UNDER below the cut and reaches OVER above the middle of the face. The drawing is made by foil_box.py, which lives with the band's film files.
+  const FRONT = [.196, .152, .783, .81], OVER = .92, UNDER = .07;
+  const front = h => h.w * (h.low + UNDER + OVER) * (h.extra ? 1.2 : 1);
 
   const PAPERS = [['#f0dfbd', '#d8402c', '#c23524', '#a6cbb6'], ['#a9d6c5', '#ff4fa3', '#e63a8d', '#f0dfbd'], ['#f3c334', '#2457c5', '#1d48a8', '#d8402c'], ['#ef9ac0', '#f6d24a', '#e9bd26', '#2457c5']];
   const papers = {};
@@ -165,22 +173,27 @@
     // once more in full size: the edge of the small one is soft, and here nothing soft will do
     cut(l, hs, 1); cut(e, hs, 1);
   }
-  // From the top of the picture to below the chin, a good deal wider than the head, is emptied.
+  // Everything from below the chin and upwards, as the head leans and a good deal wider than it, is emptied. When it leans a lot, straight up from the chin as well.
   // For a face found afterwards (extra), only the place where its box goes.
-  function cut(g, hs, k) { hs.forEach(h => { const r = h.w * (h.extra ? .8 : 1.62) * k, a = h.extra ? (h.y - h.w * 1.5) * k : 0; g.clearRect(h.x * k - r, a, r * 2, (h.y + h.w * CUT) * k - a); }); }
-
-  function drawBox(x, h, kind, art) {
-    const b = BOX[kind], im = art[kind], fw = h.w * b.w, iw = fw / b.f[2], ih = iw * im.naturalHeight / im.naturalWidth, fh = b.f[3] * ih;
-    x.save(); x.translate(h.x, h.y + h.w * BELOW); x.rotate(h.roll);
-    const X = -(b.f[0] + b.f[2] / 2) * iw, Y = -fh - b.f[1] * ih;
-    x.drawImage(im, X, Y, iw, ih); x.restore();
+  function cut(g, hs, k) {
+    hs.forEach(h => {
+      const r = h.w * (h.extra ? .92 : 1.62), low = h.w * h.low, top = h.extra ? h.w * 1.1 : 3000;
+      g.save(); g.scale(k, k); g.translate(h.x, h.y); g.save(); g.rotate(h.roll); g.clearRect(-r, -top, r * 2, top + low); g.restore();
+      if (!h.extra && Math.abs(h.roll) > .55) g.clearRect(-r, -3000, r * 2, 3000 + h.w * .5);
+      g.restore();
+    });
+  }
+  function drawBox(x, h, turned, art) {
+    const n = front(h), w = n / FRONT[2], t = n / FRONT[3];
+    x.save(); x.translate(h.x, h.y); x.rotate(h.roll); if (turned) x.scale(-1, 1);
+    x.drawImage(art.box, -(FRONT[0] + FRONT[2] / 2) * w, h.w * (h.low + UNDER) * (h.extra ? 1.1 : 1) - (FRONT[1] + FRONT[3]) * t, w, t); x.restore();
   }
   // What lies on top: the props, and the number, which is always read.
   function onTop(x, st, props) {
     (props || []).forEach(p => { const w = p.w, h = w * p.pic.height / p.pic.width; x.save(); x.translate(p.x, p.y); x.rotate(p.turn); x.drawImage(p.pic, -w / 2, -h / 2, w, h); x.restore(); });
     x.font = '700 31px Jost,system-ui,sans-serif'; const w = x.measureText(st.name).width + 36, lx = st.side ? 22 : W - w - 22; x.fillStyle = '#1b1722'; x.fillRect(lx, H - 74, w, 50); x.fillStyle = '#f6ecd6'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText(st.name, lx + 18, H - 47);
   }
-  // Put the picture together. st: {kind, room, paper, side, name}. props: [{pic, x, y, w, turn}], w is the width on the picture
+  // Put the picture together. st: {room, paper, side, name}. props: [{pic, x, y, w, turn}], w is the width on the picture
   function compose(out, hs, st, art, props) {
     const x = out.getContext('2d'), k = out.width / W; x.setTransform(k, 0, 0, k, 0, 0); x.imageSmoothingQuality = 'high';
     x.drawImage(room(st, art), 0, 0);
@@ -189,7 +202,7 @@
       x.globalAlpha = .28; x.drawImage(sh, 12, 13); x.globalAlpha = 1;
       for (let i = 0; i < 12; i++) x.drawImage(wh, Math.cos(i * Math.PI / 6) * 5, Math.sin(i * Math.PI / 6) * 5);
       x.drawImage(layer, 0, 0);
-      hs.slice().sort((a, b) => a.w - b.w).forEach((h, i, all) => drawBox(x, h, h.extra ? 'wide' : all.length > 1 && i % 2 ? (st.kind === 'tall' ? 'wide' : 'tall') : st.kind, art));
+      hs.slice().sort((a, b) => a.w - b.w).forEach((h, i) => drawBox(x, h, i % 2, art));
     }
     {
       const r = 168, rx = st.side ? W - r - 14 : 14, ry = H - r - 48; x.drawImage(st.side ? art.roL : art.roR, rx, ry, r, r);
@@ -204,7 +217,7 @@
     const full = canvas(W, H), f = full.getContext('2d'), t = canvas(360, 450), g = t.getContext('2d'), found = []; f.fillStyle = '#9a9a9a'; f.fillRect(0, 0, W, H); f.drawImage(layer, 0, 0);
     const look = (sx, sy, sw, sh) => {
       g.drawImage(full, sx, sy, sw, sh, 0, 0, 360, 450); const k = sw / 360;
-      heads(E, t, .64).forEach(h => { const n = { x: sx + h.x * k, y: sy + h.y * k, w: h.w * k, roll: h.roll, s: h.s, extra: true }; if (!found.some(q => Math.hypot(q.x - n.x, q.y - n.y) < Math.max(q.w, n.w) * .7)) found.push(n); });
+      heads(E, t, .64).forEach(h => { const n = { x: sx + h.x * k, y: sy + h.y * k, w: h.w * k, roll: h.roll, low: h.low, s: h.s, extra: true }; if (!found.some(q => Math.hypot(q.x - n.x, q.y - n.y) < Math.max(q.w, n.w) * .7)) found.push(n); });
     };
     look(0, 0, W, H); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) look(c * W / 4, r * H / 4, W / 2, H / 2);
     return found;
@@ -217,7 +230,7 @@
 
   let artP = null;
   const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
-  const getArt = base => artP || (artP = Promise.all([import(new URL(base + 'media/dress.mjs' + V, document.baseURI).href), ...['media/box-tall.webp' + V, 'media/box-wide.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))]).then(a => ({ wear: a[0], tall: a[1], wide: a[2], roR: a[3], roL: a[4] })).catch(e => { artP = null; throw e; }));
+  const getArt = base => artP || (artP = Promise.all([import(new URL(base + 'media/dress.mjs' + V, document.baseURI).href), ...['media/foil-box.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))]).then(a => ({ wear: a[0], box: a[1], roR: a[2], roL: a[3] })).catch(e => { artP = null; throw e; }));
 
   // ---- The page
   // The camera beside the heading, drawn like the radio, and the small one inside the button.
@@ -250,9 +263,7 @@
 .spv-n{position:absolute;inset:0;display:grid;place-items:center;font:italic 900 130px Montserrat,sans-serif;color:#fff;-webkit-text-stroke:14px #0d0424;paint-order:stroke;pointer-events:none}
 .spv-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.spv-fl.on{animation:spvfl .7s ease-out}@keyframes spvfl{from{opacity:.9}to{opacity:0}}
 .spv-m{margin:0;text-align:center;font-weight:500;min-height:1.5em;text-wrap:balance}
-.spv-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;width:100%}
-.spv-seg{display:inline-flex;border:1px solid #22e1ff;border-radius:999px;overflow:hidden;justify-self:start}
-.spv-seg button{border:0;background:none;color:#c9bfe6;min-height:46px;padding:0 13px;font:700 15px Jost,sans-serif;cursor:pointer}.spv-seg button[aria-pressed=true]{background:#22e1ff;color:#0d0424}
+.spv-ctl{display:flex;justify-content:center;width:100%}
 .spv-shut{width:76px;height:76px;border-radius:16px;border:4px solid #fff;cursor:pointer;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 26%,#b7b9c9 46%,#fff 58%,#9a9cb3 80%,#e8e9f2);box-shadow:0 0 0 4px #ff2d9c}
 .spv-shut:disabled{opacity:.4;cursor:default}
 .spv-tray{display:flex;gap:8px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px;flex:none}.spv-tray::-webkit-scrollbar{display:none}
@@ -341,7 +352,7 @@
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'spv-t'); d.dataset.nosnd = '1'; bird.src = base + 'app/img/rooster.png'; bird.alt = '';
     const x = btn('spv-x', '×', shut); x.setAttribute('aria-label', t.close); top.append(bird, h, x); d.append(top, body); document.body.appendChild(d);
     const medals = v => { try { SPLoyal.hold(v); } catch (e) {} }, hold = document.documentElement.style.overflow; medals(1); document.documentElement.style.overflow = 'hidden'; x.focus();
-    const S = { kind: 'tall', room: '', paper: 0, side: 0, hs: [], props: [], name: t.vol('').trim().toUpperCase() }; let open = true, stream = null, video = null, raf = 0, E = null, art = null, run = 0;
+    const S = { room: '', paper: 0, side: 0, hs: [], props: [], name: t.vol('').trim().toUpperCase() }; let open = true, stream = null, video = null, raf = 0, E = null, art = null, run = 0;
     const src = canvas(W, H), out = canvas(W, H), view = canvas(480, 600);
     function stop() { run++; cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; if (video) { video.srcObject = null; video = null; } }
     function shut() { if (!open) return; open = false; stop(); medals(0); [src, out, view, layer, edge, mSmall, mCut, ...Object.values(shades)].forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height)); d.remove(); document.documentElement.style.overflow = hold; removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); o.back.focus(); }
@@ -356,7 +367,7 @@
 
     const picker = again => { const i = el('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'user'); i.hidden = true; const b = btn('spv-b' + (again ? ' g' : ''), t.file, () => i.click()); i.addEventListener('change', () => { if (i.files[0]) fromFile(i.files[0]); }); const s = el('span'); s.append(b, i); return s; };
     function note(text, ...more) { body.replaceChildren(); const w = el('div', 'spv-load'); w.append(el('p', '', text), ...more); body.append(w); return w; }
-    function waiting(a, b) { const w = note(a); if (b) w.append(el('p', 'spv-f', b)); const i = el('i'); i.style.backgroundImage = `url("${new URL(base + 'media/box-tall.webp' + V, document.baseURI).href}")`; w.prepend(i); w.setAttribute('role', 'status'); }
+    function waiting(a, b) { const w = note(a); if (b) w.append(el('p', 'spv-f', b)); const i = el('i'); i.style.backgroundImage = `url("${new URL(base + 'media/foil-box.webp' + V, document.baseURI).href}")`; w.prepend(i); w.setAttribute('role', 'status'); }
 
     async function start() {
       waiting(t.prep, t.prepS);
@@ -379,11 +390,10 @@
       stream.getVideoTracks()[0].addEventListener('ended', () => { if (open && me === run) refused(); });
       try { await v.play(); } catch (e) { if (open && me === run) refused(); return; }
       if (!open || me !== run) return;
-      const frame = el('div', 'spv-pic'), msg = el('p', 'spv-m', t.find), num = el('div', 'spv-n'), ctl = el('div', 'spv-ctl'), seg = el('div', 'spv-seg'), shot = btn('spv-shut', null, count);
+      const frame = el('div', 'spv-pic'), msg = el('p', 'spv-m', t.find), num = el('div', 'spv-n'), ctl = el('div', 'spv-ctl'), shot = btn('spv-shut', null, count);
       num.hidden = true; num.setAttribute('aria-live', 'assertive'); msg.setAttribute('aria-live', 'polite'); view.setAttribute('role', 'img'); view.setAttribute('aria-label', t.done);
-      seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', t.box); ['tall', 'wide'].forEach(k => { const b = btn('', t[k], () => { S.kind = k; seg.querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', String(z === b))); snd('box'); }); b.setAttribute('aria-pressed', String(S.kind === k)); seg.append(b); });
       shot.setAttribute('aria-label', t.snap); shot.disabled = true;
-      frame.append(view, num); ctl.append(seg, shot); body.replaceChildren(frame, msg, backs(), ctl);
+      frame.append(view, num); ctl.append(shot); body.replaceChildren(frame, msg, backs(), ctl);
       let seen = [], lost = 0, counting = false, sticky = 0; const say = s => { if (msg.textContent !== s) msg.textContent = s; };
       const tick = () => {
         if (me !== run) return; raf = requestAnimationFrame(tick);
@@ -391,7 +401,7 @@
         grab(v, v.videoWidth, v.videoHeight, true);
         let now; try { now = heads(E, src, .5); } catch (e) { return; }
         // A little steadier than the eyes themselves, so that the box does not tremble.
-        if (now.length) { now.forEach(n => { const p = seen.find(q => Math.hypot(q.x - n.x, q.y - n.y) < n.w * .6); if (p) { const f = .55; ['x', 'y', 'w', 'roll'].forEach(k => { n[k] = p[k] + (n[k] - p[k]) * f; }); } }); seen = now; lost = 0; } else if (++lost > 5) seen = [];
+        if (now.length) { now.forEach(n => { const p = seen.find(q => Math.hypot(q.x - n.x, q.y - n.y) < n.w * .6); if (p) { const f = .55; ['x', 'y', 'w', 'roll', 'low'].forEach(k => { n[k] = p[k] + (n[k] - p[k]) * f; }); } }); seen = now; lost = 0; } else if (++lost > 5) seen = [];
         if (seen.length) person(E, src, seen);
         compose(view, seen, S, art);
         const close = seen.some(q => q.w > W * .40); shot.disabled = counting || !seen.length;
@@ -436,9 +446,9 @@
       async function add(p) {
         if (S.props.length >= MANY) { msg.textContent = t.full; snd('err'); return; }
         const c = await thing(p, sv, art); if (!open) return;
-        const all = S.hs.filter(h => !h.extra), n = S.props.filter(q => q.id === p.id).length, h = all[n % all.length] || S.hs[0], b = BOX[S.kind], fw = h.w * b.w, fh = fw / b.f[2] * art[S.kind].naturalHeight / art[S.kind].naturalWidth * b.f[3], w = clamp(h.w * p.size, 110, 620), u = -Math.sin(h.roll), v = Math.cos(h.roll), q = { id: p.id, pic: c, w, turn: p.turn || 0 }, ph = w * c.height / c.width, low = h.y + h.w * BELOW;
-        const up = k => { q.x = h.x - u * k; q.y = low - v * k; q.turn += h.roll; };
-        if (p.at === 'top') up(fh + ph * .36); else if (p.at === 'face') up(p.id === 'beak' ? fh * .36 : fh * .62); else { q.x = p.at === 'left' ? h.x - h.w * 1.45 : p.at === 'right' ? h.x + h.w * 1.45 : h.x; q.y = p.at === 'low' ? low + h.w * .95 : low + h.w * .5; q.x = clamp(q.x, w * .4, W - w * .4); }
+        const all = S.hs.filter(h => !h.extra), n = S.props.filter(q => q.id === p.id).length, h = all[n % all.length] || S.hs[0], fh = front(h), w = clamp(h.w * p.size * (p.at === 'top' || p.at === 'face' ? .84 : 1), 100, 620), u = -Math.sin(h.roll), v = Math.cos(h.roll), q = { id: p.id, pic: c, w, turn: p.turn || 0 }, ph = w * c.height / c.width, n0 = h.w * (h.low + UNDER);
+        const up = k => { q.x = h.x + u * (n0 - k); q.y = h.y + v * (n0 - k); q.turn += h.roll; }, low = h.y + n0;
+        if (p.at === 'top') up(fh + ph * .36); else if (p.at === 'face') up(p.id === 'beak' ? fh * .36 : fh * .62); else { q.x = p.at === 'left' ? h.x - h.w * 1.3 : p.at === 'right' ? h.x + h.w * 1.3 : h.x; q.y = p.at === 'low' ? low + h.w * .95 : low + h.w * .5; q.x = clamp(q.x, w * .4, W - w * .4); }
         if (n >= all.length) { q.x += 40; q.y += 40; }
         if (p.at === 'low') q.y = Math.min(q.y, H - ph * .5 - 30); const tp = ph * .45; q.y = clamp(q.y, Math.min(tp, H / 2), H - 40); keep(q); S.props.push(q); cur = q; snd('pop'); msg.textContent = t.wear; draw();
       }

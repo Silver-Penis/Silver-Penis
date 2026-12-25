@@ -52,7 +52,7 @@ function bottom(x, W, H, art) {
   const body = () => { x.beginPath(); x.moveTo(-190, 8); x.bezierCurveTo(-190, -110, -60, -150, 40, -128); x.bezierCurveTo(150, -104, 190, -40, 260, -60); x.lineTo(260, 60); x.bezierCurveTo(180, 90, 60, 128, -60, 116); x.bezierCurveTo(-140, 108, -190, 76, -190, 8); };
   body(); x.fillStyle = '#2f6fe0'; x.fill(); x.save(); x.clip(); fill(x, '#eaf4ff', () => x.ellipse(-80, 112, 190, 74, .06, 0, 7)); x.strokeStyle = '#a9c4e6'; x.lineWidth = 4; x.beginPath(); for (let k = 0; k < 8; k++) { x.moveTo(-160 + k * 34, 62); x.lineTo(-150 + k * 34, 130); } x.stroke(); x.restore(); body(); x.stroke();
   fill(x, '#fff', () => x.arc(-122, -14, 19, 0, 7)); x.lineWidth = 5; x.stroke(); fill(x, INK, () => x.arc(-128, -11, 9, 0, 7)); x.beginPath(); x.moveTo(-184, 36); x.quadraticCurveTo(-130, 66, -76, 44); x.stroke();
-  if (art && art.wide) { x.rotate(-.1); x.drawImage(art.wide, -112, -232, 150, 151); } x.restore();
+  if (art && art.box) { x.rotate(-.1); x.drawImage(art.box, -104, -236, 128, 125); } x.restore();
   // weed, sand and a record, played by nobody
   const weed = (a, h, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, sb + 40); for (let k = 1; k <= 6; k++) x.quadraticCurveTo(a + (k % 2 ? 30 : -30), sb + 40 - (k - .5) * h / 6, a, sb + 40 - k * h / 6); x.stroke(); };
   weed(52, 300, '#0b7a5b', 22); weed(104, 210, '#19a974', 18); weed(W - 60, 250, '#0b7a5b', 22); weed(W - 112, 160, '#19a974', 18);
