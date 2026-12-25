@@ -84,6 +84,7 @@
     'sp-roo': uniq(x => typeof x === 'string' && /^\d{1,2}$/.test(x)),
     'sp.roos': uniq(x => Number.isInteger(x) && x >= 0 && x < 100),
     'sp.qseen': uniq(x => Number.isInteger(x) && x >= 0 && x < 1e4),
+    'sp-vol-hid': uniq(x => typeof x === 'string' && /^[\w-]{1,128}$/.test(x)),
     'sp.bestcatch': best(1e6), 'sp.bestshell': best(1e6), 'sp.bestquiz': best(8), 'sp.pecks': best(1e9),
     'sp.newsseen': v => isDay(v) ? v : undefined
   };

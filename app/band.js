@@ -395,6 +395,7 @@
 .sbd-hero .say{position:absolute;margin:0;padding:6px 13px;border-radius:14px;background:#fff;color:#1d1530;font-weight:500;font-size:clamp(14px,2.400vw,18px);line-height:1.3;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:3;box-shadow:0 3px 0 #1d153033}
 .sbd-hero .say.on{opacity:1}.sbd-hero .say.r{left:36%;top:24%}.sbd-hero .say.s{right:36%;top:36%}.sbd-hero .say.b,.sbd-hero .say.t{left:50%;translate:-50% 0;top:30%;font-style:italic}
 .sbd-n{margin:0 0 3px!important;font-size:14px;line-height:1.35;color:var(--soft,#c9bfe6)}.sbd-n b{font-weight:700}.sbd-n .r{color:#8fbcf5}.sbd-n .s{color:#ffd23f}
+@media(max-width:359px){.sbd-w b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sbd-t{transition:none}}`;
   function css() { if (!document.getElementById('sbd-css')) { const s = document.createElement('style'); s.id = 'sbd-css'; s.textContent = CSS; document.head.appendChild(s); } }
 

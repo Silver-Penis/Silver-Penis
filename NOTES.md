@@ -15,6 +15,10 @@ Where things are added:
 - News: `news.json`, newest first, both languages.
 - A new kind of record on the visitor's device: a rule in `guard.js` and a line in `tests/guard-test.js`.
 
+- A talk between Rikko and Sinret: at the end of `talks` in `app/band.js`, in both languages, the same people in the same order. Take turns with who begins, and let the box and Tuppen have the last word about equally often. `band-test.js` counts.
+- A page in one of the four files, or a line under a new song: `files` and `notes` in `app/band.js`.
+- New lore: first in the band's lore record (`lore.md`, with the band's film files), then here. The mysteries are never solved.
+
 House rules:
 
 - Every new part of a page is started with `part('name', () => ..., element)`, so that one failure does not take the rest with it.
@@ -56,14 +60,39 @@ match /signals/volunteers {
   allow get: if true;
   allow create, update: if request.auth != null
     && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
-    && getAfter(/databases/$(database)/documents/volunteers_new/$(request.auth.uid)).data.at == request.time;
+    && (getAfter(/databases/$(database)/documents/volunteers_new/$(request.auth.uid)).data.at == request.time
+      || getAfter(/databases/$(database)/documents/volunteer_reporters/$(request.auth.uid)).data.at == request.time);
+}
+match /volunteer_reports/{id} {
+  allow read, delete: if desk();
+  allow create, update: if request.auth != null && id == request.resource.data.t + '_' + request.auth.uid
+    && request.resource.data.keys().hasOnly(['t', 'why', 'at']) && request.resource.data.at == request.time
+    && request.resource.data.why in ['rule', 'no', 'young', 'person']
+    && exists(/databases/$(database)/documents/volunteers/$(request.resource.data.t));
+}
+match /volunteer_reporters/{uid} {
+  allow create, update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['t', 'at']) && request.resource.data.at == request.time
+    && getAfter(/databases/$(database)/documents/volunteer_reports/$(request.resource.data.t + '_' + uid)).data.at == request.time;
 }
 ```
 
-`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
+The rules above went in on 26 December 2026, with the one for reports.
+
+Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
+
+`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture, or a report, in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
 
 `.github/workflows/volunteer-photo.yml` reads it every five minutes or so and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
 
 The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
+
+## Test pilots for Google Play
+
+`testers.js` is the card that asks people to join the closed test, on the app's Home and on the website. It stays away until both addresses in `JOIN` are filled in, and nobody is asked before the band has said yes to it. The top of the file says how the Google group must be set.
+
+## Rikko, Sinret, the box and Tuppen
+
+`app/band.js` is shared by the website and the app. It lives in `app/` because the Google version takes that folder whole. The pictures in `app/img/band/` are loose parts (three bodies and one head each) made by `sprites.py`, kept with the band's film files. The four get equal room. Tuppen is the accidental star: he turns up, he is never announced. He and the box never speak.

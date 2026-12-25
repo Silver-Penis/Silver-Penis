@@ -30,7 +30,7 @@ addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&
 function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
-<script src="guard.js?v=1"></script>
+<script src="guard.js?v=2"></script>
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
@@ -420,6 +420,10 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   </div>
 </section>
 
+<section class="band" id="pilots" hidden>
+  <div class="wrap" id="pilotsin"></div>
+</section>
+
 <section class="doc band" id="doc">
   <div class="wrap dgrid">
     <div class="dtx">
@@ -578,16 +582,17 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="sound.js?v=8"></script>
+<script src="sound.js?v=9"></script>
 <script src="days.js?v=1"></script>
 <script src="share.js?v=2"></script>
-<script src="loyalty.js?v=7"></script>
-<script src="pet.js?v=13"></script>
+<script src="loyalty.js?v=8"></script>
+<script src="pet.js?v=14"></script>
 <script src="scores.js?v=5"></script>
 <script src="round.js?v=6"></script>
 <script src="almanac.js?v=2"></script>
 <script src="radio.js?v=4"></script>
-<script src="volunteers.js?v=6"></script>
+<script src="volunteers.js?v=7"></script>
+<script src="testers.js?v=1"></script>
 <script src="app/band.js?v=1"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
@@ -768,6 +773,7 @@ part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'me
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
+part('testers',()=>SPTesters.mount($('pilots'),{sv:SV,h:'h2',into:$('pilotsin')}));
 part('medals',()=>{SPLoyal.shelf($('medals'));const rl=()=>{$('rpline').textContent=SPLoyal.roundLine();$('rpill').classList.toggle('done',!!SPLoyal.roundToday().done);};rl();addEventListener('sp-loyal',rl);addEventListener('sp-newday',rl);},$('medals'));
 
 $('totop').addEventListener('click',()=>{const im=$('totop').querySelector('img');im.classList.add('pecking');scrollTo({top:0,behavior:calm()?'auto':'smooth'});setTimeout(()=>im.classList.remove('pecking'),1100);});

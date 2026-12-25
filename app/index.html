@@ -28,7 +28,7 @@ addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&
 function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
-<script src="../guard.js?v=1"></script>
+<script src="../guard.js?v=2"></script>
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
@@ -351,6 +351,8 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
   <div class="card" id="bandfiles"></div>
 
+  <div class="card" id="pilots" hidden></div>
+
   <h2 class="sec" data-sv="Spel för rasten">Games for the break</h2>
   <div class="tiles">
     <button class="tile wide" type="button" data-go="practice"><span class="duo2" aria-hidden="true"><img src="img/band/rikko-mini.webp" alt="" width="100" height="240"><img src="img/band/box.webp" alt="" width="300" height="300"><img src="img/band/sinret-mini.webp" alt="" width="152" height="240"></span><span><b data-sv="Bandet repar">Band practice</b><span data-sv="Rikko, Sinret och en låda. Du kan inte göra fel.">Rikko, Sinret and a box. You cannot do it wrong.</span></span></button>
@@ -521,16 +523,17 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
 <div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
-<script src="../sound.js?v=8"></script>
+<script src="../sound.js?v=9"></script>
 <script src="../days.js?v=1"></script>
 <script src="../share.js?v=2"></script>
-<script src="../loyalty.js?v=7"></script>
-<script src="../pet.js?v=13"></script>
+<script src="../loyalty.js?v=8"></script>
+<script src="../pet.js?v=14"></script>
 <script src="../scores.js?v=5"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=2"></script>
 <script src="../radio.js?v=4"></script>
-<script src="../volunteers.js?v=6"></script>
+<script src="../volunteers.js?v=7"></script>
+<script src="../testers.js?v=1"></script>
 <script src="band.js?v=1"></script>
 <script src="games.js?v=6"></script>
 <script>
@@ -574,6 +577,7 @@ part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup im
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
+part('testers',()=>SPTesters.mount($('pilots'),{sv:SV}));
 part('medals',()=>{SPLoyal.shelf($('medals'));const tl=()=>{const r=SPLoyal.roundToday();$('tline').textContent=SPLoyal.roundLine();$('tgo').textContent=r.done?L('Walk it again','Gå den igen'):L("Play today's round",'Spela dagens runda');$('today').classList.toggle('done',!!r.done);};tl();addEventListener('sp-loyal',tl);addEventListener('sp-newday',tl);},$('medals'));
 $('tgo').addEventListener('click',toRound);
 $('tmed').addEventListener('click',()=>goTo($('medalcard')));
