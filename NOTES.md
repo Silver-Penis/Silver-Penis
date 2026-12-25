@@ -1,6 +1,6 @@
 # Notes for whoever changes this site next
 
-Website: `index.html`. App: `app/index.html`. They share the scripts in the top folder. Everything is plain HTML, CSS and JavaScript: no build step.
+Website: `index.html`. App: `app/index.html`. The app is called Tuppen, the band and the website Silver Penis. Its address and everything saved under it stay as they are, or people lose their rooster. They share the scripts in the top folder. Everything is plain HTML, CSS and JavaScript: no build step.
 
 Before a push to `main` (it is live a few minutes later):
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Silver Penis: the app</title>
-<meta name="description" content="The official Silver Penis app from the State Institute for Head Boxes. Catch the boxes, find the rooster, take the quizzes, read the news. Free. Wear your box.">
+<title>Tuppen</title>
+<meta name="description" content="Tuppen is the app of the band Silver Penis and the State Institute for Head Boxes. Look after a chrome rooster, catch the boxes, find the rooster, take the quizzes, read the news. Free. Wear your box.">
 <meta name="theme-color" content="#0d0424">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Silver Penis">
+<meta name="apple-mobile-web-app-title" content="Tuppen">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://silver-penis.github.io/Silver-Penis/app/">
-<meta property="og:title" content="Silver Penis: the app">
+<meta property="og:title" content="Tuppen: the app from Silver Penis">
 <meta property="og:description" content="A new puzzle, a new page and one chrome rooster, every day. Free, from the State Institute for Head Boxes. Bär din låda.">
 <meta property="og:image" content="https://silver-penis.github.io/Silver-Penis/app/icons/icon-512.png">
 <meta property="og:image:alt" content="A chrome rooster with a hot pink comb">
@@ -50,17 +50,17 @@ button{font:inherit;color:inherit}
 
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:rgb(13 4 36/.97);border-bottom:2px solid var(--pink)}
 header h1{margin:0;line-height:0;flex:0 1 auto;min-width:0}
-header .logo{height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+header .logo{height:26px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
 .lang{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:transparent;border:1px solid var(--cyan);font:italic 800 13px Montserrat,sans-serif;cursor:pointer}
 .lang i{width:18px;height:12px;border-radius:2px;background:linear-gradient(90deg,transparent 5px,#ffd23f 5px 8px,transparent 8px),linear-gradient(transparent 4.5px,#ffd23f 4.5px 7.5px,transparent 7.5px),#1f5fbf}
 .lang.en i{background:linear-gradient(135deg,#c8102e 0 45%,#fff 45% 55%,#012169 55%)}
 /* Up to 480px wide the header is the short one, so it never pushes the page wider than the phone (a wider page cut off the bottom of the games). */
-@media(max-width:480px){.lang i{display:none}.lang{padding:4px 10px}header .logo{height:18px}header{gap:8px}header .snd .sndt{display:none}}
+@media(max-width:480px){.lang i{display:none}.lang{padding:4px 10px}header .logo{height:24px}header{gap:8px}header .snd .sndt{display:none}}
 .count{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
 .count img{width:28px;height:28px}
 .lang,.count,header .snd{flex:none}
-@media(max-width:385px){header{gap:6px;padding-inline:12px}header .logo{height:16px}.lang{padding:4px 9px}.count{padding:4px 9px 4px 4px;font-size:14px}.count img{width:23px;height:23px}}
-@media(max-width:350px){header{gap:5px;padding-inline:10px}header .logo{height:14px}}
+@media(max-width:385px){header{gap:6px;padding-inline:12px}header .logo{height:21px}.lang{padding:4px 9px}.count{padding:4px 9px 4px 4px;font-size:14px}.count img{width:23px;height:23px}}
+@media(max-width:350px){header{gap:5px;padding-inline:10px}header .logo{height:18px}}
 
 main{max-width:560px;margin:0 auto;padding:18px 16px calc(var(--tabh) + var(--radio,0px) + env(safe-area-inset-bottom) + 28px);position:relative}
 /* Whatever is scrolled to or reached with the keyboard stops clear of the bars at the top and bottom. */
@@ -319,7 +319,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 </head>
 <body>
 <header>
-  <h1><img class="logo" src="img/logo.png" alt="Silver Penis"></h1>
+  <h1><img class="logo" src="img/tuppen.png" alt="Tuppen"></h1>
   <button class="lang" id="lang" type="button" lang="sv"><i aria-hidden="true"></i><span>Svenska</span></button>
   <button class="count" id="count" type="button"><img src="img/rooster.png" alt=""><span class="vh" data-sv="Gömda tuppar hittade: ">Hidden roosters found: </span><span id="cnum">0/5</span></button>
 </header>
@@ -400,11 +400,11 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
   <div class="card" id="install" hidden>
     <p class="kick" data-sv="Ha tuppen nära">Keep the rooster close</p>
-    <h3 data-sv="Lägg appen på hemskärmen">Put the app on your home screen</h3>
+    <h3 data-sv="Lägg Tuppen på hemskärmen">Put Tuppen on your home screen</h3>
     <p id="insttext">It is free and works without the internet. The rooster comes with it.</p>
     <div class="row"><button class="btn" id="instbtn" type="button" hidden data-sv="Lägg till på hemskärmen">Add to home screen</button></div>
   </div>
-  <p class="small" style="text-align:center"><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a><br><span data-sv="Appen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer.">The app counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number.</span></p>
+  <p class="small" style="text-align:center"><span data-sv="Tuppen är bandet Silver Penis egen app. Den hette Silver Penis förut. Tuppen bad om en ändring.">Tuppen is the app of the band Silver Penis. It used to have their name. The rooster asked for a change.</span><br><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><a href="../" target="_blank" rel="noopener" data-sv="Besök webbplatsen">Visit the website</a><br><span data-sv="Appen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer.">The app counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number.</span></p>
 </section>
 
 <!-- PLAY -->
@@ -535,7 +535,7 @@ const qs=new URLSearchParams(location.search).get('lang');
 let lang='en';try{const st=localStorage.getItem('sp-lang');if(qs==='sv'||qs==='en'){lang=qs;localStorage.setItem('sp-lang',qs);}else if(st==='sv'||st==='en')lang=st;else if(/^sv\b/i.test(navigator.language||''))lang='sv';}catch(e){if(qs==='sv')lang='sv';}
 const SV=lang==='sv',L=(en,sv)=>SV?sv:en;
 if(SV){
-  document.documentElement.lang='sv';document.title='Silver Penis: appen';$('ics').href='fika-sv.ics';
+  document.documentElement.lang='sv';$('ics').href='fika-sv.ics';
   document.querySelectorAll('[data-sv]').forEach(e=>e.textContent=e.dataset.sv);
   document.querySelectorAll('[data-sv-html]').forEach(e=>e.innerHTML=e.dataset.svHtml);
   document.querySelectorAll('[data-sv-aria]').forEach(e=>e.setAttribute('aria-label',e.dataset.svAria));
@@ -592,7 +592,7 @@ function gcount(name){const go=()=>{try{window.goatcounter.count({path:'/app/'+n
 gcount('home');
 
 /* Home: invite somebody */
-$('share').addEventListener('click',e=>share(L('There is room for one more head at the State Institute for Head Boxes. A new puzzle every day, and one chrome rooster. Every head fits.','Det finns plats för ett huvud till på Statens Huvudlådeinstitut. Ett nytt pussel varje dag, och en kromtupp. Alla huvuden passar.'),e.currentTarget));
+$('share').addEventListener('click',e=>share(L('This is Tuppen, an app with one chrome rooster and a new puzzle every day. There is room for one more head at the State Institute for Head Boxes. Every head fits.','Det här är Tuppen, en app med en kromtupp och ett nytt pussel varje dag. Det finns plats för ett huvud till på Statens Huvudlådeinstitut. Alla huvuden passar.'),e.currentTarget));
 
 /* Install */
 let deferred=null;
