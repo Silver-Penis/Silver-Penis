@@ -181,6 +181,7 @@ nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:
 .legend{background:#f4ead6;color:#1d1530}
 .legend .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:820px){.legend .split{grid-template-columns:minmax(0,1fr)}}
+#bandfiles.sbd{display:block}
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 @media(max-width:560px),(min-width:821px) and (max-width:1239px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast .t{grid-column:1/-1}}
 .who{border:3px solid;border-radius:14px;padding:14px 16px;background:#fff8ea}
@@ -204,6 +205,7 @@ nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:
 .daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:20px clamp(22px,3vw,44px);align-items:start;max-width:1080px;margin:clamp(16px,2vw,26px) auto 0}
 .daily>div{max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
 .daily>.petwrap{grid-column:2;grid-row:1/span 2}
+.bandtalk{max-width:640px;margin:clamp(16px,2vw,26px) auto clamp(24px,3vw,40px);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2vw,24px);text-align:left}
 @media(max-width:860px){.daily{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}.daily>.petwrap{grid-column:auto;grid-row:auto}}
 .petsite{scroll-margin-top:14px}
 .radiosite{background:#1b0c40;border:1px solid #3a2470;border-radius:18px;padding:16px 18px}
@@ -381,13 +383,13 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <h1><img src="media/logo.png" alt="Silver Penis" width="1200" height="157"><i aria-hidden="true"></i></h1>
     <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
+    <div class="stage-duo" id="stage">
+      <img class="duo" loading="lazy" src="media/duo.jpg?v=4" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+      <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
+    </div>
     <div class="cta"><a class="btn pk" href="#doc" data-sv="Se dokumentären">Watch the documentary</a><a class="btn gh" href="#films" data-sv="Alla filmer">All the films</a></div>
     <a class="getapp" href="app/?install=1"><img src="media/rooster.png" alt="" width="64" height="64"><span><b data-sv="Hämta Tuppen gratis">Get Tuppen, free</b><small data-sv="Appen, för mobil eller dator. Tuppen ingår.">The app, for phone or computer. Rooster included.</small></span></a>
     <a class="rpill" id="rpill" href="#play"><span class="rp-k" data-sv="Dagens pussel">Today's puzzle</span><b data-sv="Tuppens Runda">The Rooster's Round</b><span id="rpline">A new round is waiting. Same for everyone, every day.</span></a>
-    <div class="stage-duo">
-      <img class="duo" src="media/duo.jpg?v=4" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
-      <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
-    </div>
   </div>
 </header>
 
@@ -398,6 +400,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Nytt varje dag">Statens Huvudlådeinstitut · New every day</p>
     <h2 class="dayh" data-sv="I dag på Institutet">Today at the Institute</h2>
+    <div class="bandtalk" id="bandtalk"></div>
     <div class="daily">
       <div id="almanac"></div>
       <div class="petwrap"><div id="pet" class="petsite"></div></div>
@@ -466,7 +469,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       <div id="medals"></div>
       <p class="rem"><span data-sv="Vill du bli påmind?">Would you like a reminder?</span> <a id="ics" href="app/fika.ics" target="_blank" rel="noopener" data-sv="Lägg in en daglig fika klockan tio i din kalender">Put a daily fika at ten o'clock in your calendar</a>.</p>
     </div>
-    <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen Tuppen:">More games, with scoreboards, are in the Tuppen app:</span> <a href="app/" data-sv="Fånga lådorna, Vilken låda? och bandquizet">Catch the boxes, Which box? and the band quiz</a>.</p>
+    <p class="more"><span data-sv="Fler spel, med topplistor, finns i appen Tuppen:">More games, with scoreboards, are in the Tuppen app:</span> <a href="app/" data-sv="Bandet repar, Fånga lådorna, Vilken låda? och bandquizet">Band practice, Catch the boxes, Which box? and the band quiz</a>.</p>
   </div>
 </section>
 
@@ -495,7 +498,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <div>
       <h2 data-sv="Sagan om Silver Penis">The legend</h2>
       <p data-sv="Silver Penis är två män från Stockholm. De bär lådor av folie på huvudet och tycker att du också borde göra det. De är vänliga, lugna och bekymrade för ditt huvud.">Silver Penis are two men from Stockholm. They wear foil boxes on their heads, and they believe you should too. They are kind, calm and concerned about your head.</p>
-      <div class="cast">
+      <div class="cast" id="bandfiles">
         <div class="who r"><b>Rikko Smjorden</b><span data-sv="Hög låda. Blå kostym. Gitarr.">Tall box. Blue suit. Guitar.</span></div>
         <div class="who s"><b>Sinret Fjorddenson</b><span data-sv="Bred låda. Gul kostym. Klaviatur.">Wide box. Yellow suit. Keys.</span></div>
         <div class="who t"><b>Tuppen</b><span data-sv="Kromtupp. Har aldrig förklarat sig.">Chrome rooster. Has never explained himself.</span></div>
@@ -585,6 +588,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="almanac.js?v=2"></script>
 <script src="radio.js?v=4"></script>
 <script src="volunteers.js?v=6"></script>
+<script src="app/band.js?v=1"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -714,6 +718,7 @@ $('dplay').addEventListener('click',()=>{hush();$('dbox').innerHTML=tube('UxDvFx
 
 part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'media/'}));
 part('songs',()=>SPRadio.songs($('tracks'),films.filter(f=>f.f).map(f=>[f.f,f.t,f.len]),{sv:SV,base:'media/'}),$('tracks'));
+part('notes',()=>SPBand.notes($('tracks'),films.filter(f=>f.f).map(f=>f.f),{sv:SV}));
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
 $('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span>${e?`<span class="en">(${esc(e)})</span>`:''}</div>`).join('');
@@ -757,6 +762,9 @@ part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
+part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}));
+part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandtalk'));
+part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandfiles'));
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
@@ -768,7 +776,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 navs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
 // Nothing moves in the parts of the page that are off the screen. It saves the battery, and nobody was looking.
 const away=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('still',!e.isIntersecting)),{rootMargin:'120px 0px'});
-document.querySelectorAll('header.hero,.marq,main>section>.wrap,.petwrap,#almanac,.radiosite,#round,#medalsite,#deck').forEach(e=>away.observe(e));}
+document.querySelectorAll('header.hero,.marq,main>section>.wrap,.petwrap,#bandtalk,#bandfiles,#almanac,.radiosite,#round,#medalsite,#deck').forEach(e=>away.observe(e));}
 // The menu row follows along when the page has come to rest. Moving it sooner would stop the page's own smooth scrolling half way.
 let navT=0;const navRow=$('navl');
 addEventListener('scroll',()=>{clearTimeout(navT);navT=setTimeout(()=>{const a=navRow.querySelector('a.on');if(a)navRow.scrollTo({left:a.offsetLeft-navRow.offsetLeft-(navRow.clientWidth-a.offsetWidth)/2,behavior:calm()?'auto':'smooth'});},200);},{passive:true});

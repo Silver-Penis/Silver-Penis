@@ -8,6 +8,11 @@
   // A picture that failed to load counts as complete but cannot be drawn (drawing it stops the game), so check it has a size.
   const rok = () => rimg.complete && rimg.naturalWidth > 0;
   const rretry = () => { if (rimg.complete && !rimg.naturalWidth) { const n = new Image(); n.src = 'img/rooster.png?r=' + Date.now(); n.onload = () => { rimg = n; }; } };
+  // Rikko, Sinret, the box or Tuppen: whoever goes. They are all exactly as good at it. Somebody new stands first every day.
+  const CREW = { r: { src: 'rikko-mini', h: 1.24, n: 'Rikko', face: [.2, .01, .6, .36] }, s: { src: 'sinret-mini', h: 1.02, n: 'Sinret', face: [.1, .02, .8, .42] }, b: { src: 'box', h: .8, n: '', face: [.05, .05, .9, .9] }, t: { n: 'Tuppen' } };
+  let went = '';
+  const crewImg = k => { const m = CREW[k]; if (m.src && !m.im) { m.im = new Image(); m.im.src = 'img/band/' + m.src + '.webp'; } return m.im; };
+  const ready = im => im && im.complete && im.naturalWidth > 0;
   // If the picture never arrives, a plain rooster is drawn instead, so there is always something to steer.
   function roo(c, s) {
     c.fillStyle = '#e9eaf2'; c.beginPath(); c.ellipse(0, -s * .42, s * .3, s * .26, 0, 0, 7); c.fill();
@@ -128,13 +133,13 @@
   };
 
   function startCatch(E) {
-    const { SV, L, pick, esc, store } = E, calm = still(), fika = fikaNow(), snowy = (m => m === 11 || m < 2)(new Date().getMonth());
+    const { SV, L, pick, esc, store } = E, calm = still(), fika = fikaNow(); let who = went || (window.SPBand ? SPBand.today() : 't'); CREW.b.n = L('The box', 'Lådan'); Object.keys(CREW).forEach(crewImg); const snowy = (m => m === 11 || m < 2)(new Date().getMonth());
     const body = E.open(L('Catch the boxes', 'Fånga lådorna'));
     // The key on the start card: what each falling thing does.
     const KEY = [['b', L('Foil box', 'Folielåda'), L('1 point.', '1 poäng.')], ['e', L('Chrome egg', 'Kromägg'), L('5 points.', '5 poäng.')],
       ['f', '', L('Everything slows down for a while.', 'Allt går långsammare en stund.')], ['h', L('Box with a heart', 'Låda med hjärta'), L('A spare head, up to three.', 'Ett reservhuvud, upp till tre.')],
       ['p', L('Piano', 'Piano'), L('Costs one of your heads.', 'Kostar ett av dina huvuden.')]].map(k => [k[0], esc(k[0] === 'f' ? (SV ? fika[2] : fika[1]) : k[1]) + ':', esc(k[2])]);
-    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes with the rooster. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna med tuppen. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><p>${L('Drag along the strip at the bottom. Tuppen follows your finger from above, so you can always see him.', 'Dra längs remsan längst ner. Tuppen följer fingret från ovan, så du ser honom hela tiden.')}</p><ul class="ckey" style="list-style:none;padding:0;margin:0 auto 12px;text-align:left;display:grid;gap:6px;max-width:320px">${KEY.map(k => `<li style="display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3"><canvas data-k="${k[0]}" width="40" height="40" style="width:40px;height:40px;flex:none" aria-hidden="true"></canvas><span><b>${k[1]}</b> ${k[2]}</span></li>`).join('')}</ul><p class="small">${L('You have three heads, shown in the top corner. Start in Stockholm and see how far you get.', 'Du har tre huvuden, som syns i hörnet. Börja i Stockholm och se hur långt du kommer.')}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
+    body.innerHTML = `<canvas id="cv" role="img" aria-label="${L('Catch the falling boxes. Avoid the pianos. This game needs eyes and quick hands.', 'Fånga de fallande lådorna. Undvik pianona. Det här spelet kräver syn och snabba händer.')}"></canvas><div class="over" id="cover"><div class="card"><p class="kick">${L('Game no. 2', 'Spel nr 2')}</p><h3>${L('Catch the boxes', 'Fånga lådorna')}</h3><div class="crew" role="group" aria-label="${L('Who goes?', 'Vem går?')}">${['r', 's', 'b', 't'].map(k => `<button type="button" data-c="${k}" aria-pressed="${k === who}"><img src="img/${k === 't' ? 'rooster.png' : 'band/' + CREW[k].src + '.webp'}" alt=""><b>${CREW[k].n}</b></button>`).join('')}</div><p class="small" id="csay"></p><p>${L('Drag along the strip at the bottom to walk.', 'Dra längs remsan längst ner för att gå.')}</p><ul class="ckey" style="list-style:none;padding:0;margin:0 auto 12px;text-align:left;display:grid;gap:6px;max-width:320px">${KEY.map(k => `<li style="display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3"><canvas data-k="${k[0]}" width="40" height="40" style="width:40px;height:40px;flex:none" aria-hidden="true"></canvas><span><b>${k[1]}</b> ${k[2]}</span></li>`).join('')}</ul><p class="small">${L('You have three heads, shown in the top corner. Start in Stockholm and see how far you get.', 'Du har tre huvuden, som syns i hörnet. Börja i Stockholm och se hur långt du kommer.')}</p><button class="btn" id="cgo" type="button">${L('Begin', 'Börja')}</button></div></div>`;
     const q = id => body.querySelector('#' + id), cv = q('cv'), cx = cv.getContext('2d'), cover = q('cover');
     if (!cx.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
     body.querySelectorAll('canvas[data-k]').forEach(k => { const r = Math.min(devicePixelRatio || 1, 2), c = k.getContext('2d'); k.width = k.height = 40 * r; c.scale(r, r); c.translate(20, 20); const t = k.dataset.k; (DRAW[t === 'f' ? fika[0] : t])(c, t === 'p' ? 26 : 30); });
@@ -167,7 +172,7 @@
     const unhold = e => { if (drag && drag.id === e.pointerId) drag = null; }; cv.addEventListener('pointerup', unhold); cv.addEventListener('pointercancel', unhold);
     const key = (e, v) => { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') left = v; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') right = v; }, kd = e => key(e, true), ku = e => key(e, false);
     addEventListener('keydown', kd); addEventListener('keyup', ku);
-    const vis = () => { if (document.hidden && running) { halt(); over(`<h3>${L('Paused', 'Pausat')}</h3><p>${L('The rooster waited.', 'Tuppen väntade.')}</p><button class="btn" id="cgo" type="button">${L('Carry on', 'Fortsätt')}</button>`, go); } };
+    const vis = () => { if (document.hidden && running) { halt(); over(`<h3>${L('Paused', 'Pausat')}</h3><p>${L(`${CREW[who].n} waited.`, `${CREW[who].n} väntade.`)}</p><button class="btn" id="cgo" type="button">${L('Carry on', 'Fortsätt')}</button>`, go); } };
     document.addEventListener('visibilitychange', vis);
     const word = (x, y, txt, col, big) => words.push({ x, y, txt, col, t: 1, big });
     const burst = (x, y, col, n) => { if (calm) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 60 + Math.random() * 150; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: .7, col: col[i % col.length] }); } };
@@ -196,7 +201,7 @@
       strip();
       for (const it of items) { const s = it.s; if (it.k === 'p') { const near = Math.max(0, it.y / base); cx.fillStyle = `rgba(0,0,0,${(.45 * near).toFixed(2)})`; cx.beginPath(); cx.ellipse(it.x * W, base + 3, s * .7 * (.5 + near * .5), 5, 0, 0, 7); cx.fill(); } cx.save(); cx.translate(it.x * W, it.y); cx.rotate(it.r); const im = sprite(it.k, s); cx.drawImage(im, -im.d / 2, -im.d / 2, im.d, im.d); cx.restore(); }
       const rs = RS(), rx = px * W, ry = base - rs, sq = 1 - squash * .16; cx.fillStyle = 'rgba(0,0,0,.4)'; cx.beginPath(); cx.ellipse(rx, base + 2, rs * .36, 5, 0, 0, 7); cx.fill();
-      cx.save(); if (safe > 0) cx.globalAlpha = calm ? .5 : .4 + .45 * Math.abs(Math.sin(safe * 14)); cx.translate(rx, ry + rs); cx.scale(-face * (2 - sq), sq); if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
+      cx.save(); if (safe > 0) cx.globalAlpha = calm ? .5 : .4 + .45 * Math.abs(Math.sin(safe * 14)); cx.translate(rx, ry + rs); cx.scale((who === 't' ? -face : 1) * (2 - sq), sq); const me = CREW[who]; if (me.src && ready(me.im)) { const h = rs * me.h, w = h * me.im.naturalWidth / me.im.naturalHeight; if (!calm && who !== 'b') cx.rotate(face * .05); cx.drawImage(me.im, -w / 2, -h, w, h); } else if (rok()) cx.drawImage(rimg, -rs / 2, -rs, rs, rs); else roo(cx, rs); cx.restore();
       bits.forEach(p => { cx.globalAlpha = Math.max(0, p.t / .7); cx.fillStyle = p.col; cx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5); }); cx.globalAlpha = 1;
       cx.textAlign = 'center'; words.forEach(w => { cx.globalAlpha = Math.min(1, w.t * 2); let fz = w.big ? 22 : 18; do { cx.font = `italic 900 ${fz}px Montserrat,sans-serif`; } while (cx.measureText(w.txt).width > W - 20 && --fz > 10); const tw = cx.measureText(w.txt).width / 2 + 6; cx.lineWidth = 4; cx.strokeStyle = '#0d0424'; const x = Math.max(tw, Math.min(W - tw, w.x)); cx.strokeText(w.txt, x, w.y); cx.fillStyle = w.col; cx.fillText(w.txt, x, w.y); }); cx.globalAlpha = 1;
       if (combo >= 5 && running) { cx.font = 'italic 900 15px Montserrat,sans-serif'; cx.fillStyle = '#6dffb0'; cx.strokeStyle = '#0d0424'; cx.lineWidth = 4; const m = L(`${combo} in a row`, `${combo} i rad`), x = Math.max(52, Math.min(W - 52, rx)); cx.strokeText(m, x, ry - 8); cx.fillText(m, x, ry - 8); }
@@ -204,7 +209,7 @@
       edges(); heads(); stamped();
       cx.restore();
     }
-    // The strip Tuppen stands on: drag here. The pink knob is always right under him.
+    // The strip they stand on: drag here. The pink knob is always right under them.
     function strip() {
       const y = base, g = cx.createLinearGradient(0, y, 0, H); g.addColorStop(0, 'rgba(13,4,36,.55)'); g.addColorStop(1, 'rgba(13,4,36,.9)'); cx.fillStyle = g; cx.fillRect(0, y, W, H - y);
       const rail = cx.createLinearGradient(0, y - 2, 0, y + 3); rail.addColorStop(0, '#ffffff'); rail.addColorStop(.5, '#9a9cb3'); rail.addColorStop(1, '#4a4c66'); cx.fillStyle = rail; cx.fillRect(0, y - 1, W, 4);
@@ -239,10 +244,11 @@
       let a = hitT * .38; if (lives === 1 && running) a = Math.max(a, calm ? .16 : .1 + .1 * (1 + Math.sin(T * 6.5)) / 2);
       if (a <= .01) return; const g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .32, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(255,30,70,0)'); g.addColorStop(1, `rgba(255,30,70,${a.toFixed(3)})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
     }
-    // Just Tuppen's head (comb, eye, beak, wattle), cut from his picture into a round, centred on 0,0.
+    // The head of whoever goes, in a round, centred on 0,0. For Tuppen: comb, eye, beak and wattle, cut from his picture.
     function head(c, d) {
       c.save(); c.beginPath(); c.arc(0, 0, d / 2, 0, 7); c.clip();
-      if (rok()) { const k = rimg.naturalWidth / 240; c.drawImage(rimg, 128 * k, 6 * k, 94 * k, 94 * k, -d / 2, -d / 2, d, d); }
+      const me = CREW[who]; if (me.src && ready(me.im)) { const W0 = me.im.naturalWidth, H0 = me.im.naturalHeight, [fx, fy, fw, fh] = me.face, a = (fw * W0) / (fh * H0), w = a > 1 ? d * .8 : d * .8 * a, h = w / a; c.drawImage(me.im, fx * W0, fy * H0, fw * W0, fh * H0, -w / 2, -h / 2, w, h); }
+      else if (rok()) { const k = rimg.naturalWidth / 240; c.drawImage(rimg, 128 * k, 6 * k, 94 * k, 94 * k, -d / 2, -d / 2, d, d); }
       else { c.translate(d * .3, d * 1.1); roo(c, d * 1.5); }
       c.restore();
     }
@@ -300,7 +306,10 @@
       hud();
     }
     function go() { cover.hidden = true; size(); rretry(); pace.at = T; if (!running && score === 0) { best0 = store.get('bestcatch', 0); hint = 1; } running = true; E.hold(true); last = performance.now(); raf = requestAnimationFrame(step); }
-    hud(); size(); q('cgo').onclick = go; E.focus(q('cgo')); rretry(); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
+    const SAY = { r: L('Tall. He sees the pianos first. He does not mention it.', 'Lång. Han ser pianona först. Han säger inget om det.'), s: L('Wide. He takes up exactly the room he needs.', 'Bred. Han tar precis så stor plats som han behöver.'), b: L('A box, catching boxes. Nobody has seen it move.', 'En låda som fångar lådor. Ingen har sett den röra sig.'), t: L('He was not on the list. He was standing there anyway.', 'Han stod inte på listan. Han stod där ändå.') };
+    const choose = k => { who = went = k; body.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === k))); q('csay').textContent = SAY[k]; if (!running) draw(); };
+    body.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => choose(b.dataset.c))); Object.keys(CREW).forEach(k => { const im = CREW[k].im; if (im && !ready(im)) im.addEventListener('load', () => { if (!running) draw(); }, { once: true }); });
+    hud(); size(); { const w = went; choose(who); went = w; } q('cgo').onclick = go; E.focus(q('cgo')); rretry(); if (!rimg.complete) rimg.addEventListener('load', () => { if (!running) draw(); }, { once: true });
     E.stop(() => { if (running) halt(); if (ro) ro.disconnect(); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); });
   }
 

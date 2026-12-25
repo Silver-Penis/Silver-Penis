@@ -154,6 +154,9 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 .tile b{font:italic 800 18px/1.1 Montserrat,sans-serif;color:var(--cyan)}
 .tile span{font-size:14px;color:var(--soft)}
 .tile .ico{width:40px;height:40px}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;min-height:112px;padding:12px 16px}
+.tile.wide .duo2{flex:none;display:flex;align-items:flex-end;gap:2px;height:88px}.tile.wide .duo2 img{width:auto;height:88px}.tile.wide .duo2 img:nth-child(2){height:34px}.tile.wide .duo2 img:nth-child(3){height:72px}
+.tile.wide b{display:block;margin-bottom:4px}
 .tile:hover,.tile:focus-visible{border-color:var(--cyan)}
 #install[hidden]{display:none}
 #install.glow{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink),0 0 30px #ff2d9c88}
@@ -189,6 +192,11 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 .over .card{max-width:380px;width:100%;text-align:center;margin:auto}
 .over .card .btn{margin-top:6px}
 #game.on~.spl-pop{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 68px)}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 8px}
+.crew button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:84px;padding:7px 2px;border-radius:12px;border:2px solid var(--line);background:var(--bg3);cursor:pointer}
+.crew img{height:46px;width:auto;max-width:100%;object-fit:contain}.crew [data-c=b] img{height:34px}.crew b{font:italic 800 12.5px Montserrat,sans-serif}
+.crew [aria-pressed=true]{border-color:var(--sun);background:#4a2a10}
+#csay{min-height:2.6em;margin-bottom:6px}
 .over .big{font:italic 900 48px Montserrat,sans-serif;color:var(--sun);margin:4px 0}
 
 /* Which box */
@@ -329,6 +337,8 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <section class="screen home on" id="s-home" aria-label="Home" data-sv-aria="Hem">
   <div id="almanac"></div>
 
+  <div class="card" id="bandtalk"></div>
+
   <div class="card today" id="today">
     <p class="kick" data-sv="Dagens pussel · Ny varje dag">Today's puzzle · New every day</p>
     <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h2>
@@ -339,8 +349,11 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
   <div id="pet"></div>
 
+  <div class="card" id="bandfiles"></div>
+
   <h2 class="sec" data-sv="Spel för rasten">Games for the break</h2>
   <div class="tiles">
+    <button class="tile wide" type="button" data-go="practice"><span class="duo2" aria-hidden="true"><img src="img/band/rikko-mini.webp" alt="" width="100" height="240"><img src="img/band/box.webp" alt="" width="300" height="300"><img src="img/band/sinret-mini.webp" alt="" width="152" height="240"></span><span><b data-sv="Bandet repar">Band practice</b><span data-sv="Rikko, Sinret och en låda. Du kan inte göra fel.">Rikko, Sinret and a box. You cannot do it wrong.</span></span></button>
     <button class="tile" type="button" data-go="catch"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="18" rx="3" fill="#d9dbe8"/><path d="M12 11l16 3M13 19l13-2" stroke="#8d8fa6" stroke-width="1.5"/><path d="M10 34h20" stroke="#ff2d9c" stroke-width="4" stroke-linecap="round"/></svg><b data-sv="Fånga lådorna">Catch the boxes</b><span data-sv="Rädda huvuden. Undvik pianon.">Save heads. Dodge pianos.</span></button>
     <button class="tile" type="button" data-go="shell"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="15" y="10" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="28" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><circle cx="20" cy="30" r="4" fill="#ff2d9c"/></svg><b data-sv="Vilken låda?">Which box?</b><span data-sv="Tuppen är i en av dem. Följ den.">The rooster is in one. Follow it.</span></button>
     <button class="tile" type="button" data-go="trivia"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#22e1ff" stroke-width="3"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#22e1ff" font-family="Montserrat,sans-serif">?</text></svg><b data-sv="Bandquizet">The band quiz</b><span data-sv="Åtta frågor. Några är rättvisa.">Eight questions. Some are fair.</span></button>
@@ -417,10 +430,11 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
     <p data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
     <div id="round"></div>
   </div>
+  <div class="card" id="practice"></div>
   <div class="card">
     <p class="kick" data-sv="Spel nr 2">Game no. 2</p>
     <h3 class="rtitle ctitle"><span class="rt"><i class="fall f1" aria-hidden="true"></i><i class="fall f2" aria-hidden="true"></i><i class="fall p" aria-hidden="true"></i><i class="fall f3" aria-hidden="true"></i><span class="rtx" data-sv="Fånga lådorna">Catch the boxes</span><span class="tup" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h3>
-    <p data-sv="Lådor faller över Sverige. Varje låda du fångar är ett huvud till i säkerhet. Pianon faller också. Tuppen kliver åt sidan för pianon, och det bör du också göra. Hur långt från Stockholm kommer du?">Boxes are falling over Sweden. Every box you catch is one more head kept safe. Pianos are also falling. The rooster steps aside from pianos, and so should you. How far from Stockholm can you get?</p>
+    <p data-sv="Lådor faller över Sverige. Varje låda du fångar är ett huvud till i säkerhet. Pianon faller också. Välj vem som går: Rikko, Sinret, lådan eller Tuppen. Kliv åt sidan för pianon. Hur långt från Stockholm kommer ni?">Boxes are falling over Sweden. Every box you catch is one more head kept safe. Pianos are also falling. Choose who goes: Rikko, Sinret, the box or Tuppen. Step aside from pianos. How far from Stockholm can you get?</p>
     <p class="small" data-sv-html="Dra, eller använd piltangenterna. Rekord: &lt;b id=&quot;bestcatch&quot;&gt;0&lt;/b&gt;">Drag or use the arrow keys. Best: <b id="bestcatch">0</b></p>
     <p class="spl-streak" data-streak="catch" hidden></p>
     <div class="row lbrow" data-lb="catch"><button class="btn" type="button" data-go="catch" data-sv="Spela">Play</button></div>
@@ -517,7 +531,8 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../almanac.js?v=2"></script>
 <script src="../radio.js?v=4"></script>
 <script src="../volunteers.js?v=6"></script>
-<script src="games.js?v=5"></script>
+<script src="band.js?v=1"></script>
+<script src="games.js?v=6"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -545,11 +560,17 @@ $('lang').addEventListener('click',()=>{const n=SV?'en':'sv';try{localStorage.se
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const goTo=(el,block)=>{if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:block||'start'});};
 const share=(text,btn,go)=>{if(window.SPShare)SPShare.send(text,SPShare.link('app/'+(go?'?go='+go:''),SV),{sv:SV,btn});};
+const toPractice=()=>{tab('play');gcount('play/practice');setTimeout(()=>goTo($('practice')),60);};
 const toRound=()=>{tab('play');gcount('play');setTimeout(()=>goTo($('playround')),60);};
 part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd',before:$('lang')}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster.png',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
+const song=new URLSearchParams(location.search).get('song');
+part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band'}),$('bandtalk'));
+part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
+part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
+part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup img');if(w!=='t')i.src='img/band/'+{r:'rikko-mini',s:'sinret-mini',b:'box'}[w]+'.webp';});
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
@@ -627,6 +648,7 @@ $('count').addEventListener('click',()=>say(got.length===roos.length?L('All five
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;
   const w=g.dataset.go;
   if(w==='catch'||w==='shell')game(w);
+  else if(w==='practice')toPractice();
   else if(w==='trivia'){tab('quiz');startTrivia();}else if(w==='who'){tab('quiz');startWho();}
 });
 const showBest=()=>{$('bestcatch').textContent=store.get('bestcatch',0);$('bestshell').textContent=store.get('bestshell',0);$('bestquiz').textContent=store.get('bestquiz',0);};
@@ -716,10 +738,15 @@ const pool=[
  ['What does a rooster say in Swedish?','Kuckeliku',['Cock-a-doodle-doo','Mjau','Nothing. He never explains himself']],
  ['What do you do with yesterday in the Institute\u2019s almanac?','Tear it off',['Frame it','Apologise for it','Give it to the rooster']],
  ['How many times does the rooster walk through each square on his round?','Exactly once',['Twice','As often as he likes','He flies']],
- ['What happens if your name is not in the Swedish almanac?','The Institute issues you a day',['You must change your name','You get no coffee','You are sent to Norway'],'Every name gets a day. Ask at the Name Day Office.']
+ ['What happens if your name is not in the Swedish almanac?','The Institute issues you a day',['You must change your name','You get no coffee','You are sent to Norway'],'Every name gets a day. Ask at the Name Day Office.'],
+ ["How many folds are there in the foil?", "312", ["Seven", "40", "It depends who is folding"], "Nobody has counted. That is simply how many there are."],
+ ["What was Rikko bidding on when he came home with a guitar?", "A gate", ["A boat", "A box", "The auctioneer"], "He has written a song about it. It is closed."],
+ ["What does Sinret leave in every song?", "Room for the missing key", ["A yawn", "His coat", "An apology"], "One note that nobody plays. That is him."],
+ ["What do you hear if you put your ear to the box?", "The sea at Semaphore, in Adelaide", ["Your own thoughts", "The King", "Jazz"], "At about half past four. The tide is going out."],
+ ["How many strings does Rikko\u2019s guitar have?", "Five", ["Six", "Four", "None. It is a gate"], "He is saving the sixth."]
 ];
 const poolSV=[["Vad bär bandet på huvudet?", "Folielådor", ["Tehuvor", "Akvarier", "Mycket små hattar"]], ["Vilken stad kommer Silver Penis från?", "Stockholm", ["Oslo", "Köpenhamn", "Reykjavik"]], ["Vad heter tuppen?", "Tuppen", ["Kenneth", "Sven", "Gerald"]], ["Hur säger man \"Bär din låda\" på engelska?", "Wear your box", ["Bring your lunch", "Mind the gap", "Box your bear"]], ["Vad spelar Rikko?", "Gitarr", ["Keyboard", "Triangel", "Ingenting. Han står bara där"]], ["Vad spelar Sinret?", "Keyboard", ["Gitarr", "Säckpipa", "Tuppen"]], ["Vilken färg har Rikkos kostym?", "Blå", ["Gul", "Krom", "Beige"]], ["Vilken färg har Sinrets kostym?", "Gul", ["Blå", "Rosa", "Folie"]], ["När började bandet spela in?", "Oktober 1967", ["Mars 1999", "I tisdags", "De har inte börjat"]], ["Hur många exemplar sålde albumet i Sverige?", "50 000", ["Sju", "12 miljoner", "Ingen räknade"]], ["Vad utlyste kungen?", "Silver Penis-dagen", ["Lådbrist", "Amnesti för tuppar", "Ingenting. Han var upptagen"]], ["Varifrån kom de hem innan inspelningen?", "San Francisco", ["Rymden", "Adelaide", "Affären"]], ["Vem ger ut bandets filmer?", "Statens Huvudlådeinstitut", ["Kungliga Tuppsällskapet", "Tidningen Lådan", "Deras mamma"]], ["Vilken färg har Tuppens kam?", "Knallrosa", ["Röd", "Krom", "Han har ingen kam"]], ["Hur många gånger har Tuppen förklarat sig?", "Aldrig", ["En gång, 1972", "Två gånger", "Varje tisdag"]], ["Hur många tuppar gömmer sig på bandets webbplats?", "Sju", ["En", "Fyrtio", "Inga. Tuppar kan inte gömma sig"]], ["En folielåda håller regnet borta från vad?", "Dina tankar", ["Dina skor", "Din matsäck", "Din tupp"]], ["Var står bandet officiellt listat?", "Adelaide, South Australia", ["Bara i Stockholm", "På månen", "Ingen vet"]], ["Vilken film utspelar sig på havets botten?", "I Feel My Bottom in the Shower", ["Blue VW", "Cock Suicide", "Tonal Dump"]], ["Hur spelas Blue VW?", "På allvar", ["Baklänges", "I dubbel hastighet", "Av tuppen"]], ["Vem frågar dig om vägen när du bär låda?", "Ingen", ["Alla", "Bara tuppen", "Turister"]], ["Vilken låda är högst?", "Rikkos", ["Sinrets", "De är lika höga", "Tuppens"]], ["När kläcktes Tuppen?", "12 maj 1969", ["1 april 1967", "Juldagen", "Han var aldrig ett ägg"]], ["Var låg Tuppens ägg i nio månader?", "På synten, som lampa", ["I ett kylskåp", "Under Rikkos låda", "På posten"]], ["Vad kom tillbaka från rymden när bandet öppnade lådlocken 1968?", "Ett kromägg", ["Ett vykort", "Deras lock", "Ett litet piano"]], ["Vad ska man kliva undan för i Fånga lådorna?", "Pianon", ["Lådor", "Kromägg", "Kungen"]], ["Vem ersatte ängeln i Institutets julgran?", "Tuppen", ["Rikko", "En liten låda", "Volontär 14"]], ["Hur lång är dokumentären Mysterium eller myt?", "8 minuter och 45 sekunder", ["40 minuter", "Tre timmar", "Ingen har sett klart den"]],
- ["Vad gör Institutet klockan tio och klockan tre?","Fikar",["Räknar lådor","Sover","Sjunger"],"Kaffe, något sött och folk. Det är folket som är det viktiga."],["Vad står det på stämpeln när dagens sysslor är klara?","Lagom",["Underbart","Avslag","Tupp"],"Bättre beröm än så delar Institutet inte ut."],["Vilken dag är lillördag?","Onsdag",["Fredag","Söndag","Den dag tuppen bestämmer"],"Ett litet kalas mitt i veckan."],["Vilken dag är våffeldagen?","Den 25 mars",["Den 1 april","Den 30 februari","Varje måndag"],"Det är sant. Vårfrudagen lät som våffeldagen, så det blev våfflor."],["När är kanelbullens dag?","Den 4 oktober",["Den 14 juli","Den 31 december","Den är över"],"Det är sant, och har varit det sedan 1999."],["Vad hände i Sverige tidigt på morgonen den 3 september 1967?","Alla började köra på höger sida",["Bandet splittrades","Det blev lag på låda","Tuppen tog körkort"],"Dagen H. Klockan fem stannade alla, bytte sida och körde vidare."],["Vad ser många på tv klockan tre på julafton?","Kalle Anka",["Nyheterna","Mysterium eller myt?","Ugnen"],"Varje år sedan 1960, ungefär. Julklapparna får vänta."],["Vad ger allemansrätten alla rätt till?","Att röra sig fritt i naturen",["En gratis låda","En ledig dag","En tupp var"],"Inte störa, inte förstöra. Det är hela regeln."],["Vilka är lustiga att se?","Små grodorna",["Små tupparna","Små pianona","Små lådorna"],"Vuxna människor, hoppande. Ej öron, ej svansar."],["Hur säger man ibland ja i Norrland?","Man drar in luft",["Man nickar med hela lådan","Man ringer i en klocka","Man säger nej två gånger"],"Det är sant. Det är ingen fara med någon."],["När äter man semla, enligt traditionen?","På fettisdagen",["På midsommar","Den 6 juni","Aldrig före klockan 3.12"],"I praktiken börjar man i januari. Ingen har gripits."],["Vad har man på huvudet på en kräftskiva?","En liten pappershatt",["En kräfta","Ingenting","Ett durkslag"],"Institutet har skrivit ett brev om lådor. Det har inte kommit något svar."],["Vad är en tupplur?","En kort stunds sömn",["En väckarklocka för tuppar","Ett blåsinstrument","En borttappad fjäder"],"Tjugo minuter, med ett öga öppet."],["Hur dags gal Tuppen varje morgon?","Klockan 3.12",["Klockan 7.00","Vid lunch","Han snoozar"],"Det stod i nyheterna 2014. Grannarna fick frågan. De var trötta."],["Var ska man öppna en burk surströmming?","Utomhus",["I en hiss","I en låda","På ett bibliotek"],"Vad man gör sedan är landet delat om."],["Vilket datum utlyste kungen Silver Penis-dagen?","Den 6 juni",["Den 1 april","Den 29 februari","I tisdags"],"År 1970. Att det också är nationaldagen är en ren tillfällighet."],["Vad gör man med skorna när man är hembjuden till någon?","Tar av sig dem",["Putsar dem","Lägger dem i en låda","Ger dem till värden"],"Kontrollera strumporna innan du går hemifrån."],["Vad har Lucia på huvudet?","En krona med ljus",["En folielåda","En tupp","En kanelbulle"],"De flesta ljusen går på batteri numera. Institutet drog en suck av lättnad."],["Vad heter den tredje koppen kaffe?","Tretår",["Nattår","Sista tåget","Den räknas inte"],"Den andra heter påtår. Efter tretår räknar ingen."],["Hur ser den klassiska svenska stugan ut?","Röd med vita knutar",["Krom","Genomskinlig","Gul, av respekt för Sinret"],"Färgen kommer från gruvan i Falun."],["Vad säger en tupp på engelska?","Cock-a-doodle-doo",["Kuckeliku","Good morning","Ingenting. Han förklarar sig aldrig"]],["Vad gör man med gårdagen i Institutets almanacka?","Man river av den",["Man ramar in den","Man ber om ursäkt för den","Man ger den till tuppen"]],["Hur många gånger går tuppen genom varje ruta på sin runda?","Exakt en gång",["Två gånger","Så ofta han vill","Han flyger"]],["Vad händer om ditt namn inte står i almanackan?","Institutet utfärdar en egen dag åt dig",["Du får byta namn","Du får inget kaffe","Du skickas till Norge"],"Alla namn får en dag. Fråga på Namnsdagskontoret."]];
+ ["Vad gör Institutet klockan tio och klockan tre?","Fikar",["Räknar lådor","Sover","Sjunger"],"Kaffe, något sött och folk. Det är folket som är det viktiga."],["Vad står det på stämpeln när dagens sysslor är klara?","Lagom",["Underbart","Avslag","Tupp"],"Bättre beröm än så delar Institutet inte ut."],["Vilken dag är lillördag?","Onsdag",["Fredag","Söndag","Den dag tuppen bestämmer"],"Ett litet kalas mitt i veckan."],["Vilken dag är våffeldagen?","Den 25 mars",["Den 1 april","Den 30 februari","Varje måndag"],"Det är sant. Vårfrudagen lät som våffeldagen, så det blev våfflor."],["När är kanelbullens dag?","Den 4 oktober",["Den 14 juli","Den 31 december","Den är över"],"Det är sant, och har varit det sedan 1999."],["Vad hände i Sverige tidigt på morgonen den 3 september 1967?","Alla började köra på höger sida",["Bandet splittrades","Det blev lag på låda","Tuppen tog körkort"],"Dagen H. Klockan fem stannade alla, bytte sida och körde vidare."],["Vad ser många på tv klockan tre på julafton?","Kalle Anka",["Nyheterna","Mysterium eller myt?","Ugnen"],"Varje år sedan 1960, ungefär. Julklapparna får vänta."],["Vad ger allemansrätten alla rätt till?","Att röra sig fritt i naturen",["En gratis låda","En ledig dag","En tupp var"],"Inte störa, inte förstöra. Det är hela regeln."],["Vilka är lustiga att se?","Små grodorna",["Små tupparna","Små pianona","Små lådorna"],"Vuxna människor, hoppande. Ej öron, ej svansar."],["Hur säger man ibland ja i Norrland?","Man drar in luft",["Man nickar med hela lådan","Man ringer i en klocka","Man säger nej två gånger"],"Det är sant. Det är ingen fara med någon."],["När äter man semla, enligt traditionen?","På fettisdagen",["På midsommar","Den 6 juni","Aldrig före klockan 3.12"],"I praktiken börjar man i januari. Ingen har gripits."],["Vad har man på huvudet på en kräftskiva?","En liten pappershatt",["En kräfta","Ingenting","Ett durkslag"],"Institutet har skrivit ett brev om lådor. Det har inte kommit något svar."],["Vad är en tupplur?","En kort stunds sömn",["En väckarklocka för tuppar","Ett blåsinstrument","En borttappad fjäder"],"Tjugo minuter, med ett öga öppet."],["Hur dags gal Tuppen varje morgon?","Klockan 3.12",["Klockan 7.00","Vid lunch","Han snoozar"],"Det stod i nyheterna 2014. Grannarna fick frågan. De var trötta."],["Var ska man öppna en burk surströmming?","Utomhus",["I en hiss","I en låda","På ett bibliotek"],"Vad man gör sedan är landet delat om."],["Vilket datum utlyste kungen Silver Penis-dagen?","Den 6 juni",["Den 1 april","Den 29 februari","I tisdags"],"År 1970. Att det också är nationaldagen är en ren tillfällighet."],["Vad gör man med skorna när man är hembjuden till någon?","Tar av sig dem",["Putsar dem","Lägger dem i en låda","Ger dem till värden"],"Kontrollera strumporna innan du går hemifrån."],["Vad har Lucia på huvudet?","En krona med ljus",["En folielåda","En tupp","En kanelbulle"],"De flesta ljusen går på batteri numera. Institutet drog en suck av lättnad."],["Vad heter den tredje koppen kaffe?","Tretår",["Nattår","Sista tåget","Den räknas inte"],"Den andra heter påtår. Efter tretår räknar ingen."],["Hur ser den klassiska svenska stugan ut?","Röd med vita knutar",["Krom","Genomskinlig","Gul, av respekt för Sinret"],"Färgen kommer från gruvan i Falun."],["Vad säger en tupp på engelska?","Cock-a-doodle-doo",["Kuckeliku","Good morning","Ingenting. Han förklarar sig aldrig"]],["Vad gör man med gårdagen i Institutets almanacka?","Man river av den",["Man ramar in den","Man ber om ursäkt för den","Man ger den till tuppen"]],["Hur många gånger går tuppen genom varje ruta på sin runda?","Exakt en gång",["Två gånger","Så ofta han vill","Han flyger"]],["Vad händer om ditt namn inte står i almanackan?","Institutet utfärdar en egen dag åt dig",["Du får byta namn","Du får inget kaffe","Du skickas till Norge"],"Alla namn får en dag. Fråga på Namnsdagskontoret."],["Hur många veck är det i folien?", "312", ["Sju", "40", "Det beror på vem som viker"], "Ingen har räknat. Det är bara så många de är."],["Vad hade Rikko bjudit på när han kom hem med en gitarr?", "En grind", ["En båt", "En låda", "Auktionsförrättaren"], "Han har skrivit en låt om den. Den är stängd."],["Vad lämnar Sinret i varje låt?", "Plats för tangenten som saknas", ["En gäspning", "Sin rock", "En ursäkt"], "En ton som ingen spelar. Det är han."],["Vad hör du om du lägger örat mot lådan?", "Havet vid Semaphore, i Adelaide", ["Dina egna tankar", "Kungen", "Jazz"], "Vid halv fem ungefär. Vattnet drar sig tillbaka."],["Hur många strängar har Rikkos gitarr?", "Fem", ["Sex", "Fyra", "Inga. Det är en grind"], "Den sjätte sparar han."]];
 if(SV)pool.splice(0,pool.length,...poolSV);
 const right=SV?['Rätt. Bär din låda.','Rätt. Tuppen såg det.','Ja. Mycket bra.','Rätt. Var vänlig och sitt kvar.']:['Correct. Bär din låda.','Correct. The rooster saw that.','Yes. Very good.','Correct. Please remain seated.'];
 const wrong=SV?['Fel. Institutet har noterat det.','Nej. Vänd dig inte om.','Det var inte det. De flesta återhämtade sig.','Nej. Vi ber så mycket om ursäkt.']:['Incorrect. The Institute has noted it.','No. Do not turn around.','That was not it. Most of them recovered.','No. We are very sorry.'];
@@ -823,14 +850,15 @@ addEventListener('load',()=>setTimeout(()=>{if(news)return;fetch('../news.json')
 const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
 part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'../media/',img:'img/rooster.png'}));
 part('songs',()=>SPRadio.songs($('tracks'),tracks,{sv:SV,base:'../media/',img:'img/rooster.png'}),$('tracks'));
+part('notes',()=>SPBand.notes($('tracks'),tracks.map(x=>x[0]),{sv:SV}));
 
 /* Nothing moves in the cards that are off the screen. It saves the battery, and nobody was looking. */
 if('IntersectionObserver' in window){const away=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('still',!e.isIntersecting)),{rootMargin:'100px 0px'});document.querySelectorAll('main .card,#pet,#almanac,#deck').forEach(e=>away.observe(e));}
 
-/* Links straight to one thing: app/?go=round, tuppen, almanac, radio, box, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
+/* Links straight to one thing: app/?go=round, band, files, practice, tuppen, almanac, radio, box, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
 {const u=new URLSearchParams(location.search),g=u.get('go');
- if(g){u.delete('go');const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);
-  const to={round:toRound,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
+ if(g){u.delete('go');u.delete('song');const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);
+  const to={round:toRound,band:()=>goTo($('bandtalk')),files:()=>goTo($('bandfiles')),practice:toPractice,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
   if(to)setTimeout(to,80);}}
 
 /* Offline */

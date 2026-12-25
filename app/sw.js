@@ -1,6 +1,6 @@
 // Tuppen, the app of the band Silver Penis: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v51';
-const SHELL = ['./', './index.html', './games.js?v=5', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg',
+const V = 'sp-app-v53';
+const SHELL = ['./', './index.html', './band.js?v=1', './games.js?v=6', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg', './img/band/rikko-idle.webp', './img/band/rikko-wave.webp', './img/band/rikko-play.webp', './img/band/rikko-head.webp', './img/band/rikko-mini.webp', './img/band/sinret-idle.webp', './img/band/sinret-wave.webp', './img/band/sinret-play.webp', './img/band/sinret-head.webp', './img/band/sinret-mini.webp', './img/band/box.webp',
   '../guard.js?v=1', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
   '../sound.js?v=8', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=7', '../pet.js?v=13', '../scores.js?v=5', '../round.js?v=6', '../almanac.js?v=2', '../radio.js?v=4', '../volunteers.js?v=6'];
 const PAGE = new URL('./', self.location).pathname;
