@@ -52,6 +52,6 @@ match /volunteers/{uid} {
 }
 ```
 
-Until the rules are in, the card and the menu link stay folded away (`door` in `volunteers.js`), and they open by themselves afterwards.
+The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
