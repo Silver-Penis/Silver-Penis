@@ -2,6 +2,7 @@
    Nothing plays until the visitor has tapped or pressed a key once. Off switch is remembered on the device ('sp-sound').
    SPSound.play(name, x)   names: tap, step, box, err, plonk, win, medal, chime, cluck, crow, feed, water, love, hate, gift, catch, egg, thud, ding, sad,
                            paper, stamp, whoosh (x: -1 left to 1 right), slow, level, roll, pop, crash, static (the radio being tuned in; x: how many seconds),
+                           squeak (a wet sponge on chrome, x: 0 up, 1 down),
                            fart (a new one every time; x: a kind from FARTS, or nothing for any)
    SPSound.tune(id, {onNote, onEnd})  plays a short old Swedish tune, one call of onNote per note. Returns {stop}. Silent, but still timed, when sound is off.
    SPSound.tuneFor(date)              which tune belongs to a day: Christmas tunes at Christmas, the frogs at midsummer
@@ -143,6 +144,26 @@
     const w = fartWave(ctx.sampleRate, FARTS[kind] ? kind : fartKind()), b = ctx.createBuffer(1, w.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
     b.getChannelData(0).set(w); s.buffer = b; g.gain.value = 0.7; s.connect(g); g.connect(master); s.start(t0);
   }
+  // A wet sponge on chrome: it sticks and slips more than a thousand times a second, and the pitch slides with the hand. No two are the same.
+  function squeakWave(rate, down) {
+    const R = (a, b) => a + Math.random() * (b - a), dur = R(0.13, 0.2), n = Math.ceil(rate * (dur + 0.02)), out = new Float32Array(n), lo = R(980, 1180), hi = lo * R(1.45, 1.8), dip = R(0.35, 0.6);
+    let ph = 0, wob = 0, aim = 0, next = 0, rough = 1, wet = 0, top = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, p = Math.min(1, t / dur), k = down ? 1 - p : p;
+      if (t >= next) { next = t + R(0.004, 0.011); aim = R(-0.035, 0.035); rough = R(0.55, 1); }
+      wob += (aim - wob) * 0.02; ph += (lo + (hi - lo) * Math.pow(k, 0.7)) * (1 + wob) / rate;
+      const a = 2 * Math.PI * ph; wet += ((Math.random() * 2 - 1) - wet) * 0.6;
+      const env = Math.min(1, t / 0.012) * (p < 1 ? Math.min(1, (1 - p) / 0.25) : 0) * (1 - 0.35 * Math.exp(-Math.pow((p - dip) / 0.08, 2)));
+      out[i] = (Math.sin(a) + 0.5 * Math.sin(2 * a + 0.4) + 0.22 * Math.sin(3 * a) + 0.1 * Math.sin(4 * a)) * env * (0.7 + 0.3 * rough) + wet * 0.16 * env;
+      top = Math.max(top, Math.abs(out[i]));
+    }
+    if (top) for (let i = 0; i < n; i++) out[i] /= top;
+    return out;
+  }
+  function squeak(t0, down) {
+    const w = squeakWave(ctx.sampleRate, down), b = ctx.createBuffer(1, w.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
+    b.getChannelData(0).set(w); s.buffer = b; g.gain.value = near(0.42, 0.15); s.connect(g); g.connect(master); if (send) g.connect(send); s.start(t0);
+  }
   const N = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, C6: 1046.5, E6: 1318.5, G6: 1568, A5: 880, D6: 1174.7 };
   const S = {
     tap: t => tone(near(720, 0.03), t, 0.055, 'sine', 0.55, 980),
@@ -160,6 +181,7 @@
     // Each box caught in a row is one note higher.
     catch: (t, x) => { const f = 523.25 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][Math.min(10, Math.max(0, Math.round(x || 0)))] / 12); tone(f, t, 0.12, 'triangle', 0.62, f * 1.02); tone(f * 2, t + 0.012, 0.16, 'sine', 0.3); },
     crow: t => crow(t),
+    squeak: (t, x) => squeak(t, x),
     fart: (t, x) => fart(t, x),
     paper: t => { hiss(t, 0.42, 0.72, 1500, 5200, 0.8, p => Math.sin(Math.PI * Math.min(1, p * 1.15)) * (Math.random() < 0.55 ? 1 : 0.25)); hiss(t + 0.4, 0.1, 0.42, 3200, 1200, 1, p => 1 - p); },
     // Wood on paper on a desk. The Institute likes this one.
@@ -187,7 +209,7 @@
     static: (t, x) => { const d = Math.max(0.2, Math.min(1.2, x || 0.7)); hiss(t, d, 0.34, 700, 3400, 0.6, p => Math.sin(Math.PI * Math.pow(p, 0.7)) * (Math.random() < 0.86 ? 0.6 : 1.5)); tone(2300, t + d * 0.1, d * 0.42, 'sine', 0.05, 640); tone(520, t + d * 0.5, d * 0.4, 'sine', 0.045, 1500); }
   };
   // How much of each sound goes into the room. What is not here stays dry.
-  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08 };
+  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1 };
   function air(x) { send = null; if (!x) return; try { if (openRoom()) { send = ctx.createGain(); send.gain.value = x; send.connect(room); } } catch (e) { send = null; } }
   function play(name, x) {
     if (!on || !unlocked || !ctx || !S[name] || document.hidden) return;                     // no clucking from inside a pocket
@@ -287,5 +309,5 @@
   });
   // For checking: SPSound._peak(ms) listens for ms milliseconds and gives the loudest level heard (0 to 1).
   function peak(ms) { return new Promise(res => { if (!meter) return res(-1); const a = new Float32Array(meter.fftSize); let p = 0; const t = setInterval(() => { meter.getFloatTimeDomainData(a); for (const v of a) p = Math.max(p, Math.abs(v)); }, 10); setTimeout(() => { clearInterval(t); res(p); }, ms || 600); }); }
-  window.SPSound = { play, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
+  window.SPSound = { play, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, _squeak: squeakWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
 })();

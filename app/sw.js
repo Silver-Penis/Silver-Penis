@@ -1,8 +1,8 @@
 // Tuppen, the app of the band Silver Penis: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v51';
+const V = 'sp-app-v52';
 const SHELL = ['./', './index.html', './games.js?v=5', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg',
   '../guard.js?v=1', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
-  '../sound.js?v=8', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=7', '../pet.js?v=13', '../scores.js?v=5', '../round.js?v=6', '../almanac.js?v=2', '../radio.js?v=4', '../volunteers.js?v=6'];
+  '../sound.js?v=9', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=8', '../pet.js?v=14', '../scores.js?v=5', '../round.js?v=6', '../almanac.js?v=2', '../radio.js?v=4', '../volunteers.js?v=6'];
 const PAGE = new URL('./', self.location).pathname;
 const WAIT = 3500;   // on a slow connection the saved copy is shown after this long
 

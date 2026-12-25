@@ -3,7 +3,7 @@
    Use: SPPet.mount(element, {sv: true|false, img: 'media/rooster.png', where: 'browser'|'phone', big, hat, tag})
    big: draw him large, as a button that can be tapped (the taps are counted in 'sp.pecks'); hat puts a Christmas hat on him; tag is a line under him.
    Feed him once and water him once, and once a day he puts something he has found in front of you. He keeps a list.
-   Since 24 Dec 2026 he also has: shine (polish him, then rub), treats he has opinions about and one he craves each day, a foil ball, Institute
+   Since 24 Dec 2026 he also has: shine (a sponge goes round him, and he crows at 100), treats he has opinions about and one he craves each day, a frisbee, Institute
    paragraphs to read to him, sleep at night and a tea towel, a greeting and a logbook for your time away, a temperament, a standing with you
    that grows a little each day and never goes down, a file of facts that opens up with it, and a wardrobe. None of it changes the care grade. */
 (function () {
@@ -177,7 +177,7 @@
       fAll: n => `See everything he has found (${n})`, fLess: 'Put it all away', fMiss: 'Not found yet', fSeason: 'Only at a certain time of year', fOn: d => `Found ${d}`,
       shine: 'Shine',
       bTreat: 'Treat', bPolish: 'Polish', bPlay: 'Play', bRead: 'Read', bTuck: 'Tuck in',
-      aTreat: 'Give Tuppen a treat', aPolish: 'Polish Tuppen', aPlay: 'Play with Tuppen: throw him the foil ball', aRead: 'Read to Tuppen', aTuck: 'Tuck in Tuppen for the night',
+      aTreat: 'Give Tuppen a treat', aPolish: 'Polish Tuppen', aPlay: 'Play with Tuppen: throw him the frisbee', aRead: 'Read to Tuppen', aTuck: 'Tuck in Tuppen for the night',
       trayH: 'Pick a treat. He has opinions.', crave: n => `Today he seems to want: ${n}.`,
       treats: { kottbulle: 'Meatball', sill: 'Pickled herring', kanel: 'Cinnamon bun', knacke: 'Crispbread', salmiak: 'Salty liquorice', lingon: 'Lingonberries' },
       tFav: n => `${n}. His favourite. He does a small, dignified dance.`,
@@ -185,15 +185,15 @@
       tOk: ['He eats it. He would like to see the menu.', 'Acceptable. He has had worse, in 1967.', 'He eats it slowly, so you know it was not his idea.'],
       tNo: ['He eats it out of principle. The principle is unclear.', 'He eats it. He would like it noted that he did not enjoy it.', 'He looks at it for a long time. Then at you. Then he eats it, as a warning.'],
       tMany: 'Enough treats for today. He is a rooster, not a bakery.',
-      rub: 'Now rub him to polish. Gently. He is chrome, not a car.',
+      rub: 'The sponge goes round. Rub along if you like. Gently. He is chrome, not a car.',
       pol: ['He gleams a little more.', 'You can see yourself in his chest. He can see you too.', 'He stands very still, as if this happens to him every day.'],
-      polFull: 'He is gleaming. Passing ships could steer by him.',
+      polFull: 'Kuckeliku! He is gleaming. Passing ships could steer by him.',
       polAgain: 'He is already gleaming. Any more and he will be visible from space.',
       play: {
         chase: ['He chases it. He catches it. He does not know what to do now.', 'He runs after it with great dignity, then forgets why.'],
-        ignore: ['He watches it roll away. He has seen balls before.', 'He looks at the ball, then at you. Neither of you moves.'],
-        sit: ['He sits on it. It is his now.', 'He sits on the ball as if it were an egg. Do not ask.'],
-        peck: ['He pecks it twice. It is now a slightly different ball.', 'He pecks it once, to show it who is in charge.'],
+        ignore: ['He watches it sail past. He has seen plates before.', 'He looks at the frisbee, then at you. Neither of you moves.'],
+        sit: ['He sits on it. It is his now.', 'He sits on the frisbee as if it were an egg. Do not ask.'],
+        peck: ['He pecks it twice. It is now a slightly different frisbee.', 'He pecks it once, to show it who is in charge.'],
         back: ['He brings it back. The Institute is shaken.', 'He brings it back and drops it at your feet. This has never happened before.']
       },
       bull: ['§ 3. A box shall be worn facing forward, unless facing backward.', '§ 7. Roosters may not be opened.', '§ 11. Fika is at ten. Fika is also at three. Fika is a state of mind.', '§ 14. Foil must be folded, never scrunched. Scrunching is reported.', '§ 19. Volunteers shall not tap the rooster more than necessary. Nobody knows how much is necessary.', '§ 22. Pianos must be kept at least one rooster away from the public.', '§ 26. The queue is the queue.', '§ 31. Silence in the reading room. This includes the rooster.', '§ 40. The Institute thanks you for reading paragraph 40.', '§ 52. Lagom is the correct amount. The correct amount is lagom.', '§ 61. Any feather found on the premises belongs to the rooster, even if it does not.', '§ 77. This paragraph has been removed for your safety.'],
@@ -215,7 +215,7 @@
       sleepTap: ['Shh.', 'He clucks in his sleep. It sounds like your name.', 'He mutters something about paragraph 14.'],
       loveLo: ['He steps back. He does not know you yet.', 'He allows it, from a distance.'],
       loveHi: ['He rests his head on your hand for one second. Then denies it.', 'He makes a small sound. It is not a cluck. The Institute has no word for it.', 'He leans in. Not barely. Properly.'],
-      tooMuch: { love: 'That is enough love for one minute. He has a reputation.', hate: 'He is now sulking back at you. It is very effective.', feed: 'He has stopped eating to watch you press the button.', water: 'He is not a pond.', play: 'He is tired of the ball. He wants to discuss your intentions.', read: 'He has heard enough paragraphs for now.' },
+      tooMuch: { love: 'That is enough love for one minute. He has a reputation.', hate: 'He is now sulking back at you. It is very effective.', feed: 'He has stopped eating to watch you press the button.', water: 'He is not a pond.', play: 'He is tired of the frisbee. He wants to discuss your intentions.', read: 'He has heard enough paragraphs for now.' },
       gFirst: 'This is Tuppen. He is in your care now. He did not ask for this, and neither did you.',
       gAgain: ['Oh. You again.', 'He had only just stopped thinking about you.', 'Back already. He will allow it.'],
       gLo: ['He looks up. He looks down again.', 'He notices you. He makes a note.'],
@@ -240,7 +240,7 @@
       persT: 'Temperament', persWait: n => `Being assessed. Ready when you are ${n}.`,
       pers: { byr: ['The Bureaucrat.', 'Likes order, stamps and a clean surface. Has opinions about margins.'], poet: ['The Poet.', 'Stares out of windows. Believes every paragraph is a poem, if read slowly.'], diva: ['The Diva.', 'Knows exactly how he looks. Would like you to know too.'], filo: ['The Philosopher.', 'Has been thinking about one question since 1967. Will not say which.'], sport: ['The Athlete.', 'Always moving. Mostly in circles. Calls it training.'] },
       favT: 'Favourite treat', noT: 'Would rather not eat', actT: 'Favourite pastime', unknown: 'Not known yet. Try things.',
-      acts: { polish: 'Being polished', play: 'The foil ball', read: 'Being read to' },
+      acts: { polish: 'Being polished', play: 'The frisbee', read: 'Being read to' },
       actFound: 'He clearly enjoys this. It has been noted in his file.',
       factsT: 'Known facts', factsNone: 'Nothing yet. He is a private rooster.',
       facts: ['He has a middle name. It is also Tuppen.', 'He is afraid of the dishwasher. He respects it.', 'He was in Borlänge in 1967. He does not talk about Borlänge.', 'He sleeps on one leg. Always the left. The right one is for emergencies.', 'He can count to eleven. He sees no reason to go further.', 'He has never once been on time. He has never once been late.', 'He keeps one of your hairs in his collection. It is labelled.', 'When you are gone he sits facing the door. When you come back he turns around, quickly.', 'He would wear the box for you. He has thought about it.'],
@@ -249,13 +249,13 @@
       wearOn: ['He wears it as if he had always worn it.', 'He looks at his reflection. He approves, quietly.'],
       wearOff: 'He is himself again. He always was.',
       radio: 'He is listening to the radio. He moves his head. He is not dancing.',
-      wishH: { polish: 'He keeps looking at the polishing cloth.', play: 'He keeps looking at the foil ball.', read: 'He keeps looking at the rulebook. He wants a paragraph.', bed: 'He keeps looking at the rulebook. He wants a paragraph when you tuck him in.' },
+      wishH: { polish: 'He keeps looking at the sponge.', play: 'He keeps looking at the frisbee.', read: 'He keeps looking at the rulebook. He wants a paragraph.', bed: 'He keeps looking at the rulebook. He wants a paragraph when you tuck him in.' },
       wishOk: 'It was what he wanted today.',
       hap: { pigeon: 'A pigeon visits. He does not approve. The pigeon does not care.', letter: 'A letter from the Institute: “Your rooster is in order. Carry on.”', sun: 'A sunbeam finds him. He gleams on purpose.', snow: 'It is snowing. He has never seen snow. He pretends he has.' },
       makeUp: ['He holds out for exactly one second. Then he forgives you. Mostly.', 'He has missed you. He will never say it. He just did.'],
       muse: ['He looks at you as if he is about to say something. He does not.', 'He is thinking about 1967 again.', 'He hums something. It is a Silver Penis song. He denies it.', 'He checks that you are still there. You are. He looks away.'],
       museHi: ['He has decided you can stay.', 'He sits a little closer to you than before. Nobody mentions it.'],
-      memH: 'Memories', memT: { first: 'Tuppen came into your care.', lv: n => `Your standing became ${n}.`, gleam: 'You polished him until he gleamed.', wish: 'You gave him exactly what he wanted.', back: 'He brought the ball back. Once.', makeup: 'He forgave you after a long time away.' },
+      memH: 'Memories', memT: { first: 'Tuppen came into your care.', lv: n => `Your standing became ${n}.`, gleam: 'You polished him until he gleamed.', wish: 'You gave him exactly what he wanted.', back: 'He brought the frisbee back. Once.', makeup: 'He forgave you after a long time away.' },
       share: 'Show someone', shareText: (n, lv) => `Day ${n} with my Tuppen. My standing with him: ${lv}. He will not say so.`
     },
     sv: {
@@ -300,7 +300,7 @@
       fAll: n => `Se allt han har hittat (${n})`, fLess: 'Lägg undan alltihop', fMiss: 'Inte hittad än', fSeason: 'Bara en viss tid på året', fOn: d => `Hittad ${d}`,
       shine: 'Glans',
       bTreat: 'Godis', bPolish: 'Putsa', bPlay: 'Leka', bRead: 'Läs', bTuck: 'Bädda',
-      aTreat: 'Ge Tuppen godis', aPolish: 'Putsa Tuppen', aPlay: 'Leka med Tuppen: kasta foliebollen till honom', aRead: 'Läs för Tuppen', aTuck: 'Bädda ner Tuppen för natten',
+      aTreat: 'Ge Tuppen godis', aPolish: 'Putsa Tuppen', aPlay: 'Leka med Tuppen: kasta frisbeen till honom', aRead: 'Läs för Tuppen', aTuck: 'Bädda ner Tuppen för natten',
       trayH: 'Välj något gott. Han har åsikter.', crave: n => `I dag verkar han vilja ha: ${n}.`,
       treats: { kottbulle: 'Köttbulle', sill: 'Inlagd sill', kanel: 'Kanelbulle', knacke: 'Knäckebröd', salmiak: 'Salmiak', lingon: 'Lingon' },
       tFav: n => `${n}. Hans favorit. Han gör en liten, värdig dans.`,
@@ -308,15 +308,15 @@
       tOk: ['Han äter. Han vill gärna se menyn.', 'Godtagbart. Han har ätit sämre, 1967.', 'Han äter långsamt, så att du förstår att det inte var hans idé.'],
       tNo: ['Han äter det av princip. Principen är oklar.', 'Han äter det. Han vill ha antecknat att han inte tyckte om det.', 'Han tittar länge på det. Sedan på dig. Sedan äter han det, som en varning.'],
       tMany: 'Nog med godis för i dag. Han är en tupp, inte ett konditori.',
-      rub: 'Gnid honom blank nu. Varsamt. Han är krom, inte en bil.',
+      rub: 'Svampen går runt. Gnid med om du vill. Varsamt. Han är krom, inte en bil.',
       pol: ['Han glänser lite mer.', 'Du ser dig själv i hans bröst. Han ser dig också.', 'Han står helt still, som om det här händer honom varje dag.'],
-      polFull: 'Han skiner. Förbipasserande fartyg kan navigera efter honom.',
+      polFull: 'Kuckeliku! Han skiner. Förbipasserande fartyg kan navigera efter honom.',
       polAgain: 'Han skiner redan. Lite till och han syns från rymden.',
       play: {
         chase: ['Han jagar den. Han fångar den. Han vet inte vad han ska göra nu.', 'Han springer efter den med stor värdighet, och glömmer sedan varför.'],
-        ignore: ['Han ser den rulla bort. Han har sett bollar förut.', 'Han tittar på bollen, sedan på dig. Ingen av er rör sig.'],
-        sit: ['Han sätter sig på den. Den är hans nu.', 'Han ruvar på bollen som om den vore ett ägg. Fråga inte.'],
-        peck: ['Han hackar på den två gånger. Nu är det en lite annorlunda boll.', 'Han hackar på den en gång, för att visa vem som bestämmer.'],
+        ignore: ['Han ser den segla förbi. Han har sett tallrikar förut.', 'Han tittar på frisbeen, sedan på dig. Ingen av er rör sig.'],
+        sit: ['Han sätter sig på den. Den är hans nu.', 'Han ruvar på frisbeen som om den vore ett ägg. Fråga inte.'],
+        peck: ['Han hackar på den två gånger. Nu är det en lite annorlunda frisbee.', 'Han hackar på den en gång, för att visa vem som bestämmer.'],
         back: ['Han kommer tillbaka med den. Institutet är skakat.', 'Han lägger den vid dina fötter. Det har aldrig hänt förut.']
       },
       bull: ['§ 3. Lådan ska bäras framåt, utom när den bärs bakåt.', '§ 7. Tuppar får inte öppnas.', '§ 11. Fika är klockan tio. Fika är också klockan tre. Fika är ett sinnestillstånd.', '§ 14. Folie ska vikas, aldrig skrynklas. Skrynkling anmäls.', '§ 19. Volontärer får inte trycka på tuppen mer än nödvändigt. Ingen vet hur mycket som är nödvändigt.', '§ 22. Pianon ska hållas minst en tupp från allmänheten.', '§ 26. Kön är kön.', '§ 31. Tystnad i läsesalen. Det gäller även tuppen.', '§ 40. Institutet tackar dig för att du läste paragraf 40.', '§ 52. Lagom är rätt mängd. Rätt mängd är lagom.', '§ 61. Varje fjäder som hittas i lokalerna tillhör tuppen, även om den inte gör det.', '§ 77. Den här paragrafen har tagits bort för din säkerhet.'],
@@ -338,7 +338,7 @@
       sleepTap: ['Sch.', 'Han kluckar i sömnen. Det låter som ditt namn.', 'Han mumlar något om paragraf 14.'],
       loveLo: ['Han backar. Han känner dig inte än.', 'Han tillåter det, på avstånd.'],
       loveHi: ['Han lägger huvudet i din hand en sekund. Sedan förnekar han det.', 'Han låter lite. Det är inte ett kluck. Institutet har inget ord för det.', 'Han lutar sig närmare. Inte knappt. Ordentligt.'],
-      tooMuch: { love: 'Det räcker med kärlek för en minut. Han har ett rykte att tänka på.', hate: 'Nu surar han tillbaka. Det är mycket effektivt.', feed: 'Han har slutat äta för att titta på när du trycker på knappen.', water: 'Han är ingen damm.', play: 'Han är trött på bollen. Han vill diskutera dina avsikter.', read: 'Han har hört nog med paragrafer för stunden.' },
+      tooMuch: { love: 'Det räcker med kärlek för en minut. Han har ett rykte att tänka på.', hate: 'Nu surar han tillbaka. Det är mycket effektivt.', feed: 'Han har slutat äta för att titta på när du trycker på knappen.', water: 'Han är ingen damm.', play: 'Han är trött på frisbeen. Han vill diskutera dina avsikter.', read: 'Han har hört nog med paragrafer för stunden.' },
       gFirst: 'Det här är Tuppen. Han är i din vård nu. Han bad inte om det, och det gjorde inte du heller.',
       gAgain: ['Jaså. Du igen.', 'Han hade precis slutat tänka på dig.', 'Redan tillbaka. Han tillåter det.'],
       gLo: ['Han tittar upp. Han tittar ner igen.', 'Han lägger märke till dig. Han antecknar det.'],
@@ -363,7 +363,7 @@
       persT: 'Temperament', persWait: n => `Bedöms. Klart när du är ${n}.`,
       pers: { byr: ['Byråkraten.', 'Gillar ordning, stämplar och rena ytor. Har åsikter om marginaler.'], poet: ['Poeten.', 'Stirrar ut genom fönster. Anser att varje paragraf är en dikt, om den läses långsamt.'], diva: ['Primadonnan.', 'Vet precis hur han ser ut. Vill att du också ska veta det.'], filo: ['Filosofen.', 'Har funderat på en enda fråga sedan 1967. Säger inte vilken.'], sport: ['Idrottaren.', 'Alltid i rörelse. Mest i cirklar. Kallar det träning.'] },
       favT: 'Favoritgodis', noT: 'Äter helst inte', actT: 'Favoritsysselsättning', unknown: 'Inte känt än. Pröva dig fram.',
-      acts: { polish: 'Att bli putsad', play: 'Foliebollen', read: 'Att bli uppläst för' },
+      acts: { polish: 'Att bli putsad', play: 'Frisbeen', read: 'Att bli uppläst för' },
       actFound: 'Han gillar det här, det syns. Det har antecknats i hans akt.',
       factsT: 'Kända fakta', factsNone: 'Inget än. Han är en tillbakadragen tupp.',
       facts: ['Han har ett mellannamn. Det är också Tuppen.', 'Han är rädd för diskmaskinen. Han respekterar den.', 'Han var i Borlänge 1967. Han pratar inte om Borlänge.', 'Han sover på ett ben. Alltid det vänstra. Det högra är för nödlägen.', 'Han kan räkna till elva. Han ser ingen anledning att gå längre.', 'Han har aldrig en enda gång kommit i tid. Han har aldrig en enda gång kommit för sent.', 'Han har ett av dina hårstrån i sin samling. Det är märkt.', 'När du är borta sitter han vänd mot dörren. När du kommer tillbaka vänder han sig om, snabbt.', 'Han skulle bära lådan för dig. Han har tänkt på det.'],
@@ -372,13 +372,13 @@
       wearOn: ['Han bär den som om han alltid hade burit den.', 'Han tittar på sin spegelbild. Han godkänner, tyst.'],
       wearOff: 'Han är sig själv igen. Det var han hela tiden.',
       radio: 'Han lyssnar på radion. Han rör på huvudet. Han dansar inte.',
-      wishH: { polish: 'Han tittar hela tiden på putsduken.', play: 'Han tittar hela tiden på foliebollen.', read: 'Han tittar hela tiden på regelboken. Han vill höra en paragraf.', bed: 'Han tittar hela tiden på regelboken. Han vill höra en paragraf när du bäddar ner honom.' },
+      wishH: { polish: 'Han tittar hela tiden på svampen.', play: 'Han tittar hela tiden på frisbeen.', read: 'Han tittar hela tiden på regelboken. Han vill höra en paragraf.', bed: 'Han tittar hela tiden på regelboken. Han vill höra en paragraf när du bäddar ner honom.' },
       wishOk: 'Det var vad han ville i dag.',
       hap: { pigeon: 'En duva kommer på besök. Han godkänner den inte. Duvan bryr sig inte.', letter: 'Ett brev från Institutet: ”Er tupp är i ordning. Fortsätt.”', sun: 'En solstråle hittar honom. Han glänser med flit.', snow: 'Det snöar. Han har aldrig sett snö. Han låtsas att han har det.' },
       makeUp: ['Han håller emot i exakt en sekund. Sedan förlåter han dig. Nästan helt.', 'Han har saknat dig. Han kommer aldrig att säga det. Det gjorde han nyss.'],
       muse: ['Han tittar på dig som om han tänkte säga något. Det gör han inte.', 'Han tänker på 1967 igen.', 'Han nynnar på något. Det är en Silver Penis-låt. Han förnekar det.', 'Han kollar att du fortfarande är kvar. Det är du. Han tittar bort.'],
       museHi: ['Han har bestämt att du får stanna.', 'Han sitter lite närmare dig än förut. Ingen nämner det.'],
-      memH: 'Minnen', memT: { first: 'Tuppen kom i din vård.', lv: n => `Din ställning blev ${n}.`, gleam: 'Du putsade honom tills han sken.', wish: 'Du gav honom precis vad han ville ha.', back: 'Han kom tillbaka med bollen. En gång.', makeup: 'Han förlät dig efter lång bortavaro.' },
+      memH: 'Minnen', memT: { first: 'Tuppen kom i din vård.', lv: n => `Din ställning blev ${n}.`, gleam: 'Du putsade honom tills han sken.', wish: 'Du gav honom precis vad han ville ha.', back: 'Han kom tillbaka med frisbeen. En gång.', makeup: 'Han förlät dig efter lång bortavaro.' },
       share: 'Visa någon', shareText: (n, lv) => `Dag ${n} med min Tuppen. Min ställning hos honom: ${lv}. Han kommer inte att säga det.`
     }
   };
@@ -496,10 +496,18 @@
 .spp[data-s="asleep"] .zz{display:block}
 .spp .zz i{position:absolute;font-style:normal;opacity:0;animation:spp-z 3s linear infinite}
 .spp .zz i:nth-child(2){animation-delay:1s}.spp .zz i:nth-child(3){animation-delay:2s}
-.spp .toy{position:absolute;left:0;top:0;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9ccdb 45%,#7d8099);opacity:0;pointer-events:none;z-index:2}
+.spp .toy{position:absolute;left:0;top:0;width:28%;aspect-ratio:60/28;opacity:0;pointer-events:none;z-index:4}
+.spp .toy svg,.spp .cloth svg{display:block;width:100%;height:100%;overflow:visible}
+.spp .toy .spin{transform-box:fill-box;transform-origin:center;animation:spp-spin .3s linear infinite paused}
+.spp.whirl .toy .spin{animation-play-state:running}
+.spp .think{transition:opacity .15s}.spp.fly .think{opacity:0}
+.spp .think svg{display:block;width:1.5em;height:.8em}
+@keyframes spp-spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
 .spp .fx b.tw{animation:spp-tw 1s ease-out forwards;font-size:16px;color:#fff;text-shadow:0 0 8px #bff4ff}
 .spp .fx b.em{left:74%;top:4%;font-size:22px}
-.spp.rubbing .pet{touch-action:none;cursor:grab;box-shadow:inset 0 0 0 3px #22e1ff55}
+.spp.rubbing .pet{touch-action:none;cursor:grab}
+.spp .fx b.sud{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 14%,rgb(255 255 255/.5) 22%,rgb(190 240 255/.35) 60%,rgb(255 255 255/.85));animation:spp-sud 1.1s ease-out forwards}
+@keyframes spp-sud{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),-230%) scale(1.15)}}
 .spp .btns.b2{margin-top:8px}
 .spp .btns.b2 button{background:#170838;border-style:dashed;border-color:#4a3290}
 .spp .btns button[hidden]{display:none}
@@ -653,8 +661,8 @@
 .spp .gleam{overflow:hidden;opacity:var(--gleam,0);transition:opacity 1.2s}
 .spp .gleam::before{content:'';position:absolute;inset:0 -100%;background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.95) 50%,transparent 58%);transform:translateX(-45%)}
 .spp .shiny .gleam::before{animation:spp-gleam 5.5s ease-in-out infinite}
-.spp .cloth{position:absolute;left:50%;top:55%;font-size:30px;line-height:1;transform:translate(-30%,-70%) rotate(-12deg);pointer-events:none;display:none;z-index:3;filter:drop-shadow(0 3px 4px rgb(0 0 0/.5))}
-.spp.rubbing .cloth{display:block}
+.spp .cloth{position:absolute;left:0;top:0;width:27%;aspect-ratio:64/46;pointer-events:none;opacity:0;transition:opacity .18s;z-index:3}
+.spp.rubbing .cloth{opacity:1}
 .spp .hap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .spp .hap b{position:absolute;left:0;top:0;font-style:normal;font-size:28px;line-height:1}
 .spp .hap b.sun{inset:-10% -10% auto auto;width:70%;height:90%;background:radial-gradient(circle at 80% 15%,rgb(255 230 140/.75),rgb(255 210 63/.25) 40%,transparent 70%)}
@@ -714,6 +722,11 @@
     en: ['That was the floor.', 'He looks at you, as if it was you.', 'The Institute has opened a window.', 'He denies it.', 'It has been noted in your file.', 'He does not say sorry.', 'That one had been waiting since 1967.', 'He is as surprised as you are. He is not.', 'Please keep your box on.', 'It is a compliment, in Borlänge.', 'He has nothing to add.'],
     sv: ['Det var golvet.', 'Han tittar på dig, som om det var du.', 'Institutet har öppnat ett fönster.', 'Han nekar.', 'Det har antecknats i din akt.', 'Han ber inte om ursäkt.', 'Den hade väntat sedan 1967.', 'Han är lika förvånad som du. Det är han inte.', 'Behåll lådan på.', 'I Borlänge är det en komplimang.', 'Han har inget att tillägga.']
   };
+  // The same, but with a sponge to blame.
+  const RUBFART = {
+    en: ['That was the sponge.', 'That was the sponge. The sponge denies it.', 'You pressed there on purpose.', 'That spot was sensitive. It has been noted.', 'He looks straight ahead. So does the sponge.', 'Please keep polishing. He had nothing to do with it.'],
+    sv: ['Det var svampen.', 'Det var svampen. Svampen nekar.', 'Du tryckte där med flit.', 'Det stället var känsligt. Det har antecknats.', 'Han tittar rakt fram. Det gör svampen också.', 'Fortsätt putsa, tack. Han hade inget med saken att göra.']
+  };
   // Tapping him. Most of the time he says nothing, which is also an answer.
   function tapped(sv) {
     let n = 1; try { n = (JSON.parse(localStorage.getItem('sp.pecks') || '0') || 0) + 1; localStorage.setItem('sp.pecks', JSON.stringify(n)); } catch (e) {}
@@ -743,10 +756,12 @@
   const WICON = { '': '🐓', santa: '🎄', box: '📦', bow: '🎀', beret: '🎨', shades: '🕶️', crown: '👑' };
   // His eye: closed (asleep or blinking), pleased, or under a cross eyebrow.
   const LID = '<svg class="lid" viewBox="0 0 24 30" aria-hidden="true"><g class="l-shut"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 18q7 6 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g class="l-joy"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 21q7-8 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path class="l-brow" d="M3 5 21 11" stroke="#1a1030" stroke-width="2.8" stroke-linecap="round"/></svg>';
+  const DISC = '<svg viewBox="0 0 60 28" aria-hidden="true"><path d="M2 12v4c0 6 12 10.5 28 10.5S58 22 58 16v-4z" fill="#e08a00" stroke="#1a0626" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="30" cy="12" rx="28" ry="10.5" fill="#ffd23f" stroke="#1a0626" stroke-width="2.4"/><ellipse cx="30" cy="11.5" rx="18.5" ry="6.3" fill="none" stroke="#e08a00" stroke-width="1.8"/><g class="spin"><ellipse cx="21" cy="11.5" rx="6" ry="2.9" fill="#ff2d9c"/><ellipse cx="38" cy="11.5" rx="4.5" ry="2.2" fill="#fff"/></g></svg>';
+  const SPONGE = '<svg viewBox="0 0 64 46" aria-hidden="true"><rect x="3" y="4" width="58" height="34" rx="9" fill="#ffd84d" stroke="#1a0626" stroke-width="2.6"/><path d="M4.3 16V13a8 8 0 0 1 8-7.7h39.4a8 8 0 0 1 8 7.7v3z" fill="#2fc98b"/><path d="M4.3 16h55.4" stroke="#1a0626" stroke-width="1.8"/><g fill="#e0a91c"><ellipse cx="14" cy="24" rx="3.4" ry="2.6"/><ellipse cx="27" cy="29" rx="2.6" ry="2"/><ellipse cx="38" cy="22.5" rx="3" ry="2.2"/><ellipse cx="51" cy="27" rx="3.2" ry="2.5"/><circle cx="20" cy="33" r="1.5"/><circle cx="45" cy="33" r="1.6"/></g><g fill="#fff" stroke="#9fdcf0" stroke-width="1.1"><circle cx="10" cy="38" r="5"/><circle cx="19" cy="40" r="4"/><circle cx="28" cy="38.5" r="5.2"/><circle cx="38" cy="40.3" r="4"/><circle cx="47" cy="38.5" r="5"/><circle cx="56" cy="37.5" r="4"/></g></svg>';
   const ICON2 = {
     treat: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#ffb05c"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5 2.6 2.6 0 1 0-2.6 2.6" stroke="#8a4a10" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
     polish: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#e8ecff"/></svg>',
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#c9ccdb"/><path d="M6.5 10l4.5 2 3-4.5M8.5 16.5l3.5-3 4.5 3" stroke="#6f7390" stroke-width="1.3" fill="none"/></svg>',
+    play: DISC,
     read: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="#f3eefe"/><path d="M9 10h7M9 13h7M9 16h5" stroke="#6b5aa0" stroke-width="1.5"/></svg>',
     tuck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8.5 8.5 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#ffd23f"/></svg>'
   };
@@ -763,7 +778,7 @@
     const newDay = s.vd !== ymd(new Date());
     el.classList.add('spp'); el.classList.toggle('big', !!opt.big);
     const src = opt.img || 'media/rooster.png';
-    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="" draggable="false">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy"></span><span class="cloth" data-r="cloth" aria-hidden="true">🧽</span><span class="fx" data-r="fx"></span>`;
+    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="" draggable="false">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy">${DISC}</span><span class="cloth" data-r="cloth" aria-hidden="true">${SPONGE}</span><span class="fx" data-r="fx"></span>`;
     const B = (a, ic, lab, aria, x) => `<button type="button" data-a="${a}" aria-label="${aria}"${x || ''}>${ic}<span>${lab}</span></button>`;
     el.innerHTML = `<div class="hd"><p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p></div>
 <div class="stage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet" data-r="pet">${inner}</div>`}<p class="chip" data-r="st"></p><span class="hap" data-r="hap" aria-hidden="true"></span></div>
@@ -814,15 +829,19 @@
     const wearing = () => { const w = s.wear || ''; if (w === 'santa') return ''; const x = WEAR.find(v => v[0] === w); return x && level(s.bond) >= x[1] ? w : ''; };
     function say(line, ms) { said = line; saidAt = Date.now(); const e = r('ln'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, ms || 5500); }
 
+    // While the sponge is at work the shine you see climbs with it (cap), although the whole polish is already saved.
+    let cap = null;
+    const seen = () => cap == null ? s.shine : Math.min(s.shine, cap);
+    const plus = (x, n) => { if (n < 3) return; const d = document.createElement('b'); d.className = 'dl'; d.textContent = '+' + n; r(x + 'm').appendChild(d); setTimeout(() => d.remove(), 1300); };
     function draw() {
-      const k = vstate(), L = level(s.bond);
+      const k = vstate(), L = level(s.bond), sh = seen();
       el.dataset.s = k;
       r('st').innerHTML = `<span class="sr">${t.st}: </span>${t.states[k]}`;
       const w0 = wish(s), calm = k === 'content' || k === 'happy' || k === 'tolerant' || k === 'dull';
       r('ln').textContent = said || (calm && wishOpen() ? (w0[0] === 'treat' ? t.crave(TICON[w0[1]] + ' ' + t.treats[w0[1]]) : t.wishH[w0[1] === 'read' && bedtime() ? 'bed' : w0[1]]) : t.lines[k]);
       ['food', 'water', 'shine', 'mood'].forEach(x => {
-        const v = Math.round(s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-valuenow', v);
-        if (prev[x] != null && v - prev[x] >= 3) { const d = document.createElement('b'); d.className = 'dl'; d.textContent = '+' + (v - prev[x]); r(x + 'm').appendChild(d); setTimeout(() => d.remove(), 1300); }
+        const v = Math.round(x === 'shine' ? sh : s[x]); r(x).style.width = v + '%'; r(x + 'n').textContent = v; r(x).parentNode.setAttribute('aria-valuenow', v);
+        if (prev[x] != null && !(x === 'shine' && cap != null)) plus(x, v - prev[x]);
         prev[x] = v;
       });
       const n = Math.floor((Date.now() - (s.born || Date.now())) / 864e5) + 1;
@@ -832,15 +851,15 @@
       r('gr').innerHTML = g ? `<b aria-hidden="true">${g.g}</b><p>${t.grade}: ${g.g}. ${t.gl[g.g]}<small>${t.gp(g.p)}</small></p>` : `<p><small>${t.gnew}</small></p>`;
       // How he looks: shine, eyes, what he wears, what he wants.
       // Shine: rust creeps in below 65 and spots below 40; above 70 a gleam runs over him.
-      const rust = Math.max(0, Math.min(1, (65 - s.shine) / 65)), P0 = r('pose').style;
-      P0.setProperty('--rust', (0.85 * rust).toFixed(2)); P0.setProperty('--spots', Math.max(0, Math.min(1, (40 - s.shine) / 40)).toFixed(2));
-      P0.setProperty('--gleam', Math.max(0, Math.min(0.9, (s.shine - 70) / 30)).toFixed(2)); r('pose').classList.toggle('shiny', s.shine > 70);
+      const rust = Math.max(0, Math.min(1, (65 - sh) / 65)), P0 = r('pose').style;
+      P0.setProperty('--rust', (0.85 * rust).toFixed(2)); P0.setProperty('--spots', Math.max(0, Math.min(1, (40 - sh) / 40)).toFixed(2));
+      P0.setProperty('--gleam', Math.max(0, Math.min(0.9, (sh - 70) / 30)).toFixed(2)); r('pose').classList.toggle('shiny', sh > 70);
       P0.setProperty('--dull', `saturate(${(1 - 0.5 * rust).toFixed(2)}) brightness(${(1 - 0.12 * rust).toFixed(2)})`);
       if (!blinkT) r('bod').dataset.face = k === 'asleep' || k === 'meh' ? 'shut' : k === 'angry' ? 'brow' : k === 'happy' ? 'joy' : '';
       const w = wearing(); if (r('wear').dataset.w !== w) { r('wear').innerHTML = w ? WSVG[w] : ''; r('wear').dataset.w = w; }
       r('towel').classList.toggle('on', s.tuck === nightKey());
-      const think = k === 'asleep' ? '' : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: '⚪', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
-      if (r('want').textContent !== think) r('want').textContent = think;
+      const think = k === 'asleep' ? '' : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: 'DISC', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
+      if (r('want').dataset.v !== think) { r('want').dataset.v = think; if (think === 'DISC') r('want').innerHTML = DISC; else r('want').textContent = think; }
       const night = bedtime();
       el.querySelector('[data-a="read"]').hidden = night; el.querySelector('[data-a="tuck"]').hidden = !night;
       drawBond();
@@ -925,37 +944,113 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     function puff() { const b = document.createElement('i'); b.className = 'puff'; b.innerHTML = '<u></u><u></u><u></u>'; r('fx').appendChild(b); setTimeout(() => b.remove(), 1700); }
     function face(f, ms) { const b = r('bod'); clearTimeout(blinkT); blinkT = setTimeout(() => { blinkT = 0; draw(); }, ms); b.dataset.face = f; }
     function blink() { const b = r('bod'); if (blinkT || b.dataset.face) return; face('shut', 140); }
-    // The foil ball: thrown in from the left, then whatever he decides.
+    // Which way he faces: 1 to the right, -1 to the left. The frisbee, the sponge and the crow are all drawn for a rooster facing right, and turned around when he is.
+    const facing = () => el.dataset.s === 'tolerant' ? -1 : 1;
+    // Keyframes that say when, in milliseconds: [ms, x, y, turn, size, opacity]. x and y are the middle of the thing, as a part of his stage; past 0 and 1 is beside him.
+    function route(e, steps, d) {
+      const W = pet.clientWidth, w = e.offsetWidth, h = e.offsetHeight, end = steps[steps.length - 1][0];
+      return steps.map(([ms, x, y, rot, sc, op]) => ({ offset: ms / end, transform: `translate(${((d < 0 ? 1 - x : x) * W - w / 2).toFixed(1)}px,${(y * W - h / 2).toFixed(1)}px) rotate(${(rot || 0) * d}deg) scale(${sc == null ? 1 : sc})`, opacity: op == null ? 1 : op }));
+    }
+    // The same for him: [ms, x, y, turn, width, height], where x and y are parts of the stage too, so that he can meet the frisbee in the air.
+    let bodA = null;
+    function move(steps, d) {
+      if (RM || !r('bod').animate) return;
+      const W = pet.clientWidth, end = steps[steps.length - 1][0]; if (bodA) bodA.cancel();
+      bodA = r('bod').animate(steps.map(([ms, x, y, rot, sx, sy]) => ({ offset: ms / end, transform: `translate(${((x || 0) * W * d).toFixed(1)}px,${((y || 0) * W).toFixed(1)}px) rotate(${(rot || 0) * d}deg) scale(${sx || 1},${sy || 1})` })), { duration: end, easing: 'linear' });
+    }
+    // The frisbee: over his head in a long curve, then whatever he decides. His thought waits until it has landed, so nothing is in its way.
+    // Returns how long to wait before saying what he did.
+    const FLY = [[0, -.42, .62, -16, .8, 0], [70, -.36, .55, -16, .84], [450, .1, .16, -10], [800, .5, -.07, 0], [1100, .86, -.06, 8]];
+    const TOSS = {
+      chase: { toy: [[1350, .965, .165, 6], [1650, .93, .285, 0], [1900, .93, .235, -6], [2100, .93, .285, 0], [2900, .93, .285, 0], [3150, .93, .285, 0, 1, 0]], bod: [[0], [550], [750, -.05, .02, -4, 1.03, .95], [1000, -.03, .03, -6, 1.05, .92], [1350, .035, -.12, 6, .97, 1.05], [1650, 0, 0, 0, 1.03, .96], [1900, 0, -.05], [2100], [3150]], still: 1350, say: 1700 },
+      ignore: { toy: [[1450, 1.12, .3, 14], [1750, 1.16, .86, 4], [1850, 1.17, .82, -8], [1980, 1.18, .87, 0], [2900, 1.18, .87, 0], [3150, 1.18, .87, 0, 1, 0]], look: 1700, still: 1900, say: 1900 },
+      sit: { toy: [[1300, .92, .3, 12], [1550, .56, .88, 0], [2900, .56, .88, 0], [3150, .56, .88, 0, 1, 0]], bod: [[0], [1200], [1350, 0, .02, 0, 1.04, .94], [1550, 0, -.13, 0, .97, 1.04], [1800, 0, .035, 0, 1.06, .9], [2100, 0, .02, -3, 1.04, .94], [2400, 0, .03, 3, 1.05, .92], [2850, 0, .03, 0, 1.05, .92], [3150]], say: 1850 },
+      peck: { toy: [[1350, 1, .4, 12], [1550, .98, .87, 0], [1800, .98, .87, 0], [1860, 1, .85, 10], [1960, .98, .87, 0], [2200, .98, .87, 0], [2260, 1.02, .84, -10], [2380, 1, .87, 0], [2950, 1, .87, 0], [3200, 1, .87, 0, 1, 0]], bod: [[0], [1600], [1830, .03, .06, 40], [2000, 0, 0, 8], [2230, .03, .06, 40], [2500], [3200]], say: 1950 },
+      back: { toy: [[1350, .965, .165, 6], [1650, .93, .285, 0], [2050, .93, .285, 0], [2350, .55, .72, -8, 1.5], [2500, .5, .86, 0, 1.9], [2590, .5, .82, 4, 1.9], [2700, .5, .86, 0, 1.9], [3500, .5, .86, 0, 1.9], [3750, .5, .86, 0, 1.9, 0]], bod: [[0], [550], [1000, -.03, .03, -6, 1.05, .92], [1350, .035, -.12, 6, .97, 1.05], [1650, 0, 0, 0, 1.03, .96], [2050], [2250, 0, .03, 10], [2500], [3750]], still: 1350, say: 2550 }
+    };
+    let toyA = null, flyT = 0, whirlT = 0;
     function toss(o) {
-      const ball = r('toy'), w = r('pet').clientWidth;
-      if (RM || !ball.animate) return 0;
-      const X = f => (f * w) + 'px', at = (x, y, sc, op) => ({ transform: `translate(${X(x)},${X(y)}) scale(${sc || 1})`, opacity: op == null ? 1 : op });
-      const end = { chase: [at(.55, .78), at(1.05, .8, 1, 0)], ignore: [at(.6, .8), at(1.1, .82, 1, 0)], sit: [at(.43, .8), at(.43, .8, 1, 0)], peck: [at(.6, .8), at(.62, .8, 1, 0)], back: [at(.6, .8), at(.4, .85, 1.9, 0)] }[o];
-      ball.animate([at(-.15, .3, .8, 0), at(.1, .1), at(.3, .55), at(.45, .8), ...end], { duration: 1800, easing: 'ease-out', fill: 'none' });
-      setTimeout(() => anim({ chase: 'run', ignore: 'look', sit: 'squat', peck: 'peck', back: 'hop' }[o]), 650);
-      snd('whoosh');
-      return 1;
+      const e = r('toy'), d = facing(), g = TOSS[o]; if (!e.animate) return 0;
+      if (toyA) toyA.cancel(); clearTimeout(flyT); clearTimeout(whirlT); el.classList.add('fly');
+      if (RM) { const transform = route(e, [[1, .93, .87]], d)[0].transform; toyA = e.animate([{ transform, opacity: 0 }, { transform, opacity: 1, offset: .1 }, { transform, opacity: 1, offset: .9 }, { transform, opacity: 0 }], 2400); flyT = setTimeout(() => el.classList.remove('fly'), 2400); return 600; }
+      const steps = FLY.concat(g.toy), end = steps[steps.length - 1][0];
+      toyA = e.animate(route(e, steps, d), { duration: end, easing: 'linear' }); flyT = setTimeout(() => el.classList.remove('fly'), end);
+      el.classList.add('whirl'); whirlT = setTimeout(() => el.classList.remove('whirl'), g.still || 1550);   // it stops turning when it is caught or lands
+      if (g.bod) move(g.bod, d); if (g.look) setTimeout(() => anim('look'), g.look);
+      snd('whoosh'); setTimeout(() => { if (window.SPSound) SPSound.play('whoosh', d); }, 750); setTimeout(() => snd(o === 'peck' ? 'tap' : 'pop'), o === 'peck' ? 1830 : 1400);
+      return g.say;
     }
 
-    // ---- Polishing by rubbing: after Polish is pressed, a few seconds of rubbing him with a finger or the mouse.
-    let rubUntil = 0, rubLast = null, rubDist = 0, rubbed = false, fullSaid = false;
-    const pet = r('pet');
+    // ---- Polishing. Press Polish and a sponge goes round him, squeaking, and is gone again. A finger (or the mouse) on him while it is there takes the sponge over and polishes a little more.
+    const pet = r('pet'), sponge = r('cloth');
+    let job = null, spA = null, hand = 0, held = false, rubLast = null, rubDist = 0, rubbed = false, gas = 1 + Math.floor(Math.random() * 3), gasAt = 0;
+    const rubbing = () => el.classList.contains('rubbing'), away = () => { el.classList.remove('rubbing'); held = false; rubLast = null; };
+    const suds = (x, y, n) => { if (RM) return; for (let i = 0; i < n; i++) { const b = document.createElement('b'), z = 7 + Math.random() * 11; b.className = 'sud'; b.style.cssText = `left:${100 * x + (Math.random() - .5) * 16}%;top:${100 * y + (Math.random() - .5) * 10}%;width:${z}px;height:${z}px;--x:${((Math.random() - .5) * 34).toFixed(0)}px`; r('fx').appendChild(b); setTimeout(() => b.remove(), 1150); } };
+    // Chest, neck, comb, back, tail (where it is ticklish), belly, legs, and up again.
+    const ROUND = [[0, .62, .66], [280, .8, .5], [560, .56, .4], [840, .74, .14], [1120, .46, .46], [1400, .2, .26], [1680, .27, .62], [1960, .54, .74], [2240, .74, .62], [2500, .6, .42]], SHORT = [[0, .5, .66], [260, .78, .5], [520, .54, .4], [780, .72, .18]];
+    const FAR = 1.12;                                        // out of reach, beside him
+    function toot() {
+      gasAt = Date.now(); snd('fart'); if (navigator.vibrate) navigator.vibrate([30, 20, 45, 20, 60]);
+      pet.classList.remove('peck', 'toot'); void pet.offsetWidth; pet.classList.add('toot'); puff(); face('joy', 1100);
+      say(pick((Math.random() < .7 ? RUBFART : FART)[opt.sv ? 'sv' : 'en']), 5000);
+    }
+    // path: where the sponge goes. o: {from, gain: the shine it adds, full: he will gleam, extra: more to say then, lv: a new standing to tell him about}
+    function scrub(path, o) {
+      if (job) { job.T.forEach(clearTimeout); o.lv = o.lv || job.o.lv; o.extra = job.o.extra + o.extra; if (job.gas) gas = 1; }
+      const T = [], d = facing(), at = (ms, f) => T.push(setTimeout(f, ms)); job = { T, o };
+      let steps = path.map((p, i) => [p[0], p[1], p[2], i % 2 ? 14 : -14]);
+      if (--gas <= 0 && Date.now() - gasAt > 4000) {        // at the tail, or halfway: the sponge jumps clear, waits, and comes back
+        gas = 2 + Math.floor(Math.random() * 3); job.gas = true; const i = Math.min(6, path.length - 2), t0 = steps[i][0], wait = 950;
+        steps = steps.slice(0, i + 1).concat([[t0 + 200, FAR, .3, 24], [t0 + 340, FAR, .36, 8], [t0 + 500, FAR, .31, 18], [t0 + 700, FAR, .35, 10]], steps.slice(i + 1).map(p => [p[0] + wait, p[1], p[2], p[3]]));
+        at(t0, () => { job.gas = false; toot(); });
+      }
+      const end = steps[steps.length - 1][0], jump = p => p[1] === FAR;
+      busy = Date.now() + end + 2500; hand = 0; held = false; rubLast = null; rubDist = 0;
+      if (spA) spA.cancel(); spA = null;
+      if (o.gain) { cap = o.from; draw(); plus('shine', Math.round(o.gain)); }
+      const ks = route(sponge, RM ? [[0, .62, .55], [end, .62, .55]] : steps, d); ks.forEach(k => delete k.opacity);
+      sponge.style.transform = ks[ks.length - 1].transform; el.classList.add('rubbing'); if (!watching) watch();
+      if (sponge.animate) spA = sponge.animate(ks, { duration: end, easing: 'linear' });
+      const wig = steps.filter(p => !jump(p)).map((p, i) => [p[0], 0, 0, i % 2 ? 2.4 : -2.4, i % 2 ? 1.015 : 1, 1]); wig[0] = [0]; wig.push([end + 150]); move(wig, d); face('shut', end);
+      steps.forEach((p, i) => { if (jump(p)) return; at(p[0], () => {
+        if (i && o.gain) { cap = o.from + o.gain * i / (steps.length - 1); draw(); }
+        if (!spA) return;                                    // somebody has taken the sponge: it squeaks where they rub
+        if (i < steps.length - 1) { if (window.SPSound) SPSound.play('squeak', i % 2); } suds(d < 0 ? 1 - p[1] : p[1], p[2], 2);
+      }); });
+      at(end, polished);
+    }
+    // It stays a moment after the finger is lifted, for the next stroke, and never longer.
+    let watching = false;
+    function watch() { if (!rubbing()) { watching = false; return; } watching = true; if (!job && (held ? Date.now() - hand > 1500 : Date.now() > hand)) away(); setTimeout(watch, 200); }
+    // The sponge has been all the way round. At 100 he has to tell everybody.
+    function polished() {
+      if (!job) return; const o = job.o; job.T.forEach(clearTimeout); job = null; cap = null; spA = null; if (!held && Date.now() > hand) away();
+      if (o.full) { away(); crow(o.extra); } else { sparkle(2); draw(); }
+      if (o.lv) setTimeout(() => levelUp(o.lv), o.full ? 1500 : 0);
+    }
+    function crow(extra) {
+      const d = facing(); remember('gleam'); save(s); busy = Date.now() + 2500; clearTimeout(blinkT); blinkT = 0;
+      face('shut', 1450); move([[0], [140, 0, .02, 7, 1.02, .96], [330, -.01, -.05, -15, 1, 1.05], [480, -.01, -.045, -13, 1, 1.03], [640, -.01, -.055, -17, 1, 1.06], [860, -.012, -.05, -15, 1.01, 1.05], [1100, -.012, -.06, -18, 1.01, 1.07], [1380, -.01, -.05, -16, 1, 1.05], [1650]], d);
+      setTimeout(() => snd('crow'), 160); sparkle(8); if (!RM) [0, 1, 2].forEach(i => setTimeout(() => pop('♪', 'tw', d < 0 ? 4 - i * 7 : 96 + i * 7, 14 - i * 5), 350 + i * 260));
+      say(t.polFull + (extra || ''), 7000);
+    }
+    const put = (x, y) => { const b = pet.getBoundingClientRect(); if (spA) { spA.cancel(); spA = null; } sponge.style.transform = `translate(${(x - b.left - sponge.offsetWidth / 2).toFixed(1)}px,${(y - b.top - sponge.offsetHeight / 2).toFixed(1)}px) rotate(${rubDist > 35 ? 10 : -10}deg)`; };
     function rubStep(e) {
-      if (Date.now() > rubUntil) { el.classList.remove('rubbing'); rubLast = null; return; }
+      hand = Date.now() + 1100;
       if (!rubLast) { rubLast = [e.clientX, e.clientY]; return; }
       rubDist += Math.hypot(e.clientX - rubLast[0], e.clientY - rubLast[1]); rubLast = [e.clientX, e.clientY];
       if (rubDist < 70) return;
-      rubDist = 0; rubbed = true; rubUntil = Math.max(rubUntil, Date.now() + 2500);
-      buff(s, 5); save(s);
-      const b = pet.getBoundingClientRect(); pop('✦', 'tw', 100 * (e.clientX - b.left) / b.width, 100 * (e.clientY - b.top) / b.height);
-      if (!RM) s.shine >= 70 && sparkle(1);
-      snd('tap');
-      if (s.shine >= GLEAM && !fullSaid) { fullSaid = true; remember('gleam'); save(s); snd('chime'); sparkle(6); anim('fluff'); say(t.polFull); } else draw();
+      rubDist = 0; rubbed = true; busy = Date.now() + 2500; const was = s.shine, b = pet.getBoundingClientRect();
+      if (was < 100) { buff(s, 5); save(s); plus('shine', Math.round(s.shine - was)); if (cap != null) cap += 5; }
+      suds((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, 2); if (window.SPSound) SPSound.play('squeak', rubSide ^= 1);
+      if (was < 100 && s.shine >= 100) { if (job) { job.o.full = true; polished(); } else { away(); crow(''); } return; }
+      if (Math.random() < .05 && Date.now() - gasAt > 5000) toot();
+      draw();
     }
-    pet.addEventListener('pointerdown', e => { rubbed = false; if (Date.now() < rubUntil) { rubLast = [e.clientX, e.clientY]; try { pet.setPointerCapture(e.pointerId); } catch (x) {} } });
-    const cloth = (x, y) => { const c = r('cloth'), b = pet.getBoundingClientRect(); c.style.left = (x - b.left) + 'px'; c.style.top = (y - b.top) + 'px'; };
-    pet.addEventListener('pointermove', e => { if (Date.now() < rubUntil) { cloth(e.clientX, e.clientY); if (rubLast || e.pointerType === 'mouse') rubStep(e); } });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => pet.addEventListener(n, () => { rubLast = null; }));
+    let rubSide = 0;
+    pet.addEventListener('pointerdown', e => { rubbed = false; if (!rubbing()) return; held = true; hand = Date.now() + 1100; rubLast = [e.clientX, e.clientY]; put(e.clientX, e.clientY); try { pet.setPointerCapture(e.pointerId); } catch (x) {} });
+    pet.addEventListener('pointermove', e => { if (rubbing() && (held || e.pointerType === 'mouse')) { put(e.clientX, e.clientY); rubStep(e); } });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => pet.addEventListener(n, () => { held = false; rubLast = null; }));
 
     // ---- What a button does.
     const recent = {};
@@ -1000,19 +1095,19 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
         say(line); if (a === 'feed' || a === 'water') maybeFind(); levelUp(lv); return;
       }
       if (a === 'polish') {
-        if (Math.round(s.shine) >= 100) { sparkle(3); say(t.polAgain); return; }   // only when the bar says 100
-        give(s, 'polish'); const wd = wished('polish'); line = (s.shine >= GLEAM ? t.polFull : t.rub) + liked('polish') + wd[1]; fullSaid = s.shine >= GLEAM; if (fullSaid) remember('gleam');
+        if (Math.round(s.shine) >= 100) { if (job) return; sparkle(3); say(t.polAgain); scrub(SHORT, { extra: '', lv: 0 }); return; }   // only when the bar says 100
+        const from = seen(); give(s, 'polish'); const wd = wished('polish'), extra = liked('polish') + wd[1], full = s.shine >= 100;
         lv = earn(s, 'polish', 1) || wd[0]; save(s);
-        const pb = pet.getBoundingClientRect(); cloth(pb.left + pb.width * 0.45, pb.top + pb.height * 0.6);
-        rubUntil = Date.now() + 7000; el.classList.add('rubbing'); (function off() { setTimeout(() => { if (Date.now() >= rubUntil) el.classList.remove('rubbing'); else off(); }, 500); })();
-        sparkle(3); snd('ding'); say(line, 7000); levelUp(lv); return;
+        const first = s.ac.polish <= 2 || Math.random() < .2;
+        say((first ? t.rub : pick(t.pol)) + (full ? '' : extra), 7000);
+        scrub(ROUND, { from, gain: s.shine - from, full, extra: full ? extra : '', lv }); return;
       }
       if (a === 'play') {
         if (spam('play', 5)) { anim('look'); say(t.tooMuch.play); return; }
         give(s, 'play'); const wd = wished('play'), extra = liked('play') + wd[1]; lv = earn(s, 'play', 1) || wd[0];
         const fav = P.act === 'play', o = wpick({ chase: fav ? 5 : 3, ignore: fav ? 0.6 : s.mood < 40 ? 4 : 2, sit: 2, peck: 2, back: L >= 5 ? 1.3 : 0.35 });
         if (o === 'back') remember('back'); save(s);
-        busy = Date.now() + 2400; const late = toss(o) ? 1300 : 0;
+        draw(); busy = Date.now() + 4000; const late = toss(o);
         setTimeout(() => { if (o === 'back') { snd('egg'); emote('!'); } say(pick(t.play[o]) + extra, 6500); levelUp(lv); }, late); return;
       }
       if (a === 'read') {
@@ -1057,7 +1152,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     });
     if (opt.big) pet.addEventListener('click', () => {
       if (rubbed) { rubbed = false; return; }
-      if (Date.now() < rubUntil) return;
+      if (rubbing()) return;
       if (asleep()) { anim('fluff'); say(pick(t.sleepTap)); return; }
       wokeAt = Date.now();
       const x = tapped(!!opt.sv); let line = x.fart ? x.line : x;
