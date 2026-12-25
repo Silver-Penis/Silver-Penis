@@ -52,4 +52,6 @@ match /volunteers/{uid} {
 }
 ```
 
+Until the rules are in, the card and the menu link stay folded away (`door` in `volunteers.js`), and they open by themselves afterwards.
+
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.

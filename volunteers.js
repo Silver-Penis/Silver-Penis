@@ -9,7 +9,7 @@
    4. No head found means no picture. What is left is searched again, in close-up too. A face that turns up gets a box of its own, and if that does not help the picture is thrown away (safe).
    5. Nothing is shown to others until somebody in the band has looked at it (desk.html).
 
-   SPVolunteers.mount(el, {sv, base, api})   the card with the button and the gallery. base is the way to the top folder ('' or '../')
+   SPVolunteers.mount(el, {sv, base, api, door, sign})   the card with the button and the gallery. base is the way to the top folder ('' or '../'). door and sign: see the door below
    SPVolunteers.api                          the database: send, mine, remove, list, and for the desk: waiting, hang, bin, isDesk
    The database rules are in NOTES.md. */
 (function () {
@@ -194,6 +194,7 @@
 
   // ---- The page
   const CSS = `
+.spv-shutdoor{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .spv{color:#f3eefe;font-family:Jost,system-ui,sans-serif}
 .spv p{margin:0 0 .8em}.spv .spv-f{font-size:14px;color:#c9bfe6}
 .spv h2,.spv h3{margin:0 0 .4em}
@@ -267,7 +268,11 @@
       } catch (e) {}
     }
     // Nothing is fetched until somebody has scrolled here.
-    const begin = () => { if (begun) return; begun = true; fill(); mine(); };
+    // The door (opt.door, the element around the card): folded away until the database has answered once, so that nobody meets a gallery that cannot take pictures.
+    // It opens by itself on the first visit after the rules in NOTES.md are in place.
+    const door = opt.door, shutDoor = v => { if (!door) return; door.classList.toggle('spv-shutdoor', v); door.inert = v; if (opt.sign) opt.sign.hidden = v; };
+    shutDoor(true);
+    const begin = async () => { if (begun) return; begun = true; if (door) { try { await db.list(''); } catch (e) { return; } shutDoor(false); } fill(); mine(); };
     if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '120px' }); io.observe(host); } else begin();
     go.addEventListener('click', () => camera({ t, sv, base, db, back: go, sent: () => { begin(); mine(); } }));
     return { open: () => go.click(), refresh: () => { fill(); mine(); } };

@@ -552,7 +552,7 @@ part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster.png',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
-part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
+part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../',door:$('volcard')}),$('vols'));
 part('medals',()=>{SPLoyal.shelf($('medals'));const tl=()=>{const r=SPLoyal.roundToday();$('tline').textContent=SPLoyal.roundLine();$('tgo').textContent=r.done?L('Walk it again','Gå den igen'):L("Play today's round",'Spela dagens runda');$('today').classList.toggle('done',!!r.done);};tl();addEventListener('sp-loyal',tl);addEventListener('sp-newday',tl);},$('medals'));
 $('tgo').addEventListener('click',toRound);
 $('tmed').addEventListener('click',()=>goTo($('medalcard')));
