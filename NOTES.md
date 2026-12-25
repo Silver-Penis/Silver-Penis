@@ -50,7 +50,15 @@ match /volunteers/{uid} {
   allow create, update: if desk();
   allow delete: if desk() || (request.auth != null && request.auth.uid == uid);
 }
+match /signals/volunteers {
+  allow get: if true;
+  allow create, update: if request.auth != null
+    && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+    && getAfter(/databases/$(database)/documents/volunteers_new/$(request.auth.uid)).data.at == request.time;
+}
 ```
+
+`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
 
 The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 

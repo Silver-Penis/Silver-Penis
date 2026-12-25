@@ -69,7 +69,8 @@
     }
     const has = async (col, id) => { const r = await ask(`/${col}/${id}?mask.fieldPaths=c`); if (r.status === 404 || r.status === 403) return false; await good(r); return true; };
     return {
-      send: async (img, c) => { const a = await SPScores.signIn(); await commit([put(NEW, a.uid, img, c)]); },
+      // The bell: the time of the newest picture and nothing else, in a place anybody may read, so that the band can be told. A bell that does not ring never stops a picture.
+      send: async (img, c) => { const a = await SPScores.signIn(), w = put(NEW, a.uid, img, c), bell = { update: { name: ROOT + '/signals/volunteers', fields: {} }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }; try { await commit([w, bell]); } catch (e) { if (e.message !== 'db 403') throw e; await commit([w]); } },
       mine: async () => { const a = await SPScores.signIn(), [w, h] = await Promise.all([has(NEW, a.uid), has(WALL, a.uid)]); return w ? 'wait' : h ? 'hung' : ''; },
       remove: async () => { const a = await SPScores.signIn(); await commit([drop(NEW, a.uid), drop(WALL, a.uid)]); },
       list: after => list(WALL, after, 'DESCENDING', PAGE),
