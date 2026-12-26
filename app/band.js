@@ -351,14 +351,15 @@
 .sbd .row{display:flex;flex-wrap:wrap;gap:10px}
 .sbd-talk .btn,.sbd-prac .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .sbd-lede{margin-bottom:14px}
+.sbd-files{container-type:inline-size}
 .sbd-w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
 @media(max-width:620px){.sbd-w{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sbd-w button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:0 8px 10px;border:3px solid;border-radius:14px;overflow:hidden;background:#fff8ea;color:#1d1530;cursor:pointer;font:inherit}
-.sbd-w .f{display:block;position:relative;align-self:stretch;height:104px;margin:0 -8px 8px;overflow:hidden;background:#f2e6cf}
+.sbd-w button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:0 4px 10px;border:3px solid;border-radius:14px;overflow:hidden;background:#fff8ea;color:#1d1530;cursor:pointer;font:inherit}
+.sbd-w .f{display:block;position:relative;align-self:stretch;height:104px;margin:0 -4px 8px;overflow:hidden;background:#f2e6cf}
 .sbd-w .f>img{position:absolute;left:50%;bottom:7px;height:84px;width:auto;translate:-50% 0;max-width:none}
 .sbd-w .bust{position:absolute;left:50%;top:6px;width:130px;height:260px;translate:-50% 0}.sbd-w .bust .sbd-m{inset:0;height:100%;translate:none;filter:none}
 .sbd-w .s .bust{top:-38px}
-.sbd-w b{font:italic 900 15px/1.150 Montserrat,sans-serif;overflow-wrap:anywhere}.sbd-w small{font-size:13px;line-height:1.250;color:#4d4260}
+.sbd-w b{font:italic 900 13px/1.150 Montserrat,sans-serif;font-size:clamp(11px,2.800cqi,15px);overflow-wrap:anywhere}@media(max-width:620px){.sbd-w b{font-size:15px}}.sbd-w small{font-size:13px;line-height:1.250;color:#4d4260}
 .sbd-w .r{border-color:#1f5fa8}.sbd-w .r b{color:#1f5fa8}.sbd-w .s{border-color:#c79a00}.sbd-w .s b{color:#8a6a00}.sbd-w .b{border-color:#8d8fa6}.sbd-w .b b{color:#55576c}.sbd-w .t{border-color:#e0217f}.sbd-w .t b{color:#c41a6d}
 .sbd-w button[aria-pressed=true]{outline:3px solid #ffd23f;outline-offset:1px}
 .sbd-w .r .f{background:#cfdff2}.sbd-w .s .f{background:#fbe9ad}.sbd-w .b .f{background:#dcdde8}.sbd-w .t .f{background:#ffd0e8}
