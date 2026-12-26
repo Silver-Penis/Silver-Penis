@@ -2,7 +2,7 @@
    Nothing plays until the visitor has tapped or pressed a key once. Off switch is remembered on the device ('sp-sound').
    SPSound.play(name, x)   names: tap, step, box, err, plonk, win, medal, chime, cluck, crow, feed, water, love, hate, gift, catch, egg, thud, ding, sad,
                            paper, stamp, whoosh (x: -1 left to 1 right), slow, level, roll, pop, crash, static (the radio being tuned in; x: how many seconds),
-                           squeak (a wet sponge on chrome, x: 0 up, 1 down),
+                           squeak (a wet sponge on chrome, x: 0 up, 1 down), shutter (the selfie cam), foil (a box being folded),
                            for the small scenes in Visit Tuppen: clank (his steel bowl, x: how hard), grain, peck (x: which one in the row), gulp, slide, pour, splash, shake,
                            gargle, blub, drip, duck (a rubber one), pat, rub, coo, whiff, boing, thunder, rain (x: seconds), scribble, slowcluck, slap, slurp, crunch, munch,
                            steam, jig, page, yawn, snore, flap, baa, moose
@@ -213,6 +213,10 @@
     roll: t => { for (let i = 0; i < 14; i++) hiss(t + i * 0.042, 0.05, 0.18 + i * 0.022, 2400, 1500, 1.3, p => 1 - p); tone(150, t + 0.6, 0.16, 'sine', 0.5, 60); tone(420, t + 0.6, 0.07, 'triangle', 0.2, 240); },
     // A lid flying off: a quick rising pop.
     pop: t => { tone(near(320, 0.05), t, 0.09, 'triangle', 0.6, 920); hiss(t, 0.06, 0.7, 3000, 5200, 1, p => 1 - p); },
+    // A camera with moving parts: the shutter opens, the shutter closes, and the film thinks about it.
+    shutter: t => { hiss(t, 0.022, 1.7, 4200, 2300, 0.9, p => Math.pow(1 - p, 1.5)); tone(1850, t, 0.02, 'square', 0.13, 900); hiss(t + 0.075, 0.034, 1.35, 2900, 1500, 0.9, p => Math.pow(1 - p, 1.6)); tone(1180, t + 0.075, 0.028, 'square', 0.12, 620); hiss(t + 0.14, 0.05, 0.28, 5200, 3800, 1.4, p => 1 - p); },
+    // Foil being folded round something: a handful of small cracks, never the same twice.
+    foil: t => { for (let i = 0; i < 11; i++) hiss(t + i * 0.024 + Math.random() * 0.018, 0.012 + Math.random() * 0.024, 0.28 + Math.random() * 0.62, near(5200, 0.35), near(3600, 0.3), 2.2, p => Math.pow(1 - p, 2)); },
     // A beak in a bowl, twice.
     feed: t => { [0, near(0.1, 0.1)].forEach((at, i) => { const f = near(330, 0.05); tone(f, t + at, 0.07, 'triangle', 0.42, f * 0.72); tone(f * 4.1, t + at, 0.09, 'sine', 0.16 - i * 0.04); hiss(t + at, 0.02, 0.5, 2600, 1500, 1, p => 1 - p); }); },
     water: t => { tone(near(500, 0.05), t, 0.09, 'sine', 0.48, 1100); tone(near(650, 0.05), t + 0.1, 0.08, 'sine', 0.36, 1300); tone(near(880, 0.06), t + 0.19, 0.05, 'sine', 0.16, 1700); },
@@ -258,7 +262,7 @@
     static: (t, x) => { const d = Math.max(0.2, Math.min(1.2, x || 0.7)); hiss(t, d, 0.34, 700, 3400, 0.6, p => Math.sin(Math.PI * Math.pow(p, 0.7)) * (Math.random() < 0.86 ? 0.6 : 1.5)); tone(2300, t + d * 0.1, d * 0.42, 'sine', 0.05, 640); tone(520, t + d * 0.5, d * 0.4, 'sine', 0.045, 1500); }
   };
   // How much of each sound goes into the room. What is not here stays dry.
-  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1, clank: 0.18, thunder: 0.34, coo: 0.2, duck: 0.1, boing: 0.12, jig: 0.2, yawn: 0.2, baa: 0.24, moose: 0.3 };
+  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1, shutter: 0.08, clank: 0.18, thunder: 0.34, coo: 0.2, duck: 0.1, boing: 0.12, jig: 0.2, yawn: 0.2, baa: 0.24, moose: 0.3 };
   function air(x) { send = null; if (!x) return; try { if (openRoom()) { send = ctx.createGain(); send.gain.value = x; send.connect(room); } } catch (e) { send = null; } }
   function play(name, x) {
     if (!on || !unlocked || !ctx || !S[name] || document.hidden) return;                     // no clucking from inside a pocket

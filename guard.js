@@ -4,6 +4,8 @@
       set aside ('sp-set-aside'), never thrown away. A record in good order is not touched: tests/guard-test.js makes sure of it.
    3. SPGuard.run(name, fn, el)   runs one part of the page. If it fails, the rest carries on, and el says politely that it is closed.
    4. Pictures that never arrive are replaced by the rooster.
+   5. SPBack.open(close)          the phone's Back button closes what lies on top (a game, the camera, a medal) instead of leaving the page.
+   6. SPCount(path, title)        the visitor counter (GoatCounter, anonymous, no cookies). Without a path it counts the page itself.
    New kinds of records: add them to RULES, and to the test. */
 (function () {
   const now = () => Date.now(), DAY = 864e5, OPENED = Date.UTC(2026, 11, 20);     // nobody had a rooster before the Institute opened
@@ -126,6 +128,33 @@
     i.dataset.spare = '1'; if (/rooster/.test(i.src)) { i.src = home + (/app\/img/.test(i.src) ? 'media' : 'app/img') + '/rooster.png'; return; }
     i.style.objectFit = 'contain'; i.style.background = 'radial-gradient(circle,#4a1766,#170838)'; i.src = home + 'app/img/rooster.png';
   }, true);
+
+  // ---- 5. The phone's Back button. Whatever opens on top of the page (a game, the camera, a medal, another tab) is closed by it, the latest first.
+  //      const done = SPBack.open(close)   close() is called when somebody goes back. Call done() when it was closed in any other way.
+  const over = []; let steps = 0, own = [];
+  const back = { open(close) {
+    const me = { close }; over.push(me); try { history.pushState({ sp: 1 }, ''); } catch (e) { me.flat = true; }
+    return () => {
+      const i = over.indexOf(me); if (i < 0) return; over.splice(i, 1); if (me.flat) return;
+      if (!steps++) Promise.resolve().then(() => { const n = steps; steps = 0; own.push(now()); history.go(-n); });       // its step in the history goes too. Two closed at once are one longer step
+    };
+  }, get depth() { return over.length; } };
+  addEventListener('popstate', () => { own = own.filter(t => now() - t < 1500); if (own.length) { own.shift(); return; } const me = over.pop(); if (me) me.close(); });
+  window.SPBack = back;
+
+  // ---- 6. The visitor counter. It sends the same few words as GoatCounter's own script does (the page, where the visitor came from, how wide the screen is), but we send them ourselves:
+  //      no program from anybody else runs on these pages, because this is also where the camera is. The pages say so to the browser too (Content-Security-Policy, at the top of both).
+  function count(path, title) {
+    try {
+      if (window !== window.parent || document.visibilityState === 'prerender' || /^(localhost$|127\.|10\.|192\.168\.|$)/.test(location.hostname) || localStorage.getItem('skipgc') === 't') return;
+      const q = { p: path || location.pathname + location.search, r: document.referrer, t: title || document.title, s: screen.width, b: navigator.webdriver ? 153 : 0, q: location.search, rnd: Math.random().toString(36).slice(2, 7) };
+      const url = 'https://silverpenis.goatcounter.com/count?' + Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
+      if (!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;
+    } catch (e) {}
+  }
+  // To leave yourself out of the numbers: open the page once with #toggle-goatcounter at the end of its address. The same again brings you back in.
+  try { if (location.hash === '#toggle-goatcounter') { const off = localStorage.getItem('skipgc') === 't'; if (off) localStorage.removeItem('skipgc'); else localStorage.setItem('skipgc', 't'); alert(off ? 'Your visits are counted again.' : 'Your visits are no longer counted on this device.'); } } catch (e) {}
+  window.SPCount = count;
 
   window.SPGuard = { run, check, tidy, failed, get memory() { return refused || !real; } };
 })();

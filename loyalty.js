@@ -62,11 +62,14 @@
 
     ['catch50', '◆', 'Safe hands', 'Fifty heads saved in one go. The pianos have been informed.', 'Trygga händer', 'Femtio huvuden räddade på en gång. Pianona har underrättats.', 'Score 50 in Catch the boxes (app).', 'Få 50 poäng i Fånga lådorna (appen).'],
     ['catch150', '◆', 'Many heads saved', 'One hundred and fifty. The Institute has run out of boxes.', 'Många huvuden räddade', 'Hundrafemtio. Institutet har slut på lådor.', 'Score 150 in Catch the boxes (app).', 'Få 150 poäng i Fånga lådorna (appen).'],
+    ['space', '★', 'Weightless', 'You caught boxes in space. Down was only a suggestion.', 'Viktlös', 'Du fångade lådor i rymden. Nedåt var bara ett förslag.', 'Get as far as space in Catch the boxes (app).', 'Kom ända till rymden i Fånga lådorna (appen).'],
     ['shell5', '◎', 'Followed the rooster', 'Five in a row. You kept your eyes on the box.', 'Följde tuppen', 'Fem i rad. Du höll blicken på lådan.', 'Get a run of 5 in Which box? (app).', 'Få en svit på 5 i Vilken låda? (appen).'],
     ['shell10', '◎', 'Eyes of a rooster', 'Ten in a row. The rooster is uneasy about this.', 'Tuppöga', 'Tio i rad. Tuppen är orolig över det här.', 'Get a run of 10 in Which box? (app).', 'Få en svit på 10 i Vilken låda? (appen).'],
     ['quiz8', '?', 'Knows the band, worryingly', 'Eight out of eight. The band would like to know how.', 'Känner bandet, oroväckande väl', 'Åtta av åtta. Bandet undrar hur.', 'Get 8 out of 8 in the band quiz (app).', 'Få 8 av 8 i bandquizet (appen).'],
     ['allround', '★', 'All-rounder', 'You have played every game. The Institute recommends a short rest, seated.', 'Mångsysslare', 'Du har spelat alla spel. Institutet rekommenderar en kort vila, sittande.', 'Play every game at least once.', 'Spela alla spel minst en gång.'],
     ['hunt', '🐓', 'Found every rooster', 'Every hidden rooster, found. They were not invited. Neither were you.', 'Hittade varje tupp', 'Varje gömd tupp, hittad. De var inte bjudna. Inte du heller.', 'Find all the hidden roosters on the website or in the app.', 'Hitta alla gömda tuppar på webbplatsen eller i appen.'],
+    ['foto', '◉', 'Photographed', 'One picture, for the files. You did not blink. Nobody can prove otherwise.', 'Fotograferad', 'En bild till arkivet. Du blinkade inte. Ingen kan bevisa motsatsen.', 'Have your picture taken by the Institute, as a volunteer.', 'Låt Institutet ta en bild av dig som volontär.'],
+    ['wall', '▣', 'On the wall', 'Your picture hangs in the gallery. Tuppen looked at it and nodded. It may have been a peck.', 'På väggen', 'Din bild hänger i galleriet. Tuppen tittade på den och nickade. Det kan ha varit ett pick.', 'Hand in your picture, and have it hung in the gallery.', 'Lämna in din bild och få den upphängd i galleriet.'],
     ['fika', '☕', 'A full fika card', 'Seven stamps in one week. You have earned a free coffee. It is not valid anywhere.', 'Fullt fikakort', 'Sju stämplar på en vecka. Du har tjänat ihop en gratis kaffe. Den gäller ingenstans.', 'Fill the week\'s fika card, Monday to Sunday.', 'Fyll veckans fikakort, måndag till söndag.'],
     ['klam', '🛋️', 'Klämdag', 'You missed a day, and nobody mentioned it. That is what a klämdag is for.', 'Klämdag', 'Du missade en dag och ingen sa något. Det är det en klämdag är till för.', 'Miss a day, and still keep your streak.', 'Missa en dag och behåll sviten ändå.'],
     ['name', '🎂', 'Happy name day', 'It was your name day, and you spent some of it here. The Institute is moved. It will not show.', 'Grattis på namnsdagen', 'Du hade namnsdag och tillbringade en del av den här. Institutet är rört. Det kommer inte att märkas.', 'Register at the Name Day Office, and visit on your name day.', 'Anmäl dig på Namnsdagskontoret och besök oss på din namnsdag.'],
@@ -238,7 +241,7 @@
     r1: ['round', 'bronze', 'pink', 'tick'], rfast: ['gear', 'silver', 'cyan', 'watch'], rflash: ['burst', 'gold', 'violet', 'bolt'], r3: ['round', 'bronze', 'pink'], r7: ['hex', 'silver', 'pink'], r14: ['flower', 'silver', 'violet'], r30: ['burst', 'gold', 'pink'], r100: ['star', 'holo', 'pink'],
     shine: ['burst', 'silver', 'cyan', 'spark'], fav: ['flower', 'gold', 'red', 'bun'], wish: ['round', 'silver', 'violet', 'think'], ball: ['round', 'silver', 'blue', 'ball'], read: ['hex', 'bronze', 'brown', 'scroll'], tuck: ['round', 'silver', 'night', 'moon'], dress: ['flower', 'silver', 'pink', 'bow'], makeup: ['hex', 'gold', 'red', 'heart'], mem10: ['hex', 'silver', 'violet', 'book'], lv5: ['burst', 'gold', 'violet', 'star'], lv9: ['star', 'holo', 'orange', 'crown'],
     c1: ['flower', 'silver', 'red', 'heart'], cA: ['burst', 'gold', 'green'], c3: ['round', 'bronze', 'green'], c7: ['hex', 'silver', 'green'], c14: ['flower', 'silver', 'blue'], c30: ['burst', 'gold', 'green'], c100: ['star', 'holo', 'green'],
-    catch50: ['hex', 'silver', 'orange', 'box'], catch150: ['burst', 'gold', 'red', 'box'], shell5: ['round', 'silver', 'violet', 'eye'], shell10: ['burst', 'gold', 'cyan', 'eye'], quiz8: ['flower', 'gold', 'violet'], allround: ['star', 'holo', 'violet', 'star'], hunt: ['burst', 'gold', 'red', 'cock'],
+    catch50: ['hex', 'silver', 'orange', 'box'], catch150: ['burst', 'gold', 'red', 'box'], space: ['star', 'holo', 'night', 'planet'], shell5: ['round', 'silver', 'violet', 'eye'], shell10: ['burst', 'gold', 'cyan', 'eye'], quiz8: ['flower', 'gold', 'violet'], allround: ['star', 'holo', 'violet', 'star'], hunt: ['burst', 'gold', 'red', 'cock'], foto: ['round', 'silver', 'cyan', 'camera'], wall: ['burst', 'gold', 'pink', 'frame'],
     fika: ['flower', 'gold', 'brown', 'cup'], klam: ['hex', 'silver', 'green', 'sofa'], name: ['flower', 'gold', 'pink', 'cake'], r312: ['gear', 'holo', 'night', 'alarm'],
     semla: ['flower', 'silver', 'brown', 'semla'], vaffel: ['flower', 'gold', 'red', 'waffle'], valborg: ['burst', 'gold', 'night', 'flame'], klackt: ['burst', 'gold', 'green', 'chick'], spdag: ['star', 'holo', 'pink', 'crown'], midsommar: ['flower', 'gold', 'blue', 'frog'], krafta: ['gear', 'gold', 'blue', 'cray'], bulle: ['flower', 'gold', 'orange', 'bun'], lucia: ['burst', 'gold', 'red', 'candles'], xmas: ['hex', 'silver', 'cyan', 'flake']
   };
@@ -275,6 +278,9 @@
     moon: `<path d="M6 -17A17 17 0 1 0 15 9 13 13 0 1 1 6 -17Z" fill="#fff3a8" stroke="#fff" stroke-width="1.5"/><path d="M8 -12H16L8 -4H16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
     bow: `<path d="M0 0-18-11V11ZM0 0 18-11V11Z" fill="#ff2d9c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle r="5" ${W}/>`,
     book: `<path d="M0 -12C-6 -16-13 -16-18 -13V15C-13 12-6 12 0 16 6 12 13 12 18 15V-13C13 -16 6 -16 0 -12Z" ${W}/><path d="M0 -12V16" stroke="#8d3bff" stroke-width="2"/><path d="M-13 -6C-10 -7-7 -7-4 -6M-13 0C-10 -1-7 -1-4 0M4 -6C7 -7 10 -7 13 -6" stroke="#8d3bff" stroke-width="1.6" stroke-linecap="round"/>`,
+    planet: `<path d="M-19.5 7C-25 13 -7 10 5 3 18 -4 26 -14 17 -13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle r="12" fill="#ff8412"/><path d="M-11.300 -4A12 12 0 0 1 8 -9L-10 5A12 12 0 0 1 -11.300 -4Z" fill="#ffd23f"/><path d="M-19.500 7C-20 11 -7 10 5 3 13 -1.500 20 -8 19.500 -11.500" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="-13" cy="-13" r="1.600" fill="#fff"/><circle cx="13" cy="14" r="1.600" fill="#fff"/><circle cx="-3" cy="-19" r="1.200" fill="#fff"/>`,
+    camera: `<path d="M-19 -6Q-19 -10 -15 -10H-9L-6 -15.5H6L9 -10H15Q19 -10 19 -6V11Q19 15 15 15H-15Q-19 15 -19 11Z" ${W}/><circle cy="2.500" r="9.500" fill="#1b0c40"/><circle cy="2.500" r="6" fill="#22e1ff"/><circle cx="-2.500" cy="0" r="2" ${W}/><circle cx="14" cy="-5" r="2" fill="#ff2d9c"/>`,
+    frame: `<path ${LN} stroke-width="2.600" d="M-9 -13 0 -20 9 -13"/><path d="M-16 -13H16V19H-16Z" ${W}/><path d="M-11.500 -8.500H11.500V14.500H-11.500Z" fill="#1b0c40"/><path d="M-8.500 14.500C-8.500 7 8.500 7 8.500 14.500Z" fill="#ff2d9c"/><path d="M-6.500 -5 0 -6.500 6.500 -5V7L0 8.500 -6.500 7Z" fill="#dfe6f8"/><circle cx="-2.600" cy="0.500" r="1.500" fill="#1b0c40"/><circle cx="2.600" cy="0.500" r="1.500" fill="#1b0c40"/>`,
     flake: `<g ${LN} stroke-width="3">${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})">${flakeArm}</g>`).join('')}</g>`
   };
   const pt = (r, a) => `${(50 + r * Math.sin(a)).toFixed(2)} ${(50 - r * Math.cos(a)).toFixed(2)}`;
@@ -308,12 +314,14 @@
   const wakeUp = root => root.querySelectorAll('.spl-md').forEach(m => seen0 ? seen0.observe(m) : m.classList.add('go'));
 
   // Tap a medal: it comes forward, spins once and can be tilted with a finger.
-  let box = null;
+  let box = null, off = null;
   function show(id, h) {
     const m = BY[id];
     if (!box) {
       box = document.createElement('dialog'); box.className = 'spl-box';
-      box.addEventListener('click', e => { if (e.target !== box && !e.target.closest('.spl-x')) return; if (box.close) box.close(); else { box.removeAttribute('open'); box.style.cssText = 'display:none'; } });
+      const shut = () => { if (box.close) box.close(); else { box.removeAttribute('open'); box.style.cssText = 'display:none'; } if (off) { const f = off; off = null; f(); } };
+      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.spl-x')) shut(); });
+      box.addEventListener('close', () => { if (off) { const f = off; off = null; f(); } }); box._shut = shut;
       const st = () => box.querySelector('.spl-st');
       box.addEventListener('pointermove', e => { const s = st(); if (!s || calm()) return; const r = s.getBoundingClientRect(), f = (v, n) => Math.max(-1, Math.min(1, v / n)) * 32; s.style.transform = `rotateY(${f(e.clientX - r.left - r.width / 2, 150)}deg) rotateX(${-f(e.clientY - r.top - r.height / 2, 150)}deg)`; });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => box.addEventListener(ev, () => { const s = st(); if (s) s.style.transform = ''; }));
@@ -325,6 +333,7 @@
     box.querySelector('.spl-md').classList.add('go');
     if (!box.showModal) { box.setAttribute('open', ''); box.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-content:center;max-width:none;background:#08021aea'; }      // an older browser: the same card, without the extras
     else if (!box.open) box.showModal();
+    if (!off && window.SPBack) off = SPBack.open(() => { off = null; box._shut(); });
     box.querySelector('.spl-x').focus({ preventScroll: true });
     if (h) { if (window.SPSound) SPSound.play('medal'); if (!calm()) setTimeout(() => { if (box.open) confetti(box.querySelector('.spl-md'), box); }, 550); }
   }
@@ -376,7 +385,7 @@
     if (kind === 'round') { award('r1'); if (info.secs && info.secs < 60) award('rfast'); if (info.secs && info.secs < 30) award('rflash'); const n = new Date(); if (info.secs === 192 || (n.getHours() === 3 && n.getMinutes() === 12)) award('r312'); }
     if (kind === 'round' && week().every(w => w.on)) award('fika');
     if (kind === 'care') award('c1');
-    if (kind === 'catch') { if (info.score >= 50) award('catch50'); if (info.score >= 150) award('catch150'); }
+    if (kind === 'catch') { if (info.score >= 50) award('catch50'); if (info.score >= 150) award('catch150'); if (info.score >= 280) award('space'); }
     if (kind === 'shell') { if (info.run >= 5) award('shell5'); if (info.run >= 10) award('shell10'); }
     if (kind === 'quiz' && info.score >= 8) award('quiz8');
     if (['round', 'catch', 'shell', 'quiz'].every(k => load().played.includes(k))) award('allround');

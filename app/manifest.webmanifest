@@ -27,6 +27,7 @@
     {"name": "Dagens runda (Today's round)", "short_name": "Dagens runda", "url": "./?go=round", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
     {"name": "Mata Tuppen (Feed Tuppen)", "short_name": "Mata Tuppen", "url": "./?go=tuppen", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
     {"name": "Fånga lådorna (Catch the boxes)", "short_name": "Fånga lådorna", "url": "./?go=catch", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Hämta din låda (Get your box)", "short_name": "Hämta din låda", "url": "./?go=selfie", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
     {"name": "Radio Tuppen", "short_name": "Radio Tuppen", "url": "./?go=radio", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }

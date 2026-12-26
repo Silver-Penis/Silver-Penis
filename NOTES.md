@@ -17,6 +17,8 @@ Where things are added:
 
 - A talk between Rikko and Sinret: at the end of `talks` in `app/band.js`, in both languages, the same people in the same order. Take turns with who begins, and let the box and Tuppen have the last word about equally often. `band-test.js` counts.
 - A page in one of the four files, or a line under a new song: `files` and `notes` in `app/band.js`.
+- A piece of daily advice: at the end of `ADVICE` in `almanac.js`. How many there are must not be a number that 7 goes into, or some of them never come up.
+- A place in Catch the boxes: `STOPS` in `app/games.js`, and what it looks like in `scenery`. The points for each thing, the speed and `at` for the places that are there stay as they are, or the scoreboard is no longer fair.
 - New lore: first in the band's lore record (`lore.md`, with the band's film files), then here. The mysteries are never solved.
 - A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
 
@@ -26,6 +28,8 @@ House rules:
 - Move things with `transform` and `opacity` only. Animating `left`, `top`, `box-shadow` or `background-position` keeps a phone busy even when it is off the screen.
 - The app is updated as a whole version or not at all (`whole` in `app/sw.js`). That is why the numbers in step 2 matter: they are how it knows what belongs together.
 - Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
+- No program from anybody else runs on these pages, because this is also where the camera is. The browser is told so at the top of each page (`Content-Security-Policy`), so a script from another address does nothing at all, without any warning on the page. The visitor counter is a few lines of our own in `guard.js` (`SPCount`), and the numbers still go to GoatCounter. Films from YouTube are frames, and they are fine.
+- Whatever opens on top of the page (a game, a dialog, the camera, another tab in the app) goes through `SPBack.open` in `guard.js`, so that the phone's Back button closes it instead of leaving. When it is closed in any other way, call what `SPBack.open` gave back.
 - Never reset scores, streaks or medals.
 
 ## Tuppens Volunteers (selfies in a foil box)
@@ -35,6 +39,9 @@ House rules:
 - The box is `media/foil-box.webp`, close to a cube, with no tuft of foil on top: the band does not want one there. It is made by `foil_box.py`, which is kept with the band's film files. If the picture is changed, `FRONT` in `volunteers.js` must say where its front is.
 - The backgrounds and the props are drawn in `media/dress.mjs`, fetched when the camera is opened. A new prop also needs its name in both languages in `volunteers.js`. Props lie on top of the finished picture and never replace the box. `V` in `volunteers.js` is the version number of that file, the boxes and `vision/`.
 - The top of `volunteers.js` lists the five ways a face is kept out. None of them may be removed to make something look better.
+- The moving picture and the finished one go through the same steps in two sizes (`LIVE` and `FINE`, 1080 by 1350). Before anything in `heads`, `bodies`, `person`, `empty`, `facesLeft` or `fit` is changed, have twenty or thirty test photos at hand (one person, several, half a person at the edge, somebody from the side, a dark room, a leaning head) and look at every result, up close.
+- The three large files in `vision/` stay on the visitor's phone in a drawer of their own (`sp-foil`), so a new version of the app does not fetch them again. When they are changed, raise `V` in `volunteers.js`. The first pictures on the wall are kept for ten minutes (`sp-wall`).
+- The box in the games, `app/img/foil.webp`, is the same box with calmer creases, so that it can be seen when it is small. Make it again if the box changes. `app/img/rooster-xl.webp` is the sharp Tuppen, for where he is large.
 - A picture waits in `volunteers_new` until it is hung from the desk. Nothing may go straight to the wall.
 - One picture per visitor. A new one waits while the old one hangs, and replaces it when it is hung.
 

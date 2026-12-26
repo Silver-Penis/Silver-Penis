@@ -1,8 +1,8 @@
 // Tuppen, the app of the band Silver Penis: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v55';
-const SHELL = ['./', './index.html', './band.js?v=1', './games.js?v=6', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg', './img/band/rikko-idle.webp', './img/band/rikko-wave.webp', './img/band/rikko-play.webp', './img/band/rikko-head.webp', './img/band/rikko-mini.webp', './img/band/sinret-idle.webp', './img/band/sinret-wave.webp', './img/band/sinret-play.webp', './img/band/sinret-head.webp', './img/band/sinret-mini.webp', './img/band/box.webp',
-  '../guard.js?v=2', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
-  '../sound.js?v=10', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=8', '../pet.js?v=15', '../scores.js?v=5', '../round.js?v=6', '../almanac.js?v=2', '../radio.js?v=4', '../volunteers.js?v=7', '../testers.js?v=1'];
+const V = 'sp-app-v57';
+const SHELL = ['./', './index.html', './band.js?v=2', './games.js?v=7', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg', './img/foil.webp', './img/rooster-xl.webp', './img/band/rikko-idle.webp', './img/band/rikko-wave.webp', './img/band/rikko-play.webp', './img/band/rikko-head.webp', './img/band/rikko-mini.webp', './img/band/sinret-idle.webp', './img/band/sinret-wave.webp', './img/band/sinret-play.webp', './img/band/sinret-head.webp', './img/band/sinret-mini.webp', './img/band/box.webp',
+  '../guard.js?v=3', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
+  '../sound.js?v=11', '../days.js?v=1', '../share.js?v=2', '../loyalty.js?v=9', '../pet.js?v=16', '../scores.js?v=5', '../round.js?v=6', '../almanac.js?v=3', '../radio.js?v=4', '../volunteers.js?v=8', '../testers.js?v=1'];
 const PAGE = new URL('./', self.location).pathname;
 const WAIT = 3500;   // on a slow connection the saved copy is shown after this long
 
@@ -47,8 +47,8 @@ self.addEventListener('fetch', e => {
     if (own && (u.pathname === PAGE || u.pathname === PAGE + 'index.html')) { const net = fetch(r), done = whole(net); e.waitUntil(done.catch(() => {})); e.respondWith(show(net, done)); }
     return;
   }
-  // Songs, films and anything from other sites go straight to the network.
-  if (!own || /\.(mp3|mp4)$/i.test(u.pathname)) return;
+  // Songs, films and anything from other sites go straight to the network. The camera's large files too: volunteers.js keeps those itself ('sp-foil'), so that a new version of the app does not fetch 10 MB again.
+  if (!own || /\.(mp3|mp4|wasm|tflite)$/i.test(u.pathname)) return;
   // App files and fonts: from the saved copy at once. Numbered files and fonts never change, the others are refreshed in the background.
   e.respondWith(caches.match(r).then(hit => {
     if (hit && (u.searchParams.has('v') || /\.woff2$/.test(u.pathname))) return hit;

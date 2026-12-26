@@ -171,7 +171,7 @@
   function talk(el, o) {
     if (!el) return; o = o_(o); const t = o.t, n = t.talks.length; let back = 0, timers = [], seen = false, live = 0;
     el.classList.add('sbd', 'sbd-talk');
-    el.innerHTML = `<p class="kick">${t.tKick}</p><h3 class="sbd-h"></h3>${stage(o, 'tk')}<div class="sbd-l"></div><div class="row"><button type="button" class="btn gh" data-p>${t.tPrev}</button><button type="button" class="btn gh" data-n hidden>${t.tNow}</button><button type="button" class="btn gh" data-s>${t.tShow}</button></div><p class="sbd-f">${t.tFine}</p>`;
+    el.innerHTML = `<p class="kick">${t.tKick}</p><h3 class="sbd-h"${o.level ? ` aria-level="${o.level}"` : ''}></h3>${stage(o, 'tk')}<div class="sbd-l"></div><div class="row"><button type="button" class="btn gh" data-p>${t.tPrev}</button><button type="button" class="btn gh" data-n hidden>${t.tNow}</button><button type="button" class="btn gh" data-s>${t.tShow}</button></div><p class="sbd-f">${t.tFine}</p>`;
     const q = s => el.querySelector(s), st = q('.sbd-st'), list = q('.sbd-l');
     const lines = () => t.talks[mod(dayNo() - back, n)];
     const line = ([w, x]) => w === 'r' || w === 's' ? `<p class="l ${w}"><b>${t.who[w]}</b> <span>${esc(x)}</span></p>` : `<p class="l ${w}"><span>${esc(x)}</span></p>`;
@@ -377,21 +377,21 @@
 .sbd-prac .dots i{height:12px;border-radius:3px;background:var(--bg3,#22104a);position:relative;overflow:hidden}
 .sbd-prac .dots i.b{background:#9a9cb3}.sbd-prac .dots i.r{background:#4c8fe0}.sbd-prac .dots i.s{background:#f3c431}.sbd-prac .dots i.r.s{background:linear-gradient(#4c8fe0 50%,#f3c431 50%)}
 .sbd-prac .dots i.t{box-shadow:inset 0 -4px 0 #ff2d9c}.sbd-prac .dots i.now::after{content:"";position:absolute;inset:0;background:#ffffffb0}
-.pr{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:6px;margin-bottom:8px}
-.pr>b{font:italic 800 13px Montserrat,sans-serif}.pr>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pr.b>div{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pad{height:52px;border-radius:10px;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;font:italic 800 14px Montserrat,sans-serif;color:#1d1530;padding:0;-webkit-tap-highlight-color:transparent}
-.pad.r{background:linear-gradient(90deg,transparent calc(50% - 1.500px),#f2e6cf 0 calc(50% + 1.500px),transparent 0),linear-gradient(#2f79cc,#1f5fa8);box-shadow:0 4px 0 #123c6e}
-.pad.s{background:linear-gradient(#fff,#efe9dc);box-shadow:0 4px 0 #c79a00}
-.pad.b{background:linear-gradient(115deg,#8d8fa6,#f4f5fb 22%,#b7b9c9 42%,#fff 56%,#9a9cb3 78%,#e8e9f2);box-shadow:0 4px 0 #5b5d75}
-.pad.no{background:none;box-shadow:none;border:2px dashed #4c6fa3}.pad.s.no{border-color:#a88a2c}
-.pad:active,.pad.lit{transform:translateY(3px) scale(.97);filter:brightness(1.250)}.pad.lit{outline:3px solid #22e1ff}
+.sbd-prac .pr{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:6px;margin-bottom:8px}
+.sbd-prac .pr>b{font:italic 800 13px Montserrat,sans-serif}.sbd-prac .pr>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sbd-prac .pr.b>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sbd-prac .pad{height:52px;border-radius:10px;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;font:italic 800 14px Montserrat,sans-serif;color:#1d1530;padding:0;-webkit-tap-highlight-color:transparent}
+.sbd-prac .pad.r{background:linear-gradient(90deg,transparent calc(50% - 1.500px),#f2e6cf 0 calc(50% + 1.500px),transparent 0),linear-gradient(#2f79cc,#1f5fa8);box-shadow:0 4px 0 #123c6e}
+.sbd-prac .pad.s{background:linear-gradient(#fff,#efe9dc);box-shadow:0 4px 0 #c79a00}
+.sbd-prac .pad.b{background:linear-gradient(115deg,#8d8fa6,#f4f5fb 22%,#b7b9c9 42%,#fff 56%,#9a9cb3 78%,#e8e9f2);box-shadow:0 4px 0 #5b5d75}
+.sbd-prac .pad.no{background:none;box-shadow:none;border:2px dashed #4c6fa3}.sbd-prac .pad.s.no{border-color:#a88a2c}
+.sbd-prac .pad:active,.sbd-prac .pad.lit{transform:translateY(3px) scale(.97);filter:brightness(1.250)}.sbd-prac .pad.lit{outline:3px solid #22e1ff}
 .sbd-prac .msg{min-height:2.900em;margin:10px 0 8px;font-weight:500}
 .sbd-hero{position:relative}
 .sbd-hero .sbd-st{margin:0;border-radius:18px;border:3px solid #0d0424;box-shadow:0 0 50px rgb(255 45 156/.45)}
 .sbd-hero .wear{position:absolute;top:7%;left:37.500%;margin:0;display:flex;gap:.3em;align-items:flex-start;font:700 clamp(17px,4.6vw,38px)/1 Jost,sans-serif;text-transform:uppercase;color:#1d1f26;pointer-events:none;white-space:nowrap}
 .sbd-hero .wear b{font-weight:700;color:#d8452f}.sbd-hero .wear small{display:block;margin-top:.35em;font:500 clamp(10px,2vw,15px)/1 Jost,sans-serif;text-transform:none;color:#1d1f26;width:0}
 .sbd-hero .nm{position:absolute;bottom:1.500%;margin:0;translate:-50% 0;padding:2px 7px;background:#1d1f26;color:#fbf6ea;font:700 clamp(9px,2.300vw,15px)/1.350 Jost,sans-serif;text-transform:uppercase;pointer-events:none;white-space:nowrap}.sbd-hero .nm.a{left:23%}.sbd-hero .nm.z{left:77%}
-.sbd-hero .hb{position:absolute;background:none;border:0;padding:0;cursor:pointer;bottom:3%;height:88%;width:27%;-webkit-tap-highlight-color:transparent}.hb.r{left:9.500%}.hb.s{left:63.500%;height:70%!important}.hb.b{left:42%;width:16%!important;height:42%!important;bottom:22%!important}.hb.t{left:39%;width:22%!important;height:22%!important;bottom:0!important}
+.sbd-hero .hb{position:absolute;background:none;border:0;padding:0;cursor:pointer;bottom:3%;height:88%;width:27%;-webkit-tap-highlight-color:transparent}.sbd-hero .hb.r{left:9.500%}.sbd-hero .hb.s{left:63.500%;height:70%!important}.sbd-hero .hb.b{left:42%;width:16%!important;height:42%!important;bottom:22%!important}.sbd-hero .hb.t{left:39%;width:22%!important;height:22%!important;bottom:0!important}
 .sbd-hero .say{position:absolute;margin:0;padding:6px 13px;border-radius:14px;background:#fff;color:#1d1530;font-weight:500;font-size:clamp(14px,2.400vw,18px);line-height:1.3;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:3;box-shadow:0 3px 0 #1d153033}
 .sbd-hero .say.on{opacity:1}.sbd-hero .say.r{left:36%;top:24%}.sbd-hero .say.s{right:36%;top:36%}.sbd-hero .say.b,.sbd-hero .say.t{left:50%;translate:-50% 0;top:30%;font-style:italic}
 .sbd-n{margin:0 0 3px!important;font-size:14px;line-height:1.35;color:var(--soft,#c9bfe6)}.sbd-n b{font-weight:700}.sbd-n .r{color:#8fbcf5}.sbd-n .s{color:#ffd23f}

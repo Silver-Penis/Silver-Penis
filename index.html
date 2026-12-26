@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Programs come from our own site only, never from anybody else's: this is also where the camera is. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'none'; base-uri 'self'">
 <title>Silver Penis</title>
 <meta name="claude:search" content="Official website of the comedy electronic band Silver Penis: two sincere Swedes in foil head boxes and a chrome rooster. Watch every film in one cinema, hear the songs, read the legend and the Institute's advice on head boxes, find the seven hidden roosters and browse a gift shop opening soon. Night-time neon look with chrome lettering, hot pink and cyan, like a retro synthwave band homepage.">
 <meta name="description" content="Silver Penis: two sincere Swedes in foil head boxes, one chrome rooster, and music since 1967, or thereabouts. Watch the films, hear the songs, find the rooster. Wear your box.">
@@ -30,7 +32,7 @@ addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&
 function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
-<script src="guard.js?v=2"></script>
+<script src="guard.js?v=3"></script>
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
@@ -582,18 +584,18 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="sound.js?v=10"></script>
+<script src="sound.js?v=11"></script>
 <script src="days.js?v=1"></script>
 <script src="share.js?v=2"></script>
-<script src="loyalty.js?v=8"></script>
-<script src="pet.js?v=15"></script>
+<script src="loyalty.js?v=9"></script>
+<script src="pet.js?v=16"></script>
 <script src="scores.js?v=5"></script>
 <script src="round.js?v=6"></script>
-<script src="almanac.js?v=2"></script>
+<script src="almanac.js?v=3"></script>
 <script src="radio.js?v=4"></script>
-<script src="volunteers.js?v=7"></script>
+<script src="volunteers.js?v=8"></script>
 <script src="testers.js?v=1"></script>
-<script src="app/band.js?v=1"></script>
+<script src="app/band.js?v=2"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -739,7 +741,7 @@ fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();
 }).catch(()=>{$('clips').innerHTML=`<p class="nx">${SV?'Nyheterna är sena. Tuppen har dem.':'The news is late. The rooster has it.'}</p>`;});
 
 const art={
- box:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="150" cy="178" rx="80" ry="10" fill="#0d0424"/><polygon points="95,70 150,45 205,70 150,95" fill="#eef0f8"/><polygon points="95,70 150,95 150,170 95,145" fill="#b7bcd0"/><polygon points="150,95 205,70 205,145 150,170" fill="#8890ac"/><path d="M105 90l20 8M110 120l25 10M165 110l22-9M170 140l25-11" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M150 45v-12l5 6 5-6v12" fill="#d6d9e6"/></svg>`,
+ box:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="152" cy="176" rx="76" ry="10" fill="#0d0424"/><image href="app/img/foil.webp" x="84" y="38" width="138" height="135"/></svg>`,
  roo:`<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="#ff2d9c"/><circle cx="150" cy="100" r="64" fill="#fff"/><image href="media/rooster.png" x="98" y="48" width="104" height="104"/></svg>`,
  tee:`<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M110 35l-45 25 18 32 22-10v98h90V82l22 10 18-32-45-25c-6 14-20 22-40 22s-34-8-40-22z" fill="#22e1ff"/><text x="150" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#0d0424">BÄR DIN</text><text x="150" y="135" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#ff2d9c">LÅDA</text><text x="150" y="152" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" fill="#0d0424">(wear your box)</text></svg>`,
  mug:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="140" cy="172" rx="62" ry="9" fill="#0d0424"/><path d="M190 80h18a22 22 0 010 44h-18" fill="none" stroke="#ffd23f" stroke-width="12"/><rect x="88" y="50" width="104" height="122" rx="14" fill="#ffd23f"/><text x="140" y="100" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">SILVER</text><text x="140" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">PENIS</text><text x="140" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#ff2d9c">DAY</text></svg>`
@@ -766,7 +768,7 @@ if(SV)$('ics').href='app/fika-sv.ics';
 part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
-part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'media/rooster.png',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
+part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}));
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandfiles'));
@@ -788,7 +790,7 @@ let navT=0;const navRow=$('navl');
 addEventListener('scroll',()=>{clearTimeout(navT);navT=setTimeout(()=>{const a=navRow.querySelector('a.on');if(a)navRow.scrollTo({left:a.offsetLeft-navRow.offsetLeft-(navRow.clientWidth-a.offsetWidth)/2,behavior:calm()?'auto':'smooth'});},200);},{passive:true});
 }
 </script>
-<!-- Visit counter: GoatCounter, anonymous, no cookies -->
-<script data-goatcounter="https://silverpenis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Visit counter: GoatCounter, anonymous, no cookies (guard.js) -->
+<script>if(window.SPCount){if(document.visibilityState!=='hidden')SPCount();else document.addEventListener('visibilitychange',()=>SPCount(),{once:true});}</script>
 </body>
 </html>

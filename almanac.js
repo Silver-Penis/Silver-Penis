@@ -46,7 +46,52 @@
     ['Stäng några flikar.', 'Close a few tabs. You were never going to read them.', 'Stäng några flikar. Du skulle ändå aldrig ha läst dem.'],
     ['Du får byta låda.', 'You are allowed to change your box. Nobody needs a reason.', 'Du får byta låda. Ingen behöver någon anledning.'],
     ['Alla huvuden passar.', 'Every head fits. That is the whole idea of a box.', 'Alla huvuden passar. Det är det som är hela poängen med en låda.'],
-    ['Det finns en morgondag.', 'There is also tomorrow. The rooster has checked.', 'Det finns en morgondag också. Tuppen har kontrollerat.']
+    ['Det finns en morgondag.', 'There is also tomorrow. The rooster has checked.', 'Det finns en morgondag också. Tuppen har kontrollerat.'],
+    ['Kontrollera stövlarna.', 'Check your boots before you put them on. The rooster has been up since four.', 'Kontrollera stövlarna innan du tar på dig dem. Tuppen har varit uppe sedan fyra.'],
+    ['Vattna blomman.', 'Water the plant. It has seen everything and said nothing.', 'Vattna blomman. Den har sett allt och inte sagt något.'],
+    ['Läs bruksanvisningen.', 'Read the instructions. Then look for the screw that was left over.', 'Läs bruksanvisningen. Leta sedan efter skruven som blev över.'],
+    ['Släpp in någon i hissen.', 'Let somebody else into the lift. Look at the floor numbers together.', 'Släpp in någon i hissen. Titta på våningssiffrorna tillsammans.'],
+    ['Säg tack en gång till.', 'Say thank you once more than you need to. Nobody in Sweden will notice.', 'Säg tack en gång mer än du behöver. Ingen i Sverige märker något.'],
+    ['Byt sida på soffan.', 'Sit at the other end of the sofa tonight. It is nearly a holiday.', 'Sitt i andra änden av soffan i kväll. Det är nästan som att resa bort.'],
+    ['Be om receptet.', 'Ask for the recipe. Somebody has waited years for that.', 'Be om receptet. Någon har väntat på det i åratal.'],
+    ['Gå ut med soporna.', 'Take the bins out. Look up while you are there.', 'Gå ut med soporna. Titta upp när du ändå är ute.'],
+    ['Titta på molnen.', 'Look at the clouds. One of them is a piano. Move a little to the left.', 'Titta på molnen. Ett av dem är ett piano. Flytta dig lite åt vänster.'],
+    ['Lägg tillbaka den i lådan.', 'Put it back in the drawer you found it in. Somebody will be very moved.', 'Lägg tillbaka den i samma låda. Någon kommer att bli rörd.'],
+    ['Skriv en lapp.', 'Write somebody a note, on paper. They will think that something has happened. It has.', 'Skriv en lapp till någon, på papper. De kommer att tro att något har hänt. Det har det.'],
+    ['Svara inte direkt.', 'Wait ten minutes before you answer that message. The rooster waits forty years.', 'Vänta tio minuter innan du svarar på meddelandet. Tuppen väntar fyrtio år.'],
+    ['Vinka till bussen.', 'Wave to the bus driver. It is a small thing, and the bus is large.', 'Vinka till busschauffören. Det är en liten sak, och bussen är stor.'],
+    ['Ät något grönt.', 'Eat something green today. Foil does not count.', 'Ät något grönt i dag. Folie räknas inte.'],
+    ['Sträck på dig.', 'Stand up straight. It makes the box look taller.', 'Sträck på dig. Lådan ser längre ut då.'],
+    ['Låt telefonen ligga.', 'Leave the phone in another room for an hour. It will not hatch.', 'Låt telefonen ligga i ett annat rum en timme. Den kläcks inte.'],
+    ['Le mot spegeln.', 'Smile at the mirror. It has also had a long day.', 'Le mot spegeln. Den har också haft en lång dag.'],
+    ['Håll upp dörren.', 'Hold the door for somebody who is a little too far away. Watch them begin to run.', 'Håll upp dörren för någon som är lite för långt bort. Se hur de börjar springa.'],
+    ['Klaga på vädret.', 'Complain about the weather to a stranger. This is how Swedes make friends.', 'Klaga på vädret med en främling. Det är så man får vänner.'],
+    ['Räkna till tre.', 'Count to three before you say it. Then say something else.', 'Räkna till tre innan du säger det. Säg sedan något annat.'],
+    ['Sortera en liten sak.', 'Sort one small thing. Not the whole cupboard. We have seen how that ends.', 'Sortera en liten sak. Inte hela skåpet. Vi har sett hur det slutar.'],
+    ['Köp två bullar.', 'Buy two buns. Say that one is for somebody else. It may even be true.', 'Köp två bullar. Säg att den ena är till någon annan. Det kan till och med vara sant.'],
+    ['Nynna i trappan.', 'Hum on the stairs. The stairs have been hoping for it.', 'Nynna i trappan. Trappan har hoppats på det.'],
+    ['Kylskåpet är som förut.', 'Do not open the fridge again to see if anything has changed. Nothing has changed.', 'Öppna inte kylskåpet igen för att se om något har hänt. Inget har hänt.'],
+    ['Säg att du inte vet.', 'Admit that you do not know. The Institute does so in writing.', 'Erkänn att du inte vet. Institutet gör det skriftligt.'],
+    ['Kläm inte på avokadon.', 'Do not squeeze the avocado. You would not like it either.', 'Kläm inte på avokadon. Du skulle inte heller tycka om det.'],
+    ['Lyssna på kylskåpet.', 'Listen to the fridge tonight. It is humming one of ours.', 'Lyssna på kylskåpet i natt. Det nynnar på en av våra.'],
+    ['Vik tvätten i dag.', 'Fold the washing today. The chair would like to be a chair again.', 'Vik tvätten i dag. Stolen vill gärna bli en stol igen.'],
+    ['Ta av dig skorna.', 'Take your shoes off indoors. Leave the box on.', 'Ta av dig skorna inomhus. Låt lådan sitta på.'],
+    ['Ring tandläkaren.', 'Call the dentist. The rooster sends his regards. He has no teeth and no regrets.', 'Ring tandläkaren. Hälsa från tuppen. Han har inga tänder och ångrar ingenting.'],
+    ['Applådera någon.', 'Applaud somebody today. Quietly, if you are in a library.', 'Applådera någon i dag. Tyst, om det är på ett bibliotek.'],
+    ['Låt den andra gå först.', 'Let the other person go first. You will both be standing there for a while.', 'Låt den andra gå först. Ni blir stående en stund.'],
+    ['Bjud på det sista tuggummit.', 'Give away your last piece of chewing gum. This is how alliances are made.', 'Bjud på ditt sista tuggummi. Det är så allianser bildas.'],
+    ['Fira något litet.', 'Celebrate something small. The King has celebrated less.', 'Fira något litet. Kungen har firat mindre.'],
+    ['Stressa inte ketchupen.', 'Do not hurry the ketchup. First nothing comes. Then everything comes.', 'Stressa inte ketchupen. Först kommer ingenting. Sedan kommer allt.'],
+    ['Överraska dig själv.', 'Put a banknote in your winter coat. In a year you will be delighted.', 'Stoppa en sedel i vinterjackan. Om ett år blir du överlycklig.'],
+    ['Tuppen är inget lösenord.', 'Do not use the rooster\u2019s name as a password. He already gets too many letters.', 'Använd inte tuppens namn som lösenord. Han får redan för många brev.'],
+    ['Hälsa på en hund.', 'Say hello to a dog today. Then, if there is time, to the person.', 'Hälsa på en hund i dag. Sedan, om du hinner, på människan.'],
+    ['Säg nej en gång.', 'Say no to one thing today. It is a whole sentence, and it fits in any box.', 'Säg nej till en sak i dag. Det är en hel mening, och den får plats i vilken låda som helst.'],
+    ['Gå medan det är roligt.', 'Leave the party without saying goodbye. The rooster has done so since 1969.', 'Gå från festen utan att säga hej då. Så har tuppen gjort sedan 1969.'],
+    ['Låna ut en bok.', 'Lend somebody a book. Say goodbye to it first.', 'Låna ut en bok. Ta farväl av den först.'],
+    ['Sitt ner och ät.', 'Eat your lunch sitting down. The sink is not a table.', 'Sitt ner och ät lunch. Diskbänken är inget bord.'],
+    ['Sov på saken.', 'Sleep on it. If that does not help, sleep on it again.', 'Sov på saken. Om det inte hjälper, sov på den igen.'],
+    ['Ge någon rätt.', 'Tell somebody that they were right. Watch them look for the trap.', 'Säg till någon att de hade rätt. Se dem leta efter haken.'],
+    ['Någon är vaken klockan 3.12.', 'Set your alarm for 3:12 once in your life. Somebody will be up.', 'Ställ klockan på 3.12 en gång i livet. Någon är vaken.']
   ];
   // [Swedish word, how to say it, what it means, the Institute's note, the Institute's note in Swedish, only on this day]
   const WORDS = [
@@ -230,7 +275,8 @@
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dayNo = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   const parse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
-  function adviceFor(d) { const i = (Math.floor((dayNo(d) - Date.UTC(d.getFullYear(), 0, 0) / 864e5)) * 7) % ADVICE.length; return [i + 1, ADVICE[i]]; }
+  // Every piece of advice once before any of them comes back, over New Year too. (The step of 7 must not divide the number of them.)
+  function adviceFor(d) { const i = (dayNo(d) * 7) % ADVICE.length; return [i + 1, ADVICE[i]]; }
   const EVERY = WORDS.filter(w => !w[5]);
   function wordFor(d, info) {
     const md = info.key.slice(5), own = WORDS.find(w => w[5] && (w[5] === md || info.days.some(x => x.id === w[5]))); if (own) return own;

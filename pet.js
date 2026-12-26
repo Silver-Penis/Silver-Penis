@@ -614,12 +614,12 @@
 .spp[data-s="content"] .pet img{filter:var(--dull) drop-shadow(0 0 6px #22e1ff)}
 .spp[data-s="angry"] .pet img{filter:sepia(1) saturate(5) hue-rotate(-30deg) drop-shadow(0 0 8px #ff2b2b)}
 .spp[data-s="angry"] .pose{animation:spp-shake .5s linear infinite}
-.spp[data-s="angry"] .pet{background:radial-gradient(circle at 50% 60%,#5e1a1a,#0d0424 70%)}
+.spp[data-s="angry"] .pet{background:radial-gradient(closest-side,#7a1f1f 0%,#3a0f22 58%,transparent 100%)}
 .spp[data-s="hungry"] .pose,.spp[data-s="thirsty"] .pose{transform:rotate(10deg) translateY(4px)}
 .spp[data-s="meh"] .pet img{filter:grayscale(1) brightness(.8)}
 .spp[data-s="meh"] .pose{transform:rotate(-14deg) translateY(6px)}
 .spp[data-s="tolerant"] .pose{transform:scaleX(-1)}
-.spp[data-s="asleep"] .pet{background:radial-gradient(circle at 50% 55%,#1b2a5e,#060216 70%)}
+.spp[data-s="asleep"] .pet{background:radial-gradient(closest-side,#24367a 0%,#111a4a 58%,transparent 100%)}
 .spp[data-s="asleep"] .pose{transform:rotate(-5deg) translateY(4%);animation:spp-breathe 3.2s ease-in-out infinite}
 @keyframes spp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes spp-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
@@ -875,8 +875,9 @@
     }
     function vstate() {
       const k = state(s);
+      // Sleep comes before hunger and thirst: he dreams about those. When he is cross he stays up, unless he has been tucked in. Nobody stays cross under a tea towel.
+      if (asleep() && (s.tuck === nightKey() || (k !== 'meh' && k !== 'angry'))) return 'asleep';
       if (k === 'meh' || k === 'angry' || k === 'thirsty' || k === 'hungry') return k;
-      if (asleep()) return 'asleep';
       return s.shine < 25 ? 'dull' : k;
     }
     // No Christmas hat in Visit Tuppen since 24 Dec (Chris asked); opt.hat is no longer used here.
@@ -912,7 +913,7 @@
       if (!blinkT) r('bod').dataset.face = k === 'asleep' || k === 'meh' ? 'shut' : k === 'angry' ? 'brow' : k === 'happy' ? 'joy' : '';
       const w = wearing(); if (r('wear').dataset.w !== w) { r('wear').innerHTML = w ? WSVG[w] : ''; r('wear').dataset.w = w; }
       r('towel').classList.toggle('on', s.tuck === nightKey());
-      const think = k === 'asleep' ? '' : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: 'DISC', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
+      const think = k === 'asleep' ? (s.water < 40 ? '💧' : s.food < 40 ? '🌾' : '') : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: 'DISC', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
       if (r('want').dataset.v !== think) { r('want').dataset.v = think; if (think === 'DISC') r('want').innerHTML = DISC; else r('want').textContent = think; }
       const night = bedtime();
       el.querySelector('[data-a="read"]').hidden = night; el.querySelector('[data-a="tuck"]').hidden = !night;
