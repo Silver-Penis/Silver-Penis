@@ -241,7 +241,7 @@
   let bar = null, t = T.en, sv = false, base = 'media/', roo = '';
   // open: the radio is on. want: it should be heard (false when somebody has paused it). tuning: it wants to, but nothing is heard yet.
   // mode: 'live' is the station, 'tape' is a song picked by hand, 'drawer' is a kept song while the signal is away.
-  let mode = 'live', open = false, want = false, ducked = false, failed = false, tuning = false, soft = false, misses = 0, lostAt = 0, retryT = 0, tuneT = 0, stuckT = 0, changeT = 0, run = 0, picked = ALL[0][0], resumeAt = 0, checked = 0, tries = 0;
+  let mode = 'live', open = false, want = false, ducked = false, failed = false, tuning = false, soft = false, misses = 0, lostAt = 0, retryT = 0, tuneT = 0, stuckT = 0, changeT = 0, run = 0, picked = ALL[0][0], resumeAt = 0, checked = 0, tries = 0, calm = 0;
 
   // ---- Two players. While one is heard, the other gets the next song ready, so that there is no hole between them.
   let cur = null, spare = null; const mine = m => !!cur && (m === cur.a || m === spare.a);
@@ -302,8 +302,8 @@
   function listen(d) {
     const a = d.a, me = () => d === cur && d.it && d.ok;
     a.addEventListener('ended', () => { if (!me() || !open || !want) return; if (here()) { if (now() >= d.it.end - 1500) change(); else live(); } else { left[d.it.id] = 0; live(); } });
-    a.addEventListener('timeupdate', () => { if (!me()) return; if (!here()) { if (a.currentTime > 0) resumeAt = a.currentTime; } else steady(); line(); walk(); });
-    a.addEventListener('playing', () => { if (!me()) return; if (here() && !settle(d)) return; misses = lostAt = 0; failed = false; say(false); if (a.volume < level(d.it) - 0.01) fade(d, level(d.it), 450); paint(); place(); });
+    a.addEventListener('timeupdate', () => { if (!me()) return; if (misses && !tuning && Date.now() - calm > 6000) misses = lostAt = 0; if (!here()) { if (a.currentTime > 0) resumeAt = a.currentTime; } else steady(); line(); walk(); });
+    a.addEventListener('playing', () => { if (!me()) return; if (here() && !settle(d)) return; calm = Date.now(); failed = false; say(false); if (a.volume < level(d.it) - 0.01) fade(d, level(d.it), 450); paint(); place(); });
     a.addEventListener('waiting', () => { if (me()) say(true); });
     // Paused by something else: a film, a headphone that was pulled out, the phone itself.
     a.addEventListener('pause', () => { if (me() && !ducked && !a.ended && !a.error && open && want && !failed) { want = false; clearTimeout(changeT); changeT = 0; say(false); } if (d === cur) paint(); });
@@ -311,7 +311,8 @@
     a.addEventListener('error', () => { if (!a.getAttribute('src')) return; if (d === cur && open) lost(); else d.ok = false; });
   }
   // An iPhone only lets a player start by itself later if a finger has started it once. Both get their turn with nothing at the first press.
-  const NOTHING = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+  // The nothing has the same kind of sound as the songs (44.1 kHz, stereo). With another kind the phone may have to open its loudspeaker twice in a second, and then the sound can break off just after it has begun.
+  const NOTHING = 'data:audio/wav;base64,UklGRuwNAABXQVZFZm10IBAAAAABAAIARKwAABCxAgAEABAAZGF0YcgNAAAA' + 'A'.repeat(4703) + '=';
   function unlock() { [cur, spare].forEach(d => { if (d.free) return; d.free = true; d.it = null; d.a.src = NOTHING; try { const p = d.a.play(); if (p) p.catch(() => {}); } catch (e) {} }); }
 
   // ---- The station
@@ -387,10 +388,10 @@
     if (here() || !cur || !cur.it) { live(); return; }
     if (cur.a.error || failed) { tape(picked, resumeAt, mode); return; } want = true; ducked = failed = false; say(true); session(); go(cur); fade(cur, level(cur.it), 300); paint();
   }
-  // Nothing came. A few new tries, then the drawer, and otherwise wait for the signal.
+  // Nothing came, or the phone's sound broke off. A few new tries, from the second one on the other player, then the drawer, and otherwise wait for the signal. The tries are counted until it has been heard for six seconds, so that it cannot stutter for ever.
   function lost() {
     say(false); misses++; clearTimeout(retryT); if (!want) return;
-    if (navigator.onLine !== false && misses < 4) { retryT = setTimeout(() => { if (open && want) again(); }, 700 * misses); if (!here()) failed = true; return; }
+    if (navigator.onLine !== false && misses < 4) { retryT = setTimeout(() => { if (!open || !want) return; if (here() && misses > 1) { const x = cur; cur = spare; spare = x; } again(); }, 700 * misses); if (!here()) failed = true; return; }
     if (here() && misses < 9) { misses = 9; drawer(); return; }
     if (!failed) lostAt = lostAt || Date.now(); failed = true; paint(); retryT = setTimeout(() => { if (open && failed && want && Date.now() - lostAt < 6e5) { misses = 0; mode = mode === 'drawer' ? 'live' : mode; again(); } }, 2e4);
   }
