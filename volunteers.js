@@ -527,7 +527,10 @@
     function lay(frame, ...rest) { const side = el('div', 'spv-side'); side.append(...rest); body.classList.add('two'); body.replaceChildren(frame, side); d.scrollTop = 0; return side; }
     function waiting(a, b) { const w = note(a); if (b) w.append(b = el('p', 'spv-f', b)); const i = el('i'); i.style.backgroundImage = `url("${new URL(base + 'media/foil-box.webp' + V, document.baseURI).href}")`; w.prepend(i); w.setAttribute('role', 'status'); return b; }
 
+    // The part that finds a person needs WebGL. A browser without it is told so at once, before 10 MB are fetched and before the camera is asked for.
+    const able = () => { try { const c = canvas(1, 1), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return false; const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) { return false; } return true; };
     async function start() {
+      if (!able()) { note(t.noGl, btn('spv-b', t.back, shut)).prepend(sign(base, t.nope)); return; }
       const line = waiting(t.prep, t.prepS), t0 = Date.now();
       // The camera is asked for at once, while the press of the button still counts.
       const cam = ask(); cam.catch(() => {});
@@ -579,7 +582,7 @@
       function count(n) { if (me !== run) return; if (!n) return snap(); num.hidden = false; num.textContent = n; snd('tap'); next = setTimeout(() => count(n - 1), 800); }
       function snap() {
         if (busy) return; busy = true; num.hidden = true; shot.disabled = true; if (!calm()) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); } snd('shutter'); try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) {}
-        if (v.readyState >= 2 && v.videoWidth) grab(still, v, v.videoWidth, v.videoHeight, mirrored);
+        if (v.readyState >= 2 && v.videoWidth) grab(still, v, v.videoWidth, v.videoHeight, false);      // on the screen it is a mirror, but not in the picture: what is written on a shirt can be read
         setTimeout(() => { if (me !== run) return; counting = busy = false; const bad = shoot(); if (bad) { snd('err'); sticky = Date.now() + 4500; say(bad); } else { stop(); snd('foil'); dress(false); } }, 60);       // the flash first, then the work
       }
     }

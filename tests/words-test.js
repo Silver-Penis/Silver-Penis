@@ -14,6 +14,9 @@ for (const f of ['almanac.js', 'days.js', 'loyalty.js', 'pet.js', 'radio.js', 'r
 const g = f => (read('app/index.html').match(/games\.js\?v=(\d+)/) || [])[1]; ok(g() && g() === v(sw, 'games.js'), 'same version everywhere: games.js', [g(), v(sw, 'games.js')]);
 // The lines that fetch a lost file again stand in both pages, word for word, before the first of our own files.
 const again = s => { const i = s.indexOf('/* If one of our own files is lost'), j = s.indexOf('</script>', i); return i > 0 && i < s.search(/<script src="[^"]*guard\.js/) ? s.slice(i, j) : ''; }; ok(again(site) && again(site) === again(app), 'the same lost-file lines in both pages');
+// The scripts at the end of each page are also named at the top, so that they are fetched all at once: the same files, the same numbers, the same order. And one page never asks for two versions of a file.
+for (const [f, s] of [['index.html', site], ['app/index.html', app]]) { const run = [...s.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]).filter(u => !/guard\.js/.test(u)), pre = [...s.matchAll(/<link rel="preload" href="([^"]+)" as="script"/g)].map(m => m[1]); ok(run.length > 10 && run.join() === pre.join(), 'fetched all at once: ' + f, run.filter(u => !pre.includes(u)).concat(pre.filter(u => !run.includes(u))));
+  const seen = {}; for (const m of s.matchAll(/([\w.\/-]+\.(?:js|css))\?v=(\d+)/g)) (seen[m[1]] = seen[m[1]] || new Set()).add(m[2]); ok(Object.values(seen).every(x => x.size === 1), 'one version of each file: ' + f, Object.keys(seen).filter(k => seen[k].size > 1)); }
 // Everything the offline copy promises to keep must exist, or the whole copy fails.
 (sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g) || []).map(x => x.slice(1, -1).split('?')[0]).filter(x => x !== './').forEach(x => ok(fs.existsSync(path.join(root, 'app', x)), 'the offline copy finds ' + x));
 end();

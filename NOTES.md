@@ -29,6 +29,9 @@ House rules:
 - The app is updated as a whole version or not at all (`whole` in `app/sw.js`). That is why the numbers in step 2 matter: they are how it knows what belongs together.
 - Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
 - No program from anybody else runs on these pages, because this is also where the camera is. The browser is told so at the top of each page (`Content-Security-Policy`), so a script from another address does nothing at all, without any warning on the page. The visitor counter is a few lines of our own in `guard.js` (`SPCount`), and the numbers still go to GoatCounter. Films from YouTube are frames, and they are fine.
+- The same line stops browsers from looking ahead for scripts, so each script at the end of a page is also named at the top (`<link rel="preload" ... as="script">`), and all of them are fetched at once. When a script is added or its number is raised, change both lines: `words-test.js` compares them. Without them the app opens two seconds later on a slow phone.
+- Nothing should jump while a page opens: each part of the app's Home has its height reserved until it arrives (`#pet:empty` and so on in `app/index.html`). A new part there needs a line too.
+- Pictures that are seen first are WebP (`media/logo.webp`, `rooster.webp`, `rooster-l.webp`, `duo.webp`, `duo-s.webp`). The PNG and JPG files of the same names are the originals, and are still used for icons and link previews. If one is redrawn, make both.
 - Whatever opens on top of the page (a game, a dialog, the camera, another tab in the app) goes through `SPBack.open` in `guard.js`, so that the phone's Back button closes it instead of leaving. When it is closed in any other way, call what `SPBack.open` gave back.
 - Never reset scores, streaks or medals.
 
@@ -36,6 +39,8 @@ House rules:
 
 `volunteers.js` is the camera and the gallery, `desk.html` is where the band looks at new pictures, `vision/` is the part that finds heads (MediaPipe tasks-vision 0.10.21 and two of its models, Apache 2.0, with the input description added to the models). `vision/` is 10 MB and is fetched only when somebody opens the camera. Never fetch it with the page.
 
+- On the screen the front camera is a mirror, as people expect. The finished picture is not, so that what is written on a shirt can be read.
+- A browser that cannot do it (no WebGL) is told so at once, before anything is fetched and before the camera is asked for.
 - The box is `media/foil-box.webp`, close to a cube, with no tuft of foil on top: the band does not want one there. It is made by `foil_box.py`, which is kept with the band's film files. If the picture is changed, `FRONT` in `volunteers.js` must say where its front is.
 - The backgrounds and the props are drawn in `media/dress.mjs`, fetched when the camera is opened. A new prop also needs its name in both languages in `volunteers.js`. Props lie on top of the finished picture and never replace the box. `V` in `volunteers.js` is the version number of that file, the boxes and `vision/`.
 - The top of `volunteers.js` lists the five ways a face is kept out. None of them may be removed to make something look better.

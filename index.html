@@ -33,6 +33,19 @@ function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(l
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
 <script src="guard.js?v=3"></script>
+<!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
+<link rel="preload" href="sound.js?v=11" as="script" fetchpriority="low">
+<link rel="preload" href="days.js?v=1" as="script" fetchpriority="low">
+<link rel="preload" href="share.js?v=2" as="script" fetchpriority="low">
+<link rel="preload" href="loyalty.js?v=9" as="script" fetchpriority="low">
+<link rel="preload" href="pet.js?v=16" as="script" fetchpriority="low">
+<link rel="preload" href="scores.js?v=5" as="script" fetchpriority="low">
+<link rel="preload" href="round.js?v=6" as="script" fetchpriority="low">
+<link rel="preload" href="almanac.js?v=3" as="script" fetchpriority="low">
+<link rel="preload" href="radio.js?v=4" as="script" fetchpriority="low">
+<link rel="preload" href="volunteers.js?v=9" as="script" fetchpriority="low">
+<link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
+<link rel="preload" href="app/band.js?v=2" as="script" fetchpriority="low">
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
@@ -81,11 +94,12 @@ nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:
 .hero h1{margin:0;width:min(94%,900px)}
 .hero h1{position:relative}
 .hero h1 img{width:100%;filter:drop-shadow(0 8px 24px rgb(0 0 0/.45))}
-.hero h1 i{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(media/logo.png) center/100% 100% no-repeat;mask:url(media/logo.png) center/100% 100% no-repeat}
+.hero h1 i{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(media/logo.webp) center/100% 100% no-repeat;mask:url(media/logo.webp) center/100% 100% no-repeat}
 .hero h1 i::before{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(108deg,transparent 34%,rgb(255 255 255/.85) 50%,transparent 66%);transform:translateX(-120%);animation:glint 8s ease-in-out 1.2s infinite}
 @keyframes glint{0%{transform:translateX(-120%)}20%,100%{transform:translateX(560%)}}
 .hero .tag{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:-10px 0 0;text-shadow:0 2px 10px rgb(13 4 36/.8)}
 .stage-duo{position:relative;width:min(100%,760px);align-self:start;margin-top:6px}
+@media (max-width:340px){#stage .wear small{display:none}#stage .nm{font-size:8px;padding:2px 4px}}
 .duo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .getapp{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 12px;border-radius:999px;text-decoration:none;color:#1a0626;background:linear-gradient(135deg,#ffffff,#b9bac6 30%,#f4f4f8 48%,#8f909e 70%,#e6e6ee);border:3px solid #ff2d9c;box-shadow:0 6px 0 #8a0f52,0 0 18px #ff2d9c66;transform-origin:50% 60%;position:relative}
@@ -370,11 +384,11 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 
 <nav aria-label="Sections" data-sv-aria="Sektioner">
   <div class="wrap">
-    <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.png" alt="Silver Penis"></a>
+    <a class="home" href="#top" aria-label="Back to top" data-sv-aria="Till toppen"><img src="media/logo.webp" alt="Silver Penis"></a>
     <div class="scroll" id="navl">
       <a href="#tuppen" data-sv="I dag">Today</a><a href="#vote" data-sv="Rösta" id="navvote" hidden>Vote</a><a href="#doc" data-sv="Dokumentär">Doco</a><a href="#films" data-sv="Filmer">Films</a><a href="#play" data-sv="Spela">Play</a><a href="#listen" data-sv="Lyssna">Listen</a><a href="#legend" data-sv="Sagan">Legend</a><a href="#box" data-sv="Lådan">The box</a><a href="#volunteers" data-sv="Volontärer">Volunteers</a><a href="#news" data-sv="Nyheter">News</a><a href="#shop" data-sv="Butik">Shop</a><a href="#follow" data-sv="Följ">Follow</a><a href="app/" data-sv="Appen">App</a>
     </div>
-    <button class="count" id="count" type="button"><img src="media/rooster.png" alt=""><span class="vh" data-sv="Hittade gömda tuppar: ">Hidden roosters found: </span><span id="cnum">0/7</span></button>
+    <button class="count" id="count" type="button"><img src="media/rooster.webp" alt=""><span class="vh" data-sv="Hittade gömda tuppar: ">Hidden roosters found: </span><span id="cnum">0/7</span></button>
   </div>
 </nav>
 
@@ -383,14 +397,14 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="floor" aria-hidden="true"><i></i></div>
   <a class="lang" id="lang" href="?lang=sv" hreflang="sv" lang="sv"><i aria-hidden="true"></i><span>På svenska</span></a>
   <div class="wrap">
-    <h1><img src="media/logo.png" alt="Silver Penis" width="1200" height="157"><i aria-hidden="true"></i></h1>
+    <h1><img src="media/logo.webp" alt="Silver Penis" width="1200" height="157"><i aria-hidden="true"></i></h1>
     <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
     <div class="stage-duo" id="stage">
-      <img class="duo" loading="lazy" src="media/duo.jpg?v=4" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
-      <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:3%;bottom:30%"><img src="media/rooster-l.png" alt=""></button>
+      <img class="duo" fetchpriority="high" src="media/duo.webp" srcset="media/duo-s.webp 800w, media/duo.webp 1280w" sizes="(max-width:800px) 300px, 760px" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
+      <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:9%;bottom:calc(100% - 7px)"><img src="media/rooster-l.webp" alt=""></button>
     </div>
     <div class="cta"><a class="btn pk" href="#doc" data-sv="Se dokumentären">Watch the documentary</a><a class="btn gh" href="#films" data-sv="Alla filmer">All the films</a></div>
-    <a class="getapp" href="app/?install=1"><img src="media/rooster.png" alt="" width="64" height="64"><span><b data-sv="Hämta Tuppen gratis">Get Tuppen, free</b><small data-sv="Appen, för mobil eller dator. Tuppen ingår.">The app, for phone or computer. Rooster included.</small></span></a>
+    <a class="getapp" href="app/?install=1"><img src="media/rooster.webp" alt="" width="64" height="64"><span><b data-sv="Hämta Tuppen gratis">Get Tuppen, free</b><small data-sv="Appen, för mobil eller dator. Tuppen ingår.">The app, for phone or computer. Rooster included.</small></span></a>
     <a class="rpill" id="rpill" href="#play"><span class="rp-k" data-sv="Dagens pussel">Today's puzzle</span><b data-sv="Tuppens Runda">The Rooster's Round</b><span id="rpline">A new round is waiting. Same for everyone, every day.</span></a>
   </div>
 </header>
@@ -443,7 +457,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     </div>
     <div class="dscreen"><div class="box" id="dbox"><button class="poster" type="button" id="dplay" aria-label="Play Mystery or Myth, the documentary" data-sv-aria="Spela Mysterium eller myt?, dokumentären"><img src="https://i.ytimg.com/vi/UxDvFx3vp30/maxresdefault.jpg" alt=""><b></b></button></div></div>
   </div>
-  <button class="roo" data-r="6" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:10px;width:30px;height:30px"><img src="media/rooster-l.png" alt=""></button>
+  <button class="roo" data-r="6" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:10px;width:30px;height:30px"><img src="media/rooster-l.webp" alt=""></button>
 </section>
 
 <section class="band" id="films">
@@ -459,13 +473,13 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     </div>
     <p class="soon" id="soonp"><b data-sv="Kommer snart:">Coming soon:</b> <span id="soon"></span>.</p>
   </div>
-  <button class="roo" data-r="1" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:2%;top:20px"><img src="media/rooster.png" alt=""></button>
+  <button class="roo" data-r="1" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:2%;top:20px"><img src="media/rooster.webp" alt=""></button>
 </section>
 
 <section class="band playband" id="play">
   <div class="wrap">
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
-    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="media/rooster.png" alt=""></span></span></h2>
+    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="media/rooster.webp" alt=""></span></span></h2>
     <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
     <div id="round"></div>
     <p class="spl-cta" data-sv="Gå rundan varje dag för att bygga en svit. Utmärkelserna samlas här och i appen Tuppen.">Walk the round every day to build a streak. Your medals collect here and in the Tuppen app.</p>
@@ -496,7 +510,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       </div>
     </div>
   </div>
-  <button class="roo" data-r="2" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:12px"><img src="media/rooster-l.png" alt=""></button>
+  <button class="roo" data-r="2" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:2%;bottom:12px"><img src="media/rooster-l.webp" alt=""></button>
 </section>
 
 <section class="legend band" id="legend">
@@ -515,7 +529,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <div class="pic">
       <img class="main" src="media/interview.jpg?v=3" alt="A still from the band's rare television interview" data-sv-alt="En bild ur bandets sällsynta tv-intervju" width="830" height="480" loading="lazy">
       <p class="cap" data-sv="Ur den sällsynta intervjun. Händerna diskuteras inte.">From the rare interview. The hands are not discussed.</p>
-      <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.png" alt=""></button>
+      <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:34px;height:34px"><img src="media/rooster.webp" alt=""></button>
     </div>
   </div>
 </section>
@@ -537,7 +551,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       </ol>
     </aside>
   </div>
-  <button class="roo" data-r="4" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:3%;bottom:12px"><img src="media/rooster.png" alt=""></button>
+  <button class="roo" data-r="4" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:3%;bottom:12px"><img src="media/rooster.webp" alt=""></button>
 </section>
 
 <section class="volband band" id="volunteers">
@@ -574,13 +588,13 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
       <a class="soc" href="app/"><b data-sv="Hämta appen Tuppen">Get the Tuppen app</b><span data-sv="Gratis. Spel, frågesporter och tuppen, i mobilen">Free. Games, quizzes and the rooster, on your phone</span></a>
     </div>
   </div>
-  <img class="peek" src="media/rooster-l.png" alt="">
+  <img class="peek" src="media/rooster-l.webp" alt="">
 </section>
 </main>
 
 <footer>
-  <button class="top" id="totop" type="button"><img src="media/rooster.png" alt=""><span data-sv="Till toppen">Back to the top</span></button>
-  <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.png" alt=""></button></p>
+  <button class="top" id="totop" type="button"><img src="media/rooster.webp" alt=""><span data-sv="Till toppen">Back to the top</span></button>
+  <p><span data-sv="En produktion från Statens Huvudlådeinstitut. Silver Penis-dagen firas över hela världen.">A Statens Huvudlådeinstitut production. Silver Penis Day is observed worldwide.</span><br><span data-sv="Bär din låda.">Bär din låda. Wear your box.</span> <button class="roo" data-r="5" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp"><img src="media/rooster-l.webp" alt=""></button></p>
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
@@ -593,10 +607,10 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="round.js?v=6"></script>
 <script src="almanac.js?v=3"></script>
 <script src="radio.js?v=4"></script>
-<script src="volunteers.js?v=8"></script>
+<script src="volunteers.js?v=9"></script>
 <script src="testers.js?v=1"></script>
 <script src="app/band.js?v=2"></script>
-<div id="toast" role="status" aria-live="polite"><img src="media/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
+<div id="toast" role="status" aria-live="polite"><img src="media/rooster.webp" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
 {
@@ -699,7 +713,7 @@ if(new Date()<new Date('2027-02-12T00:00:00+11:00')){
  $('votes').innerHTML=votes.map(v=>`<article class="vc"><img src="https://i.ytimg.com/vi/${v.y}/hqdefault.jpg" alt="" loading="lazy"><div class="tx"><span class="no">${esc(tr(v.no,v.sno))}</span><h3>${esc(tr(v.t,v.st))}</h3><p>${esc(tr(v.d,v.sd))}</p><a class="btn pk" href="https://submit.chromaawards.com/watch/${v.u}" target="_blank" rel="noopener">${SV?'Titta och rösta':'Watch and vote'}</a></div></article>`).join('');
  $('vshare').addEventListener('click',e=>{if(window.SPShare)SPShare.send(tr('Silver Penis are in the Chroma Awards. The Institute asks you to vote.','Silver Penis tävlar i Chroma Awards. Institutet ber dig rösta.'),SPShare.link('#vote',SV),{sv:SV,btn:e.currentTarget});});
 }
-const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.png" alt=""></span>`).join('');
+const half=lines.map(l=>`<span>${esc(l)}<img src="media/rooster.webp" alt=""></span>`).join('');
 $('marq').innerHTML=half+half;
 
 $('list').innerHTML=films.map((f,i)=>`<button class="pick" type="button" data-i="${i}"><img src="${thumb(f)}" alt="" loading="lazy"><span><b>${esc(f.t)}${f.no==='Short'?'<span class="k">Short</span>':''}</b><small>${f.len}</small></span></button>`).join('');
@@ -723,8 +737,8 @@ document.querySelectorAll('.pick').forEach(p=>p.addEventListener('click',()=>{co
 show(0,false);
 $('dplay').addEventListener('click',()=>{hush();$('dbox').innerHTML=tube('UxDvFx3vp30',tr('Mystery or Myth?','Mysterium eller myt?'));});
 
-part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'media/'}));
-part('songs',()=>SPRadio.songs($('tracks'),films.filter(f=>f.f).map(f=>[f.f,f.t,f.len]),{sv:SV,base:'media/'}),$('tracks'));
+part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'media/',img:'media/rooster.webp'}));
+part('songs',()=>SPRadio.songs($('tracks'),films.filter(f=>f.f).map(f=>[f.f,f.t,f.len]),{sv:SV,base:'media/',img:'media/rooster.webp'}),$('tracks'));
 part('notes',()=>SPBand.notes($('tracks'),films.filter(f=>f.f).map(f=>f.f),{sv:SV}));
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
@@ -742,7 +756,7 @@ fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();
 
 const art={
  box:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="152" cy="176" rx="76" ry="10" fill="#0d0424"/><image href="app/img/foil.webp" x="84" y="38" width="138" height="135"/></svg>`,
- roo:`<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="#ff2d9c"/><circle cx="150" cy="100" r="64" fill="#fff"/><image href="media/rooster.png" x="98" y="48" width="104" height="104"/></svg>`,
+ roo:`<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="#ff2d9c"/><circle cx="150" cy="100" r="64" fill="#fff"/><image href="media/rooster.webp" x="98" y="48" width="104" height="104"/></svg>`,
  tee:`<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M110 35l-45 25 18 32 22-10v98h90V82l22 10 18-32-45-25c-6 14-20 22-40 22s-34-8-40-22z" fill="#22e1ff"/><text x="150" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#0d0424">BÄR DIN</text><text x="150" y="135" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="19" fill="#ff2d9c">LÅDA</text><text x="150" y="152" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" fill="#0d0424">(wear your box)</text></svg>`,
  mug:`<svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="140" cy="172" rx="62" ry="9" fill="#0d0424"/><path d="M190 80h18a22 22 0 010 44h-18" fill="none" stroke="#ffd23f" stroke-width="12"/><rect x="88" y="50" width="104" height="122" rx="14" fill="#ffd23f"/><text x="140" y="100" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">SILVER</text><text x="140" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#0d0424">PENIS</text><text x="140" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#ff2d9c">DAY</text></svg>`
 };
@@ -769,11 +783,11 @@ part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
-part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}));
-part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandtalk'));
-part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.png'}),$('bandfiles'));
-part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/'}),$('radio'));
-part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.png'}),$('round'));
+part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}));
+part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandtalk'));
+part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandfiles'));
+part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/',img:'media/rooster.webp'}),$('radio'));
+part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.webp'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
 part('testers',()=>SPTesters.mount($('pilots'),{sv:SV,h:'h2',into:$('pilotsin')}));
 part('medals',()=>{SPLoyal.shelf($('medals'));const rl=()=>{$('rpline').textContent=SPLoyal.roundLine();$('rpill').classList.toggle('done',!!SPLoyal.roundToday().done);};rl();addEventListener('sp-loyal',rl);addEventListener('sp-newday',rl);},$('medals'));

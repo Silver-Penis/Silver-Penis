@@ -31,6 +31,20 @@ function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(l
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
 <script src="../guard.js?v=3"></script>
+<!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
+<link rel="preload" href="../sound.js?v=11" as="script">
+<link rel="preload" href="../days.js?v=1" as="script">
+<link rel="preload" href="../share.js?v=2" as="script">
+<link rel="preload" href="../loyalty.js?v=9" as="script">
+<link rel="preload" href="../pet.js?v=16" as="script">
+<link rel="preload" href="../scores.js?v=5" as="script">
+<link rel="preload" href="../round.js?v=6" as="script">
+<link rel="preload" href="../almanac.js?v=3" as="script">
+<link rel="preload" href="../radio.js?v=4" as="script">
+<link rel="preload" href="../volunteers.js?v=9" as="script">
+<link rel="preload" href="../testers.js?v=1" as="script">
+<link rel="preload" href="band.js?v=2" as="script">
+<link rel="preload" href="games.js?v=7" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
@@ -132,6 +146,9 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 #round{margin-top:12px}
 
 /* Home */
+/* Each part has its room from the start, so that nothing jumps when the parts arrive. The calendar is there as a blank sheet. */
+#almanac:empty{height:408px;margin:8px 0 24px;border-radius:14px;opacity:.16;background:linear-gradient(#c9ccd8 0 24px,#fbf1dc 24px)}
+#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#bandfiles:empty{min-height:860px}#vols:empty{min-height:370px}#radio:empty{min-height:120px}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-4px 0 16px}
 .quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--soft)}
 .quick i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a1f80,var(--bg2) 75%);border:2px solid var(--line);transition:transform .12s}
@@ -556,7 +573,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
 <script src="../radio.js?v=4"></script>
-<script src="../volunteers.js?v=8"></script>
+<script src="../volunteers.js?v=9"></script>
 <script src="../testers.js?v=1"></script>
 <script src="band.js?v=2"></script>
 <script src="games.js?v=7"></script>
