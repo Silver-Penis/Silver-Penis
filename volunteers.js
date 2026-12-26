@@ -464,12 +464,14 @@
       const w = el('p', 'spv-f', t.load); foot.append(w);
       try {
         let a = more || fresh || opt.api ? null : await kept(); if (!a) { a = await db.list(last, more ? PAGE : FIRST); if (!more && !opt.api) keep(a); }
-        foot.textContent = ''; const before = wall.querySelector('[data-staff]');
+        foot.textContent = ''; const before = wall.querySelector('[data-staff]'); let first = null;
         const not = hidden(); count();
         a.forEach((x, i) => {
-          const s = pic(x.img), own = x.id === me, c = land(x.c, sv); if (!s || not.includes(x.id)) return; const li = card(s, t.vol(x.n) + (own ? ` (${t.you})` : ''), c, t.alt(x.n, c), i); wall.insertBefore(li, before);
+          const s = pic(x.img), own = x.id === me, c = land(x.c, sv); if (!s || not.includes(x.id)) return; const li = card(s, t.vol(x.n) + (own ? ` (${t.you})` : ''), c, t.alt(x.n, c), i); wall.insertBefore(li, before); first = first || li;
           if (!own) { const b = btn('spv-op', t.opt, () => complain(t, db, x, b, () => { li.remove(); count(); })); b.setAttribute('aria-label', t.optOf(x.n)); li.append(b); }
         });
+        // On Home in the app the wall is a row that is swiped. It begins with the newest picture, and older ones are brought into view when they are asked for.
+        if (!more) wall.scrollLeft = 0; else if (first && wall.scrollWidth > wall.clientWidth + 2) wall.scrollTo({ left: first.offsetLeft - wall.firstChild.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (a.length) last = a[a.length - 1].at; else if (!more) foot.append(el('p', 'spv-f', t.none));
         if (a.length >= (more ? PAGE : FIRST)) foot.append(btn('spv-b g', t.more, () => fill(true)));
       } catch (e) { foot.textContent = ''; foot.append(el('p', 'spv-f', t.err)); if (more) foot.append(btn('spv-b g', t.again, () => fill(true))); }
@@ -483,7 +485,7 @@
           b.disabled = true; try { await db.remove(); st.textContent = t.gone; fill(false, true); } catch (e) { b.disabled = false; sure = false; b.textContent = t.del; if (!b.nextSibling) b.after(el('span', '', ' ' + t.delErr)); }
         }); (n ? n.text : st).append(b);
         // Your own picture stands first while it waits. Only you can see it there.
-        if (n && db.own) { const x = await db.own(), q = pic(x.img); if (q && !wall.querySelector('.spv-own')) { const li = card(q, `${t.vol(x.n)} (${t.you})`, t.mineW, t.alt(x.n, land(x.c, sv)), 0); li.className = 'spv-own'; li.append(el('i', '', t.hmm)); wall.prepend(li); } }
+        if (n && db.own) { const x = await db.own(), q = pic(x.img); if (q && !wall.querySelector('.spv-own')) { const li = card(q, `${t.vol(x.n)} (${t.you})`, t.mineW, t.alt(x.n, land(x.c, sv)), 0); li.className = 'spv-own'; li.append(el('i', '', t.hmm)); wall.prepend(li); wall.scrollLeft = 0; } }
       } catch (e) {}
     }
     // Nothing is fetched until somebody has scrolled here.
