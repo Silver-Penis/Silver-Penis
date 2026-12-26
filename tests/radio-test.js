@@ -30,7 +30,7 @@ t.at('2031-06-01T00:00:00Z'); const B = station()._; let apart = 0; for (let k =
 // A new song: nothing changes before it, nothing is cut off, and it is the first thing heard.
 const join = '2099-02-10T09:00:00Z', J = Date.parse(join), N = station(`,['test-song','Test','3:20','${join}','2099-02-12T09:00:00Z']`)._, e = N.eras[N.eras.length - 2];
 let moved = 0; for (let k = 0; k < 400; k++) { const ms = J - 864e5 * 9 + k * 1900000; if (ms < J && N.find(ms).start !== R.find(ms).start) moved++; } t.ok(!moved, 'a new song changes nothing before its time', moved);
-t.ok(e.start >= J && e.start - J < 360000 && N.find(e.start).id === 'test-song' && N.find(e.start - 1).end === e.start && R.find(e.start - 1).end === e.start, 'it is heard first, as soon as the song before it is over', [e.start - J, N.find(e.start).id]);
+t.ok(e.start >= J && e.start - J < 2100000 && N.find(e.start).id === 'test-song' && N.find(e.start - 1).end === e.start && R.find(e.start - 1).end === e.start, 'it is heard first, as soon as the song before it is over', [e.start - J, N.find(e.start).id]);
 t.ok(!N.eras[N.eras.length - 1].songs.includes('test-song'), 'and it leaves when it is told to');
 
 // The show: somebody after every song, every round equally long, nothing said twice before all of its kind has been said, and a song that is announced is the one that comes.

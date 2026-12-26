@@ -34,15 +34,16 @@
     ['fake-plastic', 'My Fake Plastic Vagina (Missing the 80s)', '3:05', '2026-12-27T01:00:00Z'],
     ['ivan-ortiz', 'Ivan Ortiz (Added Violin Mix)', '2:19', '2026-12-27T01:00:00Z'],
     ['bo-peep', 'Bo Peep', '4:41', '2026-12-27T01:00:00Z'],
-    ['fingered-bomb', 'Fingered Bomb Salute', '4:57', '2026-12-27T01:00:00Z']];
+    ['fingered-bomb', 'Fingered Bomb Salute', '4:57', '2026-12-27T01:00:00Z'],
+    ['mind-slop', 'Mind Slop', '33:45', '2026-12-27T00:05:00Z']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
   const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8],
     'your-breath': [0, 149.5], 'end-credits': [0, 150.3], 'stayed-awake': [0, 153.6], 'drunken-dream': [0, 262.6], 'two-states': [0, 320.4], 'halogen-tempo': [0, 340.9], 'big-beats': [0, 214.3], 'gorilla': [0, 342.4], 'up-in-the-air': [0, 242.8],
-    'stand-tall': [0, 389.4], 'blue-vw': [0, 302.3], 'life-play-along': [0, 198.8], 'why-do-we-dance': [0, 94.9], 'killer-verse': [0, 100.3], 'fake-plastic': [0, 184.7], 'ivan-ortiz': [0, 135.4], 'bo-peep': [0, 280.4], 'fingered-bomb': [0, 294.0] };
+    'stand-tall': [0, 389.4], 'blue-vw': [0, 302.3], 'life-play-along': [0, 198.8], 'why-do-we-dance': [0, 94.9], 'killer-verse': [0, 100.3], 'fake-plastic': [0, 184.7], 'ivan-ortiz': [0, 135.4], 'bo-peep': [0, 280.4], 'fingered-bomb': [0, 294.0], 'mind-slop': [0, 2021.6] };
   // How loud each master is, measured in LUFS. On the air they are evened out to the quietest one, so nobody has to reach for the volume between songs. A song without a number gets the usual one.
   const LUFS = { 'midnight-light': -10.3, 'tonal-dump': -10, 'i-dont-wanna': -9.9, 'please-touch': -9.8, 'mind-blast': -10.8, odyssen: -13.1, 'spliffers-delight': -14,
     'your-breath': -13.0, 'end-credits': -13.0, 'stayed-awake': -13.0, 'drunken-dream': -13.0, 'two-states': -13.0, 'halogen-tempo': -13.1, 'big-beats': -13.0, 'gorilla': -13.0, 'up-in-the-air': -13.0,
-    'stand-tall': -13.5, 'blue-vw': -13.4, 'life-play-along': -13.5, 'why-do-we-dance': -13.5, 'killer-verse': -13.4, 'fake-plastic': -13.4, 'ivan-ortiz': -13.5, 'bo-peep': -13.4, 'fingered-bomb': -13.5 };
+    'stand-tall': -13.5, 'blue-vw': -13.4, 'life-play-along': -13.5, 'why-do-we-dance': -13.5, 'killer-verse': -13.4, 'fake-plastic': -13.4, 'ivan-ortiz': -13.5, 'bo-peep': -13.4, 'fingered-bomb': -13.5, 'mind-slop': -13.9 };
   // A word about each of the four, read by the Institute: twelve seconds each, media/air/<name>.mp3. All four have equally many, and each round has one from each.
   const WORD = 12, WORDS = {
     r: [['r1', 'Rikko is tuning his guitar. It has five strings. He is saving the sixth.', 'Rikko stämmer sin gitarr. Den har fem strängar. Han sparar den sjätte.'], ['r2', 'Rikko has written a song about a gate. It is closed.', 'Rikko har skrivit en låt om en grind. Den är stängd.'],
@@ -61,8 +62,8 @@
   // THE SHOW. From this time there is somebody talking after every song: advertisements, news, callers, bulletins, and a word about the next song. Before it the order is as it always was.
   // media/air/<name>.mp3, and what is said in media/air/words.json: {name: [English, Swedish]}. All of one kind are equally long, and every one of a kind is heard once before any is heard again.
   //   a advertisements, n news and sport, h the Institute talks, p callers and letters, g traffic, weather, lost property and small ads (dealt by chance), j the station's name, sung. l-<song>-1 and -2 come right before that song.
-  const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air'];
-  const PLAN = 'agahanagapan', WV = 1;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
+  const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air', 'mind-slop'];
+  const PLAN = 'agahanagapan', WV = 2;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
   const even = f => Math.min(1, Math.pow(10, (-13.1 - (f in LUFS ? LUFS[f] : f in CUE || !/^([rsbt]\d|[anhpgj]\d\d|l-.+)$/.test(f) ? -10 : -14)) / 20));
 
   // ---- The running order. Whole milliseconds everywhere, so that every phone counts alike.
