@@ -40,7 +40,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../scores.js?v=5" as="script">
 <link rel="preload" href="../round.js?v=6" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
-<link rel="preload" href="../radio.js?v=6" as="script">
+<link rel="preload" href="../radio.js?v=7" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="band.js?v=4" as="script">
@@ -580,7 +580,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../scores.js?v=5"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
-<script src="../radio.js?v=6"></script>
+<script src="../radio.js?v=7"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
 <script src="band.js?v=4"></script>
@@ -952,7 +952,8 @@ function seenNews(){$('ndot').hidden=true;if(news&&news[0])store.set('newsseen',
 addEventListener('load',()=>setTimeout(()=>{if(news)return;fetch('../news.json').then(paper).then(j=>{const top=j[0].date,seen=store.get('newsseen','');if(!seen)store.set('newsseen',top);else if(top>seen&&!news)$('ndot').hidden=false;}).catch(()=>{});},1500));
 
 /* Watch: restored masters */
-const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
+const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53'],['spliffers-delight','Spliffers Delight','1:06'],
+  ['your-breath','Your Breath','2:30',1],['end-credits','End Credits','2:31',1],['stayed-awake','I Stayed Awake','2:34',1],['drunken-dream','A Drunken Dream','4:24',1],['two-states','Two States','5:21',1],['halogen-tempo','Halogen Tempo','5:42',1],['big-beats','Big Ass Beats','3:36',1],['gorilla','Gorilla With Guitars','5:44',1],['up-in-the-air','Up in the Air','4:04',1]];
 part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'../media/',img:'img/rooster.png'}));
 part('songs',()=>SPRadio.songs($('tracks'),tracks,{sv:SV,base:'../media/',img:'img/rooster.png'}),$('tracks'));
 part('notes',()=>SPBand.notes($('tracks'),tracks.map(x=>x[0]),{sv:SV}));

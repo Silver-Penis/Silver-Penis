@@ -30,8 +30,19 @@ t.at('2031-06-01T00:00:00Z'); const B = station()._; let apart = 0; for (let k =
 // A new song: nothing changes before it, nothing is cut off, and it is the first thing heard.
 const join = '2099-02-10T09:00:00Z', J = Date.parse(join), N = station(`,['test-song','Test','3:20','${join}','2099-02-12T09:00:00Z']`)._, e = N.eras[N.eras.length - 2];
 let moved = 0; for (let k = 0; k < 400; k++) { const ms = J - 864e5 * 9 + k * 1900000; if (ms < J && N.find(ms).start !== R.find(ms).start) moved++; } t.ok(!moved, 'a new song changes nothing before its time', moved);
-t.ok(e.start >= J && e.start - J < 330000 && N.find(e.start).id === 'test-song' && N.find(e.start - 1).end === e.start && R.find(e.start - 1).end === e.start, 'it is heard first, as soon as the song before it is over', [e.start - J, N.find(e.start).id]);
+t.ok(e.start >= J && e.start - J < 360000 && N.find(e.start).id === 'test-song' && N.find(e.start - 1).end === e.start && R.find(e.start - 1).end === e.start, 'it is heard first, as soon as the song before it is over', [e.start - J, N.find(e.start).id]);
 t.ok(!N.eras[N.eras.length - 1].songs.includes('test-song'), 'and it leaves when it is told to');
+
+// The show: somebody after every song, every round equally long, nothing said twice before all of its kind has been said, and a song that is announced is the one that comes.
+const show = R.eras.find(e => e.show), kinds = 'anhpgj'.split(''), heard = {}, len = x => (x.end - x.start);
+t.ok(show && show.start >= Date.parse(R.SHOW) && show.songs.length > 15, 'the show has begun, with all the songs'); t.ok(R.eras.filter(e => e.start < Date.parse(R.SHOW)).every(e => !e.show), 'and changed nothing before it');
+let gap = 0, bare = 0, uneven = 0, liar = 0, early = 0, wrongLen = 0; { const N = 60, flow = []; for (let k = 0; k < N; k++) flow.push(...R.part(show, k)); let at = show.start; flow.forEach((x, i) => {
+  if (x.start !== at) gap++; at = x.end; const y = flow[i + 1]; if (x.kind === 'song' && y && y.kind === 'song') bare++; if (x.id[0] === 'l' && x.kind === 'talk' && y && y.id !== x.id.slice(2, -2)) liar++;
+  if (x.kind === 'talk') { if (len(x) !== R.LONG[x.id[0]]) wrongLen++; if (x.id[0] !== 'l') { const h = heard[x.id[0]] = heard[x.id[0]] || []; h.push(x.id); } } });
+  if (at !== show.start + N * show.all) uneven++; kinds.forEach(d => { const m = R.TALK[d]; for (let i = 0; i + m <= heard[d].length; i += m) if (new Set(heard[d].slice(i, i + m)).size !== m) early++; }); }
+t.ok(!gap, 'the show has no holes', gap); t.ok(!uneven, 'every round of the show is equally long'); t.ok(!bare, 'there is something between all songs', bare); t.ok(!liar, 'the song that is announced is the song that comes', liar); t.ok(!early, 'every one of a kind is heard before any is heard again', early); t.ok(!wrongLen, 'as long as its kind');
+const saidAll = JSON.parse(fs.readFileSync(root + '/media/air/words.json', 'utf8')), talks = kinds.flatMap(d => Array.from({ length: R.TALK[d] }, (_, k) => d + String(k + 1).padStart(2, '0'))).concat(R.LINKED.flatMap(f => [`l-${f}-1`, `l-${f}-2`]));
+t.ok(talks.every(x => saidAll[x] && saidAll[x][0] && saidAll[x][1]), 'everything that is said is written down in both languages', talks.filter(x => !saidAll[x])); t.ok(!/silver penis/i.test(JSON.stringify(saidAll)), 'the name of the band is not said');
 
 // The files: there, as long as the table says, and with everything the table needs.
 const secs = f => { const b = fs.readFileSync(f); let i = b.toString('latin1', 0, 3) === 'ID3' ? 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]) : 0, n = 0, rate = 44100; const K = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]; while (i + 4 < b.length) { if (b[i] !== 255 || (b[i + 1] & 0xfe) !== 0xfa) { i++; continue; } const k = K[b[i + 2] >> 4], r = [44100, 48000, 32000][(b[i + 2] >> 2) & 3]; if (!k || !r) { i++; continue; } rate = r; n++; i += Math.floor(144000 * k / r) + ((b[i + 2] >> 1) & 1); } return n * 1152 / rate; };
@@ -42,6 +53,7 @@ R.ALL.forEach((s, k) => {
   if (k > 6) t.ok(Date.parse(s[3]) > R.FIRST, 'a song that came later says when: ' + s[0]);
 });
 Object.entries(R.WORDS).forEach(([w, l]) => { t.ok(l.length === R.WORDS.r.length, 'equally many words about each'); l.forEach(x => { t.ok(x[0][0] === w && x[1] && x[2], 'both languages ' + x[0]); const d = secs(`${root}/media/air/${x[0]}.mp3`); t.ok(d >= R.WORD && d < R.WORD + 1.5, 'twelve seconds ' + x[0], d); }); });
+{ const off = talks.filter(x => { const f = `${root}/media/air/${x}.mp3`; if (!fs.existsSync(f)) return true; const d = secs(f), l = R.LONG[x[0]] / 1000; return d < l || d > l + 1.5; }); t.ok(!off.length, 'every voice is there and as long as the table says', off); }
 // Only the play button starts a song: the browser's slider must not take a touch, since every scroll past it is one, and the line must not lead to pick().
 t.ok(/\.sps input\{[^}]*pointer-events:none/.test(src), 'the slider under a song takes no touch'); t.ok((src.match(/[^.\w]pick\((?!f\) \{)/g) || []).length === 2, 'a song is started by its play button and by the tape recorder, and by nothing else');
 // The switch, without a browser.
