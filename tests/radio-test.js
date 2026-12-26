@@ -42,6 +42,8 @@ R.ALL.forEach((s, k) => {
   if (k > 6) t.ok(Date.parse(s[3]) > R.FIRST, 'a song that came later says when: ' + s[0]);
 });
 Object.entries(R.WORDS).forEach(([w, l]) => { t.ok(l.length === R.WORDS.r.length, 'equally many words about each'); l.forEach(x => { t.ok(x[0][0] === w && x[1] && x[2], 'both languages ' + x[0]); const d = secs(`${root}/media/air/${x[0]}.mp3`); t.ok(d >= R.WORD && d < R.WORD + 1.5, 'twelve seconds ' + x[0], d); }); });
+// Only the play button starts a song: the browser's slider must not take a touch, since every scroll past it is one, and the line must not lead to pick().
+t.ok(/\.sps input\{[^}]*pointer-events:none/.test(src), 'the slider under a song takes no touch'); t.ok((src.match(/[^.\w]pick\((?!f\) \{)/g) || []).length === 2, 'a song is started by its play button and by the tape recorder, and by nothing else');
 // The switch, without a browser.
 const card = mk(); SPRadio.mount(card, { base: 'media/' }); t.ok(!SPRadio.on, 'silent until somebody asks'); SPRadio.toggle(); t.ok(SPRadio.on, 'on'); SPRadio.toggle(); t.ok(!SPRadio.on, 'off');
 t.end();

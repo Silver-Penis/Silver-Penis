@@ -115,6 +115,7 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 - A new word: five about each now, twelve seconds each, in `media/air/`. Always one more about all four at once. They are made by `mix.py`, kept with the band's film files. No name of the band is said in them, so that the Google version can use them. A new word changes the order from the day it is live, for those who have the new version.
 - What has been heard is kept on the visitor's phone (`sp-air`), so each song is fetched once, and the station works without the internet when all of it has been heard. If a song's file is changed under the same name, raise `AV` in `radio.js`.
 - A phone with the wrong time is put right by the time our own host gives with every answer (`setClock`).
+- In the list of songs only the round play button starts a song. The line under it never does. It moves the song that is picked, by a tap or drawn sideways, and a finger that scrolls past it moves nothing (`finger` in `radio.js`). The browser's own slider is left to the keys and the screen reader: it takes every touch, also from a page being scrolled.
 - A song picked in the list plays from the start. Afterwards, or on LIVE, the station comes back.
 - GitHub asks for no more than 100 GB a month from a site. The whole station is about 30 MB, once for each listener. If it grows past 100 MB, think again.
 

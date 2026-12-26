@@ -7,6 +7,7 @@
    A song picked by hand is not the station. It plays from the start, and afterwards the station comes back.
    Shared by the website, the app and the radio's own page. Use: SPRadio.mount(element, {sv, base: 'media/', big, link})  draws the station, with a switch. SPRadio.toggle()
    SPRadio.songs(element, [[file, title, length], ...], {sv, base})  draws the songs as a list to pick from. The rooster walks along the line.
+   Only the round play button starts a song. The line never does: it moves the song that is picked, and a finger that scrolls past it moves nothing.
    SPRadio.deck(element, {sv, base})  draws the Institute's tape recorder. The reels turn when something is heard.
    SPRadio.hush()  everything quiet, before a film starts. Window event 'sp-quiet' (detail: the player that has just started) tells a page with films in it to stop them.
    SPRadio.soft(true|false)  plays quietly behind a game, where the phone allows it.
@@ -153,19 +154,21 @@
 .sps{display:grid;gap:10px}
 .sps .sg{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:9px 14px 9px 9px;border-radius:16px;background:#170838;border:1px solid #3a2470;color:#f3eefe;transition:border-color .25s,background-color .25s}
 .sps .sg.is{border-color:#22e1ff;background:#22104a}
-.sps .pl{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:76px;height:76px;border-radius:11px;overflow:hidden;background:#0d0424}
-.sps .pl img{width:100%;height:100%;object-fit:cover;display:block}
-.sps .pl span{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgb(13 4 36/.62) 0 24px,rgb(13 4 36/.18) 25px)}
-.sps .pl svg{width:28px;height:28px;fill:#fff}
-.sps .pl:hover span,.sps .is .pl span{background:radial-gradient(circle,#dc1482 0 24px,rgb(13 4 36/.18) 25px)}
-.sps .pl:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.sps .pc{position:relative;width:76px;height:76px;border-radius:11px;overflow:hidden;background:#0d0424}
+.sps .pc img{width:100%;height:100%;object-fit:cover;display:block}
+.sps .pl{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:8px;border-radius:50%}
+.sps .pc span{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle,rgb(13 4 36/.62) 0 24px,rgb(13 4 36/.18) 25px)}
+.sps .pc svg{width:28px;height:28px;fill:#fff}
+.sps .pl:hover+span,.sps .is .pc span{background:radial-gradient(circle,#dc1482 0 24px,rgb(13 4 36/.18) 25px)}
+.sps .pl:focus-visible{outline:3px solid #ffd23f;outline-offset:0}
 .sps p{margin:0;max-width:none}
 .sps .nm{font-weight:700;font-size:17px;line-height:1.2}
 .sps .ti{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9bfe6;font-variant-numeric:tabular-nums}
 .sps .ti span:last-child{flex:none}
 .sps .sg.bad .ti span:first-child{color:#ffd23f}
-.sps input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0 0 -2px;background:none;cursor:pointer;opacity:.55;transition:opacity .25s}
-.sps .is input,.sps input:hover,.sps input:focus-visible{opacity:1}
+.sps .is .rd{cursor:pointer;touch-action:pan-y pinch-zoom}
+.sps input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0 0 -2px;background:none;pointer-events:none;opacity:.55;transition:opacity .25s}
+.sps .is input,.sps input:focus-visible{opacity:1}
 .sps input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:8px}
 .sps input::-webkit-slider-runnable-track{height:32px;background:linear-gradient(90deg,#ff2d9c,#ffd23f) 0 28px/calc(var(--p,0)*1%) 3px no-repeat,repeating-linear-gradient(90deg,#8f84b3 0 7px,transparent 7px 13px) 0 28px/100% 2px no-repeat}
 .sps input::-moz-range-track{height:32px;background:repeating-linear-gradient(90deg,#8f84b3 0 7px,transparent 7px 13px) 0 28px/100% 2px no-repeat}
@@ -310,10 +313,27 @@
     build(); leave(); const my = ++run, it = { kind: 'song', id: f, from: 0 }; mode = how || 'tape'; picked = f; open = want = true; ducked = failed = false; clearTimeout(retryT); clearTimeout(changeT); changeT = 0; unlock(); resumeAt = at || 0; left[f] = 0; say(true); paint();
     quiet(spare); if (!await load(cur, it, () => resumeAt) || my !== run || !want) return; session(); go(cur); paint();
   }
-  function pick(f, at) {
-    if (!(f in num)) return; const same = open && !here() && picked === f && !failed;
-    if (same) { if (at != null) seek(at); if (!want) again(); return; }
-    tape(f, at != null ? at : left[f] || 0);
+  const isOn = f => open && !here() && picked === f;
+  function pick(f) {
+    if (!(f in num)) return;
+    if (isOn(f) && !failed) { if (!want) again(); return; }
+    tape(f, left[f] || 0);
+  }
+  // The line under a song. It moves the song that is picked, and says where another one will begin. It starts nothing.
+  function jump(o, n) { if (isOn(o.f)) seek(n); else left[o.f] = Math.max(0, Math.min(o.n - 1, n)); walk(); }
+  // A finger on the line. The page may still be scrolled from there, so nothing happens until it is a tap (the browser gives no click after a scroll) or is drawn sideways.
+  function finger(o) {
+    let from = null, drew = false, at = 0; const el = o.r.parentNode, where = e => { const b = el.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(1, (e.clientX - b.left - 14) / (b.width - 28))) * o.r.max); };
+    const drop = () => { from = null; if (o.drag != null) { o.drag = null; walk(); } };
+    el.addEventListener('pointerdown', e => { drew = false; from = isOn(o.f) && e.isPrimary && !e.button ? e : null; });
+    el.addEventListener('pointermove', e => {
+      if (!from || e.pointerId !== from.pointerId) return; const x = Math.abs(e.clientX - from.clientX), y = Math.abs(e.clientY - from.clientY);
+      if (o.drag == null) { if (x < (e.pointerType === 'mouse' ? 3 : 12) || x < 2 * y) return; try { el.setPointerCapture(e.pointerId); } catch (x) {} }
+      o.drag = where(e); walk();
+    });
+    el.addEventListener('pointerup', () => { const n = o.drag; if (n != null) { drew = true; at = Date.now(); } drop(); if (n != null && isOn(o.f)) jump(o, n); });
+    el.addEventListener('pointercancel', drop); el.addEventListener('lostpointercapture', drop);
+    el.addEventListener('click', e => { if (drew && Date.now() - at < 400) { drew = false; return; } if (isOn(o.f)) jump(o, where(e)); });
   }
   function seek(n) { if (here() || !cur) return; n = Math.max(0, Math.min(long() - 1, n)); resumeAt = n; if (cur.a.readyState > 0) try { cur.a.currentTime = n; } catch (e) {} walk(); place(); }
   // The signal is away and this song has not been kept. Then one is played that has.
@@ -384,7 +404,7 @@
     decks.forEach(d => { d.classList.toggle('on', hears); d.querySelector('button').setAttribute('aria-label', t.deck[going ? 1 : 0]); });
     rows.forEach(o => {
       const is = open && !here() && picked === o.f, on = is && going, lab = on ? t.pause1(o.s) : t.play1(o.s), ic = on ? 'pause' : 'play';
-      o.e.classList.toggle('is', is); o.e.classList.toggle('bad', is && failed); if (o.ic !== ic) { o.ic = ic; o.b.setAttribute('aria-label', lab); o.b.lastChild.innerHTML = ICON[ic]; }
+      o.e.classList.toggle('is', is); o.e.classList.toggle('bad', is && failed); if (o.ic !== ic) { o.ic = ic; o.b.setAttribute('aria-label', lab); o.i.innerHTML = ICON[ic]; }
       const m = is && failed ? t.errS : on && tuning ? t.tape : t.master; if (o.k.textContent !== m) o.k.textContent = m;
     });
     walk(); tick();
@@ -411,11 +431,11 @@
     list.forEach(([f, name, len]) => {
       if (!(f in num)) { num[f] = ALL.length; ALL.push([f, name, len]); }                 // on the page but not at the station: it can still be picked
       const e = document.createElement('div'); e.className = 'sg';
-      e.innerHTML = `<button type="button" class="pl" data-nosnd><img alt="" loading="lazy" width="76" height="76"><span></span></button><div><p class="nm"></p><p class="ti"><span></span><span></span></p><input type="range" min="0" step="1" value="0"></div>`;
-      const q = x => e.querySelector(x), o = { f, s: name, l: len, n: secs(len) || 1, e, b: q('.pl'), k: q('.ti').firstChild, t: q('.ti').lastChild, r: q('input') };
+      e.innerHTML = `<div class="pc"><img alt="" loading="lazy" width="76" height="76"><button type="button" class="pl" data-nosnd></button><span></span></div><div><p class="nm"></p><p class="ti"><span></span><span></span></p><div class="rd"><input type="range" min="0" step="1" value="0"></div></div>`;
+      const q = x => e.querySelector(x), o = { f, s: name, l: len, n: secs(len) || 1, e, b: q('.pl'), i: q('.pc span'), k: q('.ti').firstChild, t: q('.ti').lastChild, r: q('input') };
       q('img').src = base + f + '.jpg'; q('.nm').textContent = name; o.t.textContent = len; o.r.setAttribute('aria-label', t.where(name));
-      o.b.addEventListener('click', () => { if (open && !here() && picked === f && want && !failed) pause(); else { misses = lostAt = 0; pick(f); } });
-      o.r.addEventListener('input', () => { o.drag = +o.r.value; walk(); }); o.r.addEventListener('change', () => { const n = o.drag != null ? o.drag : +o.r.value; o.drag = null; pick(f, n); });
+      o.b.addEventListener('click', () => { if (isOn(f) && want && !failed) pause(); else { misses = lostAt = 0; pick(f); } });
+      o.r.addEventListener('input', () => { o.drag = +o.r.value; walk(); }); o.r.addEventListener('change', () => { const n = o.drag != null ? o.drag : +o.r.value; o.drag = null; jump(o, n); }); finger(o);
       rows.push(o); el.appendChild(e);
     });
     paint();
