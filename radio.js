@@ -15,11 +15,11 @@
 (function () {
   // [file in media/, title, length, when it joins (the same as the cinema's 'from'), when it leaves]
   const ALL = [['midnight-light', 'The Midnight Light', '2:56'], ['tonal-dump', 'Tonal Dump', '5:17'], ['i-dont-wanna', "I Don't Wanna Sing This Song", '3:23'], ['please-touch', 'Please Touch My', '1:53'],
-    ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z'], ['odyssen', 'Odyssén', '4:41']];
+    ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z'], ['odyssen', 'Odyssén', '4:41'], ['spliffers-delight', 'Spliffers Delight', '1:06']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
-  const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1] };
+  const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8] };
   // How loud each master is, measured in LUFS. On the air they are evened out to the quietest one, so nobody has to reach for the volume between songs. A song without a number gets the usual one.
-  const LUFS = { 'midnight-light': -10.3, 'tonal-dump': -10, 'i-dont-wanna': -9.9, 'please-touch': -9.8, 'mind-blast': -10.8, odyssen: -13.1 };
+  const LUFS = { 'midnight-light': -10.3, 'tonal-dump': -10, 'i-dont-wanna': -9.9, 'please-touch': -9.8, 'mind-blast': -10.8, odyssen: -13.1, 'spliffers-delight': -14 };
   // A word about each of the four, read by the Institute: twelve seconds each, media/air/<name>.mp3. All four have equally many, and each round has one from each.
   const WORD = 12, WORDS = {
     r: [['r1', 'Rikko is tuning his guitar. It has five strings. He is saving the sixth.', 'Rikko stämmer sin gitarr. Den har fem strängar. Han sparar den sjätte.'], ['r2', 'Rikko has written a song about a gate. It is closed.', 'Rikko har skrivit en låt om en grind. Den är stängd.'],
