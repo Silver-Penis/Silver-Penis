@@ -213,8 +213,8 @@
   const has = (a, x) => { try { for (let k = 0; k < a.buffered.length; k++) if (a.buffered.start(k) <= x && a.buffered.end(k) > x + 0.4) return true; } catch (e) {} return false; };
 
   // ---- What has been heard is kept on the phone, so it is fetched once. Raise the number when a song's file is changed. Songs that have left the air are thrown out.
-  const DRAWER = 'sp-air', AV = 1, box = () => window.caches && window.isSecureContext !== false ? caches.open(DRAWER) : Promise.reject(0), key = it => new URL(file(it) + '?a=' + AV, location.href).href;
-  let kept = new Set(), getting = null;
+  const DRAWER = 'sp-air', AV = 1, box = async () => caches.open(DRAWER), key = it => new URL(file(it) + '?a=' + AV, location.href).href;
+  let kept = new Set(), getting = null, whole = false;
   function look() {
     return box().then(async c => { const keys = (await c.keys()).map(r => r.url), on = onAir(now()), ok = new Set([...on.map(id => key({ kind: 'song', id })), ...WHO.flatMap(w => WORDS[w].map(x => key({ kind: 'word', id: x[0] })))]); kept = new Set(); for (const u of keys) if (ok.has(u)) kept.add(u); else await c.delete(u); }).catch(() => {});
   }
@@ -225,6 +225,7 @@
   async function load(d, it, at) {
     const no = ++d.n; d.it = it; d.ok = false; let u = file(it), own = false;
     if (kept.has(key(it))) try { const r = await (await box()).match(key(it)); if (r) { u = URL.createObjectURL(await r.blob()); own = true; } } catch (e) {}
+    if (!own && whole) try { const r = await fetch(u); if (r.ok) { u = URL.createObjectURL(await r.blob()); own = true; } } catch (e) {}
     if (no !== d.n) { if (own) URL.revokeObjectURL(u); return false; }
     if (d.u) URL.revokeObjectURL(d.u); d.u = own ? u : ''; mute(d); d.a.preload = 'auto'; d.a.src = u; d.a.playbackRate = 1;
     const go = () => { if (no !== d.n) return; const x = at(); if (x > 0.05) try { d.a.currentTime = x; } catch (e) {} };
@@ -285,7 +286,7 @@
   // Kept in step. A little behind or ahead: half a per cent faster or slower, which nobody can hear. Far off, after a lost signal or a sleeping phone: straight to where the station is.
   function steady(hard) {
     const d = cur, it = d.it, n = now(); if (!it || !want || ducked) return;
-    if (n > it.end + 1200) { live(); return; }
+    if (n > it.end + 1200 || n < it.start - 1200) { live(); return; }                  // the phone has slept, or its clock has been put right
     const rest = it.end - n; if (!changeT && rest < 1500) changeT = setTimeout(change, Math.max(0, rest));
     if (n - it.start > 1000 && (n - joined > 12000 || rest < 45000 || kept.has(key(find(it.end))))) ready(find(it.end));
     if (!hard && n - checked < 1500 || d.a.seeking || tuning || d.a.paused) return; checked = n;
@@ -437,5 +438,5 @@
   document.addEventListener('play', e => hush(e.target), true);
   window.SPRadio = { mount, songs, deck, toggle, hush: () => hush(null), soft(v) { soft = !!v; if (cur && cur.it && open && want) fade(cur, level(cur.it), 500); }, get on() { return open && want && !failed; },
     // For the tests and the try-out page.
-    _: { ALL, CUE, LUFS, WORDS, WORD, FIRST, eras, find, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
+    _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, FIRST, eras, find, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
 })();
