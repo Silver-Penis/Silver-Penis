@@ -23,7 +23,7 @@ The website and the app of the comedy electronic band Silver Penis. The app is c
 | Streaks and medals | `loyalty.js` |
 | Scoreboards (Firebase, free plan) | `scores.js` |
 | Tuppens Volunteers, the selfie gallery | `volunteers.js`, `desk.html`, `vision/`, `media/dress.mjs` |
-| Radio Tuppen and the songs | `radio.js`, `media/` |
+| Radio Tuppen, the station run off the clock, and the songs | `radio.js`, `radio/`, `media/`, `media/air/` |
 | Calendar page, advice, name days | `almanac.js`, `days.js` |
 | Sounds | `sound.js` |
 | Repair of saved data, the Back button, the visitor counter | `guard.js` |
@@ -58,6 +58,7 @@ No try-out needed: a news item, a new public film or quiz questions that were as
 - **The `admins` record in the database.** It is the only key to the desk where photos are approved.
 - **The ways a face is kept out of a picture** (top of `volunteers.js`, done in `vision/cut.mjs` and `vision/live.mjs`), and the rule that no picture shows before the band has approved it.
 - **The `Content-Security-Policy` line** at the top of each page. No program from another site runs here, because this is where the camera is.
+- **The lines that are already in `ALL` and `CUE` in `radio.js`.** The station's running order is counted from them. New songs go last, with a time.
 - The real scoreboard, gallery and visitor counter: never test against them.
 
 Nothing here may cost money. GitHub Pages, the free Firebase plan and GoatCounter are all of it.

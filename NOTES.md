@@ -12,7 +12,7 @@ Before a push to `main` (it is live a few minutes later):
 
 Where things are added:
 
-- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `ALL` in `radio.js`, with how loud it is in `LUFS` just below, and into `tracks` in `app/index.html`. Without a number in `LUFS` it plays as if it were -10.
+- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `tracks` in `app/index.html` and to the station: see "Radio Tuppen" below.
 - A quiz question: at the end of both `pool` and `poolSV` in `app/index.html`, in the same order.
 - News: `news.json`, newest first, both languages.
 - A new kind of record on the visitor's device: a rule in `guard.js` and a line in `tests/guard-test.js`.
@@ -105,6 +105,18 @@ Report and hide: every picture on the wall except the staff's has "Report or hid
 `.github/workflows/volunteer-photo.yml` is set to read it every five minutes and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. GitHub runs free timers late: the first real email took about half an hour, so do not promise anybody five minutes. The email says "photo" for a report too. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
+
+## Radio Tuppen
+
+`radio.js` is a station run off the clock. There is no stream and no server: every phone works out the same running order from the time (`find`), and fetches the songs from `media/` itself. That is why everybody hears the same second, why it costs nothing, and why it cannot go off the air. Its own address is `radio/` (Swedish preview: `sv/radio/`).
+
+- The order is made in rounds: every song once, and one word each about Rikko, Sinret, the box and Tuppen, dealt again each time.
+- A new song: a line at the end of `ALL` with the time it joins (an hour or more from now, so that everybody has the new version by then), where it begins and ends in `CUE`, how loud it is in `LUFS`, and the `.mp3` (160 kbit/s) and `.jpg` in `media/`. It is the first thing heard after the song that is on the air at that time. **Never change or remove a line that is there**, or everybody's order jumps. A song that is to leave gets a fifth value, the time it goes. `tests/radio-test.js` stops anything else.
+- A new word: five about each now, twelve seconds each, in `media/air/`. Always one more about all four at once. They are made by `mix.py`, kept with the band's film files. No name of the band is said in them, so that the Google version can use them. A new word changes the order from the day it is live, for those who have the new version.
+- What has been heard is kept on the visitor's phone (`sp-air`), so each song is fetched once, and the station works without the internet when all of it has been heard. If a song's file is changed under the same name, raise `AV` in `radio.js`.
+- A phone with the wrong time is put right by the time our own host gives with every answer (`setClock`).
+- A song picked in the list plays from the start. Afterwards, or on LIVE, the station comes back.
+- GitHub asks for no more than 100 GB a month from a site. The whole station is about 30 MB, once for each listener. If it grows past 100 MB, think again.
 
 ## Test pilots for Google Play
 

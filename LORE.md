@@ -54,6 +54,13 @@ NEW:
 - The weathervane in the Adelaide Hills points at him. Lately straight down.
 - Crowed in Sinret's gap. That will be the single.
 
+## Radio Tuppen
+NEW (the station): on the air day and night. There is no next button; the rooster has it. The Institute reads one word about each of the four in every round, never more about one than another.
+- Rikko got the postcard again. His box "used to be" forty centimetres.
+- Sinret is on page four of the library book. His third keyboard mediates. He agrees with the last song, and with the next.
+- The box had the microphone. That was the sea. It is a box at the third tone.
+- Tuppen held up a sign on the radio. He is not in the programme. That was him.
+
 ## The mysteries (keep them open)
 1. **312.** He crows at 3:12, Sinret stops at 3:12, the foil has 312 folds.
 2. **The jetty and the sea.** Rikko's postcards show a jetty. The box sounds like Semaphore, which has one.

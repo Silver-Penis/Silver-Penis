@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The radio's own address, to share. The station itself is radio.js, the same as on the website and in the app. Programs come from our own site only. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<title>Radio Tuppen</title>
+<meta name="description" content="Radio Tuppen plays only Silver Penis, day and night. Everybody hears the same second. There is no next button. The rooster has it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silver-penis.github.io/Silver-Penis/radio/">
+<meta property="og:title" content="Radio Tuppen is on the air">
+<meta property="og:description" content="Only Silver Penis, day and night. Everybody hears the same second. There is no next button. The rooster has it.">
+<meta property="og:image" content="https://silver-penis.github.io/Silver-Penis/media/duo.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Rikko Smjorden and Sinret Fjorddenson with foil boxes on their heads, either side of a chrome rooster">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0424">
+<link rel="icon" href="../media/rooster.png">
+<script src="../guard.js?v=3"></script>
+<link rel="stylesheet" href="../fonts/fonts.css?v=1">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 420px at 50% 0%,#4a1c86,transparent 75%),#0d0424;color:#f3eefe;font:17px/1.5 Jost,system-ui,sans-serif;padding:0 16px calc(var(--radio,0px) + 40px + env(safe-area-inset-bottom,0px))}
+header,main,footer{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+header img{display:block;width:min(56vw,230px);height:auto}
+.lang{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #3a2470;background:#170838;color:#f3eefe;font:700 15px Jost,system-ui,sans-serif;cursor:pointer}
+.duo{position:relative;margin:0 0 16px;border-radius:18px;overflow:hidden;border:1px solid #3a2470}.duo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#radio{background:#1b0c40;border:1px solid #3a2470;border-radius:18px;padding:16px;min-height:640px}
+footer{display:flex;flex-wrap:wrap;gap:10px;padding:22px 0 0}
+footer a{flex:1 1 200px;display:grid;place-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #ff2d9c;color:#fff;text-decoration:none;font:italic 800 15px Montserrat,sans-serif;text-align:center}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a href="../"><img src="../media/logo.webp" alt="Silver Penis" width="1200" height="157"></a><button type="button" class="lang" id="lang" lang="sv">Svenska</button></header>
+<main>
+<p class="duo"><img src="../media/duo.webp" alt="Rikko and Sinret with foil boxes on their heads, either side of a chrome rooster" data-sv="Rikko och Sinret med folielådor på huvudet, på var sin sida om en kromtupp" width="1280" height="720"></p>
+<div id="radio"></div>
+</main>
+<footer><a href="../app/" data-sv="Tuppens app, gratis">Tuppen’s app, free</a><a href="../" data-sv="Till bandets webbplats">The band’s website</a></footer>
+<script src="../sound.js?v=11"></script>
+<script src="../share.js?v=2"></script>
+<script src="../radio.js?v=5"></script>
+<script>
+/* Language: the same choice as on the website and in the app. */
+const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search).get('lang');
+let lang='en';try{const st=localStorage.getItem('sp-lang');if(qs==='sv'||qs==='en'){lang=qs;localStorage.setItem('sp-lang',qs);}else if(st==='sv'||st==='en')lang=st;else if(/^sv\b/i.test(navigator.language||''))lang='sv';}catch(e){if(qs==='sv')lang='sv';}
+const SV=lang==='sv';
+if(SV){document.documentElement.lang='sv';document.querySelectorAll('[data-sv]').forEach(e=>{if(e.tagName==='IMG')e.alt=e.dataset.sv;else e.textContent=e.dataset.sv;});$('lang').lang='en';$('lang').textContent='English';}
+$('lang').addEventListener('click',()=>{const n=SV?'en':'sv';try{localStorage.setItem('sp-lang',n);}catch(e){}location.href='./?lang='+n;});
+SPRadio.mount($('radio'),{sv:SV,base:'../media/',big:true,link:'radio/'});
+if(window.SPCount)SPCount();
+</script>
+</body>
+</html>

@@ -40,7 +40,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../scores.js?v=5" as="script">
 <link rel="preload" href="../round.js?v=6" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
-<link rel="preload" href="../radio.js?v=4" as="script">
+<link rel="preload" href="../radio.js?v=5" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="band.js?v=4" as="script">
@@ -148,7 +148,7 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 /* Home */
 /* Each part has its room from the start, so that nothing jumps when the parts arrive. The calendar is there as a blank sheet. */
 #almanac:empty{height:408px;margin:8px 0 24px;border-radius:14px;opacity:.16;background:linear-gradient(#c9ccd8 0 24px,#fbf1dc 24px)}
-#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#vols:empty{min-height:370px}#radio:empty{min-height:120px}
+#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#vols:empty{min-height:370px}#radio:empty{min-height:320px}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-4px 0 16px}
 .quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--soft)}
 .quick i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a1f80,var(--bg2) 75%);border:2px solid var(--line);transition:transform .12s}
@@ -580,7 +580,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../scores.js?v=5"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
-<script src="../radio.js?v=4"></script>
+<script src="../radio.js?v=5"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
 <script src="band.js?v=4"></script>
@@ -625,7 +625,7 @@ part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onF
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
 part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
 part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup img');if(w!=='t')i.src='img/band/'+{r:'rikko-mini',s:'sinret-mini',b:'box'}[w]+'.webp';});
-part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
+part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/',img:'img/rooster.png'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
 const vol=part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
 part('testers',()=>SPTesters.mount($('pilots'),{sv:SV}));

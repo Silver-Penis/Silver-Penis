@@ -42,7 +42,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="scores.js?v=5" as="script" fetchpriority="low">
 <link rel="preload" href="round.js?v=6" as="script" fetchpriority="low">
 <link rel="preload" href="almanac.js?v=3" as="script" fetchpriority="low">
-<link rel="preload" href="radio.js?v=4" as="script" fetchpriority="low">
+<link rel="preload" href="radio.js?v=5" as="script" fetchpriority="low">
 <link rel="preload" href="volunteers.js?v=11" as="script" fetchpriority="low">
 <link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
 <link rel="preload" href="app/band.js?v=4" as="script" fetchpriority="low">
@@ -608,7 +608,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="scores.js?v=5"></script>
 <script src="round.js?v=6"></script>
 <script src="almanac.js?v=3"></script>
-<script src="radio.js?v=4"></script>
+<script src="radio.js?v=5"></script>
 <script src="volunteers.js?v=11"></script>
 <script src="testers.js?v=1"></script>
 <script src="app/band.js?v=4"></script>
@@ -788,7 +788,7 @@ part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'
 part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}));
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandfiles'));
-part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/',img:'media/rooster.webp'}),$('radio'));
+part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/',img:'media/rooster.webp',link:'radio/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.webp'}),$('round'));
 part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
 part('testers',()=>SPTesters.mount($('pilots'),{sv:SV,h:'h2',into:$('pilotsin')}));
