@@ -165,7 +165,8 @@ h2.sec{font-size:22px;margin:24px 0 10px}
 @media(max-width:620px){
 #volcard .spv-wall{display:flex;gap:12px;margin:8px -18px 0;padding:9px 18px 16px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding:0 18px;overscroll-behavior-x:contain;scrollbar-width:none}
 #volcard .spv-wall::-webkit-scrollbar{display:none}
-#volcard .spv-wall li{flex:0 0 clamp(124px,43%,146px);scroll-snap-align:start}   /* so that the third one is always cut off: there is more */
+#volcard .spv-wall li{flex:0 0 clamp(124px,43%,146px);scroll-snap-align:start}   /* so that the next one is always cut off: there is more */
+@media(max-width:340px){#volcard .spv-wall li{flex-basis:140px}}
 }
 .vote{background:linear-gradient(135deg,#3a1500,#170838 65%);border-color:#ffd23f}
 .vote .kick{color:#ffd23f}
