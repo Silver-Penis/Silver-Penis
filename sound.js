@@ -3,6 +3,9 @@
    SPSound.play(name, x)   names: tap, step, box, err, plonk, win, medal, chime, cluck, crow, feed, water, love, hate, gift, catch, egg, thud, ding, sad,
                            paper, stamp, whoosh (x: -1 left to 1 right), slow, level, roll, pop, crash, static (the radio being tuned in; x: how many seconds),
                            squeak (a wet sponge on chrome, x: 0 up, 1 down),
+                           for the small scenes in Visit Tuppen: clank (his steel bowl, x: how hard), grain, peck (x: which one in the row), gulp, slide, pour, splash, shake,
+                           gargle, blub, drip, duck (a rubber one), pat, rub, coo, whiff, boing, thunder, rain (x: seconds), scribble, slowcluck, slap, slurp, crunch, munch,
+                           steam, jig, page, yawn, snore, flap, baa, moose
                            fart (a new one every time; x: a kind from FARTS, or nothing for any)
    SPSound.tune(id, {onNote, onEnd})  plays a short old Swedish tune, one call of onNote per note. Returns {stop}. Silent, but still timed, when sound is off.
    SPSound.tuneFor(date)              which tune belongs to a day: Christmas tunes at Christmas, the frogs at midsummer
@@ -164,6 +167,16 @@
     const w = squeakWave(ctx.sampleRate, down), b = ctx.createBuffer(1, w.length, ctx.sampleRate), s = ctx.createBufferSource(), g = ctx.createGain();
     b.getChannelData(0).set(w); s.buffer = b; g.gain.value = near(0.42, 0.15); s.connect(g); g.connect(master); if (send) g.connect(send); s.start(t0);
   }
+  // A voice from an animal with a nose: a buzz through two hollow notes, with a wobble in it. f: [seconds, pitch] in turn.
+  function voice(t0, f, vol, a, b, wob, deep, type) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createBiquadFilter(), k = ctx.createBiquadFilter(), l = ctx.createOscillator(), lg = ctx.createGain(), end = f[f.length - 1][0];
+    o.type = type || 'sawtooth'; p.type = 'bandpass'; p.frequency.value = a; p.Q.value = 1.4; k.type = 'peaking'; k.frequency.value = b; k.Q.value = 2; k.gain.value = 9;
+    f.forEach(([at, hz], i) => i ? o.frequency.linearRampToValueAtTime(hz, t0 + at) : o.frequency.setValueAtTime(hz, t0));
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.06, end * 0.2)); g.gain.setValueAtTime(vol, t0 + end * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + end);
+    l.frequency.value = wob || 5; lg.gain.value = deep || 0; l.connect(lg); lg.connect(o.frequency);
+    o.connect(p); p.connect(k); k.connect(g); g.connect(master); if (send) g.connect(send); o.start(t0); l.start(t0); o.stop(t0 + end + 0.02); l.stop(t0 + end + 0.02);
+  }
+  const drop = (t, f, v) => tone(near(f, 0.08), t, 0.07, 'sine', v, f * 2.1);
   const N = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, C6: 1046.5, E6: 1318.5, G6: 1568, A5: 880, D6: 1174.7 };
   const S = {
     tap: t => tone(near(720, 0.03), t, 0.055, 'sine', 0.55, 980),
@@ -205,11 +218,47 @@
     water: t => { tone(near(500, 0.05), t, 0.09, 'sine', 0.48, 1100); tone(near(650, 0.05), t + 0.1, 0.08, 'sine', 0.36, 1300); tone(near(880, 0.06), t + 0.19, 0.05, 'sine', 0.16, 1700); },
     love: t => { tone(N.E5, t, 0.16, 'sine', 0.3); tone(N.A5, t + 0.12, 0.28, 'sine', 0.3); },
     hate: t => { tone(240, t, 0.18, 'sawtooth', 0.24, 180); tone(720, t, 0.13, 'triangle', 0.26, 540); cluck(t + 0.1, near(900, 0.06), 2.4); },
+    // ---- Small scenes. Things you can recognise with your eyes shut, and all of them quieter than he is.
+    clank: (t, x) => { const v = x == null ? 1 : x; [1, 1.52, 2.31, 3.47].forEach((m, i) => tone(near(870, 0.02) * m, t, 0.34 / (1 + i * 0.5), 'sine', 0.26 * v / (1 + i * 0.6))); hiss(t, 0.02, 0.8 * v, 3200, 2000, 1, p => 1 - p); if (v > 0.6) [0.09, 0.15, 0.19].forEach((at, i) => tone(near(1320, 0.02), t + at, 0.06, 'sine', 0.13 * v / (1 + i))); },
+    grain: t => { for (let i = 0; i < 22; i++) { const at = t + i * 0.021 + Math.random() * 0.012, v = Math.sin(Math.PI * (i + 1) / 23); hiss(at, 0.016, 0.75 * v, near(4200, 0.25), 2600, 2, p => 1 - p); if (i % 3 === 0) tone(near(2300, 0.2), at, 0.03, 'sine', 0.09 * v); } },
+    peck: (t, x) => { const f = near(330 + 22 * (x || 0), 0.05); tone(f, t, 0.07, 'triangle', 0.75, f * 0.72); tone(f * 4.1, t, 0.09, 'sine', 0.3); hiss(t, 0.02, 1.4, 2600, 1500, 1, p => 1 - p); },
+    gulp: t => { tone(360, t, 0.09, 'sine', 0.5, 170); tone(720, t, 0.07, 'triangle', 0.2, 330); tone(240, t + 0.1, 0.1, 'sine', 0.42, 620); tone(480, t + 0.1, 0.09, 'triangle', 0.16, 1180); },
+    slide: t => { hiss(t, 0.24, 0.5, 1700, 2300, 2.6, p => Math.sin(Math.PI * p) * (0.6 + 0.4 * Math.sin(p * 90))); tone(610, t, 0.22, 'triangle', 0.09, 700); },
+    pour: t => { hiss(t, 0.62, 0.42, 1300, 2600, 0.9, p => Math.min(1, p * 9) * (1 - p * p) * (0.7 + 0.3 * Math.sin(p * 70))); for (let i = 0; i < 9; i++) drop(t + 0.1 + i * 0.056, 520 + i * 45, 0.16); },
+    splash: t => { hiss(t, 0.4, 1.1, 2600, 900, 0.6, p => Math.pow(1 - p, 1.7)); [0.1, 0.17, 0.23, 0.31, 0.4].forEach(at => drop(t + at, 700 + Math.random() * 700, 0.2)); },
+    shake: t => { for (let i = 0; i < 11; i++) hiss(t + i * 0.062, 0.055, 0.62 * (1 - i / 15), i % 2 ? 1500 : 2200, i % 2 ? 2300 : 1400, 1.1, p => Math.sin(Math.PI * p)); },
+    gargle: t => { const n = 12, tune = [523, 523, 587, 659, 587, 523]; for (let i = 0; i < n * 2; i++) { const f = tune[Math.floor(i / 4) % 6]; tone(near(f, 0.03), t + i * 0.052, 0.045, 'triangle', 0.3, f * 1.25); if (i % 2) hiss(t + i * 0.052, 0.03, 0.3, 1100, 1700, 2, p => Math.sin(Math.PI * p)); } },
+    blub: t => { tone(230, t, 0.16, 'sine', 0.5, 760); tone(460, t, 0.13, 'triangle', 0.16, 1500); },
+    drip: t => { drop(t, 1050, 0.32); tone(2300, t + 0.05, 0.12, 'sine', 0.06); },
+    duck: t => { voice(t, [[0, 640], [0.05, 1080], [0.13, 900]], 0.5, 1900, 3000, 30, 12, 'square'); voice(t + 0.15, [[0, 620], [0.04, 800], [0.09, 520]], 0.3, 1700, 2800, 30, 10, 'square'); },
+    pat: (t, x) => { const f = 210 + 25 * (x || 0); tone(f, t, 0.09, 'sine', 0.6, f * 0.6); tone(f * 2.6, t, 0.06, 'triangle', 0.34, f * 1.7); hiss(t, 0.06, 1.5, 1100, 600, 0.8, p => Math.pow(1 - p, 2)); },
+    rub: t => hiss(t, 0.42, 0.44, 900, 1900, 0.8, p => Math.sin(Math.PI * p) * (0.75 + 0.25 * Math.random())),
+    coo: t => { voice(t, [[0, 520], [0.12, 640], [0.3, 590], [0.52, 700], [0.7, 610]], 0.34, 900, 1500, 7, 14, 'triangle'); },
+    whiff: t => hiss(t, 0.13, 0.55, 900, 2100, 1.2, p => Math.sin(Math.PI * p)),
+    boing: t => { [0, 1, 2, 3, 4].forEach(i => { const f = 300 + i * 70; tone(f, t + i * 0.07, 0.085, 'triangle', 0.42 - i * 0.07, f * 1.7); }); },
+    thunder: t => { hiss(t, 0.05, 1.4, 3800, 1500, 0.6, p => 1 - p); hiss(t + 0.03, 1.0, 1.1, 640, 260, 0.5, p => Math.pow(1 - p, 1.5) * (0.6 + 0.4 * Math.sin(p * 40 + Math.sin(p * 17) * 3))); tone(120, t + 0.02, 0.6, 'triangle', 0.45, 50); },
+    rain: (t, x) => { const d = Math.max(0.4, Math.min(3, x || 1.4)); hiss(t, d, 0.17, 4200, 3600, 0.5, p => Math.min(1, p * 8) * Math.min(1, (1 - p) * 5)); for (let i = 0; i < d * 9; i++) drop(t + Math.random() * d, 1300 + Math.random() * 900, 0.05); },
+    scribble: t => { for (let i = 0; i < 7; i++) hiss(t + i * 0.062, 0.05, 0.42, i % 2 ? 2600 : 3900, i % 2 ? 4100 : 2500, 2.2, p => Math.sin(Math.PI * p)); },
+    slowcluck: t => { cluck(t, 820, 2.2); cluck(t + 0.42, 700, 2.2); },
+    slap: t => { hiss(t, 0.045, 2.2, 1900, 700, 0.8, p => Math.pow(1 - p, 2)); tone(430, t, 0.05, 'triangle', 0.24, 260); },
+    slurp: t => { hiss(t, 0.3, 0.6, 800, 3400, 3, p => Math.sin(Math.PI * Math.pow(p, 0.6)) * (0.55 + 0.45 * Math.sin(p * 120))); tone(380, t + 0.04, 0.26, 'sine', 0.2, 1250); },
+    // Crispbread. The loudest thing there is in a Swedish kitchen.
+    crunch: t => { for (let i = 0; i < 13; i++) hiss(t + Math.random() * 0.17, 0.018, 1.25 * (0.4 + Math.random() * 0.6), near(2700, 0.4), 1300, 1.2, p => 1 - p); tone(260, t, 0.05, 'square', 0.1, 170); },
+    munch: t => { for (let i = 0; i < 6; i++) hiss(t + i * 0.022, 0.03, 0.95, near(1500, 0.3), 800, 1, p => 1 - p); tone(near(290, 0.05), t, 0.07, 'triangle', 0.26, 200); },
+    steam: t => hiss(t, 0.5, 0.42, 5200, 3000, 1, p => Math.min(1, p * 8) * Math.pow(1 - p, 1.2)),
+    // Eight steps of something like a polska. He would call it standing still.
+    jig: t => { [N.G5, N.C6, N.E6, N.C6, N.D6, N.G5, N.C6].forEach((f, i) => { tone(f, t + i * 0.19, 0.16, 'triangle', 0.36); tone(f / 2, t + i * 0.19, 0.1, 'triangle', 0.14); if (i % 2) hiss(t + i * 0.19, 0.03, 0.4, 1800, 1100, 1, p => 1 - p); }); },
+    page: t => hiss(t, 0.2, 0.55, 1800, 4600, 0.8, p => Math.sin(Math.PI * p) * (Math.random() < 0.6 ? 1 : 0.35)),
+    yawn: t => { voice(t, [[0, 520], [0.18, 880], [0.4, 760], [0.72, 390]], 0.36, 1050, 1900, 6, 10); hiss(t + 0.1, 0.55, 0.16, 1500, 700, 0.8, p => Math.sin(Math.PI * p)); },
+    snore: t => { for (let i = 0; i < 16; i++) tone(near(155, 0.05), t + i * 0.032, 0.03, 'sawtooth', 0.13 + 0.012 * i); hiss(t, 0.5, 0.36, 620, 1100, 2, p => Math.sin(Math.PI * p) * (0.4 + 0.6 * Math.abs(Math.sin(p * 50)))); tone(1500, t + 0.62, 0.42, 'sine', 0.1, 880); },
+    flap: t => { hiss(t, 0.16, 0.6, 700, 1700, 0.8, p => Math.sin(Math.PI * p)); hiss(t + 0.17, 0.12, 0.45, 1300, 600, 0.8, p => 1 - p); },
+    baa: t => { const f = near(430, 0.09); voice(t, [[0, f], [0.06, f * 1.12], [0.42, f * 0.92]], 0.3, 1200, 2100, 9, 30); },
+    moose: t => voice(t, [[0, 205], [0.12, 262], [0.45, 235], [0.62, 160]], 0.46, 640, 1300, 5, 6),
     // Looking for the station: a sweep of noise, a whistle that slides past, a little crackle.
     static: (t, x) => { const d = Math.max(0.2, Math.min(1.2, x || 0.7)); hiss(t, d, 0.34, 700, 3400, 0.6, p => Math.sin(Math.PI * Math.pow(p, 0.7)) * (Math.random() < 0.86 ? 0.6 : 1.5)); tone(2300, t + d * 0.1, d * 0.42, 'sine', 0.05, 640); tone(520, t + d * 0.5, d * 0.4, 'sine', 0.045, 1500); }
   };
   // How much of each sound goes into the room. What is not here stays dry.
-  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1 };
+  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1, clank: 0.18, thunder: 0.34, coo: 0.2, duck: 0.1, boing: 0.12, jig: 0.2, yawn: 0.2, baa: 0.24, moose: 0.3 };
   function air(x) { send = null; if (!x) return; try { if (openRoom()) { send = ctx.createGain(); send.gain.value = x; send.connect(room); } } catch (e) { send = null; } }
   function play(name, x) {
     if (!on || !unlocked || !ctx || !S[name] || document.hidden) return;                     // no clucking from inside a pocket

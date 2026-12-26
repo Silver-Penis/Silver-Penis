@@ -4,7 +4,7 @@
    big: draw him large, as a button that can be tapped (the taps are counted in 'sp.pecks'); hat puts a Christmas hat on him; tag is a line under him.
    Feed him once and water him once, and once a day he puts something he has found in front of you. He keeps a list.
    Since 24 Dec 2026 he also has: shine (a sponge goes round him, and he crows at 100), treats he has opinions about and one he craves each day, a frisbee, Institute
-   paragraphs to read to him, sleep at night and a tea towel, a greeting and a logbook for your time away, a temperament, a standing with you
+   paragraphs to read to him, and since 26 Dec a small scene for every care button (search for 'Small scenes'), sleep at night and a tea towel, a greeting and a logbook for your time away, a temperament, a standing with you
    that grows a little each day and never goes down, a file of facts that opens up with it, and a wardrobe. None of it changes the care grade. */
 (function () {
   const KEY = 'sp-pet';
@@ -155,10 +155,15 @@
       },
       feed: ['He eats. He does not say thank you.', 'He eats it in a dignified way.'],
       full: 'He is full. He eats it anyway, to make a point.',
+      feedHat: ['He eats. The bowl is on his head now. Please do not mention it.', 'He wears the bowl. He says it was always a hat.'],
+      feedKick: ['He eats, and sends the bowl back to the kitchen.', 'He is finished. The bowl has left the building.'],
       drink: ['He drinks. Some of it.', 'He drinks, then looks at you for a long time.'],
       wet: 'He has had enough water. He looks at the bowl.',
+      gargle: ['He gargles. It is almost the national anthem.', 'He gargles something from 1967.'],
+      splash: ['He shakes himself dry. Now you are wet.', 'It was a drink. He took it as a bath.'],
       love: ['He allows it.', 'His comb goes slightly pinker.', 'He leans in. Barely.'],
       loveAngry: 'He is still angry. But he noticed.',
+      hug: ['A hug. He waits for it to be over. He does not leave.', 'He is hugged. He looks straight ahead, like a lamp post.'],
       hate: ['He will remember this.', 'He turns his back on you. Slowly.', 'It knows where you live.'],
       grade: 'Institute care grade',
       gl: { A: 'Exemplary. The rooster will not say so.', B: 'Good. He has noticed.', C: 'Acceptable, by Institute standards.', D: 'Under review.', E: 'The Institute has been informed.' },
@@ -207,6 +212,7 @@
       tuckZ: ['You put the tea towel over him. He does not wake up. He smiles, or it is just the beak.', 'You put the tea towel over him, quietly. He mutters something and turns over.'],
       tuckAgain: ['You put the tea towel back. He closes one eye. The other one is watching you.', 'Tucked in, again. He has made a note of the time.'],
       tuckRead: ['You read him one paragraph and put the tea towel over him. He is asleep before the full stop.', 'You read one paragraph, quietly, and put the tea towel over him. One eyelid moves. He heard it.'],
+      tuckMoose: 'He counts sheep. The third one was a moose. He counts it anyway.', tuckRoo: 'He counts sheep. The third one was a kangaroo. He has questions, but not tonight.',
       tucked: 'He is already tucked in. Please lower your voice.',
       woke: 'He wakes up. It is the middle of the night. He will remember this.',
       wokeT: ['He wakes up. The tea towel falls off. He looks at it, and then at you.', 'He is awake, and the tea towel is on the floor. He will need tucking in again.'],
@@ -278,10 +284,15 @@
       },
       feed: ['Han äter. Han säger inte tack.', 'Han äter, med värdighet.'],
       full: 'Han är mätt. Han äter ändå, för att markera.',
+      feedHat: ['Han äter. Nu sitter skålen på hans huvud. Nämn det inte.', 'Han har skålen på sig. Han säger att den alltid har varit en hatt.'],
+      feedKick: ['Han äter och skickar tillbaka skålen till köket.', 'Han är klar. Skålen har lämnat byggnaden.'],
       drink: ['Han dricker. En del av det.', 'Han dricker, och tittar sedan länge på dig.'],
       wet: 'Han har fått nog med vatten. Han tittar på skålen.',
+      gargle: ['Han gurglar. Det är nästan nationalsången.', 'Han gurglar något från 1967.'],
+      splash: ['Han skakar sig torr. Nu är det du som är blöt.', 'Det var något att dricka. Han tog det som ett bad.'],
       love: ['Han tillåter det.', 'Kammen blir lite rosare.', 'Han lutar sig närmare. Knappt.'],
       loveAngry: 'Han är fortfarande arg. Men han märkte det.',
+      hug: ['En kram. Han väntar på att den ska ta slut. Han går inte.', 'Han blir kramad. Han tittar rakt fram, som en lyktstolpe.'],
       hate: ['Det här kommer han att minnas.', 'Han vänder ryggen åt dig. Långsamt.', 'Den vet var du bor.'],
       grade: 'Institutets vårdbetyg',
       gl: { A: 'Föredömlig. Tuppen kommer inte att säga det.', B: 'Bra. Han har märkt det.', C: 'Godkänd, enligt Institutets normer.', D: 'Under utredning.', E: 'Institutet har underrättats.' },
@@ -330,6 +341,7 @@
       tuckZ: ['Du lägger kökshandduken över honom. Han vaknar inte. Han ler, eller så är det bara näbben.', 'Du lägger kökshandduken över honom, tyst. Han mumlar något och vänder på sig.'],
       tuckAgain: ['Du lägger tillbaka kökshandduken. Han blundar med ena ögat. Det andra håller koll på dig.', 'Nedbäddad, igen. Han har antecknat klockslaget.'],
       tuckRead: ['Du läser en paragraf för honom och lägger kökshandduken över honom. Han sover före punkten.', 'Du läser en paragraf, lågt, och lägger kökshandduken över honom. Ena ögonlocket rör sig. Han hörde.'],
+      tuckMoose: 'Han räknar får. Det tredje var en älg. Han räknar den ändå.', tuckRoo: 'Han räknar får. Det tredje var en känguru. Han har frågor, men inte i kväll.',
       tucked: 'Han är redan nedbäddad. Sänk rösten, tack.',
       woke: 'Han vaknar. Det är mitt i natten. Det här kommer han att minnas.',
       wokeT: ['Han vaknar. Kökshandduken ramlar av. Han tittar på den, och sedan på dig.', 'Han är vaken, och kökshandduken ligger på golvet. Han behöver bäddas ner igen.'],
@@ -672,6 +684,22 @@
 @keyframes spp-say{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}
 @keyframes spp-dl{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.spp .think,.spp .gleam::before,.spp .say.new{animation:none!important}.spp .tick i{animation:none;padding-left:0}}
+.spp .sc{position:absolute;inset:0;pointer-events:none;z-index:4}
+.spp .pz,.spp .bit{position:absolute;left:0;top:0;opacity:0;pointer-events:none;font-style:normal;line-height:1}
+.spp .pz svg{display:block;width:100%;height:100%;overflow:visible}
+.spp .pz .fill{transform-box:fill-box;transform-origin:50% 100%}
+.spp .pz .pg{transform-box:view-box;transform-origin:50% 50%;opacity:0}
+.spp .bit{width:6px;height:6px;margin:-3px;border-radius:50%}
+.spp .bit.grain{width:7px;height:5px;background:#ffd23f}.spp .bit.crumb{width:6px;height:5px;border-radius:2px;background:#d99a4e}
+.spp .bit.sug{border-radius:1px;background:#fff}.spp .bit.coal{border-radius:1px;background:#8f84b3}.spp .bit.berry{background:#ff3d62}
+.spp .bit.drop{width:7px;height:9px;border-radius:50% 50% 50% 50%/65% 65% 40% 40%;background:#7fe9ff}
+.spp .bit.rain{width:2px;height:10px;border-radius:2px;background:#8fd8ff}
+.spp .bit.hrt{width:auto;height:auto;margin:-10px;background:none;color:#ff2d9c;font-size:21px;text-shadow:0 0 6px rgb(13 4 36/.6)}.spp .bit.hrt.sm{font-size:12px;margin:-6px}
+.spp .strm{display:block;height:100%;overflow:hidden;border-radius:9px}.spp .strm b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#22b5d8,#9af2ff 45%,#22c8ec);transform:translateY(-101%)}
+.spp .blsh{display:block;height:100%;border-radius:50%;background:radial-gradient(circle,rgb(255 70 170/.85),rgb(255 45 156/.4) 35%,transparent 68%)}
+.spp .flsh{display:block;height:100%;border-radius:50%;background:radial-gradient(circle,#fff,rgb(190 200 255/.5) 35%,transparent 68%)}
+.spp .towel.wait{display:none!important}
+.spp .fx b.cnt{font:italic 900 24px Montserrat,sans-serif;color:#22e1ff;text-shadow:0 2px 6px rgb(0 0 0/.6)}
 @media(max-width:360px){.spp .btns button{font-size:12.5px}.spp .say{font-size:14.5px}}`;
   const HAT = '<svg class="w w-santa" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>';
 
@@ -758,6 +786,32 @@
   const LID = '<svg class="lid" viewBox="0 0 24 30" aria-hidden="true"><g class="l-shut"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 18q7 6 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g class="l-joy"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 21q7-8 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path class="l-brow" d="M3 5 21 11" stroke="#1a1030" stroke-width="2.8" stroke-linecap="round"/></svg>';
   const DISC = '<svg viewBox="0 0 60 28" aria-hidden="true"><path d="M2 12v4c0 6 12 10.5 28 10.5S58 22 58 16v-4z" fill="#e08a00" stroke="#1a0626" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="30" cy="12" rx="28" ry="10.5" fill="#ffd23f" stroke="#1a0626" stroke-width="2.4"/><ellipse cx="30" cy="11.5" rx="18.5" ry="6.3" fill="none" stroke="#e08a00" stroke-width="1.8"/><g class="spin"><ellipse cx="21" cy="11.5" rx="6" ry="2.9" fill="#ff2d9c"/><ellipse cx="38" cy="11.5" rx="4.5" ry="2.2" fill="#fff"/></g></svg>';
   const SPONGE = '<svg viewBox="0 0 64 46" aria-hidden="true"><rect x="3" y="4" width="58" height="34" rx="9" fill="#ffd84d" stroke="#1a0626" stroke-width="2.6"/><path d="M4.3 16V13a8 8 0 0 1 8-7.7h39.4a8 8 0 0 1 8 7.7v3z" fill="#2fc98b"/><path d="M4.3 16h55.4" stroke="#1a0626" stroke-width="1.8"/><g fill="#e0a91c"><ellipse cx="14" cy="24" rx="3.4" ry="2.6"/><ellipse cx="27" cy="29" rx="2.6" ry="2"/><ellipse cx="38" cy="22.5" rx="3" ry="2.2"/><ellipse cx="51" cy="27" rx="3.2" ry="2.5"/><circle cx="20" cy="33" r="1.5"/><circle cx="45" cy="33" r="1.6"/></g><g fill="#fff" stroke="#9fdcf0" stroke-width="1.1"><circle cx="10" cy="38" r="5"/><circle cx="19" cy="40" r="4"/><circle cx="28" cy="38.5" r="5.2"/><circle cx="38" cy="40.3" r="4"/><circle cx="47" cy="38.5" r="5"/><circle cx="56" cy="37.5" r="4"/></g></svg>';
+  // What the small scenes are played with. The same thick outline as the sponge and the frisbee.
+  const LN = 'stroke="#1a0626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"', V = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+  const BOWL = fill => V(72, 34, `<ellipse cx="36" cy="9" rx="31" ry="7" fill="#4a4560" ${LN}/><g class="fill">${fill}</g><path d="M5 9c0 4 14 7 31 7s31-3 31-7l3.5 17c0 4-15 6.5-34.5 6.5S1.5 30 1.5 26z" fill="#d5d9e6" ${LN}/><path d="M7 14.5 5 26M66 14.5l1.5 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="36" y="27.5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="8.5" letter-spacing=".6" fill="#ff2d9c">TUPPEN</text>`);
+  const PAGE = 'M46 8c8-5 26-6 42-3v46c-16-3-34-2-42 3z';
+  const PIC = {
+    food: BOWL('<ellipse cx="36" cy="9" rx="25" ry="7.5" fill="#ffd23f"/><g fill="#e08a00"><circle cx="24" cy="7" r="2"/><circle cx="34" cy="4.5" r="2"/><circle cx="45" cy="7" r="2"/><circle cx="38" cy="9" r="2"/><circle cx="28" cy="10" r="1.7"/><circle cx="52" cy="9.5" r="1.7"/></g>'),
+    water: BOWL('<ellipse cx="36" cy="9.5" rx="27" ry="5.2" fill="#22e1ff"/><path d="M20 8.5q6-3 13-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'),
+    jug: V(60, 60, `<path d="M44 20c12-3 13 20-1 21" fill="none" stroke="#1a0626" stroke-width="8"/><path d="M44 20c12-3 13 20-1 21" fill="none" stroke="#3f74e0" stroke-width="3.6"/><path d="M8 9l8 5h28l-1 11c5 6 6 12 6 18 0 9-8 13-19 13S11 52 11 43c0-7 2-12 6-18z" fill="#4b86f5" ${LN}/><path d="M16 14h28" stroke="#1a0626" stroke-width="2.4"/><path d="M12 40h36.5" stroke="#ffd23f" stroke-width="5"/><path d="M30 25v28" stroke="#ffd23f" stroke-width="5" opacity="0"/><path d="M19 28c-3 4-4 7-4 10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
+    duck: V(56, 56, `<path d="M9 33c-5-5-6-10-4-13 6 6 12 7 19 6C18 20 18 6 29 4c10-1 15 8 11 17 9 3 12 11 9 19-2 7-10 10-22 10S11 45 9 33z" fill="#ffd23f" ${LN}/><path d="M20 12 5 13.5q-2 3 1 4.5l14 1z" fill="#ff8a2a" ${LN} transform="translate(0 0)"/><circle cx="27" cy="12" r="2.4" fill="#1a0626"/><path d="M27 33c6 6 13 5 17-1" fill="none" stroke="#e08a00" stroke-width="3" stroke-linecap="round"/>`),
+    mitten: V(44, 58, `<path d="M9 17h25l1 22c0 11-5 17-13 17S9 50 9 39z" fill="#e0203f" ${LN}/><path d="M9.5 24C3 24 1 30 3 35c1.5 4 5 5 7 3z" fill="#e0203f" ${LN}/><path d="M6 3h31v14H6z" fill="#fff" ${LN}/><path d="M12 5v10M18.5 5v10M25 5v10M31 5v10" stroke="#c9bfe6" stroke-width="2"/><path d="M12 25l3.3-3.5 3.3 3.5 3.3-3.5 3.3 3.5 3.3-3.5 3 3.2M12 45l3.3-3.5 3.3 3.5 3.3-3.5 3.3 3.5 3.3-3.5 2 2.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M22 29l4.5 5.5L22 40l-4.5-5.5z" fill="#fff"/>`),
+    cloud: V(80, 46, `<path d="M18 41a13 13 0 0 1-2-26A20 20 0 0 1 53 11a15 15 0 0 1 10 30z" fill="#6a5a94" ${LN}/><path d="M17 20a9 9 0 0 0-6 8M31 9a13 13 0 0 0-8 6" fill="none" stroke="#b9a7e6" stroke-width="3" stroke-linecap="round"/><path d="M27 24l8 3M53 24l-8 3" stroke="#1a0626" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="30" r="2" fill="#1a0626"/><circle cx="47" cy="30" r="2" fill="#1a0626"/><path d="M35 37q5-4 10 0" fill="none" stroke="#1a0626" stroke-width="2.4" stroke-linecap="round"/>`),
+    bolt: V(20, 34, '<path d="M12 1 2 19h6L5 33 18 13h-7z" fill="#ffd23f" stroke="#1a0626" stroke-width="2" stroke-linejoin="round"/>'),
+    notes: V(40, 48, `<rect x="3" y="6" width="34" height="39" rx="3" fill="#fff6d8" ${LN}/><path d="M9 2v8M16.5 2v8M24 2v8M31 2v8" stroke="#8f84b3" stroke-width="2.6" stroke-linecap="round"/><path d="M8 17h24M8 24h24M8 31h24M8 38h15" stroke="#22b5d8" stroke-width="1.3" opacity=".7"/><path d="M9 16l3-3 3 4 3-5 4 5 3-3 5 2M9 23l4-3 3 3 4-4 3 4 6-3M9 30l3-2 4 2 3-3" fill="none" stroke="#1a0626" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`),
+    pen: V(14, 44, `<path d="M3 3h8v30l-4 9-4-9z" fill="#ff2d9c" stroke="#1a0626" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 33h7L7 41z" fill="#fff0c8" stroke="#1a0626" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 9h8" stroke="#1a0626" stroke-width="2"/>`),
+    book: V(92, 60, `<path d="M2 8c16-3 36-1 44 4 8-5 28-7 44-4v48c-16-3-36-2-44 3-8-5-28-6-44-3z" fill="#b8123a" ${LN}/><path d="M4 5c16-3 34-2 42 3v46c-8-5-26-6-42-3z" fill="#fffaf0" stroke="#1a0626" stroke-width="1.6"/><path d="${PAGE}" fill="#fffaf0" stroke="#1a0626" stroke-width="1.6"/><g stroke="#b7accf" stroke-width="2" stroke-linecap="round"><path d="M22 14.5l17 2.5M10 22l29 2.5M10 29l29 2.5M10 36l29 2.5M10 43l20 1.5M53 17l28-2.5M53 24.5l28-2.5M53 32l28-2.5M53 39.5l28-2.5M53 46.5l15-1.5"/></g><text x="10" y="18.5" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#ff2d9c">§</text>${['', 2, 3, 4].map(n => `<g class="pg pg${n}"><path d="${PAGE}" fill="#fff" stroke="#1a0626" stroke-width="1.6"/><path d="M53 17l28-2.5M53 24.5l28-2.5M53 32l28-2.5M53 39.5l28-2.5" stroke="#b7accf" stroke-width="2" stroke-linecap="round"/></g>`).join('')}`),
+    specs: V(40, 16, '<path d="M1 5h16" stroke="#1a0626" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="8" r="6.5" fill="#dff6ff" fill-opacity=".38" stroke="#1a0626" stroke-width="2.4"/><circle cx="34.5" cy="8" r="4.3" fill="#dff6ff" fill-opacity=".38" stroke="#1a0626" stroke-width="2.2"/><path d="M27.5 7h3" stroke="#1a0626" stroke-width="2.2"/><path d="M18 6.5l3-2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>'),
+    kottbulle: V(40, 40, `<circle cx="20" cy="20" r="17" fill="#8a4a1e" ${LN}/><path d="M9 15c4-6 9-7 13-6" stroke="#c98a55" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#5d2d0e"><circle cx="15" cy="23" r="2.2"/><circle cx="26" cy="17" r="2"/><circle cx="24" cy="29" r="2.4"/><circle cx="31" cy="24" r="1.6"/></g>`),
+    sill: V(56, 28, `<path d="M42 14 54 4c1 6 1 14 0 20z" fill="#7fa9c9" ${LN}/><path d="M2 14C9 4 22 2 32 6c5 2 9 5 13 8-4 3-8 6-13 8-10 4-23 2-30-8z" fill="#bcd9ea" ${LN}/><path d="M6 11.5C14 5 24 5 32 8.5c4 2 7 3.5 10 5.5H4z" fill="#5b87ad"/><circle cx="11" cy="12.5" r="2.3" fill="#fff" stroke="#1a0626" stroke-width="1.5"/><path d="M18 9q3 5 0 10M25 10q2 4 0 8M31 11q2 3 0 6" fill="none" stroke="#1a0626" stroke-width="1.3" opacity=".55"/>`),
+    kanel: V(44, 44, `<circle cx="22" cy="22" r="19" fill="#e2a052" ${LN}/><path d="M22 22c3-3 7 0 5.5 4-2 5-10 5-12.5-1-3-7 3-14 11-13 9 1 13 11 8 19" fill="none" stroke="#8a4a10" stroke-width="3" stroke-linecap="round"/><g fill="#fff"><rect x="11" y="10" width="3.4" height="3.4" rx=".8"/><rect x="29" y="8" width="3.2" height="3.2" rx=".8"/><rect x="33" y="19" width="3.4" height="3.4" rx=".8"/><rect x="8" y="24" width="3.2" height="3.2" rx=".8"/><rect x="21" y="34" width="3.4" height="3.4" rx=".8"/><rect x="20" y="15.5" width="3" height="3" rx=".8"/></g>`),
+    knacke: V(44, 44, `<circle cx="22" cy="22" r="19.5" fill="#d9a55c" ${LN}/><circle cx="22" cy="22" r="4.5" fill="#170838" stroke="#1a0626" stroke-width="2"/><g fill="#a86f2c"><circle cx="12" cy="14" r="1.8"/><circle cx="20" cy="9" r="1.8"/><circle cx="29" cy="11" r="1.8"/><circle cx="35" cy="18" r="1.8"/><circle cx="8" cy="22" r="1.8"/><circle cx="12" cy="31" r="1.8"/><circle cx="21" cy="35" r="1.8"/><circle cx="30" cy="33" r="1.8"/><circle cx="35" cy="26" r="1.8"/><circle cx="15" cy="22" r="1.6"/><circle cx="29" cy="22" r="1.6"/></g>`),
+    salmiak: V(40, 40, '<path d="M20 2 37 20 20 38 3 20z" fill="#2a2238" stroke="#0a0412" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 8 31.5 20 20 32 8.5 20z" fill="none" stroke="#8f84b3" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 17l8-9" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>'),
+    lingon: V(40, 40, `<circle cx="20" cy="22" r="15" fill="#d3143c" ${LN}/><path d="M11 18c2-4 5-6 8-6" stroke="#ff8fa5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 9c-3-7-10-6-12-4 3 5 8 6 12 4zM20 9c2-6 8-7 11-5-2 5-7 7-11 5z" fill="#37a35a" stroke="#1a0626" stroke-width="1.8" stroke-linejoin="round"/>`),
+    sheep: V(48, 40, `<path d="M17 28v9M23 29v9M32 29v9M37 27v9" stroke="#8f84b3" stroke-width="3.4" stroke-linecap="round"/><path d="M16 29a7 7 0 0 1-3-12 8 8 0 0 1 11-9 8 8 0 0 1 13 2 7 7 0 0 1 6 11 7 7 0 0 1-7 9 8 8 0 0 1-10 1 8 8 0 0 1-10-2z" fill="#fff" ${LN}/><path d="M3 17c0-5 4-7 8-6s5 5 4 9-4 6-7 5-5-4-5-8z" fill="#b9a7e6" ${LN}/><path d="M13 11l5-3" stroke="#b9a7e6" stroke-width="3.2" stroke-linecap="round"/><path d="M5.5 17h3" stroke="#1a0626" stroke-width="2" stroke-linecap="round"/>`),
+    moose: V(48, 40, `<path d="M20 25v13M26 26v12M37 25v13M41 23v14" stroke="#1a0626" stroke-width="4.4" stroke-linecap="round"/><path d="M20 25v12M26 26v11M37 25v12M41 23v13" stroke="#6b4426" stroke-width="2" stroke-linecap="round"/><path d="M17 15c4-6 9-4 13-3 6 1 13 1 14 7 1 7-5 9-12 9-8 0-14-1-16-6z" fill="#7a4e2c" ${LN}/><path d="M18 14c-4-2-7-1-9 2L3 23c-1 3 2 5 5 4l6-2c4-1 6-3 7-6z" fill="#7a4e2c" ${LN}/><path d="M12 14C5 15 1 10 2 3c2 3 3 3 4 0 1 4 3 4 4 1 1 3 2 5 3 9zM15 13c-1-5 1-10 7-12-1 3 0 4 3 2-1 4 0 4 2 4-2 4-6 6-11 7z" fill="#ffd98a" stroke="#1a0626" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="18.5" r="1.4" fill="#1a0626"/><path d="M11 26v5" stroke="#1a0626" stroke-width="2.6" stroke-linecap="round"/>`),
+    roo: V(48, 40, `<path d="M29 29c7 6 13 6 17 2" fill="none" stroke="#1a0626" stroke-width="6.6" stroke-linecap="round"/><path d="M29 29c7 6 13 6 17 2" fill="none" stroke="#c9803f" stroke-width="2.8" stroke-linecap="round"/><path d="M26 34H14" stroke="#1a0626" stroke-width="5" stroke-linecap="round"/><path d="M18 12c6 1 9 5 11 9 4 7 2 14-5 14s-11-5-10-12c.5-4 1-7 0-9z" fill="#c9803f" ${LN}/><path d="M17 21c-1 4-1 9 3 11 3-2 3-8 0-11z" fill="#f0c896"/><path d="M19 13c1-4-1-7-4-8L14 1l-3 4c-3 1-6 4-8 7 0 3 3 4 6 3 4 1 8 1 10-2z" fill="#c9803f" ${LN}/><path d="M15 21l-5 3" stroke="#1a0626" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="8.5" r="1.4" fill="#1a0626"/>`)
+  };
   const ICON2 = {
     treat: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#ffb05c"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5 2.6 2.6 0 1 0-2.6 2.6" stroke="#8a4a10" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
     polish: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#e8ecff"/></svg>',
@@ -778,7 +832,7 @@
     const newDay = s.vd !== ymd(new Date());
     el.classList.add('spp'); el.classList.toggle('big', !!opt.big);
     const src = opt.img || 'media/rooster.png';
-    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="" draggable="false">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy">${DISC}</span><span class="cloth" data-r="cloth" aria-hidden="true">${SPONGE}</span><span class="fx" data-r="fx"></span>`;
+    const inner = `<span class="bod" data-r="bod"><span class="pose" data-r="pose"><img src="${src}" alt="" draggable="false">${LID}<span class="rust"></span><span class="rusp"></span><span class="gleam"></span><span data-r="wear"></span><span class="towel" data-r="towel"></span></span><span class="sc" data-r="bon" aria-hidden="true"></span><span class="think" data-r="want" aria-hidden="true"></span></span><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="toy" data-r="toy">${DISC}</span><span class="cloth" data-r="cloth" aria-hidden="true">${SPONGE}</span><span class="sc" data-r="sc" aria-hidden="true"></span><span class="fx" data-r="fx"></span>`;
     const B = (a, ic, lab, aria, x) => `<button type="button" data-a="${a}" aria-label="${aria}"${x || ''}>${ic}<span>${lab}</span></button>`;
     el.innerHTML = `<div class="hd"><p class="k">${t.kick}</p><h2 class="t">${t.title}</h2><p class="d" data-r="day"></p></div>
 <div class="stage">${opt.big ? `<button type="button" class="pet" data-r="pet" aria-label="${t.tap}">${inner}</button>` : `<div class="pet" data-r="pet">${inner}</div>`}<p class="chip" data-r="st"></p><span class="hap" data-r="hap" aria-hidden="true"></span></div>
@@ -919,10 +973,10 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
         e.querySelector('.fs').innerHTML = g ? `<b>${esc(nm(x)[0])}.</b> ${esc(nm(x)[1])} <small>${esc(t.fOn(g))}</small>` : `<b>${t.fMiss}.</b> ${x[6] ? t.fSeason + '.' : ''}`;
       }));
     }
-    function maybeFind() {
+    function maybeFind(ms) {
       if (s.food < 50 || s.water < 50) return;
       const f = findToday(); if (!f) return;
-      setTimeout(() => { said = asleep() ? t.fNewZ : t.fNew; draw(); drawFinds(true); snd('gift'); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} }, 700);
+      setTimeout(() => { say(asleep() ? t.fNewZ : t.fNew, 6000); drawFinds(true); snd('gift'); try { window.dispatchEvent(new CustomEvent('sp-loyal')); } catch (e) {} }, ms || 700);
     }
 
     // ---- Movement. All of it is skipped when the visitor has asked for less motion.
@@ -937,7 +991,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       squat: [[{ transform: 'none' }, { transform: 'translateY(9%) scale(1.04,.92)', offset: .3 }, { transform: 'translateY(9%) scale(1.04,.92)', offset: .85 }, { transform: 'none' }], 1800],
       lean: [[{ transform: 'none' }, { transform: 'rotate(7deg) translateX(4%)', offset: .3 }, { transform: 'rotate(7deg) translateX(4%)', offset: .8 }, { transform: 'none' }], 1600]
     };
-    function anim(n) { if (RM || !KF[n]) return; try { r('bod').animate(KF[n][0], { duration: KF[n][1], easing: 'ease-in-out' }); } catch (e) {} }
+    function anim(n) { if (RM || !KF[n]) return; try { animA = r('bod').animate(KF[n][0], { duration: KF[n][1], easing: 'ease-in-out' }); } catch (e) {} }
     function pop(ch, cls, x, y) { const b = document.createElement('b'); b.textContent = ch; if (cls) b.className = cls; if (x != null) { b.style.left = x + '%'; b.style.top = y + '%'; } r('fx').appendChild(b); setTimeout(() => b.remove(), 1500); }
     const emote = ch => pop(ch, 'em');
     function sparkle(n) { for (let i = 0; i < n; i++) setTimeout(() => pop('✦', 'tw', 25 + Math.random() * 55, 15 + Math.random() * 60), i * 120); }
@@ -947,16 +1001,16 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     // Which way he faces: 1 to the right, -1 to the left. The frisbee, the sponge and the crow are all drawn for a rooster facing right, and turned around when he is.
     const facing = () => el.dataset.s === 'tolerant' ? -1 : 1;
     // Keyframes that say when, in milliseconds: [ms, x, y, turn, size, opacity]. x and y are the middle of the thing, as a part of his stage; past 0 and 1 is beside him.
-    function route(e, steps, d) {
-      const W = pet.clientWidth, w = e.offsetWidth, h = e.offsetHeight, end = steps[steps.length - 1][0];
+    function route(e, steps, d, box) {
+      const W = box || pet.clientWidth, w = e.offsetWidth, h = e.offsetHeight, end = steps[steps.length - 1][0];
       return steps.map(([ms, x, y, rot, sc, op]) => ({ offset: ms / end, transform: `translate(${((d < 0 ? 1 - x : x) * W - w / 2).toFixed(1)}px,${(y * W - h / 2).toFixed(1)}px) rotate(${(rot || 0) * d}deg) scale(${sc == null ? 1 : sc})`, opacity: op == null ? 1 : op }));
     }
     // The same for him: [ms, x, y, turn, width, height], where x and y are parts of the stage too, so that he can meet the frisbee in the air.
     let bodA = null;
-    function move(steps, d) {
+    function move(steps, d, eased) {
       if (RM || !r('bod').animate) return;
       const W = pet.clientWidth, end = steps[steps.length - 1][0]; if (bodA) bodA.cancel();
-      bodA = r('bod').animate(steps.map(([ms, x, y, rot, sx, sy]) => ({ offset: ms / end, transform: `translate(${((x || 0) * W * d).toFixed(1)}px,${((y || 0) * W).toFixed(1)}px) rotate(${(rot || 0) * d}deg) scale(${sx || 1},${sy || 1})` })), { duration: end, easing: 'linear' });
+      bodA = r('bod').animate(steps.map(([ms, x, y, rot, sx, sy], i) => ({ offset: ms / end, transform: `translate(${((x || 0) * W * d).toFixed(1)}px,${((y || 0) * W).toFixed(1)}px) rotate(${(rot || 0) * d}deg) scale(${sx || 1},${sy || 1})`, easing: eased ? EASE[steps[i][6]] || 'ease-in-out' : 'linear' })), { duration: end, easing: 'linear' });
     }
     // The frisbee: over his head in a long curve, then whatever he decides. His thought waits until it has landed, so nothing is in its way.
     // Returns how long to wait before saying what he did.
@@ -976,13 +1030,270 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       const steps = FLY.concat(g.toy), end = steps[steps.length - 1][0];
       toyA = e.animate(route(e, steps, d), { duration: end, easing: 'linear' }); flyT = setTimeout(() => el.classList.remove('fly'), end);
       el.classList.add('whirl'); whirlT = setTimeout(() => el.classList.remove('whirl'), g.still || 1550);   // it stops turning when it is caught or lands
-      if (g.bod) move(g.bod, d); if (g.look) setTimeout(() => anim('look'), g.look);
-      snd('whoosh'); setTimeout(() => { if (window.SPSound) SPSound.play('whoosh', d); }, 750); setTimeout(() => snd(o === 'peck' ? 'tap' : 'pop'), o === 'peck' ? 1830 : 1400);
+      if (g.bod) move(g.bod, d); const later = (f, ms) => { if (tossed) tossed.T.push(setTimeout(f, ms)); }; if (g.look) later(() => anim('look'), g.look);
+      snd('whoosh'); later(() => { if (window.SPSound) SPSound.play('whoosh', d); }, 750); later(() => snd(o === 'peck' ? 'tap' : 'pop'), o === 'peck' ? 1830 : 1400);
       return g.say;
     }
 
+    const pet = r('pet');
+    // ---- Small scenes. Every care button has a few, and which one it is decides what he says. A scene owns its things, timers and movements, so the next button can always sweep it away.
+    // q.at(ms, f), q.snd(ms, name, x), q.bod(steps), q.prop(picture, width, shape, steps, {on, turn, move, still}), q.bits(ms, kind, how many, x, y, {...}).
+    // Steps are written as for the frisbee, with one thing more at the end: i, o or l for how it moves on from there (slow start, slow stop, even).
+    let sc = null, crowTill = 0, tossed = null, animA = null;
+    const EASE = { i: 'ease-in', o: 'ease-out', l: 'linear' };
+    function endScene() {
+      if (!sc) return; const q = sc; sc = null; q.T.forEach(clearTimeout); q.A.forEach(a => a.cancel()); q.N.forEach(n => n.remove());
+      el.classList.remove('fly'); r('towel').classList.remove('wait'); clearTimeout(blinkT); blinkT = 0; draw(); levelUp(q.lv);
+    }
+    // Everything else he was in the middle of stops, but a crow is always finished.
+    function hush(polishing) {
+      endScene();
+      if (toyA) { toyA.cancel(); toyA = null; } clearTimeout(flyT); clearTimeout(whirlT); el.classList.remove('fly', 'whirl');
+      if (tossed) { const x = tossed; tossed = null; x.T.forEach(clearTimeout); levelUp(x.lv); }
+      if (!polishing && job) { polished(); away(); }
+      if (animA) { animA.cancel(); animA = null; } if (bodA && Date.now() >= crowTill) { bodA.cancel(); bodA = null; }
+    }
+    function scene(ms, lv) {
+      hush(); const w = Math.max(0, crowTill - Date.now()), d = facing(), q = sc = { T: [], A: [], N: [], lv, d }, W = pet.clientWidth;
+      busy = Date.now() + w + ms + 1500; el.classList.add('fly');
+      q.at = (t, f) => { q.T.push(setTimeout(f, w + t)); return q; };
+      q.snd = (t, n, x) => q.at(t, () => { if (window.SPSound) SPSound.play(n, x); });
+      q.say = (t, line, n) => q.at(t, () => say(line, n));
+      q.face = (t, f, n) => q.at(t, () => face(f, n));
+      q.bod = steps => q.at(0, () => move(steps, d, true));
+      q.prop = (pic, size, shape, steps, o) => {
+        o = o || {}; const e = document.createElement('i'), box = r(o.on || 'sc'); if (RM && o.move) return e;
+        e.className = 'pz'; e.style.width = size * 100 + '%'; e.style.aspectRatio = shape; e.innerHTML = pic; if (o.turn && d < 0) e.firstElementChild.style.transform = 'scaleX(-1)';
+        box.appendChild(e); q.N.push(e); if (!e.animate) return e;
+        if (RM) { const transform = route(e, [[1].concat(o.still || steps[steps.length >> 1].slice(1))], d, box.clientWidth)[0].transform; q.A.push(e.animate([{ transform, opacity: 0 }, { transform, opacity: 1, offset: .1 }, { transform, opacity: 1, offset: .9 }, { transform, opacity: 0 }], { duration: ms, delay: w })); return e; }
+        q.A.push(e.animate(route(e, steps, d, box.clientWidth).map((k, i) => Object.assign(k, { easing: EASE[steps[i][6]] || 'ease-in-out' })), { duration: steps[steps.length - 1][0], delay: w })); return e;
+      };
+      // Part of a thing that changes while it is there: the food in the bowl, a page that turns.
+      q.part = (e, css, frames, t, dur) => { const n = e.querySelector(css); if (n && n.animate && !RM) q.A.push(n.animate(frames, { duration: dur, delay: w + t, fill: n._on ? 'forwards' : 'both', easing: 'ease-in-out' })); if (n) n._on = 1; };
+      // Crumbs, drops, sugar and hearts: thrown up from a point, and down again. o: {vx sideways, sp spread, up, g gravity, w how wide it starts, ms, gap between them, ch a letter}
+      q.bits = (t, cls, n, x, y, o) => { if (RM) return q; o = o || {}; return q.at(t, () => {
+        for (let i = 0; i < n; i++) {
+          const b = document.createElement('i'), R = Math.random, x0 = ((d < 0 ? 1 - x : x) + (R() - .5) * (o.w || 0)) * W, vx = ((o.vx || 0) * d + (R() - .5) * (o.sp == null ? .6 : o.sp)) * W, up = (o.up == null ? .35 : o.up) * W * (.6 + R() * .8), g = (o.g == null ? .7 : o.g) * W, turn = cls === 'rain' ? 0 : (R() - .5) * 500 * (o.ch ? .1 : 1);
+          b.className = 'bit ' + cls; if (o.ch) b.textContent = o.ch; r('sc').appendChild(b); q.N.push(b); if (!b.animate) return;
+          b.animate([0, .06, .25, .45, .65, .85, 1].map(p => ({ offset: p, transform: `translate(${(x0 + vx * p).toFixed(1)}px,${(y * W - up * p + g * p * p).toFixed(1)}px) rotate(${(turn * p).toFixed(0)}deg)`, opacity: p && p < 1 ? 1 : 0 })), { duration: (o.ms || 700) * (.8 + R() * .4), delay: i * (o.gap || 0) }).onfinish = () => b.remove();
+        }
+      }); };
+      q.at(ms, endScene); return q;
+    }
+    // Things he does in many of them. A peck in the bowl, a look at you, a shiver.
+    const DOWN = t => [t, .1, .09, 44, 1.02, .98], HALF = t => [t, .07, .05, 26], STARE = (t, n) => [t, 0, .02, 0, n || 1.3, n || 1.3];
+    const SHIVER = (t, n, a) => Array.from({ length: n }, (x, i) => [t + i * 60, 0, 0, (i % 2 ? 1 : -1) * (a || 5)]).concat([[t + n * 60]]);
+    // The bowl slides in, stands in front of him, and goes again.
+    const BOWLAT = [.99, .87];
+    const bowlIn = [[0, 1.36, .87, 0, 1, 0, 'o'], [90, 1.28, .87, 3, 1, 1, 'o'], [300, .95, .87, -4], [420, 1.0, .87, 2], [520, ...BOWLAT]], bowlOut = t => [[t, ...BOWLAT], [t + 90, .96, .87, -3, 1, 1, 'i'], [t + 380, 1.34, .87, 4, 1, 0]];
+    const grains = (q, b) => { q.snd(180, 'clank', .5).snd(520, 'grain').bits(480, 'grain', 14, .99, -.02, { up: 0, g: .84, sp: .06, w: .2, ms: 420, gap: 32 }); q.part(b, '.fill', [{ transform: 'scale(.3,0)' }, { transform: 'none' }], 700, 420); };
+
+    function feedScene(o, line, lv, eyes) {
+      const eat = [[0], [250, -.02, 0, -4], [520], [900, -.02, 0, -6], DOWN(1020), HALF(1150), DOWN(1270), HALF(1400), DOWN(1520), HALF(1640), DOWN(1750)], up = [[1950, 0, 0, -4, .98, 1.03], [2080, 0, .01, 0, 1.04, .95], [2220, 0, 0, 0, .98, 1.03], [2360, 0, .01, 0, 1.03, .96], [2500]];
+      const pecks = q => { [1020, 1270, 1520, 1750].forEach((t, i) => q.snd(t, 'peck', i).bits(t, 'grain', 4, .99, .78, { up: .4, sp: .7, ms: 520 })); };
+      let q, b;
+      if (o === 'hat') {
+        q = scene(3500, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat([[1750, ...BOWLAT], [1900, 1.08, .3, -70, 1, 1, 'l'], [2050, .84, -.1, -140, 1, 1, 'i'], [2200, .655, .1, -180], [2290, .655, .07, -174], [2380, .655, .1, -180], [2950, .655, .1, -180, 1, 1, 'i'], [3150, .98, .3, -260, 1, 1, 'i'], [3300, 1.16, .84, -350, 1, 1, 'o'], [3400, 1.22, .76, -365], [3500, 1.3, .86, -360, 1, 0]]), { still: BOWLAT });
+        grains(q, b); pecks(q); q.bod(eat.concat([[1900, -.01, -.02, -14, 1, 1.03], [2200, 0, .035, 0, 1.06, .9], [2330, 0, -.01], [2430], [2900], [3020, 0, .02, 12], [3200, 0, 0, -4], [3500]]));
+        q.part(b, '.fill', [{ transform: 'none' }, { transform: 'scale(.5,0)' }], 1050, 650); q.snd(1800, 'whoosh', q.d).snd(2200, 'clank', 1).snd(3300, 'clank', .7).face(2230, 'shut', 260).face(2500, 'brow', 700).say(2230, line, 6000);
+        return 3500;
+      }
+      if (o === 'kick') {
+        q = scene(2950, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat([[2150, ...BOWLAT, 0, 1, 1, 'l'], [2300, 1.14, .5, 120, .95, 1, 'l'], [2480, 1.36, .2, 330, .8, 0]]), { still: BOWLAT });
+        grains(q, b); pecks(q); q.bod(eat.concat([[1900], [2050, -.05, .02, -14, 1.03, .96, 'i'], [2150, .06, -.05, 12, .98, 1.03, 'o'], [2350, 0, .02, 0, 1.03, .96], [2500], [2950]]));
+        q.part(b, '.fill', [{ transform: 'none' }, { transform: 'scale(.5,0)' }], 1050, 650); q.snd(2150, 'clank', 1).snd(2720, 'clank', .25).say(2200, line, 6000).face(2720, 'joy', 600);
+        return 2950;
+      }
+      if (o === 'full') {   // pushes it away, thinks, and eats it all in one go
+        q = scene(3300, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat([[900, ...BOWLAT], [1250, 1.18, .87, 3], [1900, 1.18, .87, 0], [2100, ...BOWLAT], [2700, ...BOWLAT], [3000, 1.34, .87, 4, 1, 0]]), { still: BOWLAT });
+        grains(q, b); q.bod([[0], [800], [950, .02, .05, 20], [1250, .14, .06, 22], [1500], [1600], [1850], [1980, .14, .06, 22], [2100, -.02, .02, 8], DOWN(2230), DOWN(2430), [2560, 0, 0, -10, .96, 1.05], [2700, 0, .02, 0, 1.12, .97], [2950, 0, .02, 0, 1.1, .98], [3300]]);
+        q.part(b, '.fill', [{ transform: 'none' }, { transform: 'scale(.5,0)' }], 2230, 180); q.snd(1000, 'slide').snd(1950, 'slide').snd(2230, 'peck', 0).snd(2330, 'peck', 2).snd(2580, 'gulp').bits(2230, 'grain', 9, .99, .78, { up: .5, sp: .9 }).face(1400, 'brow', 500).say(1300, line, 6000);
+        return 3300;
+      }
+      if (o === 'stare') {  // he stops in the middle of it
+        q = scene(3100, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat(bowlOut(2700)), { still: BOWLAT });
+        grains(q, b); q.bod([[0], [900], DOWN(1020), HALF(1150), DOWN(1270), [1400, .1, .09, 40], [1750, .1, .09, 40], [2150, 0, .02, 0, 1.24, 1.24], [2800, 0, .02, 0, 1.28, 1.28], [3100]]);
+        q.snd(1020, 'peck', 0).snd(1270, 'peck', 1).snd(2150, 'cluck').bits(1020, 'grain', 4, .99, .78, { up: .4 }).face(1400, 'brow', 1650).say(1450, line, 6000);
+        return 3100;
+      }
+      if (o === 'sleep') {
+        q = scene(3300, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat(bowlOut(2900)), { still: BOWLAT });
+        grains(q, b); q.bod([[0], [900], DOWN(1500), [1750, .09, .08, 38], DOWN(1950), [2200, .09, .08, 38], DOWN(2400), [3100], [3300]]); q.snd(1500, 'peck', 0).snd(1950, 'peck', 1).snd(2400, 'snore').bits(1500, 'grain', 3, .99, .78, { up: .3 }).bits(1950, 'grain', 3, .99, .78, { up: .3 });
+        q.part(b, '.fill', [{ transform: 'none' }, { transform: 'scale(.6,.3)' }], 1500, 900); q.say(700, line, 6000);
+        return 3300;
+      }
+      q = scene(2700, lv); b = q.prop(PIC.food, .36, 72 / 34, bowlIn.concat(bowlOut(2250)), { still: BOWLAT });
+      grains(q, b); pecks(q); q.bod(eat.concat(up, [[2700]])); q.part(b, '.fill', [{ transform: 'none' }, { transform: 'scale(.5,0)' }], 1050, 750); q.say(1000, line, 6000).face(1900, 'shut', 600);
+      return 2700;
+    }
+
+    function waterScene(o, line, lv) {
+      const ms = { sip: 2700, stare: 3400, gargle: 3500, splash: 3300, wet: 2900, duck: 3200, sleep: 3400 }[o] || 2700, q = scene(ms, lv), out = bowlOut(ms - 420);
+      const b = q.prop(PIC.water, .36, 72 / 34, bowlIn.concat(out), { still: BOWLAT }), nod = [[0], [250, -.02, 0, -4], [1000, -.02, 0, -6]];
+      q.snd(180, 'clank', .5);
+      // A jug from above, for a bowl that is empty.
+      if (o !== 'wet' && o !== 'duck') {
+        q.prop(PIC.jug, .3, 1, [[0, 1.2, -.1, 20, .7, 0, 'o'], [420, 1.13, .02, 0], [560, 1.13, .02, -52], [980, 1.13, .02, -58], [1100, 1.13, .02, 0, 1, 1, 'i'], [1300, 1.2, -.14, 10, .8, 0]], { turn: true, move: true });
+        const s = q.prop('<span class="strm"><b></b></span>', .045, .06, [[0, .965, .45, 0, 1, 1], [1300, .965, .45, 0, 1, 1]], { move: true }); q.part(s, 'b', [{ transform: 'translateY(-101%)' }, { transform: 'none', offset: .25 }, { transform: 'none', offset: .75 }, { transform: 'translateY(101%)' }], 560, 640);
+        q.part(b, '.fill', [{ transform: 'scale(.3,0)' }, { transform: 'none' }], 680, 480); q.snd(580, 'pour').bits(720, 'drop', 7, .965, .8, { up: .3, sp: .6, ms: 460, gap: 60 });
+      }
+      const sip = nod.concat([DOWN(1200), [1340, .1, .1, 46], DOWN(1450)]), drip = t => q.bits(t, 'drop', 4, .98, .76, { up: .35, sp: .6, ms: 480 });
+      const back = (t, n) => [[t, -.03, -.02, -26, 1, 1.03], ...Array.from({ length: n }, (x, i) => [[t + 130 + i * 230, -.03, .0, -24, 1.04, .97], [t + 240 + i * 230, -.03, -.02, -27, 1, 1.03]]).flat()];
+      if (o === 'sip' || o === 'stare') {
+        q.bod(sip.concat(back(1680, 2), o === 'stare' ? [[2350], STARE(2650), STARE(3100, 1.33), [3400]] : [[2400], [2700]])); q.snd(1200, 'peck', 3).snd(1450, 'peck', 3).snd(1800, 'gulp').snd(2030, 'gulp').face(1650, 'shut', 600).say(o === 'stare' ? 2450 : 1300, line, 6000); drip(1200); drip(1450);
+        if (o === 'stare') q.face(2400, 'brow', 900).bits(2900, 'drop', 1, .86, .34, { up: 0, sp: 0, g: .5, ms: 500 }).snd(3250, 'drip');
+      } else if (o === 'gargle') {
+        q.bod(sip.concat([[1650, -.04, -.02, -30, 1, 1.03]], Array.from({ length: 14 }, (x, i) => [1730 + i * 80, -.04, -.02 + (i % 2) * .008, -30 + (i % 2 ? 2.5 : -2.5), 1, 1.03]), [[2900, -.03, 0, -24, 1.05, .96], [3050], [3500]]));
+        q.snd(1200, 'peck', 3).snd(1700, 'gargle').snd(2900, 'gulp').face(1650, 'shut', 1350).say(1800, line, 6000); drip(1200);
+        for (let i = 0; i < 7; i++) q.at(1750 + i * 150, () => suds(q.d < 0 ? .34 : .66, .05, 1)); [0, 1, 2].forEach(i => q.at(1850 + i * 320, () => { if (!RM) pop('♪', 'tw', q.d < 0 ? 22 - i * 9 : 78 + i * 9, -2 + (i % 2) * 8); }));
+      } else if (o === 'splash') {
+        q.bod(nod.concat([[1180, .1, .12, 52, 1.04, .95], [1400, .1, .1, 48], [1600, 0, 0, -6]], SHIVER(1700, 13, 9), [[2650, 0, .02, 0, 1.05, .94], [2800], [3300]]));
+        q.snd(1180, 'splash').snd(1700, 'shake').bits(1180, 'drop', 16, .97, .74, { up: .95, sp: 1.3, g: 1, ms: 800 }).face(1180, 'shut', 420).face(1700, 'shut', 800).say(2450, line, 6000).face(2600, 'joy', 650);
+        [0, 1, 2, 3].forEach(i => q.bits(1720 + i * 190, 'drop', 7, .52, .4, { up: .45, sp: 2.1, g: .75, w: .5, ms: 620 }));
+        [.2, .62, .84].forEach((x, i) => q.prop('<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z" fill="#8fe9ff" fill-opacity=".75" stroke="#fff" stroke-opacity=".7"/><ellipse cx="7" cy="17" rx="2" ry="3.4" fill="#fff" fill-opacity=".85"/></svg>', .1, 20 / 26, [[1700 + i * 170, x, .2 + i * .12, 0, .2, 0], [1780 + i * 170, x, .2 + i * .12, 0, 1.25], [2200 + i * 120, x, .24 + i * .12, 0, 1, 1, 'i'], [3250, x, .92, 0, .9, 0]], { move: true }));
+      } else if (o === 'wet') {      // he looks at it, and it answers
+        q.bod([[0], [700], [1000, .06, .05, 24], [1500, .06, .05, 24], [1580, .02, -.02, 6], [1900, .06, .05, 24], [2300], [2900]]); q.snd(1480, 'blub').say(900, line, 6000).face(1520, 'brow', 700); q.at(1480, () => suds(q.d < 0 ? .02 : .98, .72, 1));
+      } else if (o === 'duck') {
+        const bob = (t, n) => Array.from({ length: n }, (x, i) => [t + i * 260, .985, .7 + (i % 2) * .02, i % 2 ? 6 : -6]);
+        q.prop(PIC.duck, .23, 1, [[0, 1.35, .7, 0, 1, 0, 'o'], [90, 1.27, .7, 4, 1, 1, 'o'], [300, .945, .7, -10], [420, .995, .7, 6], ...bob(520, 4), [1420, .985, .72, 0], [1480, .985, .78, 0, .9], [1620, .985, .69, 0, 1.06], [1900, .985, .72, 0], [1960, .985, .78, 0, .9], [2100, .985, .69, 0, 1.06], ...bob(2200, 3), [2780, .985, .7], [2870, .955, .7, -4, 1, 1, 'i'], [3160, 1.33, .7, 5, 1, 0]], { turn: true, still: [.985, .7] });
+        q.bod([[0], [900], [1150, .02, .02, 12], [1350, .02, .02, 12], [1480, .07, .0, 32], [1650, 0, 0, -4], [1830, 0, 0, 4], [1960, .07, .0, 32], [2120], STARE(2500, 1.2), STARE(2850, 1.2), [3200]]); q.snd(1480, 'duck').snd(1960, 'duck').face(2350, 'brow', 800).say(1650, line, 6000);
+      } else {                        // asleep: he breathes out, and the water notices
+        q.bod([[0], [1200], [1700, .1, .1, 46], [2700, .1, .1, 46], [3200], [3400]]); q.snd(1850, 'gargle').say(800, line, 6000); for (let i = 0; i < 6; i++) q.at(1850 + i * 160, () => suds(q.d < 0 ? .02 : .98, .74, 1));
+      }
+      return ms;
+    }
+
+    // A mitten, knitted somewhere north of Borlänge. It comes from above, or from both sides.
+    function loveScene(o, line, lv, hearts) {
+      const ms = { pat: 2300, blush: 2600, lean: 2600, dodge: 2700, reach: 2900, deny: 3000, coo: 2700, hug: 2900, angry: 2300, enough: 2500 }[o] || 2300, q = scene(ms, lv);
+      const M = (steps, x) => q.prop(PIC.mitten, .3, 44 / 58, steps, Object.assign({ turn: true, still: [.9, .0, 34] }, x)), IN = [[0, 1.2, -.34, 40, .9, 0, 'o'], [280, .93, -.1, 34]], hi = [.92, -.09, 36], lo = [.88, -.02, 32], OUT = t => [[t, .93, -.1, 34, 1, 1, 'i'], [t + 280, 1.2, -.34, 40, .9, 0]];
+      const pats = ts => ts.flatMap(t => [[t - 110, ...hi], [t, ...lo], [t + 130, ...hi]]), squash = ts => ts.flatMap(t => [[t - 70], [t + 20, 0, .035, 2, 1.06, .9], [t + 150, 0, -.01, 0, .99, 1.02]]);
+      const pat = (t, n) => q.snd(t, 'pat', n).bits(t, 'hrt', 2, .7, .06, { ch: '♥', up: .32, g: .05, sp: .5, ms: 1000 });
+      q.snd(300, 'love');
+      if (o === 'pat' || o === 'blush' || o === 'coo') {
+        const ts = o === 'pat' ? [420, 760, 1100, 1440] : [420, 780]; M(IN.concat(pats(ts), OUT(ts[ts.length - 1] + 220))); ts.forEach(pat); q.face(400, 'shut', ts[ts.length - 1] - 200);
+        if (o === 'pat') q.bod([[0]].concat(squash(ts), [[1800], [2300]])).say(700, line);
+        if (o === 'blush') { q.bod([[0]].concat(squash(ts), [[1150], [1350, 0, .01, -2, 1.03, .98], [2200, 0, .01, -2, 1.03, .98], [2600]])).say(1100, line).face(1250, 'joy', 1100); q.prop('<span class="blsh"></span>', .5, 1, [[900, .68, .14, 0, .3, 0], [1300, .68, .14, 0, 1], [1600, .68, .14, 0, .85], [1900, .68, .14, 0, 1.05], [2550, .68, .14, 0, .6, 0]], { on: 'bon', still: [.68, .14] }); }
+        if (o === 'coo') { q.bod([[0]].concat(squash(ts), [[1200, 0, .02, 4, 1.05, .95], [1450, -.01, -.02, -8, .98, 1.04], [1900, -.01, -.02, -8, .98, 1.04], [2150], [2700]])).snd(1400, 'coo').say(1500, line, 6500).face(1350, 'joy', 1000); q.at(1450, () => { if (!RM) pop('♪', 'tw', q.d < 0 ? 4 : 96, 14); }); }
+      } else if (o === 'lean') {      // it strokes him from the comb and down the back of his neck
+        const L = hearts ? 13 : 6; M([[0, 1.0, -.34, 30, .9, 0, 'o'], [320, .74, -.06, 14], [420, .72, -.05, 12], [820, .5, .2, -18], [960, .58, .02, 0], [1120, .72, -.05, 12], [1520, .5, .2, -18], [1660, .58, .02, 0], [1820, .72, -.05, 12, 1, 1, 'i'], [2150, .98, -.34, 26, .9, 0]], { still: [.72, -.05, 12] });
+        q.bod([[0], [400, 0, .01], [820, -.03, .015, -L, 1.02, .97], [1120, 0, 0, -L / 2], [1520, -.03, .015, -L, 1.02, .97], [2000, -.02, .01, -L * .7], [2300], [2600]]).snd(430, 'rub').snd(1130, 'rub').face(500, 'shut', 1500).say(900, line).bits(800, 'hrt', hearts ? 4 : 1, .6, .05, { ch: '♥', up: .35, g: .05, ms: 1100, gap: 120 }).bits(1500, 'hrt', hearts ? 4 : 2, .6, .05, { ch: '♥', up: .35, g: .05, ms: 1100, gap: 120 });
+      } else if (o === 'dodge' || o === 'reach') {
+        const air = [[420, .94, .0, 34], [540, .92, -.1, 36], [760, .94, .0, 34], [880, .92, -.1, 36]], far = o === 'reach';
+        M(IN.concat(air, far ? [[1300, .92, -.1, 36], [1650, .74, .06, 56], [1780, .7, .13, 58], [1900, .74, .05, 56], [2050, .7, .13, 58], [2200, .76, .02, 54, 1, 1, 'i'], [2550, 1.2, -.34, 40, .9, 0]] : [[1500, .92, -.1, 36], [1620, .93, -.12, 28], [1740, .92, -.1, 40], [1900, .93, -.12, 34, 1, 1, 'i'], [2250, 1.2, -.34, 40, .9, 0]]));
+        q.bod([[0], [200], [380, -.17, .01, -9, 1.02, .98, 'o'], [1200, -.17, .01, -9], ...(far ? [[1780, -.15, .03, -5, 1.03, .95], [1900, -.15, .01, -6], [2050, -.15, .03, -5, 1.03, .95], [2250, -.15, .01, -6]] : [[2100, -.17, .01, -9]]), [ms - 250], [ms]]).snd(230, 'cluck').snd(420, 'whiff').snd(760, 'whiff').face(300, 'brow', 1100).say(500, line); if (far) { q.snd(1780, 'pat', 1).snd(2050, 'pat', 2).face(1700, 'shut', 600).bits(2050, 'hrt', 1, .5, .08, { ch: '♥', up: .3, g: .05, ms: 1000 }); }
+      } else if (o === 'deny') {      // one second on your hand, and then nothing has happened
+        M([[0, 1.36, .72, 118, .9, 0, 'o'], [420, 1.0, .47, 112], [620, .95, .47, 112], [700, .95, .5, 112], [1750, .95, .5, 112], [1850, 1.0, .5, 116], [2100, 1.02, .5, 116, 1, 1, 'i'], [2400, 1.36, .72, 118, .9, 0]], { still: [.95, .5, 112] });
+        q.bod([[0], [450], [700, .03, .05, 17, 1.02, .98], [1700, .03, .055, 18, 1.02, .98], [1800, -.08, -.03, -10, .97, 1.05], [1950, -.05, 0, 0, -1, 1], [2650, -.05, 0, 0, -1, 1], [2800], [3000]]).face(650, 'shut', 1080).face(1800, 'brow', 1000).snd(1800, 'cluck').say(1000, line, 6500).bits(900, 'hrt', 3, .7, .08, { ch: '♥', up: .35, g: .05, ms: 1000, gap: 230 });
+      } else if (o === 'hug') {
+        const squeeze = (x, y, rot, s) => q.prop(PIC.mitten, .32, 44 / 58, [[0, .5 + s * .95, y, rot, 1, 0, 'o'], [380, .5 + s * .6, y, rot], [520, .5 + s * x, y, rot], [640, .5 + s * (x - .02), y, rot], [1500, .5 + s * (x - .03), y, rot], [1650, .5 + s * .6, y, rot, 1, 1, 'i'], [2000, .5 + s * .95, y, rot, 1, 0]], { still: [.5 + s * x, y, rot] });
+        squeeze(.38, .56, -90, -1); const m2 = squeeze(.36, .6, 90, 1); if (m2.firstElementChild) m2.firstElementChild.style.transform = 'scaleX(-1)';
+        q.bod([[0], [450], [560, 0, .0, 0, .9, 1.05], [700, 0, 0, 0, .86, 1.08], [1000, 0, 0, 2, .85, 1.09], [1300, 0, 0, -2, .85, 1.09], [1500, 0, 0, 0, .86, 1.08], [1640, 0, .02, 0, 1.1, .9], [1780, 0, -.01, 0, .97, 1.03], [1900], STARE(2250, 1.15), STARE(2650, 1.15), [2900]]).snd(540, 'duck').snd(1600, 'boing').face(560, 'shut', 950).face(2000, 'brow', 700).say(1000, line, 6500).bits(600, 'hrt', 9, .55, .1, { ch: '♥', up: .6, g: .25, sp: .9, ms: 1100, gap: 90 });
+      } else if (o === 'angry') {
+        M(IN.concat(pats([520]), OUT(700))); q.bod([[0]].concat(squash([520]), SHIVER(720, 7, 4), [[1350, -.03, 0, -4], [1800, -.03, 0, -4], [2300]])).snd(520, 'pat', 0).snd(760, 'cluck').say(800, line).bits(1300, 'hrt sm', 1, .66, .08, { ch: '♥', up: .35, g: .1, sp: .1, ms: 1100 });
+      } else {                        // he has a reputation
+        M(IN.concat(pats([460]), [[820, .93, -.08, 34], [900, 1.0, -.16, 20, 1, 1, 'o'], [1000, 1.05, -.2, 60], [1300, 1.05, -.2, 46, 1, 1, 'i'], [1650, 1.36, -.36, 60, .9, 0]])); q.bod([[0]].concat(squash([460]), [[760, -.02, .01, -12], [890, .06, -.05, 14, 1, 1.03], [1050], STARE(1500, 1.18), STARE(2100, 1.18), [2500]])).snd(460, 'pat', 0).snd(890, 'tap').snd(930, 'cluck').face(700, 'brow', 1600).say(1000, line);
+      }
+      return ms;
+    }
+
+    // You sulk at him. The weather comes along.
+    function sulkScene(o, line) {
+      const ms = { note: 3000, turn: 3100, stare: 2900, back: 3200 }[o], q = scene(ms, 0), gone = ms - 450;
+      const c = q.prop(PIC.cloud, .52, 80 / 46, [[0, .2, -.16, 0, .4, 0, 'o'], [450, .68, -.04, 0], [900, .71, -.05, 0], [1400, .67, -.04, 0], ...(o === 'back' ? [[1900, .7, -.05, 0, 1, 1, 'i'], [2500, .5, .35, 0, 1.9, 1, 'i'], [2900, .5, .5, 0, 2.6, 0]] : [[gone - 200, .7, -.05, 0, 1, 1, 'i'], [gone + 250, 1.1, -.18, 0, .5, 0]])], { still: [.68, -.04] });
+      const zap = t => { q.prop(PIC.bolt, .2, 20 / 34, [[t, .7, .16, 0, .6, 0], [t + 30, .7, .2], [t + 190, .7, .2], [t + 300, .7, .22, 0, 1, 0]], { move: true }); q.prop('<span class="flsh"></span>', 1.5, 1, [[t, .5, .45, 0, 1, 0], [t + 50, .5, .45, 0, 1, .55], [t + 420, .5, .45, 0, 1, 0]], { move: true }); q.snd(t + 40, 'thunder'); };
+      for (let t = 420; t < (o === 'back' ? 1800 : gone - 250); t += 150) q.bits(t, 'rain', 2, .68, .06, { up: 0, g: .3, sp: 0, w: .38, ms: 330 });
+      q.snd(60, 'hate').snd(420, 'rain', (gone - 600) / 1000); if (!c) return ms;
+      if (o === 'note') {             // he will remember this
+        q.prop(PIC.notes, .26, 40 / 48, [[500, 1.08, 1.05, 10, .8, 0, 'o'], [800, 1.0, .62, 6], [ms - 700, 1.0, .62, 6, 1, 1, 'i'], [ms - 400, 1.08, 1.05, 14, .8, 0]], { still: [1.0, .62, 6] });
+        const n = 14, scr = Array.from({ length: n }, (x, i) => [1000 + i * 90, .985 + (i % 2) * .07, .5 + Math.floor(i / 5) * .055, 18 + (i % 2) * 8]); q.prop(PIC.pen, .1, 14 / 44, [[600, 1.2, .3, 40, 1, 0], [850, 1.0, .48, 22]].concat(scr, [[ms - 700, 1.05, .6, 20, 1, 1, 'i'], [ms - 480, 1.2, .3, 40, 1, 0]]), { still: [1.02, .5, 20] });
+        q.bod([[0], ...SHIVER(200, 5, 3), [800], [950, 0, .02, 10], ...scr.filter((x, i) => i % 2).map(([t], i) => [t, 0, .02, i % 2 ? 9 : 12]), [2400, 0, 0, 0], [ms]]).snd(1000, 'scribble').snd(1500, 'scribble').snd(2000, 'stamp').face(300, 'brow', 2400).say(700, line);
+      } else if (o === 'stare') {
+        zap(900); q.bod([[0], [250, 0, 0, 4], [900], [950, 0, -.05, -6, .95, 1.06], [1100, 0, .02, 0, 1.05, .94], [1250], STARE(1750, 1.34), STARE(2350, 1.4), [2700], [ms]]).face(200, 'brow', 600).face(1200, 'brow', 1450).say(1550, line).snd(1750, 'slowcluck');
+      } else {                        // he turns his back on you, slowly
+        q.bod([[0], ...SHIVER(200, 5, 3), [700], [1050, 0, 0, 0, .7, 1], [1250, 0, 0, 0, -.3, 1], [1550, 0, 0, 0, -1, 1], [1750, 0, .02, 0, -1.02, .97], [1900, 0, 0, 0, -1, 1], [ms - 500, 0, 0, 0, -1, 1], [ms - 350, 0, 0, 0, -.2, 1.02], [ms - 200, 0, 0, 0, 1, 1], [ms]]).face(200, 'brow', ms - 500).say(o === 'back' ? 1500 : 900, line).snd(1650, 'cluck'); if (o === 'back') zap(1500);
+      }
+      return ms;
+    }
+
+    // Every treat has a way of its own into him. Then he has an opinion. how: ok, fav, crave, no, many (he sends it back).
+    function treatScene(id, how, line, lv) {
+      const pic = PIC[id], big = { knacke: .28, kanel: .25, sill: .3, lingon: .24, kottbulle: .19, salmiak: .18 }[id], SH = id === 'sill' ? 56 / 28 : 1, crumb = { kottbulle: 'crumb', sill: 'drop', kanel: 'sug', knacke: 'crumb', salmiak: 'coal', lingon: 'berry' }[id], after = { ok: 900, fav: 1900, crave: 1300, no: 1100 }[how] || 0, BEAK = [.87, .3];
+      const P = (q, steps, x) => q.prop(pic, big, SH, steps, Object.assign({ still: [1.0, .78], turn: true }, x)), IN = [[0, 1.4, .3, -120, .8, 0, 'l'], [60, 1.34, .16, -90, .85, 1, 'o'], [300, 1.08, -.06, -30, 1, 1, 'i']];
+      let q, T, bod, bites = [];
+      if (how === 'many') {
+        q = scene(2300, lv); P(q, IN.concat([[540, .82, .06, 0, 1, 1, 'l'], [760, 1.2, -.2, 200, .9, 1, 'l'], [950, 1.45, .1, 380, .7, 0]])); q.bod([[0], [300, -.02, .04, -6, 1.05, .92], [520, .01, -.1, 6, .96, 1.06], [650, .02, -.06, 12], [850, 0, .03, 0, 1.05, .93], [1000], STARE(1450, 1.15), STARE(1900, 1.15), [2300]]); q.snd(60, 'whoosh', q.d).snd(530, 'boing').face(900, 'brow', 1300).say(800, line, 6000); return 2300;
+      }
+      if (how === 'no') {             // looks at it. Then at you. Then eats it, as a warning.
+        T = 2150; q = scene(T + after, lv); P(q, IN.concat([[560, 1.02, .8, 40, 1, 1, 'o'], [680, 1.01, .74, 48, 1, 1, 'i'], [800, 1.0, .8, 45], [T - 100, 1.0, .8, 45], [T, .96, .7, 45, .3, 0]]), { still: [1.0, .8] });
+        bod = [[0], [750], [1000, .05, .05, 22], [1450, .05, .05, 22], STARE(1700, 1.16), STARE(1950, 1.16), DOWN(T - 60), DOWN(T + 40), [T + 200, -.02, -.01, -12]].concat(SHIVER(T + 320, 7, 7), [[T + after]]); q.bod(bod);
+        q.snd(60, 'whoosh', q.d).snd(560, 'pat', 0).snd(T - 60, 'peck', 0).snd(T + 200, 'gulp').snd(T + 330, 'shake').bits(T, crumb, 5, .97, .74, { up: .4 }).face(900, 'brow', 1150).face(T + 100, 'shut', 700).say(1500, line, 7000); return T + after;
+      }
+      if (id === 'kottbulle') {       // it rolls away from him
+        T = 1500; q = scene(T + after, lv); P(q, [[0, .1, .1, -90, 1, 0, 'i'], [80, .2, .2, 0, 1, 1, 'i'], [300, .72, .86, 200, 1, 1, 'o'], [430, .86, .68, 300, 1, 1, 'i'], [560, 1.0, .86, 400, 1, 1, 'o'], [660, 1.08, .78, 460, 1, 1, 'i'], [760, 1.14, .86, 540, 1, 1, 'o'], [960, 1.2, .86, 620], [1080, 1.19, .86, 610], [1130, 1.12, .7, 610], [1300, 1.02, -.08, 700, 1, 1, 'i'], [1480, .9, .24, 800, .8], [1500, .9, .26, 800, .3, 0]], { still: [1.1, .86] });
+        bod = [[0], [300, -.02, -.05, -8], [450, 0, .02, 10], [560, .04, -.05, 14], [700, .08, .02, 14], [840, .13, -.04, 16], [1000, .2, .09, 40], [1100, .22, .1, 46], [1200, .1, 0, -10], [1350, .02, -.02, -22, 1, 1.04], [1500, .01, -.02, -24, 1, 1.05]];
+        q.snd(300, 'pat', 0).snd(560, 'pat', 1).snd(760, 'pat', 2).snd(1100, 'peck', 0).snd(1500, 'pop').snd(1640, 'gulp'); bites = [];
+      } else if (id === 'sill') {     // slippery
+        T = 1700; q = scene(T + after, lv); P(q, IN.concat([[520, ...BEAK, 0], [600, .87, .3, 14, 1, 1, 'l'], [680, .87, .3, -14, 1, 1, 'l'], [760, .87, .3, 14, 1, 1, 'l'], [840, .87, .3, -10, 1, 1, 'o'], [1020, .98, -.08, 160, 1, 1, 'i'], [1220, ...BEAK, 360], [1290, .87, .3, 374, 1, 1, 'l'], [1360, .87, .3, 346, 1, 1, 'l'], [1430, .86, .26, 320], [T - 60, .84, .24, 290, .7], [T, .82, .26, 290, .2, 0]]));
+        bod = [[0], [350, -.02, .04, -6, 1.04, .93], [520, .01, -.08, 4, .97, 1.05], [640, 0, .01, 5], [720, 0, 0, -5], [800, 0, 0, 5], [900, 0, .03, 8, 1.05, .93], [1020, 0, .02, -14], [1200, .01, -.07, -4, .97, 1.05], [1320, 0, .02, 4], [1430, -.02, 0, -20], [T, -.03, -.01, -28, 1, 1.05]];
+        q.snd(520, 'slap').snd(680, 'slap').snd(840, 'boing').snd(1220, 'slap').snd(1450, 'slurp').snd(T + 120, 'gulp').bits(560, 'drop', 5, .9, .3, { up: .4 }).bits(840, 'drop', 5, .9, .3, { up: .5 }).bits(1240, 'drop', 4, .9, .3, { up: .4 });
+      } else if (id === 'lingon') {   // one berry at a time
+        T = 1650; q = scene(T + after, lv); [0, 1, 2].forEach(i => { const t = i * 420; P(q, [[t, 1.4, .4, 0, .5, 0, 'o'], [t + 60, 1.32, .26, 0, .55, 1, 'o'], [t + 260, 1.1, -.04 - i * .05, 90, .6, 1, 'i'], [t + 500, .86, .24, 180, .55], [t + 530, .84, .26, 180, .2, 0]], { move: i > 0 }); q.snd(t + 40, 'whoosh', q.d).snd(t + 510, 'catch', 2 + i * 2).bits(t + 510, 'berry', 3, .88, .28, { up: .3, ms: 500 }); });
+        bod = [[0], ...[0, 1, 2].flatMap(i => [[300 + i * 420, -.01, .03, -10, 1.04, .94], [500 + i * 420, .01, -.05 - i * .025, -14, .98, 1.05], [600 + i * 420, 0, .02, 0, 1.03, .96]]), [T]]; q.snd(T + 60, 'gulp');
+      } else {                        // in the beak, and then bite by bite
+        T = 1750; const three = [760, 1120, 1480]; q = scene(T + after, lv);
+        P(q, IN.concat([[520, .93, .3, 0], [740, .93, .3, 0], [760, .92, .3, -8, .82], [1100, .92, .3, 0, .82], [1120, .9, .3, 8, .58], [1460, .9, .3, 0, .58], [1480, .88, .3, -8, .32], [T - 40, .86, .29, 0, .3], [T, .84, .28, 0, .1, 0]]));
+        bod = [[0], [350, -.02, .04, -6, 1.04, .93], [520, .01, -.09, 4, .97, 1.05], [660, 0, .02, 0, 1.04, .95], ...three.flatMap(t => [[t - 60, 0, -.01, -6, .99, 1.03], [t, 0, .02, 5, 1.04, .95], [t + 110, 0, 0, -1], [t + 200, 0, .01, 2, 1.02, .98]]), [T]];
+        q.snd(520, 'pop'); three.forEach((t, i) => q.snd(t, id === 'knacke' ? 'crunch' : 'munch', i).bits(t, crumb, id === 'knacke' ? 9 : 6, .93, .32, { up: .32, sp: .8, ms: 650 })); q.snd(T + 100, 'gulp'); q.face(700, 'shut', 380);
+        if (id === 'kanel') q.bits(560, 'sug', 6, .95, .3, { up: .1, sp: .5, ms: 700 });
+        if (id === 'salmiak') { if (how === 'ok') bod = bod.concat([[T + 120, 0, 0, 0, .95, 1.06], ...SHIVER(T + 200, 6, 4)]); [0, 1].forEach(i => q.at(T + 160 + i * 220, () => { if (!RM) { pop('💨', 'tw', q.d < 0 ? 12 : 88, 6); pop('💨', 'tw', q.d < 0 ? 62 : 38, 6); } })); q.snd(T + 160, 'steam'); }
+      }
+      if (!q) return 0;
+      if (how === 'fav') { bod = bod.concat([[T + 250], ...[0, 1, 2, 3, 4, 5].map(i => [T + 380 + i * 190, (i % 2 ? .05 : -.05), i % 2 ? -.05 : -.02, i % 2 ? 10 : -10, 1, 1]), [T + 1560, 0, .03, 26, 1.02, .97], [T + 1720, 0, .03, 26, 1.02, .97], [T + after]]); q.face(T + 200, 'joy', 1700).snd(T + 250, 'jig').bits(T + 300, 'hrt', 6, .55, .08, { ch: '♥', up: .5, g: .15, sp: 1.1, ms: 1100, gap: 170 }); q.at(T + 300, () => { sparkle(5); if (!RM) [0, 1, 2].forEach(i => setTimeout(() => pop('♪', 'tw', 6 + i * 44, 4 + (i % 2) * 8), i * 260)); }); }
+      else if (how === 'crave') { bod = bod.concat([[T + 150, 0, .03, 0, 1.05, .93], [T + 330, 0, -.13, 0, .97, 1.05], [T + 500, 0, .02, 0, 1.04, .95], STARE(T + 800, 1.16), STARE(T + 1080, 1.16), [T + after]]); q.face(T + 150, 'joy', 1150).snd(T + 250, 'love').bits(T + 250, 'hrt', 4, .6, .08, { ch: '♥', up: .5, g: .15, ms: 1000, gap: 110 }); }
+      else bod = bod.concat([[T + (id === 'salmiak' ? 640 : 180), 0, 0, -8, .98, 1.03], [T + (id === 'salmiak' ? 720 : 340), 0, .015, 0, 1.03, .97], [T + after]]);
+      q.bod(bod); q.say(T, line, 7000); return T + after;
+    }
+
+    // The rulebook comes out, and so do his glasses. The paragraph stays long enough to be read; then he has read it too.
+    function readScene(o, line, lv, para) {
+      const X = 2600, ms = { nod: X + 1300, sleep: X + 2000, argue: X + 1500, keen: X + 1500, enough: 1900 }[o], q = scene(ms, lv), at = [1.0, .56];
+      const leave = o === 'argue' ? [[X + 450, ...at, 0], [X + 500, 1.06, .5, 20, 1, 1, 'l'], [X + 850, 1.42, .1, 240, .7, 0]] : o === 'enough' ? [[620, ...at, 0], [760, 1.06, .54, 12, 1, 1, 'l'], [1050, 1.42, .4, 80, .8, 0]] : o === 'sleep' ? [[X + 420, ...at, 0, 1, 1, 'i'], [X + 700, 1.02, 1.05, 8, .8, 0]] : [[ms - 420, ...at, 0, 1, 1, 'i'], [ms - 60, 1.0, 1.05, 6, .8, 0]];
+      const b = q.prop(PIC.book, .5, 92 / 60, [[0, 1.0, 1.02, -8, .7, 0, 'o'], [280, 1.0, .53, 3], [400, ...at, 0], ...leave], { still: at });
+      const flip = t => { q.part(b, '.pg', [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(-1)', opacity: 1, offset: .92 }, { transform: 'scaleX(-1)', opacity: 0 }], t, 320); q.snd(t, 'page'); };
+      if (o === 'enough') { q.bod([[0], [500, 0, 0, 4], [640, -.03, 0, -10], [760, .08, 0, 18], [950], [1300, -.03, 0, 0, -1, 1], [1650, -.03, 0, 0, -1, 1], [1800], [1900]]).snd(0, 'paper').snd(760, 'pat', 0).face(400, 'brow', 1400).say(800, line, 6000); return ms; }
+      q.snd(0, 'paper').say(0, para, X + 400);
+      if (wearing() !== 'shades') q.prop(PIC.specs, .27, 40 / 16, [[250, .72, -.5, -20, 1, 0, 'i'], [300, .72, -.4, -16, 1, 1, 'i'], [560, .735, .235, 4], [640, .735, .2, 0], [720, .735, .23, 3], [X + 100, .735, .23, 3], ...(o === 'sleep' ? [[X + 700, .83, .3, 24], [ms - 200, .83, .3, 24], [ms, .83, .3, 24, 1, 0]] : [[ms - 350, .735, .23, 3, 1, 1, 'i'], [ms - 100, .72, -.4, -16, 1, 0]])], { on: 'bon', still: [.735, .23, 3], turn: true });
+      q.snd(560, 'tap'); [1150, 1900].forEach(flip);
+      // His head follows the lines, and goes back to the start of the next one.
+      const bod = [[0], [300, 0, 0, -3], [560, 0, .015, 2, 1.02, .97], [700, .01, .01, 4]]; for (let i = 0; i < 4; i++) bod.push([800 + i * 440, 0, .01, 2, 1, 1, 'l'], [1160 + i * 440, .025, .015, 8]);
+      const mark = (t, txt, col) => { q.prop(`<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="2" width="56" height="26" rx="5" fill="#fff" fill-opacity=".88" stroke="${col}" stroke-width="3.4"/><text x="30" y="22" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="19" fill="${col}">${txt}</text></svg>`, .28, 2, [[t - 160, 1.0, .5, -14, 2.4, 0, 'i'], [t, 1.0, .55, -12], [t + 90, 1.0, .55, -12, 1.06], ...(o === 'argue' ? [[X + 450, 1.0, .55, -12], [X + 500, 1.06, .49, 8, 1, 1, 'l'], [X + 850, 1.42, .09, 228, .7, 0]] : [[ms - 420, 1.0, .55, -12, 1, 1, 'i'], [ms - 60, 1.0, 1.04, -6, .8, 0]])], { still: [1.0, .55, -12] }); q.snd(t, 'stamp'); };
+      if (o === 'nod') { q.bod(bod.concat([[X, 0, 0, 0], [X + 180, .01, .03, 16], [X + 340, 0, 0, -3], [X + 520, .01, .03, 16], [X + 700], [ms]])); mark(X + 540, 'OK', '#0a8f52'); }
+      if (o === 'argue') { q.bod(bod.concat([[X, 0, 0, -6], [X + 150, .01, .02, 10], [X + 300, -.03, 0, -14], [X + 470, .09, .0, 24], [X + 640], [X + 850, -.02, 0, 0, -1, 1], [ms - 250, -.02, 0, 0, -1, 1], [ms - 80], [ms]])); mark(X + 160, 'NEJ', '#d3143c'); q.snd(X + 470, 'pat', 0).snd(X + 500, 'whoosh', q.d).snd(X + 900, 'cluck').face(X - 100, 'brow', 1500); }
+      if (o === 'keen') { q.bod(bod.concat([[X, .02, .01, 8], [X + 250, .07, .03, 17, 1.03, .98], [X + 500, .065, .03, 15], [X + 750, .07, .03, 18, 1.03, .98], [X + 1000, .065, .03, 15], [X + 1250], [ms]])); [0, 1, 2].forEach(i => { q.part(b, `.pg${i + 2}`, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(-1)', opacity: 1, offset: .92 }, { transform: 'scaleX(-1)', opacity: 0 }], X + 250 + i * 240, 220); q.snd(X + 250 + i * 240, 'page'); }); q.face(X + 100, 'joy', 1300); q.at(X + 200, () => sparkle(4)); }
+      if (o === 'sleep') {
+        q.bod(bod.concat([[X, 0, .01, 2], [X + 500, .02, .05, 22], [X + 620, .01, .03, 12], [X + 800, .02, .05, 24], [X + 1650, .02, .055, 25], [X + 1720, 0, -.03, -8, .97, 1.05], [X + 1850], [ms]]));
+        q.prop('<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#bfefff" fill-opacity=".45" stroke="#fff" stroke-width="1.6"/><path d="M9 15q3-6 9-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>', .3, 1, [[X + 700, .98, .52, 0, .1, 0], [X + 800, .985, .52, 0, .2], [X + 1050, 1.0, .53, 0, .75], [X + 1250, .99, .525, 0, .5], [X + 1600, 1.01, .54, 0, 1.1], [X + 1650, 1.01, .54, 0, 1.4, 0]], { still: [1.0, .53] });
+        q.face(X + 100, 'shut', 1580).snd(X + 750, 'snore').snd(X + 1640, 'pop').snd(X + 1720, 'cluck');
+      }
+      q.say(X, line, 6000); return ms;
+    }
+
+    // Good night. He counts what jumps over him. third: sheep, moose or roo.
+    function tuckScene(sleeping, third, line, lv, story) {
+      const y = sleeping ? 0 : 500, t0 = y + 700, ms = t0 + 2500, q = scene(ms, lv);
+      if (!RM) { const w = r('towel'); w.classList.remove('off', 'laid'); w.classList.add('wait'); q.at(y, () => { w.classList.remove('wait'); w.classList.add('laid'); q.snd(0, 'flap'); }); setTimeout(() => w.classList.remove('laid'), y + 750); }
+      if (!sleeping) q.snd(60, 'yawn');
+      q.bod((sleeping ? [[0]] : [[0], [180, -.01, -.02, -13, .98, 1.05], [420, -.01, -.025, -16, .97, 1.07], [620, 0, .01, 0, 1.04, .95]]).concat([[y + 380, 0, .03, 0, 1.05, .93], [t0 - 80], ...[0, 1, 2].flatMap(i => [[t0 + 380 + i * 720], [t0 + 560 + i * 720, 0, .015, 1, 1.025, .97]]), [ms]]));
+      ['sheep', 'sheep', third].forEach((n, i) => {
+        const t = t0 + i * 720, s = n === 'sheep' ? .25 : .34; q.prop(PIC[n], s, 48 / 40, [[t, 1.36, .78, 14, 1, 0, 'o'], [t + 80, 1.26, .62, 16, 1, 1, 'o'], [t + 430, .62, -.12, 0, 1, 1, 'i'], [t + 860, -.24, .62, -16, 1, 1, 'i'], [t + 950, -.36, .8, -14, 1, 0]], { turn: true, move: i < 2, still: [.98, .8] });
+        q.at(t + 380, () => { if (!RM) pop(String(i + 1), 'cnt', q.d < 0 ? 78 : 22, 0); }); q.snd(t + 60, n === 'sheep' ? 'baa' : n === 'moose' ? 'moose' : 'boing').snd(t + 400, 'step', .5 - i * .2);
+      });
+      if (!story) q.snd(t0 + 2100, 'snore'); q.say(story || !sleeping ? 300 : 0, line, 7500); return ms;
+    }
+
     // ---- Polishing. Press Polish and a sponge goes round him, squeaking, and is gone again. A finger (or the mouse) on him while it is there takes the sponge over and polishes a little more.
-    const pet = r('pet'), sponge = r('cloth');
+    const sponge = r('cloth');
     let job = null, spA = null, hand = 0, held = false, rubLast = null, rubDist = 0, rubbed = false, gas = 1 + Math.floor(Math.random() * 3), gasAt = 0;
     const rubbing = () => el.classList.contains('rubbing'), away = () => { el.classList.remove('rubbing'); held = false; rubLast = null; };
     const suds = (x, y, n) => { if (RM) return; for (let i = 0; i < n; i++) { const b = document.createElement('b'), z = 7 + Math.random() * 11; b.className = 'sud'; b.style.cssText = `left:${100 * x + (Math.random() - .5) * 16}%;top:${100 * y + (Math.random() - .5) * 10}%;width:${z}px;height:${z}px;--x:${((Math.random() - .5) * 34).toFixed(0)}px`; r('fx').appendChild(b); setTimeout(() => b.remove(), 1150); } };
@@ -1029,7 +1340,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (o.lv) setTimeout(() => levelUp(o.lv), o.full ? 1500 : 0);
     }
     function crow(extra) {
-      const d = facing(); remember('gleam'); save(s); busy = Date.now() + 2500; clearTimeout(blinkT); blinkT = 0;
+      const d = facing(); remember('gleam'); save(s); crowTill = Date.now() + 1650; busy = Date.now() + 2500; clearTimeout(blinkT); blinkT = 0;
       face('shut', 1450); move([[0], [140, 0, .02, 7, 1.02, .96], [330, -.01, -.05, -15, 1, 1.05], [480, -.01, -.045, -13, 1, 1.03], [640, -.01, -.055, -17, 1, 1.06], [860, -.012, -.05, -15, 1.01, 1.05], [1100, -.012, -.06, -18, 1.01, 1.07], [1380, -.01, -.05, -16, 1, 1.05], [1650]], d);
       setTimeout(() => snd('crow'), 160); sparkle(8); if (!RM) [0, 1, 2].forEach(i => setTimeout(() => pop('♪', 'tw', d < 0 ? 4 - i * 7 : 96 + i * 7, 14 - i * 5), 350 + i * 260));
       say(t.polFull + (extra || ''), 7000);
@@ -1063,6 +1374,8 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     // Doing what he wished for today counts once, and he says so.
     function wished(a) { const w = wish(s); if (w[0] !== 'act' || w[1] !== a || !wishOpen()) return [0, '']; s.cv = today(); remember('wish'); return [earn(s, 'crave', 3), ' ' + t.wishOk]; }
     function liked(a) { s.ac[a] = (s.ac[a] || 0) + 1; const fav = PERS[s.pers].act === a; if (fav) s.mood = clamp(s.mood + 4); if (fav && !s.kn.act && s.ac[a] >= 3) { s.kn.act = 1; return ' ' + t.actFound; } return ''; }
+    let lastOf = {};
+    const fresh = (a, w) => { delete w[lastOf[a]]; return lastOf[a] = wpick(w); };
     const wpick = w => { let x = Math.random() * Object.values(w).reduce((a, b) => a + b, 0); for (const k in w) if ((x -= w[k]) < 0) return k; return Object.keys(w)[0]; };
     function act(a) {
       s = load();
@@ -1075,67 +1388,66 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
         // Read is put away in the evening, so on a day when that is what he wants, he gets his paragraph at bedtime.
         const story = w => w[0] === 'act' && w[1] === 'read' && wishOpen(), wd = story(wish(s)) ? wished('read') : null; if (wd) medal('read');
         line = wd ? t.tuckRead[sleeping ? 1 : 0] + wd[1] : fell === nightKey() ? pick(t.tuckAgain) : pick(sleeping ? t.tuckZ : t.tuck);
-        s.tuck = nightKey(); wokeAt = 0; give(s, 'tuck'); medal('tuck'); lv = earn(s, 'tuck', 2) || (wd ? wd[0] : 0); save(s); snd(wd ? 'paper' : 'chime'); if (wd) setTimeout(() => snd('chime'), 500);
-        if (!RM) { const w = r('towel'); w.classList.remove('off'); w.classList.add('laid'); setTimeout(() => w.classList.remove('laid'), 700); }
-        emote('💤'); say(line, 7000); levelUp(lv); return;
+        const n = wpick({ sheep: 2, moose: 2, roo: 1.4 }); if (!wd && n !== 'sheep' && (n === 'roo' || Math.random() < .7)) line = n === 'moose' ? t.tuckMoose : t.tuckRoo;
+        s.tuck = nightKey(); wokeAt = 0; give(s, 'tuck'); medal('tuck'); lv = earn(s, 'tuck', 2) || (wd ? wd[0] : 0); save(s); if (wd) snd('paper');
+        draw(); tuckScene(sleeping, n, line, lv, !!wd); return;
       }
-      if (sleeping && a !== 'feed' && a !== 'water') { const had = wake(); s.mood = clamp(s.mood - 1); save(s); anim('shudder'); snd('cluck'); say(had ? pick(t.wokeT) : t.woke, 7000); return; }
+      if (sleeping && a !== 'feed' && a !== 'water') { hush(); const had = wake(); s.mood = clamp(s.mood - 1); save(s); draw(); move([[0], [90, 0, .03, 0, 1.06, .9], [260, 0, -.12, -5, .95, 1.07], [430, 0, .02, 3, 1.06, .92], [520, 0, 0, -6], [600, 0, 0, 6], [680, 0, 0, -4], [800]], facing(), true); pop('!', 'cnt'); snd('cluck'); say(had ? pick(t.wokeT) : t.woke, 7000); return; }
       if (!sleeping) wokeAt = Date.now();
       if (a === 'feed' || a === 'water' || a === 'love' || a === 'hate') {
-        line = { feed: () => s.food > 92 ? t.full : pick(t.feed), water: () => s.water > 92 ? t.wet : pick(t.drink), love: () => s.mood < 25 ? t.loveAngry : L <= 1 && Math.random() < .5 ? pick(t.loveLo) : L >= 4 && Math.random() < .45 ? pick(t.loveHi) : pick(t.love), hate: () => pick(t.hate) }[a]();
-        if (sleeping) line = pick(a === 'feed' ? t.sleepFeed : t.sleepDrink);
-        if (spam(a, a === 'hate' ? 2 : 4)) line = t.tooMuch[a];
-        if (a === 'love' && makeUp) { makeUp = false; line = pick(t.makeUp); remember('makeup'); setTimeout(() => { anim('hop'); ['♥', '♥', '♥'].forEach((c, i) => setTimeout(() => pop(c, 'tw', 30 + i * 18, 20 + (i % 2) * 12), i * 140)); }, 250); }
-        pop({ feed: '·', water: '💧', love: '♥', hate: '!' }[a]);
-        give(s, a);
-        if (a === 'hate') { s.sulk = Date.now(); anim('shudder'); } else if (a === 'love') { anim(L >= 4 ? 'lean' : 'fluff'); if (L >= 4) emote('♥'); } else anim('peck');
-        lv = earn(s, a, a === 'love' ? 1 : a === 'hate' ? 0 : 2);
-        save(s); snd(a);
+        // What he does, and the line that goes with it. Never the same twice in a row.
+        const say1 = (list, names) => { const o = fresh(a, Object.fromEntries(names.map(n => [n, 1]))); return [o, list[names.indexOf(o)]]; };
+        const two = x => [x, a === 'feed' ? { eat: pick(t.feed), full: t.full, hat: pick(t.feedHat), kick: pick(t.feedKick) }[x] : { sip: t.drink[0], wet: t.wet, stare: t.drink[1], gargle: pick(t.gargle), splash: pick(t.splash) }[x]];
+        const far = a === 'love' && L <= 1 && Math.random() < .5, close = a === 'love' && L >= 4 && Math.random() < .45;
+        let [o, words] = spam(a, a === 'hate' ? 2 : 4) ? [{ feed: 'stare', water: 'duck', love: 'enough', hate: 'back' }[a], t.tooMuch[a]]
+          : a === 'feed' ? sleeping ? ['sleep', pick(t.sleepFeed)] : s.food > 92 ? two(fresh(a, { full: 2, hat: 1, kick: 1 })) : two(fresh(a, { eat: 3, hat: 2, kick: 2 }))
+          : a === 'water' ? sleeping ? ['sleep', pick(t.sleepDrink)] : s.water > 92 ? two(fresh(a, { wet: 2, gargle: 1, splash: 1 })) : two(fresh(a, { sip: 2, stare: 2, gargle: 2, splash: 2 }))
+          : a === 'hate' ? say1(t.hate, ['note', 'turn', 'stare'])
+          : s.mood < 25 ? ['angry', t.loveAngry] : far ? say1(t.loveLo, ['dodge', 'reach']) : close ? say1(t.loveHi, ['deny', 'coo', 'lean']) : L >= 2 && Math.random() < .28 ? ['hug', pick(t.hug)] : say1(t.love, ['pat', 'blush', 'lean']);
+        if (a === 'love' && makeUp) { makeUp = false; o = 'hug'; words = pick(t.makeUp); remember('makeup'); }
+        give(s, a); if (a === 'hate') s.sulk = Date.now();
+        lv = earn(s, a, a === 'love' ? 1 : a === 'hate' ? 0 : 2); save(s); draw();
         if ((a === 'feed' || a === 'water') && window.SPLoyal) SPLoyal.mark('care');
-        say(line); if (a === 'feed' || a === 'water') maybeFind(); levelUp(lv); return;
+        const ms = a === 'feed' ? feedScene(o, words, lv) : a === 'water' ? waterScene(o, words, lv) : a === 'love' ? loveScene(o, words, lv, close) : sulkScene(o, words);
+        if (a === 'feed' || a === 'water') maybeFind(ms + 300); return;
       }
       if (a === 'polish') {
-        if (Math.round(s.shine) >= 100) { if (job) return; sparkle(3); say(t.polAgain); scrub(SHORT, { extra: '', lv: 0 }); return; }   // only when the bar says 100
-        const from = seen(); give(s, 'polish'); const wd = wished('polish'), extra = liked('polish') + wd[1], full = s.shine >= 100;
+        if (Math.round(s.shine) >= 100) { if (job) return; hush(true); sparkle(3); say(t.polAgain); scrub(SHORT, { extra: '', lv: 0 }); return; }   // only when the bar says 100
+        hush(true); const from = seen(); give(s, 'polish'); const wd = wished('polish'), extra = liked('polish') + wd[1], full = s.shine >= 100;
         lv = earn(s, 'polish', 1) || wd[0]; save(s);
         const first = s.ac.polish <= 2 || Math.random() < .2;
         say((first ? t.rub : pick(t.pol)) + (full ? '' : extra), 7000);
         scrub(ROUND, { from, gain: s.shine - from, full, extra: full ? extra : '', lv }); return;
       }
       if (a === 'play') {
-        if (spam('play', 5)) { anim('look'); say(t.tooMuch.play); return; }
+        hush(); if (spam('play', 5)) { anim('look'); say(t.tooMuch.play); return; }
         give(s, 'play'); const wd = wished('play'), extra = liked('play') + wd[1]; lv = earn(s, 'play', 1) || wd[0];
         const fav = P.act === 'play', o = wpick({ chase: fav ? 5 : 3, ignore: fav ? 0.6 : s.mood < 40 ? 4 : 2, sit: 2, peck: 2, back: L >= 5 ? 1.3 : 0.35 });
         if (o === 'back') remember('back'); save(s);
-        draw(); busy = Date.now() + 4000; const late = toss(o);
-        setTimeout(() => { if (o === 'back') { snd('egg'); emote('!'); } say(pick(t.play[o]) + extra, 6500); levelUp(lv); }, late); return;
+        draw(); busy = Date.now() + 4000; tossed = { T: [], lv }; const late = toss(o);
+        tossed.T.push(setTimeout(() => { tossed.lv = 0; if (o === 'back') { snd('egg'); emote('!'); } say(pick(t.play[o]) + extra, 6500); levelUp(lv); }, late)); return;
       }
       if (a === 'read') {
-        if (spam('read', 4)) { say(t.tooMuch.read); return; }
+        if (spam('read', 4)) { draw(); readScene('enough', t.tooMuch.read, 0); return; }
         give(s, 'read'); medal('read'); const wd = wished('read'), extra = liked('read') + wd[1]; lv = earn(s, 'read', 1) || wd[0]; save(s);
         const i = Math.floor(Math.random() * t.bull.length);
         const o = wpick({ byr: { nod: 4, argue: 3, keen: 1, sleep: 1 }, poet: { keen: 4, nod: 2, sleep: 1, argue: 1 }, diva: { argue: 3, sleep: 2, nod: 2, keen: 1 }, filo: { keen: 3, argue: 3, nod: 2, sleep: 1 }, sport: { sleep: 4, nod: 2, argue: 1, keen: 1 } }[s.pers]);
-        snd('paper'); say('“' + t.bull[i] + '”', 3000); busy = Date.now() + 5000;
-        setTimeout(() => {
-          if (o === 'sleep') { face('shut', 2600); emote('💤'); } else if (o === 'argue') { anim('look'); face('brow', 1600); } else if (o === 'keen') { anim('lean'); face('joy', 1400); } else anim('peck');
-          say(pick(t.readR[o]) + extra, 6000); levelUp(lv);
-        }, 2600); return;
+        draw(); readScene(o, pick(t.readR[o]) + extra, lv, '“' + t.bull[i] + '”'); return;
       }
     }
     function treat(id) {
       s = load(); const d = ymd(new Date());
       if (!s.tq || s.tq.d !== d) s.tq = { d, n: 0 };
-      if (s.tq.n >= 3) { openTray = false; drawTray(); say(t.tMany); return; }
+      if (s.tq.n >= 3) { openTray = false; drawTray(); draw(); treatScene(id, 'many', t.tMany, 0); return; }
       if (asleep()) wake(); else wokeAt = Date.now();
       s.tq.n++; give(s, 'treat');
       const w = wish(s), k = taste(s, id), crave = w[0] === 'treat' && w[1] === id && s.cv !== d;
       let line, lv = 0;
-      if (k === 'fav') { s.mood = clamp(s.mood + 6); s.kn.fav = 1; medal('fav'); line = t.tFav(t.treats[id]); anim('dance'); emote('♥'); }
-      else if (k === 'no') { s.kn.no = 1; line = pick(t.tNo); anim('shudder'); face('brow', 1400); }
-      else { line = pick(t.tOk); anim('peck'); }
-      if (crave) { s.cv = d; remember('wish'); if (k !== 'fav') line = t.tCrave; lv = earn(s, 'crave', 3); if (k !== 'fav') { anim('hop'); emote('♥'); } }
-      save(s); snd(k === 'fav' || crave ? 'love' : 'feed');
-      openTray = false; drawTray(); say(line, 7000); levelUp(lv);
+      if (k === 'fav') { s.mood = clamp(s.mood + 6); s.kn.fav = 1; medal('fav'); line = t.tFav(t.treats[id]); }
+      else if (k === 'no') { s.kn.no = 1; line = pick(t.tNo); }
+      else line = pick(t.tOk);
+      if (crave) { s.cv = d; remember('wish'); if (k !== 'fav') line = t.tCrave; lv = earn(s, 'crave', 3); }
+      save(s); openTray = false; drawTray(); draw(); treatScene(id, k === 'fav' || k === 'no' ? k : crave ? 'crave' : 'ok', line, lv);
     }
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return;

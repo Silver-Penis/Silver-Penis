@@ -18,6 +18,7 @@ Where things are added:
 - A talk between Rikko and Sinret: at the end of `talks` in `app/band.js`, in both languages, the same people in the same order. Take turns with who begins, and let the box and Tuppen have the last word about equally often. `band-test.js` counts.
 - A page in one of the four files, or a line under a new song: `files` and `notes` in `app/band.js`.
 - New lore: first in the band's lore record (`lore.md`, with the band's film files), then here. The mysteries are never solved.
+- A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
 
 House rules:
 
