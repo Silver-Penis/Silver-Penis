@@ -43,7 +43,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../radio.js?v=4" as="script">
 <link rel="preload" href="../volunteers.js?v=9" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
-<link rel="preload" href="band.js?v=3" as="script">
+<link rel="preload" href="band.js?v=4" as="script">
 <link rel="preload" href="games.js?v=7" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -148,7 +148,7 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 /* Home */
 /* Each part has its room from the start, so that nothing jumps when the parts arrive. The calendar is there as a blank sheet. */
 #almanac:empty{height:408px;margin:8px 0 24px;border-radius:14px;opacity:.16;background:linear-gradient(#c9ccd8 0 24px,#fbf1dc 24px)}
-#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#bandfiles:empty{min-height:860px}#vols:empty{min-height:370px}#radio:empty{min-height:120px}
+#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#vols:empty{min-height:370px}#radio:empty{min-height:120px}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-4px 0 16px}
 .quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--soft)}
 .quick i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a1f80,var(--bg2) 75%);border:2px solid var(--line);transition:transform .12s}
@@ -160,7 +160,7 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 .rules{margin:0 0 14px;padding:0;list-style:none;counter-reset:r;display:grid;gap:7px;font-size:16px;line-height:1.35}
 .rules li{counter-increment:r;display:grid;grid-template-columns:26px minmax(0,1fr)}
 .rules li::before{content:counter(r) ".";font:italic 900 17px/1.3 Montserrat,sans-serif;color:var(--sun)}
-.home h2.sec{font-size:22px;margin:24px 0 10px}
+h2.sec{font-size:22px;margin:24px 0 10px}
 .vote{background:linear-gradient(135deg,#3a1500,#170838 65%);border-color:#ffd23f}
 .vote .kick{color:#ffd23f}
 .trans textarea{display:block;width:100%;min-height:84px;margin:6px 0 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Jost,system-ui,sans-serif;resize:vertical}
@@ -308,7 +308,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 .q{font:italic 900 23px/1.2 Montserrat,sans-serif;margin:0 0 16px}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;padding:14px 16px;border-radius:14px;background:var(--bg3);border:2px solid var(--line);cursor:pointer;min-height:52px;font-size:17px}
-.opt:hover{border-color:var(--cyan)}
+@media(hover:hover){.opt:hover{border-color:var(--cyan)}}   /* not on a phone: the mark would stay on the place you pressed last, and look like a hint */
 .opt.ok{border-color:var(--good);background:rgb(109 255 176/.12)}
 .opt.no{border-color:var(--bad);background:rgb(255 106 106/.12)}
 .opt:disabled{cursor:default}
@@ -384,8 +384,6 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
   <div id="pet"></div>
 
-  <div class="card" id="bandfiles"></div>
-
   <div class="card" id="pilots" hidden></div>
 
   <h2 class="sec" data-sv="Spel för rasten">Games for the break</h2>
@@ -421,32 +419,10 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
     <div id="medals"></div>
     <p class="small" style="margin:14px 0 8px" data-sv="Vill du bli påmind? Lägg in en daglig fika klockan tio i din egen kalender. Du kan ta bort den när du vill.">Would you like a reminder? Put a daily fika at ten o'clock in your own calendar. You can delete it whenever you like.</p>
     <div class="row"><a class="btn gh" id="ics" href="fika.ics" target="_blank" rel="noopener" data-sv="Lägg in fikan i kalendern">Add the fika to my calendar</a></div>
-  </div>
-
-  <div class="card trans" id="trans">
-    <p class="kick" data-sv="Institutets officiella översättare">The Institute's official translator</p>
-    <label class="small" for="trtext" data-sv="Skriv en mening på engelska eller svenska. Institutet skickar den vidare.">Type a line in English or Swedish. The Institute will pass it on.</label>
-    <textarea id="trtext" rows="3" maxlength="2000"></textarea>
-    <div class="dirs" role="group" aria-label="Translate from" data-sv-aria="Översätt från">
-      <button class="dir" type="button" data-sl="en" data-tl="sv" aria-pressed="false">English → Svenska</button>
-      <button class="dir" type="button" data-sl="sv" data-tl="en" aria-pressed="false">Svenska → English</button>
-    </div>
-    <div class="row"><button class="btn" id="trgo" type="button" data-sv="Översätt">Translate</button></div>
-    <p class="small fine" data-sv="Översättningen öppnas på DeepLs webbplats. Institutet ansvarar inte för vad tuppen säger på något språk.">The translation opens on DeepL's website. The Institute takes no responsibility for what the rooster says in any language.</p>
-  </div>
-
-  <div class="card advice" id="welcome">
-    <p class="kick" data-sv="Ordningsregler">Ordningsregler (House rules)</p>
-    <h3 data-sv="Alla är välkomna">Everybody is welcome</h3>
-    <ol class="rules">
-      <li data-sv="Alla huvuden passar. Ingen avvisas.">Every head fits. Nobody is turned away.</li>
-      <li data-sv="Var snälla mot varandra. Det är bara tuppen som får stirra.">Be kind to each other. Only the rooster may stare.</li>
-      <li data-sv="Här talas svenska och engelska, båda med brytning.">Swedish and English are spoken here, both with an accent.</li>
-      <li data-sv="Ser du någon som står ensam, flytta på dig så att det blir plats för en låda till.">If somebody is standing alone, move over and make room for one more box.</li>
-    </ol>
-    <div class="row"><button class="btn gh" id="share" type="button" data-sv="Bjud in någon">Invite somebody</button></div>
     <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
   </div>
+
+
 
   <div class="card" id="install" hidden>
     <p class="kick" data-sv="Ha tuppen nära">Keep the rooster close</p>
@@ -511,6 +487,20 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
       <p data-sv="Sex frågor. Ett resultat. Inga pengar tillbaka.">Six questions. One result. No refunds.</p>
       <button class="btn" type="button" data-go="who" data-sv="Ta reda på det">Find out</button>
     </div>
+    <h2 class="sec" data-sv="Tillåtna hjälpmedel">Permitted aids</h2>
+    <p class="small" data-sv="Akterna får användas före och efter provet. Några av svaren finns i dem.">The files may be used before and after the examination. Some of the answers are in them.</p>
+    <div class="card" id="bandfiles"></div>
+    <div class="card trans" id="trans">
+      <p class="kick" data-sv="Institutets officiella översättare">The Institute's official translator</p>
+      <label class="small" for="trtext" data-sv="Skriv en mening på engelska eller svenska. Institutet skickar den vidare.">Type a line in English or Swedish. The Institute will pass it on.</label>
+      <textarea id="trtext" rows="3" maxlength="2000"></textarea>
+      <div class="dirs" role="group" aria-label="Translate from" data-sv-aria="Översätt från">
+        <button class="dir" type="button" data-sl="en" data-tl="sv" aria-pressed="false">English → Svenska</button>
+        <button class="dir" type="button" data-sl="sv" data-tl="en" aria-pressed="false">Svenska → English</button>
+      </div>
+      <div class="row"><button class="btn" id="trgo" type="button" data-sv="Översätt">Translate</button></div>
+      <p class="small fine" data-sv="Översättningen öppnas på DeepLs webbplats. Institutet ansvarar inte för vad tuppen säger på något språk.">The translation opens on DeepL's website. The Institute takes no responsibility for what the rooster says in any language.</p>
+    </div>
   </div>
   <div id="qrun" hidden></div>
   <button class="roo" data-r="2" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:-6px;bottom:-34px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
@@ -523,6 +513,17 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
   <p class="small" data-sv="Det senaste från bandet och tuppen, granskat av ingen.">The latest from the band and the rooster, checked by nobody.</p>
   <div id="clips"><p data-sv="Nyheterna är på väg. Tuppen har dem.">The news is on its way. The rooster has it.</p></div>
   <button class="btn gh" id="older" type="button" hidden data-sv="Äldre nyheter">Older news</button>
+  <div class="card advice" id="welcome" style="margin-top:26px">
+    <p class="kick" data-sv="Ordningsregler">Ordningsregler (House rules)</p>
+    <h3 data-sv="Alla är välkomna">Everybody is welcome</h3>
+    <ol class="rules">
+      <li data-sv="Alla huvuden passar. Ingen avvisas.">Every head fits. Nobody is turned away.</li>
+      <li data-sv="Var snälla mot varandra. Det är bara tuppen som får stirra.">Be kind to each other. Only the rooster may stare.</li>
+      <li data-sv="Här talas svenska och engelska, båda med brytning.">Swedish and English are spoken here, both with an accent.</li>
+      <li data-sv="Ser du någon som står ensam, flytta på dig så att det blir plats för en låda till.">If somebody is standing alone, move over and make room for one more box.</li>
+    </ol>
+    <div class="row"><button class="btn gh" id="share" type="button" data-sv="Bjud in någon">Invite somebody</button></div>
+  </div>
   <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:0;top:0;width:26px;height:26px"><img src="img/rooster.png" alt=""></button>
 </section>
 
@@ -575,7 +576,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../radio.js?v=4"></script>
 <script src="../volunteers.js?v=9"></script>
 <script src="../testers.js?v=1"></script>
-<script src="band.js?v=3"></script>
+<script src="band.js?v=4"></script>
 <script src="games.js?v=7"></script>
 <script>
 (()=>{
@@ -605,13 +606,15 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const goTo=(el,block)=>{if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:block||'start'});};
 const share=(text,btn,go)=>{if(window.SPShare)SPShare.send(text,SPShare.link('app/'+(go?'?go='+go:''),SV),{sv:SV,btn});};
 const toPractice=()=>{tab('play');gcount('play/practice');setTimeout(()=>goTo($('practice')),60);};
+// The four files are in the quiz section. While a quiz is running they stay shut.
+const toFiles=()=>{tab('quiz');if($('qhome').hidden){say(L('The files are closed during the examination.','Akterna är stängda under provet.'));return;}setTimeout(()=>goTo($('bandfiles')),60);};
 const toRound=()=>{tab('play');gcount('play');setTimeout(()=>goTo($('playround')),60);};
 part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd',before:$('lang')}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 const song=new URLSearchParams(location.search).get('song');
-part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2}),$('bandtalk'));
+part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onFiles:toFiles}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
 part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
 part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup img');if(w!=='t')i.src='img/band/'+{r:'rikko-mini',s:'sinret-mini',b:'box'}[w]+'.webp';});
@@ -953,7 +956,7 @@ if('IntersectionObserver' in window){const away=new IntersectionObserver(es=>es.
 /* Links straight to one thing: app/?go=round, band, files, practice, tuppen, almanac, radio, box, selfie, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
 {const u=new URLSearchParams(location.search),g=u.get('go');
  if(g){u.delete('go');u.delete('song');const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);
-  const to={round:toRound,band:()=>goTo($('bandtalk')),files:()=>goTo($('bandfiles')),practice:toPractice,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),selfie:()=>{$('volcard').classList.add('glow');goTo($('volcard'));},catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
+  const to={round:toRound,band:()=>goTo($('bandtalk')),files:toFiles,practice:toPractice,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),selfie:()=>{$('volcard').classList.add('glow');goTo($('volcard'));},catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
   if(to)setTimeout(to,80);}}
 
 /* Offline */

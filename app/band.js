@@ -11,7 +11,7 @@
 (function () {
   const T = {
     en: {
-      tKick: 'Overheard at the Institute', tH: 'Rikko and Sinret, today', tOld: n => n === 1 ? 'Rikko and Sinret, yesterday' : `Rikko and Sinret, ${n} days ago`, tPrev: 'The day before', tNow: 'Back to today', tShow: 'Show someone', tFine: 'A new conversation every day. They have been having them since 1967.',
+      tKick: 'Overheard at the Institute', tH: 'Rikko and Sinret, today', tOld: n => n === 1 ? 'Rikko and Sinret, yesterday' : `Rikko and Sinret, ${n} days ago`, tPrev: 'The day before', tNow: 'Back to today', tShow: 'Show someone', tFine: 'A new conversation every day. They have been having them since 1967.', tFiles: 'Read their files',
       who: { r: 'Rikko', s: 'Sinret', b: 'The box', t: 'Tuppen' },
       talks: [
         [['r', 'I have written a song about a gate.'], ['s', 'Is it finished?'], ['r', 'It is closed.'], ['b', 'The box says nothing. It is thought to agree.']],
@@ -78,7 +78,7 @@
       notes: { 'mind-blast': ['This is where he came from. We did not ask him.', 'We asked the lamp.'], odyssen: ['I was against the clam.', 'I was for it.'], 'tonal-dump': ['It is quite long.', 'It is exactly as long as it is.'], 'midnight-light': ['I had one case left.', 'It was a guitar case.'], 'i-dont-wanna': ['One of us did not want to sing this.', 'We have agreed not to say which.'], 'please-touch': ['Please do not.', 'The title says please.'] }
     },
     sv: {
-      tKick: 'Överhört på Institutet', tH: 'Rikko och Sinret, i dag', tOld: n => n === 1 ? 'Rikko och Sinret, i går' : `Rikko och Sinret, för ${n} dagar sedan`, tPrev: 'Dagen innan', tNow: 'Tillbaka till i dag', tShow: 'Visa någon', tFine: 'Ett nytt samtal varje dag. De har hållit på sedan 1967.',
+      tKick: 'Överhört på Institutet', tH: 'Rikko och Sinret, i dag', tOld: n => n === 1 ? 'Rikko och Sinret, i går' : `Rikko och Sinret, för ${n} dagar sedan`, tPrev: 'Dagen innan', tNow: 'Tillbaka till i dag', tShow: 'Visa någon', tFine: 'Ett nytt samtal varje dag. De har hållit på sedan 1967.', tFiles: 'Läs deras akter',
       who: { r: 'Rikko', s: 'Sinret', b: 'Lådan', t: 'Tuppen' },
       talks: [
         [['r', 'Jag har skrivit en låt om en grind.'], ['s', 'Är den klar?'], ['r', 'Den är stängd.'], ['b', 'Lådan säger ingenting. Den tros hålla med.']],
@@ -171,7 +171,7 @@
   function talk(el, o) {
     if (!el) return; o = o_(o); const t = o.t, n = t.talks.length; let back = 0, timers = [], seen = false, live = 0;
     el.classList.add('sbd', 'sbd-talk');
-    el.innerHTML = `<p class="kick">${t.tKick}</p><h3 class="sbd-h"${o.level ? ` aria-level="${o.level}"` : ''}></h3>${stage(o, 'tk')}<div class="sbd-l"></div><div class="row"><button type="button" class="btn gh" data-p>${t.tPrev}</button><button type="button" class="btn gh" data-n hidden>${t.tNow}</button><button type="button" class="btn gh" data-s>${t.tShow}</button></div><p class="sbd-f">${t.tFine}</p>`;
+    el.innerHTML = `<p class="kick">${t.tKick}</p><h3 class="sbd-h"${o.level ? ` aria-level="${o.level}"` : ''}></h3>${stage(o, 'tk')}<div class="sbd-l"></div><div class="row"><button type="button" class="btn gh" data-p>${t.tPrev}</button><button type="button" class="btn gh" data-n hidden>${t.tNow}</button><button type="button" class="btn gh" data-s>${t.tShow}</button></div><p class="sbd-f">${t.tFine}${o.onFiles ? ` <button type="button" class="sbd-lk" data-f>${t.tFiles}</button>` : ''}</p>`;
     const q = s => el.querySelector(s), st = q('.sbd-st'), list = q('.sbd-l');
     const lines = () => t.talks[mod(dayNo() - back, n)];
     const line = ([w, x]) => w === 'r' || w === 's' ? `<p class="l ${w}"><b>${t.who[w]}</b> <span>${esc(x)}</span></p>` : `<p class="l ${w}"><span>${esc(x)}</span></p>`;
@@ -184,7 +184,7 @@
     function draw() { live++; timers.forEach(clearTimeout); leave(st); q('.sbd-h').textContent = back ? t.tOld(back) : t.tH; list.innerHTML = lines().map(line).join(''); q('[data-n]').hidden = !back; q('[data-p]').hidden = back >= n - 1; if (seen) run(); }
     draw();
     st.addEventListener('click', show); list.addEventListener('click', show);
-    q('[data-p]').addEventListener('click', () => { back++; seen = true; draw(); }); q('[data-n]').addEventListener('click', () => { back = 0; draw(); });
+    q('[data-p]').addEventListener('click', () => { back++; seen = true; draw(); }); q('[data-n]').addEventListener('click', () => { back = 0; draw(); }); if (o.onFiles) q('[data-f]').addEventListener('click', o.onFiles);
     q('[data-s]').addEventListener('click', e => { if (window.SPShare) SPShare.send(lines().map(([w, x]) => w === 'r' || w === 's' ? `${t.who[w]}: ${x}` : x).join('\n'), SPShare.link(o.link || '', !!o.sv), { sv: o.sv, btn: e.currentTarget }); });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); seen = true; run(); } }, { threshold: 0.6 }); io.observe(st); } else { seen = true; show(); }
     addEventListener('sp-newday', () => { back = 0; draw(); });
@@ -347,7 +347,7 @@
 .sbd-l b{display:block;font:italic 800 12px Montserrat,sans-serif;opacity:.85}
 .sbd-l .b,.sbd-l .t{justify-self:center;text-align:center;font-style:italic;color:var(--soft,#c9bfe6);max-width:34ch;padding:2px 0}
 .sbd-l .t{color:#ff8cc8}
-.sbd-f{font-size:14px;color:var(--soft,#c9bfe6);margin:12px 0 0}
+.sbd-f{font-size:14px;color:var(--soft,#c9bfe6);margin:12px 0 0}.sbd-lk{background:none;border:0;padding:5px 0;margin:-5px 0;color:var(--cyan,#22e1ff);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sbd .row{display:flex;flex-wrap:wrap;gap:10px}
 .sbd-talk .btn,.sbd-prac .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .sbd-lede{margin-bottom:14px}
