@@ -1,16 +1,18 @@
 # Notes for whoever changes this site next
 
+Claude Code reads `CLAUDE.md` first: the short version, with the steps for a safe change and what never to touch. This file has the details. The characters are in `LORE.md`.
+
 Website: `index.html`. App: `app/index.html`. The app is called Tuppen, the band and the website Silver Penis. Its address and everything saved under it stay as they are, or people lose their rooster. They share the scripts in the top folder. Everything is plain HTML, CSS and JavaScript: no build step.
 
 Before a push to `main` (it is live a few minutes later):
 
 1. `git pull` first. News, new films and fixes arrive here from several places.
-2. Changed a shared script? Raise its `?v=` number in `index.html`, `app/index.html` and `app/sw.js`, and raise `V` in `app/sw.js`. Changed only `app/index.html`? Raise `V`.
+2. Changed a shared script? Raise its `?v=` number in `index.html`, `app/index.html` and `app/sw.js`, and raise `V` in `app/sw.js`. In each page the number stands twice, once at the top (preload) and once at the end. Changed only `app/index.html`? Raise `V`.
 3. Run `for t in tests/*-test.js; do node $t; done`. All of them must pass. `words-test.js` finds a version number or a Swedish line that was forgotten.
 
 Where things are added:
 
-- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `ALL` in `radio.js` and `tracks` in `app/index.html`.
+- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `ALL` in `radio.js`, with how loud it is in `LUFS` just below, and into `tracks` in `app/index.html`. Without a number in `LUFS` it plays as if it were -10.
 - A quiz question: at the end of both `pool` and `poolSV` in `app/index.html`, in the same order.
 - News: `news.json`, newest first, both languages.
 - A new kind of record on the visitor's device: a rule in `guard.js` and a line in `tests/guard-test.js`.
@@ -19,7 +21,7 @@ Where things are added:
 - A page in one of the four files, or a line under a new song: `files` and `notes` in `app/band.js`.
 - A piece of daily advice: at the end of `ADVICE` in `almanac.js`. How many there are must not be a number that 7 goes into, or some of them never come up.
 - A place in Catch the boxes: `STOPS` in `app/games.js`, and what it looks like in `scenery`. The points for each thing, the speed and `at` for the places that are there stay as they are, or the scoreboard is no longer fair.
-- New lore: first in the band's lore record (`lore.md`, with the band's film files), then here. The mysteries are never solved.
+- New lore: first in `LORE.md`, then on the pages. The mysteries are never solved. (A comment in `app/band.js` still says the record is with the film files. It has moved here.)
 - A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
 
 House rules:
@@ -90,15 +92,13 @@ match /volunteer_reporters/{uid} {
 }
 ```
 
-The rules above went in on 26 December 2026, with the one for reports.
+The rules above are the ones in the database since 26 December 2026, when the ones for reports were added. The gallery has been open since the day before. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
 Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
 
-`signals/volunteers` is the bell: only the time of the newest picture handed in. Anybody can read it, and it can only be rung by handing in a picture, or a report, in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
+`signals/volunteers` is the bell: only the time of the newest picture or report handed in. Anybody can read it, and it can only be rung by handing in a picture, or a report, in the same breath. A scheduled check reads it to tell the band that somebody is waiting at the desk.
 
-`.github/workflows/volunteer-photo.yml` reads it every five minutes or so and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
-
-The rules went in on 25 December 2026 and the gallery is open. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
+`.github/workflows/volunteer-photo.yml` is set to read it every five minutes and comments on one locked issue, "Tuppen is guarding the volunteer photos", and GitHub emails the owner. GitHub runs free timers late: the first real email took about half an hour, so do not promise anybody five minutes. The email says "photo" for a report too. The issue remembers the last time in a hidden line, so do not delete it or change its title. To stop the emails: Actions, Volunteer photo, the three dots, Disable workflow.
 
 Somebody gets a key to the desk when a document is added by hand in the collection `admins`, with the code shown on `desk.html` as its document ID.
 

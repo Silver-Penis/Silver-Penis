@@ -1,0 +1,73 @@
+# The lore of Rikko, Sinret, the box and Tuppen
+The one record for the website, the app, news, quiz questions and films. Add here first, then use it.
+Everything on this page is live. OLD was published before 26 December 2026. NEW was written that day and went live the same day.
+
+## How to use it
+- Four characters with equal room: Rikko, Sinret, the box, Tuppen. Tuppen is the accidental star: he turns up in what belongs to the others, is never announced, and gets the attention.
+- The band, 26 Dec 2026: "existing lore, creating new lore, back stories etc, but keep it all interesting, a little mysterious, hard to pin down, leaning towards all things Swedish but also a bit Adelaide. Always deadpan funny."
+- Say it flat. One plain fact, then one that cannot be right. Nobody winks.
+- The box and Tuppen never speak. The box does nothing, and people draw conclusions. Tuppen does something, and nobody comments. He may hold up a sign.
+- The mysteries (below) are never solved. A new piece may move one, never close it.
+- A contradiction is welcome when it is on purpose. Mark it.
+- These are made-up people. Never link them to the real band members, say which of them is which, or write anything that could be read as a claim about a real person.
+- The box has a plain, flat top. Never a health claim, never advice to cover a face.
+
+## Rikko Smjorden
+OLD: Tall. Tall box. Blue suit, yellow rollneck. Guitar. Came home from San Francisco with Sinret in October 1967, wearing boxes. Asked for the tinsel to be taken off his box; declined. Asked if the band could help being legends, he said no after a long pause (2024). Tried a round box in 2008 and was back within the hour: a head should know where its corners are. The museum of head boxes is his box, so it closes when he goes home (1981). Detective in The Midnight Light: one case left.
+NEW:
+- Born in a ferry terminal, between two departures. Both ferries claim him.
+- Got his guitar at a farm auction outside Falun while bidding on a gate. Has written a song about a gate. It is closed.
+- The guitar has five strings. He is saving the sixth. It is not time. The box is looking after it and has not said where.
+- His box was 40 cm tall in 1967 and is 41 now. Nobody has added anything.
+- A man of his height was seen waiting for the Glenelg tram. It came. He let it go. He only wanted to check.
+- One postcard a year, always of the same jetty, no sender. Last year "Not yet" was underlined.
+
+## Sinret Fjorddenson
+OLD: Short. Wide box. Yellow suit, blue rollneck. Keys. Bought a second keyboard, the same as the first, to keep it company (2025). His keyboard was found in a lake in 1985; it was resting. Nods. Chose the album title because the name was free. Never so festive as with tinsel, and will not do it again.
+NEW:
+- Counted twice as a child and careful ever since. How many brothers and sisters: the Institute's answers differ.
+- Learned on a church organ with one key missing. Leaves room for it: in every song there is one note nobody plays. That is him.
+- His keyboard has a gap where that key should be.
+- His wide box does not fit through the studio door. Seen going in, sideways, in 1967. Nobody has seen him come out. He is often outside. (On purpose.)
+- An Adelaide library card issued before he had been there. The book was due 12 May 1969, the day Tuppen turned up.
+- At 3:12 he stops and faces Sweden. In Adelaide he looks at the floor: it is the shortest way.
+- Third keyboard: the first two have stopped speaking, and this one will mediate.
+
+## The box (Lådan)
+OLD: Foil. A head is safer, quieter and better inside one. Nobody asks you for directions; the rain stays off your thoughts. Adds four kilometres an hour downhill. Millennium bug safe. Every head fits. It has never said a bad word about you. In 1968 the band opened their box lids at the sky and a chrome egg came back. The man in the graveyard held an empty one (2011).
+NEW:
+- There is one box. The others are copies. Nobody wrote down which.
+- The inside is slightly larger than the outside, until it is measured again.
+- 312 folds in the foil. Nobody has counted.
+- Put your ear to it: the sea at Semaphore, Adelaide, about half past four, tide going out. Sometimes somebody says something.
+- Never seen to move. Has twice been somewhere else. Once it was forty centimetres to the left.
+- Has a telephone number nobody has rung. Somebody rang the band in the beginning.
+- Lined with a page from an Adelaide newspaper with a notice about a lost rooster, put in before there was one.
+- It sits on a wooden stool.
+
+## Tuppen
+OLD: Chrome, hot pink comb. Never explains himself. Chrome egg from space, nine months on the synth as a lamp, hatched 12 May 1969 (Mind Blast); the old news says he walked into the studio that day. Crows at 3:12. Rides lifts. Banned from a bakery. Sent to Silver Penis Day instead of the band, not let in (1970). Seen as a weathervane in the Adelaide Hills. More facts about him in his own file under Visit Tuppen (`facts` in pet.js).
+NEW:
+- Never hired. There is a contract, but.
+- In every picture of the band, including ones from before he hatched. The photographer remembers two people.
+- Gets more letters than the band and has never opened one. Rikko and Sinret answer them in the evenings.
+- The weathervane in the Adelaide Hills points at him. Lately straight down.
+- Crowed in Sinret's gap. That will be the single.
+
+## The mysteries (keep them open)
+1. **312.** He crows at 3:12, Sinret stops at 3:12, the foil has 312 folds.
+2. **The jetty and the sea.** Rikko's postcards show a jetty. The box sounds like Semaphore, which has one.
+3. **12 May 1969.** Tuppen's day, the library book's due date, one of the dates on the newspaper in the box.
+4. **What is missing.** Rikko's sixth string, Sinret's key, the word the Institute took out.
+5. **Who rang?** Neither of them started the band.
+
+## Adelaide, so far
+Glenelg tram, Semaphore jetty, Port Adelaide, Norwood (a magpie), Hahndorf (one of the places the organ may have been), Gawler (one of the places Rikko may have grown up), frog cakes, Adelaide Hills (the weathervane), 41 degrees. Post has gone to Adelaide since 1977; nobody moved.
+## Sweden, so far
+Falun, Hudiksvall, Kiruna, Ystad, Lake Siljan, Stockholm Central, the last bun, lagom, not speaking to the neighbour, the moose that reads.
+
+## Where it is used
+- `app/band.js`: 21 daily talks (`talks`), 4 files of 5 pages (`files`), song lines (`notes`). English and Swedish.
+- Quiz questions about them in both pools (`pool` and `poolSV`) in `app/index.html`.
+- Pictures: `app/img/band/`, loose parts made by `sprites.py`, which is kept with the band's film files.
+- News: every second item is about Rikko, Sinret or the box.
