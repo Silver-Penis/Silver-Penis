@@ -1,12 +1,13 @@
 /* Tuppens Volunteers. A selfie with a foil box over the head, and the gallery where the pictures hang.
    Everything that recognises anything happens on the visitor's own phone (the vision/ folder: MediaPipe, Apache 2.0, fetched only when the camera is opened).
+   The heads and the scissors are in vision/cut.mjs, which works beside the page (vision/look.js) so that it never holds up the moving picture. vision/live.mjs draws that one with the graphics chip.
    What leaves the phone, and only when "Hand it in" is pressed: the finished picture, and a country if one was chosen.
 
    How a face is kept out of the picture. Each of these is enough on its own:
    1. The box is drawn into the picture. There is no picture without it underneath.
-   2. The head is never drawn at all: its place is left empty, dot by dot, before the box goes on (person).
-   3. The room is replaced by a painted one (paper, or the rooms in media/dress.mjs), and only what hangs together with a body under a found head comes along (bodies). Somebody who is half in the picture, or stands with their side to the camera, is cut away.
-   4. No head found means no picture. What is left is searched again, in close-up and mirrored at the edges too. A face that turns up gets a box of its own, and if that does not help the picture is thrown away (safe).
+   2. The head is never drawn at all: its place is left empty, dot by dot, before the box goes on (person in cut.mjs, hole in live.mjs).
+   3. The room is replaced by a painted one (paper, or the rooms in media/dress.mjs), and only what hangs together with a body under a found head comes along (bodies in cut.mjs). Somebody who is half in the picture, or stands with their side to the camera, is cut away.
+   4. No head found means no picture. What is left is searched again, in close-up and mirrored at the edges too. A face that turns up gets a box of its own, and if that does not help the picture is thrown away (safe in cut.mjs).
    5. Nothing is shown to others until somebody in the band has looked at it (desk.html).
 
    Nobody hands anything in without ticking the gallery rules (rules). Everybody can report a picture or a volunteer, which shows up at the desk, and hide a volunteer on their own phone ('sp-vol-hid').
@@ -17,8 +18,9 @@
    SPVolunteers.api                          the database: send, mine, remove, list, report, and for the desk: waiting, hang, bin, reports, settle, isDesk
    The database rules are in NOTES.md. */
 (function () {
-  // W by H is the picture in its own measure. It is worked on in two sizes: LIVE for what moves on the screen, FINE (1080 by 1350 dots) for the picture that is kept.
-  const W = 720, H = 900, LIVE = 2 / 3, FINE = 1.5, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=2', MANY = 8;
+  // W by H is the picture in its own measure. It is made in two sizes: LIVE for what moves on the screen, FINE (1080 by 1350 dots) for the picture that is kept.
+  // V is the version of the large files, the boxes and dress.mjs. N is the version of cut.mjs, live.mjs and look.js (live.mjs names cut.mjs with it too): raise it when one of them changes, and nobody has to fetch the 10 MB again.
+  const W = 720, H = 900, LIVE = 1, FINE = 1.5, MW = 256, MH = 320, UP = 480, PAGE = 12, V = '?v=2', N = '?v=1', MANY = 8;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const snd = (n, x) => { try { window.SPSound && SPSound.play(n, x); } catch (e) {} };
@@ -118,43 +120,44 @@
     return b;
   }
   const FILES = { 'vision_wasm_internal.wasm': [9574032, 'application/wasm'], 'face.tflite': [229578, 'application/octet-stream'], 'person.tflite': [249046, 'application/octet-stream'] };
+  // Small, for the finders: the 4:5 middle of what the camera sees, made by the browser in its own time.
+  const middle = (w, h) => { const k = Math.max(W / w, H / h); return [(w - W / k) / 2, (h - H / k) / 2, W / k, H / k]; };
+  async function small(v) {
+    const m = middle(v.videoWidth, v.videoHeight); try { return await createImageBitmap(v, ...m.map(Math.round), { resizeWidth: MW, resizeHeight: MH, resizeQuality: 'medium' }); } catch (e) { const c = canvas(MW, MH); c.getContext('2d').drawImage(v, ...m, 0, 0, MW, MH); return createImageBitmap(c); }
+  }
+  // The eyes work beside the page, in a worker, so that the moving picture never waits for them. mind: look (the moving picture), shoot (the one that is kept), wipe, and photo, which makes what look wants.
+  function beside(at, files) {
+    if (!window.Worker || !window.OffscreenCanvas || !OffscreenCanvas.prototype.transferToImageBitmap) return Promise.reject(new Error('no room beside the page'));
+    const w = new Worker(at + 'look.js' + N), asked = new Map(); let id = 0, dead = null;
+    const fall = e => { dead = e instanceof Error ? e : new Error('the eyes closed'); asked.forEach(q => q[1](dead)); asked.clear(); w.terminate(); if (mind.up) eyesP = null; };
+    const ask = (go, m, give) => dead ? Promise.reject(dead) : new Promise((ok, no) => { asked.set(++id, [ok, no]); w.postMessage(Object.assign({ go, id }, m), give || []); });
+    w.onmessage = e => { const { id, r, bad } = e.data, q = asked.get(id); if (!q) return; asked.delete(id); if (bad) q[1](new Error(bad)); else q[0](r); }; w.onerror = fall;
+    const mind = { beside: true, up: false, photo: small, look: (photo, t, mirror) => ask('look', { photo, t, mirror }, [photo]), shoot: async c => { const photo = await createImageBitmap(c); return ask('shoot', { photo }, [photo]); }, wipe: () => { ask('wipe').catch(() => {}); } };
+    const slow = setTimeout(() => fall(new Error('too slow')), 30000); return ask('wake', { at, V, N, files }).then(() => { clearTimeout(slow); mind.up = true; return mind; }, e => { clearTimeout(slow); fall(e); throw e; });
+  }
+  // Where that cannot be done (an older iPhone), they work in the page as before, one breath at a time.
+  async function here(at, files) {
+    const m = await import(at + 'cut.mjs' + N), C = m.make(canvas), E = await m.wake(at, V, files, canvas), later = f => new Promise((ok, no) => setTimeout(() => { try { ok(f()); } catch (e) { no(e); } }, 0));
+    return { beside: false, photo: small, look: (c, t, mirror) => later(() => { const t0 = performance.now(), r = C.look(E, c, t, mirror); if (c.close) c.close(); r.took = performance.now() - t0; return r; }), shoot: c => later(() => C.shoot(E, c)), wipe: () => C.wipe() };
+  }
   let eyesP = null, told = 0, listen = null;
   function eyes(base, tell) {
     listen = tell || null; if (eyesP) return eyesP;
     const at = new URL(base + 'vision/', document.baseURI).href, all = Object.values(FILES).reduce((a, f) => a + f[0], 0); told = 0;
     eyesP = (async () => {
       const add = n => { told += n; if (listen) listen(Math.min(99, Math.round(100 * told / all))); };
-      const [m, wasm, f, p] = await Promise.all([import(at + 'vision.mjs' + V), ...Object.entries(FILES).map(([n, [size, type]]) => bring(at + n + V, size, type, add))]);
-      const bin = URL.createObjectURL(wasm), fs = { wasmLoaderPath: at + 'vision_wasm_internal.js' + V, wasmBinaryPath: bin }, buf = async b => new Uint8Array(await b.arrayBuffer());
-      try {
-        // A canvas of our own each: left to themselves they guess from the browser's name what it can do, and guess wrong now and then.
-        const board = () => canvas(1, 1), face = await m.FaceDetector.createFromOptions(fs, { canvas: board(), baseOptions: { modelAssetBuffer: await buf(f), delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: .35 });
-        const body = await m.ImageSegmenter.createFromOptions(fs, { canvas: board(), baseOptions: { modelAssetBuffer: await buf(p), delegate: 'CPU' }, runningMode: 'IMAGE', outputConfidenceMasks: true, outputCategoryMask: false });
-        return { face, body };
-      } finally { URL.revokeObjectURL(bin); }
+      const [wasm, face, person] = await Promise.all(Object.entries(FILES).map(([n, [size, type]]) => bring(at + n + V, size, type, add))), files = { wasm, face, person };
+      try { return await beside(at, files); } catch (e) { return here(at, files); }
     })();
     eyesP.catch(() => { eyesP = null; });
     return eyesP;
-  }
-  // Heads in a canvas that shows the whole picture, or w by h of it: the middle of the face, its width, how much it leans, and low: how far below the middle nothing of the head is left, counted in faces.
-  const LOW = .64;   // the chin is at .5
-  function heads(E, c, least, cw = W, ch = H) {
-    const kx = cw / c.width, ky = ch / c.height;
-    return E.face.detect(c).detections.filter(d => d.categories[0].score >= least).map(d => {
-      const b = d.boundingBox, k = d.keypoints, w = Math.max(b.width * kx, b.height * ky), X = (b.originX + b.width / 2) * kx, Y = (b.originY + b.height / 2) * ky, h = { x: X, y: Y, w, roll: 0, low: LOW, s: d.categories[0].score };
-      if (k.length < 6) return h;
-      const lean = Math.atan2((k[1].y - k[0].y) * ch, (k[1].x - k[0].x) * cw); if (Math.abs(lean) < 1.2) h.roll = clamp(lean, -.75, .75);
-      // seen along the head itself: how far down the mouth is (an open one pushes the chin down), and where the ears are (a turned head has its back to one side)
-      const u = Math.cos(h.roll), v = Math.sin(h.roll), on = (q, a, z) => ((q.x * cw - X) * a + (q.y * ch - Y) * z) / w;
-      const eye = (on(k[0], -v, u) + on(k[1], -v, u)) / 2, mouth = on(k[3], -v, u), side = clamp((on(k[4], u, v) + on(k[5], u, v)) / 2 * .8, -.3, .3) * w;
-      h.low = clamp(mouth + (mouth - eye) * .95, LOW, .9); h.x += side * u; h.y += side * v;
-      return h;
-    });
   }
   // The box is close to a cube and sits on the head. FRONT is its front in the drawing (parts of the picture: left, top, width, height).
   // The front ends UNDER below the cut and reaches OVER above the middle of the face. The drawing is made by foil_box.py, which lives with the band's film files.
   const FRONT = [.196, .152, .783, .81], OVER = .92, UNDER = .07;
   const front = h => h.w * (h.low + UNDER + OVER) * (h.extra ? 1.2 : 1);
+  // Where the drawing lies, seen from the middle of the face with the head upright: left, top, width, height.
+  const lie = h => { const n = front(h), w = n / FRONT[2], t = n / FRONT[3]; return [-(FRONT[0] + FRONT[2] / 2) * w, h.w * (h.low + UNDER) * (h.extra ? 1.1 : 1) - (FRONT[1] + FRONT[3]) * t, w, t]; };
 
   const PAPERS = [['#f0dfbd', '#d8402c', '#c23524', '#a6cbb6'], ['#a9d6c5', '#ff4fa3', '#e63a8d', '#f0dfbd'], ['#f3c334', '#2457c5', '#1d48a8', '#d8402c'], ['#ef9ac0', '#f6d24a', '#e9bd26', '#2457c5']];
   function paper(x, i) {
@@ -185,120 +188,16 @@
     return things[id] = c;
   }
 
-  // ---- The scissors. The person finder gives a small, soft picture of everybody (mSmall in, one number for each dot out).
-  const mSmall = canvas(MW, MH), N = MW * MH, K = MW / W, grey = new Float32Array(N), soft = new Float32Array(N), rim = new Float32Array(N), spare = new Float32Array(N), zone = new Uint8Array(N), heap = new Int32Array(N), sum = new Int32Array((MW + 1) * (MH + 1));
-  const SOLID = .45, NONE = 0, BODY = 1, HEAD = 2, BESIDE = 3, OUT = 4;
-  // One workbench for each size: what the camera saw, the cut-out person, the paper edge round the person, and its shadow.
-  const benches = {};
-  const bench = q => benches[q] || (benches[q] = { q, w: W * q, h: H * q, src: canvas(W * q, H * q), layer: canvas(W * q, H * q), edge: canvas(W * q, H * q), dark: canvas(W * q, H * q), a: new Uint8ClampedArray(W * q * H * q), warm: false });
-  const wipe = () => { Object.values(benches).forEach(b => { [b.src, b.layer, b.edge, b.dark].forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height)); b.a.fill(0); b.warm = false; }); mSmall.getContext('2d').clearRect(0, 0, MW, MH); [grey, soft, rim, spare].forEach(f => f.fill(0)); };
-
-  // Which dots belong in the picture. Everything is counted from the heads that were found:
-  //   the head itself is never shown; a body widens from the neck, the way people do; raised arms may stay, but nothing out there that is as thick as a head;
-  //   and whatever does not hang together with a neck (friends half in the picture, a chair, a poster) is left on the floor.
-  // trim: [left, right], which of the photo's own sides will show in the finished picture and have to be cut with scissors.
-  function bodies(E, src, hs, was, trim) {
-    const g = mSmall.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, MW, MH);
-    const r = E.body.segment(mSmall), m = r.confidenceMasks[0], a = m.getAsFloat32Array(), mw = m.width, mh = m.height;
-    for (let y = 0, i = 0; y < MH; y++) { const row = (y * mh / MH | 0) * mw; for (let x = 0; x < MW; x++, i++) { const v = a[row + (x * mw / MW | 0)]; grey[i] = was ? grey[i] + (v - grey[i]) * .55 : v; } }
-    if (r.close) r.close();
-    const me = hs.map(h => { const u = Math.cos(h.roll), v = Math.sin(h.roll), w = h.w * K, x = h.x * K, y = h.y * K, low = h.low * w; return { x, y, w, u, v, low, nx: x - v * low, ny: y + u * low, up: !h.extra && Math.abs(h.roll) > .55, extra: h.extra }; });
-    let far = 0;
-    for (let y = 0, i = 0; y < MH; y++) for (let x = 0; x < MW; x++, i++) {
-      if (grey[i] <= .2) { zone[i] = OUT; continue; }
-      let head = false, beside = false, body = false;
-      for (const h of me) {
-        const dx = x - h.x, dy = y - h.y, along = Math.abs(dx * h.u + dy * h.v), down = dy * h.u - dx * h.v;
-        if (h.extra) { if (along < h.w * .92 && down < h.low && down > h.w * -1.1) head = true; continue; }
-        if (down < h.low) { if (along < h.w * .98 && down > h.w * -2) head = true; else if (along < h.w * 1.62) beside = true; }
-        if (h.up && dy < h.w * .5 && Math.abs(dx) < h.w * .98) head = true;
-        const bx = Math.abs(x - h.nx), by = y - h.ny; if (by > h.w * -.1 && bx < Math.min(h.w * 2.7, h.w * .74 + 1.4 * Math.max(0, by))) body = true;
-      }
-      zone[i] = head ? HEAD : body ? BODY : beside ? BESIDE : NONE; if (zone[i] === NONE && grey[i] > SOLID) far++;
-    }
-    if (far > 30) {                                         // raised arms, or somebody else? Thick is what a square of this size fits into, and the edge of the picture counts as more of the same
-      const w = Math.min(...me.filter(h => !h.extra).map(h => h.w)), r1 = Math.max(3, Math.round(w * .42)), r2 = Math.round(r1 * 1.35);
-      const add = f => { for (let y = 0; y < MH; y++) { let n = 0; for (let x = 0; x < MW; x++) { n += f(y * MW + x); sum[(y + 1) * (MW + 1) + x + 1] = sum[y * (MW + 1) + x + 1] + n; } } };
-      const area = (x, y, q) => { const x0 = Math.max(0, x - q), y0 = Math.max(0, y - q) * (MW + 1), x1 = Math.min(MW, x + q + 1), y1 = Math.min(MH, y + q + 1) * (MW + 1); return sum[y1 + x1] - sum[y0 + x1] - sum[y1 + x0] + sum[y0 + x0]; };
-      add(i => grey[i] > SOLID ? 0 : 1); for (let y = 0, i = 0; y < MH; y++) for (let x = 0; x < MW; x++, i++) spare[i] = grey[i] > SOLID && !area(x, y, r1) ? 1 : 0;
-      add(i => spare[i]); for (let y = 0, i = 0; y < MH; y++) for (let x = 0; x < MW; x++, i++) if (zone[i] === NONE && area(x, y, r2)) zone[i] = BESIDE;
-    }
-    soft.fill(0); let n = 0;
-    me.forEach(h => { if (h.extra) return; for (let y = Math.max(0, h.ny | 0); y < Math.min(MH, h.ny + h.w * 1.2); y++) for (let x = Math.max(0, (h.nx - h.w * .6) | 0); x < Math.min(MW, h.nx + h.w * .6); x++) { const i = y * MW + x; if (zone[i] === BODY && grey[i] > SOLID) { zone[i] = OUT; soft[i] = grey[i]; heap[n++] = i; } } });
-    for (let k = 0; k < n; k++) {
-      const i = heap[k], x = i % MW;
-      for (const j of [x ? i - 1 : -1, x < MW - 1 ? i + 1 : -1, i - MW, i + MW]) { if (j < 0 || j >= N || soft[j] || zone[j] === HEAD || zone[j] === BESIDE) continue; soft[j] = grey[j]; if (grey[j] > SOLID && zone[j] !== OUT) { zone[j] = OUT; heap[n++] = j; } }
-    }
-    // When the cut-out is made smaller its sides show, so they are cut by hand too, not quite straight.
-    if (trim) for (let y = 0; y < MH; y++) { const l = 4 + 1.8 * Math.sin(y * .047) + 1.2 * Math.sin(y * .13 + 1), q = 4 + 1.8 * Math.sin(y * .041 + 2) + 1.2 * Math.sin(y * .11); if (trim[0]) for (let x = 0; x < l; x++) soft[y * MW + x] = 0; if (trim[1]) for (let x = MW - 1; x > MW - 1 - q; x--) soft[y * MW + x] = 0; }
-    smooth(soft, 1); smooth(soft, 1); rim.set(soft); smooth(rim, 2); smooth(rim, 2);
-    return g;
-  }
-  // The mean of every dot and its neighbours, first sideways and then up and down.
-  function smooth(f, r) {
-    const n = 2 * r + 1;
-    for (let y = 0; y < MH; y++) { const o = y * MW; let s = 0; for (let k = -r; k <= r; k++) s += f[o + clamp(k, 0, MW - 1)]; for (let x = 0; x < MW; x++) { spare[o + x] = s / n; s += f[o + Math.min(MW - 1, x + r + 1)] - f[o + Math.max(0, x - r)]; } }
-    for (let x = 0; x < MW; x++) { let s = 0; for (let k = -r; k <= r; k++) s += spare[clamp(k, 0, MH - 1) * MW + x]; for (let y = 0; y < MH; y++) { f[y * MW + x] = s / n; s += spare[Math.min(MH - 1, y + r + 1) * MW + x] - spare[Math.max(0, y - r) * MW + x]; } }
-  }
-  // The small soft picture, stretched to the size of a workbench, with a clean edge between lo and hi.
-  function stretch(f, b, lo, hi) {
-    const { w, h, a } = b, kx = MW / w, ky = MH / h, inv = 1 / (hi - lo), line = new Float32Array(MW + 1); if (!b.at) { b.at = new Int32Array(w); b.part = new Float32Array(w); for (let x = 0; x < w; x++) { const q = clamp((x + .5) * kx - .5, 0, MW - 1); b.at[x] = q | 0; b.part[x] = q - (q | 0); } }
-    const { at, part } = b;
-    for (let y = 0, i = 0; y < h; y++) {
-      const q = clamp((y + .5) * ky - .5, 0, MH - 1), y0 = q | 0, p0 = y0 * MW, p1 = Math.min(MH - 1, y0 + 1) * MW, fy = q - y0; let any = false;
-      for (let x = 0; x < MW; x++) { const v = f[p0 + x] + (f[p1 + x] - f[p0 + x]) * fy; line[x] = v; if (v > lo) any = true; } line[MW] = line[MW - 1];
-      if (!any) { a.fill(0, i, i + w); i += w; continue; }
-      for (let x = 0; x < w; x++, i++) { const k = at[x], v = (line[k] + (line[k + 1] - line[k]) * part[x] - lo) * inv; a[i] = v <= 0 ? 0 : v >= 1 ? 255 : v * v * (3 - 2 * v) * 255; }
-    }
-    return a;
-  }
-  // How dark and how light the person is, so that a dim kitchen gives as good a picture as a sunny window.
-  const tone = { lo: 0, hi: 255 };
-  function light(g, was) {
-    const d = g.getImageData(0, 0, MW, MH).data, bin = new Int32Array(256); let n = 0;
-    for (let i = 0; i < N; i++) if (soft[i] > .6) { bin[(d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8]++; n++; }
-    if (n < 200) return; let lo = 0, hi = 255, k = 0; while (lo < 255 && (k += bin[lo]) < n * .02) lo++; k = 0; while (hi > 0 && (k += bin[hi]) < n * .02) hi--;
-    lo = Math.min(lo, 70); hi = Math.max(hi, lo + 64, 96); const f = was ? .12 : 1; tone.lo += (lo - tone.lo) * f; tone.hi += (hi - tone.hi) * f;
-  }
-  // The person on a workbench: black and white like Volunteer 14, cut out with scissors, and with nothing at all where the head was.
-  function person(E, b, hs, live, trim) {
-    const { w, h, q } = b, was = live && b.warm, g = bodies(E, b.src, hs, was, trim); b.warm = true; light(g, was);
-    const l = b.layer.getContext('2d'), im = b.src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h), d = im.data, a = stretch(soft, b, .38, .62), map = new Uint8Array(256), range = 1 / (tone.hi - tone.lo);
-    for (let i = 0; i < 256; i++) { const v = clamp((i - tone.lo) * range, 0, 1); map[i] = 14 + 236 * Math.pow(v, .84); }
-    if (q > 1) {                                            // the picture that is kept is printed, with the small dots of a newspaper
-      const c = Math.PI * 2 / (4.6 * q); const cs = new Float32Array(w + h), sn = new Float32Array(w + h); for (let k = 0; k < w + h; k++) { cs[k] = Math.cos(k * c * .7071); sn[k] = Math.cos((k - h) * c * .7071); }
-      for (let y = 0, i = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, i++, o += 4) { if (!a[i]) { d[o + 3] = 0; continue; } const v = map[(d[o] * 77 + d[o + 1] * 151 + d[o + 2] * 28) >> 8], s = 128 + 62 * (cs[x + y] + sn[x - y + h]), z = clamp(128 + (v - s) * 2.4, 0, 255); d[o] = d[o + 1] = d[o + 2] = v * .76 + z * .24; d[o + 3] = a[i]; }
-    } else for (let i = 0, o = 0; i < a.length; i++, o += 4) { d[o] = d[o + 1] = d[o + 2] = map[(d[o] * 77 + d[o + 1] * 151 + d[o + 2] * 28) >> 8]; d[o + 3] = a[i]; }
-    l.clearRect(0, 0, w, h); l.putImageData(im, 0, 0); empty(l, hs, q);
-    const e = b.edge.getContext('2d'), k = b.dark.getContext('2d'), z = stretch(rim, b, .07, .2); for (let i = 0, o = 0; i < z.length; i++, o += 4) { d[o] = 255; d[o + 1] = 250; d[o + 2] = 240; d[o + 3] = z[i]; }
-    e.putImageData(im, 0, 0); empty(e, hs, q); k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, w, h); k.drawImage(b.edge, 0, 0); k.globalCompositeOperation = 'source-in'; k.fillStyle = '#2a1420'; k.fillRect(0, 0, w, h);
-  }
-  // Once more, with a ruler: from below the chin and over the top of the head, as it leans. For a face found afterwards, only the place where its box goes.
-  function empty(g, hs, q) {
-    hs.forEach(h => { const r = h.w * (h.extra ? .92 : .96), low = h.w * h.low, top = h.w * (h.extra ? 1.1 : 1.95); g.save(); g.scale(q, q); g.translate(h.x, h.y); g.rotate(h.roll); g.clearRect(-r, -top, r * 2, top + low); g.restore(); });
-  }
-
-  // Sitting too close is no trouble: the cut-out is made smaller, standing on the bottom edge, until the whole box and some of the room can be seen.
-  function fit(hs) {
-    const own = hs.filter(h => !h.extra); if (!own.length) return { z: 1, x: 0 };
-    const big = Math.max(...own.map(h => h.w)), l = Math.min(...own.map(h => h.x - h.w * 1.15)), r = Math.max(...own.map(h => h.x + h.w * 1.15)), top = Math.min(...own.map(h => h.y - h.w * 1.3));
-    let z = clamp(Math.min(W * .315 / big, (W - 24) / (r - l), (H - 14) / (H - top)), .56, 1); if (z > .965) z = 1; const free = W * (1 - z), x = clamp(W / 2 - z * (l + r) / 2, 0, free);
-    return { z, x: x < GAP && free > GAP ? 0 : free - x < GAP ? free : x };                       // never just a sliver of the room beside the cut-out: some of it, or none
-  }
-  const GAP = 26, sides = f => f.z > .99 ? null : [f.x > GAP / 2, W * (1 - f.z) - f.x > GAP / 2];
-  const place = (hs, f) => hs.map(h => Object.assign({}, h, { x: f.x + h.x * f.z, y: H - (H - h.y) * f.z, w: h.w * f.z }));
-
-  function drawBox(x, h, turned, art) {
-    const n = front(h), w = n / FRONT[2], t = n / FRONT[3];
-    x.save(); x.translate(h.x, h.y); x.rotate(h.roll); if (turned) x.scale(-1, 1);
-    x.drawImage(art.box, -(FRONT[0] + FRONT[2] / 2) * w, h.w * (h.low + UNDER) * (h.extra ? 1.1 : 1) - (FRONT[1] + FRONT[3]) * t, w, t); x.restore();
-  }
+  function drawBox(x, h, turned, art) { x.save(); x.translate(h.x, h.y); x.rotate(h.roll); if (turned) x.scale(-1, 1); x.drawImage(art.box, ...lie(h)); x.restore(); }
+  // The same for the graphics chip: how the drawing is turned, and where its corner is, in parts of the picture. The smallest head first, and every other box turned round.
+  const boxes = hs => hs.slice().sort((p, q) => p.w - q.w).map((h, i) => { const [l, o, w, t] = lie(h), u = Math.cos(h.roll), v = Math.sin(h.roll), k = i % 2 ? -1 : 1; return [[k * w * u / W, k * w * v / H, -t * v / W, t * u / H], [(h.x + k * l * u - o * v) / W, (h.y + k * l * v + o * u) / H]]; });
+  function tuppen(x, st, art) { const r = 168; x.drawImage(st.side ? art.roL : art.roR, st.side ? W - r - 14 : 14, H - r - 48, r, r); }
   // What lies on top: the props, and the number, which is always read.
   function onTop(x, st, props) {
     (props || []).forEach(p => { const w = p.w, h = w * p.pic.height / p.pic.width; x.save(); x.translate(p.x, p.y); x.rotate(p.turn); x.drawImage(p.pic, -w / 2, -h / 2, w, h); x.restore(); });
     x.font = '700 31px Jost,system-ui,sans-serif'; const w = x.measureText(st.name).width + 36, lx = st.side ? 22 : W - w - 22; x.fillStyle = '#1b1722'; x.fillRect(lx, H - 74, w, 50); x.fillStyle = '#f6ecd6'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText(st.name, lx + 18, H - 47);
   }
-  // Put the picture together. b: the workbench. st: {hs: the heads where they stand in the picture, fit, room, paper, side, name}. props: [{pic, x, y, w, turn}], w is the width on the picture
+  // Put the picture that is kept together. b: the cut-out person, the paper edge and the shadow, from cut.mjs. st: {hs: the heads where they stand in the picture, fit, room, paper, side, name}. props: [{pic, x, y, w, turn}], w is the width on the picture
   function compose(out, b, st, art, props) {
     const x = out.getContext('2d'), k = out.width / W; x.setTransform(k, 0, 0, k, 0, 0); x.imageSmoothingQuality = 'high';
     x.drawImage(room(st, art, k > 1 ? FINE : LIVE), 0, 0, W, H);
@@ -307,35 +206,13 @@
       x.globalAlpha = .28; x.drawImage(b.dark, 12, 13, W, H); x.globalAlpha = 1; x.drawImage(b.edge, 0, 0, W, H); x.drawImage(b.layer, 0, 0, W, H); x.restore();
       st.hs.slice().sort((p, q) => p.w - q.w).forEach((h, i) => drawBox(x, h, i % 2, art));
     }
-    { const r = 168, rx = st.side ? W - r - 14 : 14, ry = H - r - 48; x.drawImage(st.side ? art.roL : art.roR, rx, ry, r, r); }
-    onTop(x, st, props);
+    tuppen(x, st, art); onTop(x, st, props);
     x.setTransform(1, 0, 0, 1, 0, 0);
-  }
-
-  // Is there still a face anywhere: somebody at the back, or on a T-shirt? Looks at what is left of the photo on plain grey, whole and in nine parts from close up,
-  // and at both sides once more with a mirror held against the edge, because half a face does not look like a face until it has its other half.
-  function facesLeft(E, b) {
-    const q = b.q, full = canvas(b.w, b.h), f = full.getContext('2d'), t = canvas(360, 450), g = t.getContext('2d'), found = []; 
-    f.drawImage(b.src, 0, 0); f.globalCompositeOperation = 'destination-in'; f.drawImage(b.layer, 0, 0); f.globalCompositeOperation = 'destination-over'; f.fillStyle = '#9a9a9a'; f.fillRect(0, 0, b.w, b.h);      // in its own colours: the printed one has dots, and dots can look like anything
-    const add = (h, x, y) => { const n = Object.assign(h, { x, y, extra: true }); if (!found.some(k => Math.hypot(k.x - n.x, k.y - n.y) < Math.max(k.w, n.w) * .7)) found.push(n); };
-    const look = (sx, sy, sw, sh) => { g.drawImage(full, sx * q, sy * q, sw * q, sh * q, 0, 0, 360, 450); heads(E, t, .64, sw, sh).forEach(h => add(h, sx + h.x, sy + h.y)); };
-    look(0, 0, W, H); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) look(c * W / 4, r * H / 4, W / 2, H / 2);
-    for (let side = 0; side < 2; side++) for (let r = 0; r < 3; r++) {
-      const sy = r * H / 4, strip = (x, turned) => { g.save(); g.translate(x, 0); if (turned) g.scale(-1, 1); g.drawImage(full, side ? W * .75 * q : 0, sy * q, W / 4 * q, H / 2 * q, 0, 0, 180, 450); g.restore(); };
-      strip(side ? 0 : 180, false); strip(side ? 360 : 180, true);
-      heads(E, t, .64, W / 2, H / 2).forEach(h => { const d = Math.abs(h.x - W / 4); add(h, side ? W - d : d, sy + h.y); });
-    }
-    return found;
-  }
-  // The person without a face anywhere. Faces that turn up afterwards get a box of their own. Gives back all the heads, or null when it cannot be trusted.
-  function safe(E, b, hs, trim) {
-    for (let n = 0; n < 3; n++) { person(E, b, hs, false, trim); const more = facesLeft(E, b); if (!more.length) return hs; hs = hs.concat(more); }
-    return null;
   }
 
   let artP = null;
   const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
-  const getArt = base => artP || (artP = Promise.all([import(new URL(base + 'media/dress.mjs' + V, document.baseURI).href), ...['media/foil-box.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))]).then(a => ({ wear: a[0], box: a[1], roR: a[2], roL: a[3] })).catch(e => { artP = null; throw e; }));
+  const getArt = base => artP || (artP = Promise.all([import(new URL(base + 'media/dress.mjs' + V, document.baseURI).href), import(new URL(base + 'vision/live.mjs' + N, document.baseURI).href), ...['media/foil-box.webp' + V, 'app/img/rooster.png', 'app/img/rooster-l.png'].map(u => load(base + u))]).then(a => ({ wear: a[0], live: a[1], box: a[2], roR: a[3], roL: a[4] })).catch(e => { artP = null; throw e; }));
 
   // ---- The page
   // The camera beside the heading, drawn like the radio, and the small one inside the button.
@@ -495,7 +372,7 @@
     shutDoor(true);
     const begin = async () => { if (begun) return; begun = true; if (door) { try { await db.list(''); } catch (e) { return; } shutDoor(false); } if (db.known()) try { me = (await SPScores.signIn()).uid; } catch (e) {} await fill(); mine(); };
     if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '120px' }); io.observe(host); } else begin();
-    const open = from => camera({ t, sv, base, db, back: from || go, sent: () => { if (begun) mine(); else begin(); } }); go.addEventListener('click', () => open());
+    const open = from => camera({ t, sv, base, db, back: from || go, sent: () => { if (begun) mine(); else begin(); }, meter: opt.meter }); go.addEventListener('click', () => open());
     return { open, refresh: () => { fill(false, true).then(mine); } };
   }
 
@@ -506,10 +383,11 @@
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'spv-t'); d.dataset.nosnd = '1'; bird.src = base + 'app/img/rooster.png'; bird.alt = '';
     const x = btn('spv-x', '×', shut); x.setAttribute('aria-label', t.close); top.append(bird, h, x); d.append(top, body); document.body.appendChild(d);
     const medals = v => { try { SPLoyal.hold(v); } catch (e) {} }, hold = document.documentElement.style.overflow; medals(1); document.documentElement.style.overflow = 'hidden'; x.focus();
-    const S = { room: '', paper: 0, side: 0, hs: [], fit: { z: 1, x: 0 }, props: [], name: t.vol('').trim().toUpperCase(), lens: 'user' }; let open = true, stream = null, video = null, raf = 0, E = null, art = null, run = 0;
-    const out = canvas(W * FINE, H * FINE), view = canvas(W * LIVE, H * LIVE), live_ = bench(LIVE), still = bench(FINE);
-    function stop() { run++; cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; if (video) { video.srcObject = null; video = null; } }
-    function shut() { if (!open) return; open = false; stop(); medals(0); wipe(); [out, view].forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height)); d.remove(); document.documentElement.style.overflow = hold; removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); up(0); if (o.back && o.back.isConnected) o.back.focus({ preventScroll: true }); }
+    const S = { room: '', paper: 0, side: 0, hs: [], fit: { z: 1, x: 0 }, props: [], name: t.vol('').trim().toUpperCase(), lens: 'user' }; let open = true, stream = null, video = null, film = null, scr = null, E = null, art = null, run = 0, still = null;
+    const out = canvas(W * FINE, H * FINE), photo = canvas(W * FINE, H * FINE), top_ = canvas(W * LIVE, H * LIVE); let view = null;
+    const forget = () => { if (still) [still.layer, still.edge, still.dark].forEach(c => { if (c.close) c.close(); }); still = null; };
+    function stop() { run++; if (film) film.stop(); film = null; if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; if (video) { video.srcObject = null; video = null; } }
+    function shut() { if (!open) return; open = false; stop(); medals(0); if (E) E.wipe(); if (scr) scr.end(); scr = null; forget(); [out, photo].forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height)); d.remove(); document.documentElement.style.overflow = hold; removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); up(0); if (o.back && o.back.isConnected) o.back.focus({ preventScroll: true }); }
     function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return shut(); } if (e.key !== 'Tab') return;
       const f = [...d.querySelectorAll('button:not(:disabled),select,input,[tabindex="0"]')].filter(n => n.offsetParent !== null || n === document.activeElement), a = f[0], z = f[f.length - 1];
@@ -543,12 +421,12 @@
     // why: a line to show, or the camera's own reason.
     const reason = e => ({ NotAllowedError: t.camNo, SecurityError: t.camNo, NotFoundError: t.camNone, OverconstrainedError: t.camNone, NotReadableError: t.camBusy, AbortError: t.camBusy })[e && e.name] || t.noCam;
     function refused(why) { stop(); up(1); const r = el('div', 'spv-row'); r.style.justifyContent = 'center'; const no = typeof why !== 'string'; r.append(picker(), btn('spv-b g', no ? t.knock : t.again, () => live())); note(no ? reason(why) : why, r).prepend(sign(base, t.nope)); }
-    const ask = () => navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: S.lens, width: { ideal: 1280 }, height: { ideal: 960 } } }) : Promise.reject(new Error('none'));
+    const ask = () => navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: S.lens, width: { ideal: 1280 }, height: { ideal: 960 }, frameRate: { ideal: 30 } } }) : Promise.reject(new Error('none'));
     // Which way the camera looks, if it knows. Only the one that looks at you is mirrored.
     const facing = () => { try { return stream.getVideoTracks()[0].getSettings().facingMode || S.lens; } catch (e) { return S.lens; } };
 
-    // Fill the 4:5 frame from the middle of whatever comes in. The camera is mirrored, as people expect.
-    function grab(b, from, fw, fh, mirror) { const g = b.src.getContext('2d', { willReadFrequently: true }), k = Math.max(b.w / fw, b.h / fh), w = fw * k, hh = fh * k; g.save(); g.imageSmoothingQuality = b.q > 1 ? 'high' : 'low'; if (mirror) { g.translate(b.w, 0); g.scale(-1, 1); } g.drawImage(from, (b.w - w) / 2, (b.h - hh) / 2, w, hh); g.restore(); }
+    // The picture that is kept: fill the 4:5 frame from the middle of whatever comes in.
+    function grab(from, fw, fh) { const c = photo, g = c.getContext('2d', { willReadFrequently: true }), k = Math.max(c.width / fw, c.height / fh), w = fw * k, hh = fh * k; g.imageSmoothingQuality = 'high'; g.drawImage(from, (c.width - w) / 2, (c.height - hh) / 2, w, hh); }
 
     async function live(given) {
       stop(); up(1); const me = run;
@@ -557,6 +435,7 @@
       stream.getVideoTracks()[0].addEventListener('ended', () => { if (open && me === run) refused(); });
       try { await v.play(); } catch (e) { if (open && me === run) refused(); return; }
       if (!open || me !== run) return;
+      if (!scr || scr.lost()) { try { view = canvas(W * LIVE, H * LIVE); scr = art.live.screen(view); } catch (e) { scr = null; stop(); note(t.noGl, btn('spv-b', t.back, shut)).prepend(sign(base, t.nope)); return; } }
       const frame = el('div', 'spv-pic'), msg = el('p', 'spv-m', t.find), num = el('div', 'spv-n'), ctl = el('div', 'spv-ctl'), shot = btn('spv-shut', null, press);
       num.hidden = true; num.setAttribute('aria-live', 'assertive'); msg.setAttribute('aria-live', 'polite'); view.setAttribute('role', 'img'); view.setAttribute('aria-label', t.done);
       shot.setAttribute('aria-label', t.snap); shot.disabled = true;
@@ -564,28 +443,22 @@
       turn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.5A8.6 8.6 0 0 0 4.600 8M4 15.5A8.600 8.600 0 0 0 19.400 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M4.200 3.400V8.400H9.200M19.800 20.600V15.600H14.800" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; turn.setAttribute('aria-label', t.flip); turn.hidden = true;
       try { navigator.mediaDevices.enumerateDevices().then(l => { if (me === run) turn.hidden = l.filter(q => q.kind === 'videoinput').length < 2; }, () => {}); } catch (e) {}
       frame.append(view, num, flash, turn); ctl.append(shot); lay(frame, msg, backs(), ctl);
-      const mirrored = facing() !== 'environment'; let seen = [], lost = 0, counting = false, sticky = 0, fresh = true, was = -1, next = 0, busy = false, took = 30, slow = false, beat = 0; const say = s => { if (msg.textContent !== s) msg.textContent = s; };
-      const tick = () => {
-        if (me !== run) return; raf = requestAnimationFrame(tick);
-        if (v.readyState < 2 || !v.videoWidth || v.currentTime === was) return; was = v.currentTime;      // a new picture from the camera, or nothing to do
-        const t0 = performance.now(); grab(live_, v, v.videoWidth, v.videoHeight, mirrored);
-        let now; try { now = heads(E, live_.src, .5); } catch (e) { return; }
-        // A little steadier than the eyes themselves, so that the box does not tremble.
-        if (now.length) { now.forEach(n => { const p = seen.find(q => Math.hypot(q.x - n.x, q.y - n.y) < n.w * .6); if (p) { const f = .55; ['x', 'y', 'w', 'roll', 'low'].forEach(k => { n[k] = p[k] + (n[k] - p[k]) * f; }); } }); seen = now; lost = 0; } else if (++lost > 5) seen = [];
-        // The size of the cut-out follows calmly, so that somebody who leans forward does not make the whole room jump.
-        if (seen.length) { const f = fit(seen), c = fresh ? 1 : .14; fresh = false; S.fit = { z: S.fit.z + (f.z - S.fit.z) * c, x: S.fit.x + (f.x - S.fit.x) * c }; if (!(slow && beat++ & 1)) person(E, live_, seen, true, sides(S.fit)); S.hs = place(seen, S.fit); } else { S.hs = []; fresh = true; live_.warm = false; }
-        compose(view, live_, S, art); took += (performance.now() - t0 - took) * .1; slow = took > (slow ? 42 : 62);
-        const close = seen.some(q => q.w > W * .56); shot.disabled = busy || (!counting && !seen.length);
+      const mirrored = facing() !== 'environment'; let seen = [], counting = false, sticky = 0, next = 0, busy = false; const say = s => { if (msg.textContent !== s) msg.textContent = s; };
+      const tell = hs => {
+        seen = hs; const close = seen.some(q => q.w > W * .56); shot.disabled = busy || (!counting && !seen.length);
         if (!counting && Date.now() > sticky) say(!seen.length ? t.find : close ? t.near : seen.length > 1 ? t.many(seen.length) : t.ok);
       };
-      tick();
+      // Tuppen and the number, drawn again only when the number or its lettering has arrived.
+      let topped = ''; const lid = () => { const k = S.name + S.side + document.fonts.check('700 31px Jost'); if (k !== topped) { topped = k; const x = top_.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, top_.width, top_.height); x.scale(LIVE, LIVE); x.imageSmoothingQuality = 'high'; tuppen(x, S, art); onTop(x, S); } return [top_, k]; };
+      try { document.fonts.load('700 31px Jost').catch(() => {}); } catch (e) {}
+      film = art.live.play({ scr, video: v, mirror: mirrored, mind: E, boxes, tell, meter: o.meter, draws: () => ({ room: [room(S, art, LIVE), S.room || 'paper' + S.paper], box: [art.box, 1], top: lid() }), fail: () => { if (open && me === run) { if (scr && !scr.lost()) eyesP = null; stop(); up(1); note(t.loadErr, btn('spv-b', t.again, start)).prepend(sign(base, t.nope)); } } });
       // One press counts down from three, so that there is time to look natural. A second press takes the picture at once.
       function press() { if (busy) return; if (counting) { clearTimeout(next); snap(); } else if (seen.length) { counting = true; count(3); } }
       function count(n) { if (me !== run) return; if (!n) return snap(); num.hidden = false; num.textContent = n; snd('tap'); next = setTimeout(() => count(n - 1), 800); }
       function snap() {
         if (busy) return; busy = true; num.hidden = true; shot.disabled = true; if (!calm()) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); } snd('shutter'); try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) {}
-        if (v.readyState >= 2 && v.videoWidth) grab(still, v, v.videoWidth, v.videoHeight, false);      // on the screen it is a mirror, but not in the picture: what is written on a shirt can be read
-        setTimeout(() => { if (me !== run) return; counting = busy = false; const bad = shoot(); if (bad) { snd('err'); sticky = Date.now() + 4500; say(bad); } else { stop(); snd('foil'); dress(false); } }, 60);       // the flash first, then the work
+        film.hold(true); if (v.readyState >= 2 && v.videoWidth) grab(v, v.videoWidth, v.videoHeight);      // on the screen it is a mirror, but not in the picture: what is written on a shirt can be read
+        setTimeout(async () => { if (me !== run) return; const bad = await shoot(); if (me !== run) return; counting = busy = false; if (bad) { film.hold(false); snd('err'); sticky = Date.now() + 4500; say(bad); } else { stop(); snd('foil'); dress(false); } }, 60);       // the flash first, then the work
       }
     }
     // The backgrounds, to choose from. The paper has four colours: press it again for the next one.
@@ -646,16 +519,14 @@
       base2(); lay(frame, msg, backs(base2), tray, row);
     }
     // One still picture out of src. Gives back what went wrong, or nothing when it is finished in out.
-    function shoot() {
-      try {
-        let hs = heads(E, still.src, .35); if (!hs.some(q => q.s >= .5)) return t.noHead;
-        const f = fit(hs); hs = safe(E, still, hs, sides(f)); if (!hs) return t.leak;
-        S.side = Math.random() < .5 ? 0 : 1; S.fit = f; S.hs = place(hs, f); S.props = []; return '';
-      } catch (e) { return t.noHead; } finally { still.src.getContext('2d').clearRect(0, 0, still.w, still.h); }
+    async function shoot() {
+      let r; try { r = await E.shoot(photo); } catch (e) { return t.noHead; } finally { photo.getContext('2d').clearRect(0, 0, photo.width, photo.height); }
+      if (r.bad) return t[r.bad]; if (!open) return t.noHead;
+      forget(); still = r; S.side = Math.random() < .5 ? 0 : 1; S.fit = r.fit; S.hs = r.hs; S.props = []; return '';
     }
     async function fromFile(f) {
       waiting(t.wake); const u = URL.createObjectURL(f);
-      try { const i = await load(u); if (!open) return; grab(still, i, i.naturalWidth, i.naturalHeight, false); const bad = shoot(); if (bad) { snd('err'); return refused(bad); } snd('foil'); dress(true); } catch (e) { if (open) refused(t.noHead); } finally { URL.revokeObjectURL(u); }
+      try { const i = await load(u); if (!open) return; grab(i, i.naturalWidth, i.naturalHeight); const bad = await shoot(); if (!open) return; if (bad) { snd('err'); return refused(bad); } snd('foil'); dress(true); } catch (e) { if (open) refused(t.noHead); } finally { URL.revokeObjectURL(u); }
     }
     // Showing and saving. A phone has a sheet for both (on an iPhone it is the only way to the photo album); everywhere else the picture is simply saved.
     const apple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -691,5 +562,5 @@
     start();
   }
 
-  window.SPVolunteers = { mount, api, pic, land, _lands: LANDS, _core: { eyes, getArt, heads, person, compose, facesLeft, safe, fit, place, sides, bench, canvas, FINE, LIVE, W, H } };
+  window.SPVolunteers = { mount, api, pic, land, _lands: LANDS, _core: { eyes, getArt, compose, boxes, canvas, FINE, LIVE, W, H } };
 })();

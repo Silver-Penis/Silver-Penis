@@ -56,7 +56,7 @@ No try-out needed: a news item, a new public film or quiz questions that were as
 - **Issue no. 1, "Tuppen is guarding the volunteer photos".** Leave it open and locked, with its title and its text. It remembers the time of the last photo.
 - **`.github/workflows/volunteer-photo.yml`.** It sends the band an email when a photo or a report waits. Change it only when that is the job.
 - **The `admins` record in the database.** It is the only key to the desk where photos are approved.
-- **The ways a face is kept out of a picture** (top of `volunteers.js`), and the rule that no picture shows before the band has approved it.
+- **The ways a face is kept out of a picture** (top of `volunteers.js`, done in `vision/cut.mjs` and `vision/live.mjs`), and the rule that no picture shows before the band has approved it.
 - **The `Content-Security-Policy` line** at the top of each page. No program from another site runs here, because this is where the camera is.
 - The real scoreboard, gallery and visitor counter: never test against them.
 
