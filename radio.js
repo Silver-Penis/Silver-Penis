@@ -17,15 +17,15 @@
   // [file in media/, title, length, when it joins (the same as the cinema's 'from'), when it leaves]
   const ALL = [['midnight-light', 'The Midnight Light', '2:56'], ['tonal-dump', 'Tonal Dump', '5:17'], ['i-dont-wanna', "I Don't Wanna Sing This Song", '3:23'], ['please-touch', 'Please Touch My', '1:53'],
     ['mind-blast', 'Mind Blast', '3:37', '2026-12-24T08:05:00Z'], ['odyssen', 'Odyssén', '4:41'], ['spliffers-delight', 'Spliffers Delight', '1:06'],
-    ['your-breath', 'Your Breath', '2:30', '2026-12-27T00:30:00Z'],
-    ['end-credits', 'End Credits', '2:31', '2026-12-27T00:30:00Z'],
-    ['stayed-awake', 'I Stayed Awake', '2:34', '2026-12-27T00:30:00Z'],
-    ['drunken-dream', 'A Drunken Dream', '4:24', '2026-12-27T00:30:00Z'],
-    ['two-states', 'Two States', '5:21', '2026-12-27T00:30:00Z'],
-    ['halogen-tempo', 'Halogen Tempo', '5:42', '2026-12-27T00:30:00Z'],
-    ['big-beats', 'Big Ass Beats', '3:36', '2026-12-27T00:30:00Z'],
-    ['gorilla', 'Gorilla With Guitars', '5:44', '2026-12-27T00:30:00Z'],
-    ['up-in-the-air', 'Up in the Air', '4:04', '2026-12-27T00:30:00Z']];
+    ['your-breath', 'Your Breath', '2:30'],
+    ['end-credits', 'End Credits', '2:31'],
+    ['stayed-awake', 'I Stayed Awake', '2:34'],
+    ['drunken-dream', 'A Drunken Dream', '4:24'],
+    ['two-states', 'Two States', '5:21'],
+    ['halogen-tempo', 'Halogen Tempo', '5:42'],
+    ['big-beats', 'Big Ass Beats', '3:36'],
+    ['gorilla', 'Gorilla With Guitars', '5:44'],
+    ['up-in-the-air', 'Up in the Air', '4:04']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
   const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8],
     'your-breath': [0, 149.5], 'end-credits': [0, 150.3], 'stayed-awake': [0, 153.6], 'drunken-dream': [0, 262.6], 'two-states': [0, 320.4], 'halogen-tempo': [0, 340.9], 'big-beats': [0, 214.3], 'gorilla': [0, 342.4], 'up-in-the-air': [0, 242.8] };
@@ -50,7 +50,7 @@
   // THE SHOW. From this time there is somebody talking after every song: advertisements, news, callers, bulletins, and a word about the next song. Before it the order is as it always was.
   // media/air/<name>.mp3, and what is said in media/air/words.json: {name: [English, Swedish]}. All of one kind are equally long, and every one of a kind is heard once before any is heard again.
   //   a advertisements, n news and sport, h the Institute talks, p callers and letters, g traffic, weather, lost property and small ads (dealt by chance), j the station's name, sung. l-<song>-1 and -2 come right before that song.
-  const SHOW = '2026-12-27T00:30:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air'];
+  const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air'];
   const PLAN = 'agahanagapan', WV = 1;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
   const even = f => Math.min(1, Math.pow(10, (-13.1 - (f in LUFS ? LUFS[f] : f in CUE || !/^([rsbt]\d|[anhpgj]\d\d|l-.+)$/.test(f) ? -10 : -14)) / 20));
 

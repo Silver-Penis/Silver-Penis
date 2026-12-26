@@ -60,7 +60,7 @@ NEW (the station): on the air day and night. There is no next button; the rooste
 - Sinret is on page four of the library book. His third keyboard mediates. He agrees with the last song, and with the next.
 - The box had the microphone. That was the sea. It is a box at the third tone.
 - Tuppen held up a sign on the radio. He is not in the programme. That was him.
-NEW (the show, 27 December 2026): advertisements, news, callers and bulletins between the songs, all in `media/air/words.json`. Worth keeping:
+NEW (the show, 26 December 2026): advertisements, news, callers and bulletins between the songs, all in `media/air/words.json`. Worth keeping:
 - Rikko has a shop, Rikko's Gates. The gate is closed. So is the shop. A caller has the gate and wants to know when somebody is coming back for it.
 - Sinret has a school of piano. Four hundred pupils have passed; the neighbours wrote to thank him. He was seen inside and outside at once and waved to himself. They have exchanged numbers. The library has a book called Sinret. It is out.
 - The box went into the Box Shop, looked, and left at closing time. It has a new stool. Nobody bought a stool.
