@@ -210,7 +210,7 @@
     step(); iv = setInterval(step, 100);
   }
   // Is somebody in the middle of something? Then the year changes quietly.
-  const busy = () => { if (document.hidden || document.fullscreenElement || !open()) return true; const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2), a = document.activeElement; return !!(S.busy && S.busy()) || !!(e && e.closest('iframe,video,#round,#practice,#vols')) || !!(a && /^(INPUT|TEXTAREA|IFRAME)$/.test(a.tagName)); };
+  const busy = (o = S) => { if (document.hidden || document.fullscreenElement || !open()) return true; const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2), a = document.activeElement; return !!(o.busy && o.busy()) || !!(e && e.closest('iframe,video,#round,#practice,#vols')) || !!(a && /^(INPUT|TEXTAREA|IFRAME)$/.test(a.tagName)); };
   let told = 0;
   function watch() {
     const n = on(); if (!n) { return; }
@@ -218,8 +218,17 @@
     else if (S.late === n.Y) { S.late = 0; if (S.say && open()) S.say(`${n.Y}. ${S.t.end.real[0]}.`); }
   }
 
+  // The app is often left open overnight. When somebody comes back to a page that was opened before the eight days began, or before they ended, it is opened again.
+  // Not while they are in the middle of something, listen to the radio or have no signal: then it waits until the next time they come back.
+  let turning = false;
+  function turn(was, o) {
+    if (turning) return; turning = true;
+    const look = () => { if (document.hidden || !!on() === was || navigator.onLine === false || (window.SPRadio && SPRadio.on) || busy(o)) return; location.reload(); };
+    document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
+  }
+
   function mount(o) {
-    const n = on(); if (!n || S) return n; S = Object.assign({ base: 'img/band/', roo: 'img/rooster.png' }, o); S.t = T[S.sv ? 'sv' : 'en'];
+    const n = on(); turn(!!n, o); if (!n || S) return n; S = Object.assign({ base: 'img/band/', roo: 'img/rooster.png' }, o); S.t = T[S.sv ? 'sv' : 'en'];
     if (!document.getElementById('spn-css')) { const s = document.createElement('style'); s.id = 'spn-css'; s.textContent = CSS; document.head.appendChild(s); }
     const el = document.getElementById('ny'); if (el) board(el, S);
     document.querySelectorAll('[data-ny]').forEach(e => strip(e, e.dataset.ny, S));

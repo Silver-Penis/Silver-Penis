@@ -137,6 +137,7 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 - The traditions are real. What was looked up, and what is ours, is in "The turn of the year" in `LORE.md`. A new one: the words in both languages in `T`, a picture in `SC`, and a place in the pages.
 - The fireworks are square on purpose, and every thirteenth is round. They are still pictures moved with `transform` and `opacity`. They swell and fade and never flash, for the sake of people who are sensitive to it: keep it so. With less motion they stand still.
 - At midnight the count lies over the page, and a finger goes straight through it. It stays away from a game, the camera, a quiz, a film, the round and anybody who is writing (`busy`). In the app it shows on Home only; the other tabs get a line of text. The bells are silent while the radio plays.
+- A page left open from before the eight days, or from before they ended, is opened again when somebody comes back to it (`turn`), because phones keep the app open for days. Not in the middle of anything, not over the radio and not without a signal.
 - To see another day, change the clock of the page and not the code: a try-out page puts its own `Date` in the head, before everything else.
 
 ## Test pilots for Google Play

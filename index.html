@@ -49,7 +49,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="radio.js?v=13" as="script" fetchpriority="low">
 <link rel="preload" href="volunteers.js?v=11" as="script" fetchpriority="low">
 <link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
-<link rel="preload" href="nyar.js?v=1" as="script" fetchpriority="low">
+<link rel="preload" href="nyar.js?v=2" as="script" fetchpriority="low">
 <link rel="preload" href="app/band.js?v=4" as="script" fetchpriority="low">
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -641,7 +641,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="radio.js?v=13"></script>
 <script src="volunteers.js?v=11"></script>
 <script src="testers.js?v=1"></script>
-<script src="nyar.js?v=1"></script>
+<script src="nyar.js?v=2"></script>
 <script src="app/band.js?v=4"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.webp" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
@@ -822,7 +822,7 @@ part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
-part('nyar',()=>{if(!ny)return;SPNyar.mount({sv:SV,base:'app/img/band/',roo:'media/rooster.webp',say});
+part('nyar',()=>{if(!ny){if(window.SPNyar)SPNyar.mount({});return;}SPNyar.mount({sv:SV,base:'app/img/band/',roo:'media/rooster.webp',say});
  // Where the sky is free: round the logo on a phone, on both sides of the stage on a computer.
  SPNyar.sky($('top'),{max:innerWidth<820?210:300,low:.7,spots:(w,h)=>w<820?[Math.random()*w,(Math.random()<.6?.04+Math.random()*.2:.62+Math.random()*.14)*h]:[(Math.random()<.5?.02+Math.random()*.15:.83+Math.random()*.15)*w,(.1+Math.random()*.55)*h]});
 });

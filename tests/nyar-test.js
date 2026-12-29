@@ -22,4 +22,12 @@ for (let i = 0; i < 40; i++) { const d = new Date(2026, 11, 1 + i, 12), D = func
 for (const l of ['en', 'sv']) [1230, 1231, 101, 102, 103, 104, 105, 106].forEach(d => ok(N._T[l].day[d], 'a notice for the day', [l, d]));
 const places = s => [...s.matchAll(/data-ny="(\w+)"/g)].map(m => m[1]).sort().join(); ok(places(app) === 'sofa,tin,vows,walk' && places(site) === 'bells,sofa,tin,vows,walk', 'the places', [places(app), places(site)]);
 ok(site.includes('<div id="ny"></div>') && app.includes('<div id="ny"></div>'), 'the jetty is in both');
+// A page that was left open is opened again when somebody comes back and the eight days have begun or ended, but not in the middle of something.
+{ const src = read('nyar.js'), tryIt = (then, back, o = {}) => { let n = 0, d = then; const f = {}, main = { closest: q => /main/.test(q) ? {} : null }, D = class extends Date { constructor(...a) { if (a.length) super(...a); else super(d.getTime()); } static now() { return d.getTime(); } };
+    const doc = { hidden: false, fullscreenElement: null, body: {}, documentElement: {}, activeElement: null, elementFromPoint: () => o.over ? { closest: () => null } : main, addEventListener: (k, g) => { f[k] = g; }, getElementById: () => ({}), querySelectorAll: () => [], querySelector: () => null };
+    const w = { SPRadio: { on: !!o.radio } }; new Function('window', 'document', 'location', 'navigator', 'addEventListener', 'Date', 'SPRadio', 'innerWidth', 'innerHeight', 'matchMedia', 'setInterval', src)(w, doc, { reload() { n++; } }, { onLine: !o.off }, () => {}, D, w.SPRadio, 400, 800, () => ({ matches: true }), () => 0);
+    try { w.SPNyar.mount({ busy: () => !!o.busy }); } catch (e) {} doc.hidden = !!o.hidden; d = back; f.visibilitychange && f.visibilitychange(); return n; };
+  const xmas = day(2026, 12, 29), eve = day(2026, 12, 31), six = day(2027, 1, 6), after = day(2027, 1, 8);
+  ok(tryIt(xmas, eve) === 1, 'opened again when the eight days have begun'); ok(tryIt(six, after) === 1, 'and when they are over'); ok(!tryIt(xmas, xmas) && !tryIt(eve, six) && !tryIt(after, day(2027, 3, 1)), 'and never otherwise');
+  for (const k of ['over', 'radio', 'off', 'busy', 'hidden']) ok(!tryIt(xmas, eve, { [k]: 1 }), 'not in the middle of something', k); }
 end();
