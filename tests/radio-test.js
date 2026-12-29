@@ -72,4 +72,6 @@ Object.entries(R.WORDS).forEach(([w, l]) => { t.ok(l.length === R.WORDS.r.length
 t.ok(/\.sps input\{[^}]*pointer-events:none/.test(src), 'the slider under a song takes no touch'); t.ok((src.match(/[^.\w]pick\((?!f\) \{)/g) || []).length === 2, 'a song is started by its play button and by the tape recorder, and by nothing else');
 // The switch, without a browser.
 const card = mk(); SPRadio.mount(card, { base: 'media/' }); t.ok(!SPRadio.on, 'silent until somebody asks'); SPRadio.toggle(); t.ok(SPRadio.on, 'on'); SPRadio.toggle(); t.ok(!SPRadio.on, 'off');
+// The link to TuneIn: one address, in one place, or none at all.
+const tu = (src.match(/const TUNEIN = '([^']*)'/) || [])[1]; t.ok(tu === '' || /^https:\/\/tunein\.com\/radio\/s\d+$/.test(tu), 'the address at TuneIn, or none', tu); t.ok(/tunein\.com/.test(card.innerHTML) === !!tu, 'the link is on the card when there is an address');
 t.end();
