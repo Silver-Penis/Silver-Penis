@@ -32,9 +32,13 @@ addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&
 function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
+<script>
+/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
+(function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
+</script>
 <script src="guard.js?v=3"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
-<link rel="preload" href="sound.js?v=11" as="script" fetchpriority="low">
+<link rel="preload" href="sound.js?v=12" as="script" fetchpriority="low">
 <link rel="preload" href="days.js?v=1" as="script" fetchpriority="low">
 <link rel="preload" href="share.js?v=2" as="script" fetchpriority="low">
 <link rel="preload" href="loyalty.js?v=9" as="script" fetchpriority="low">
@@ -45,6 +49,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="radio.js?v=13" as="script" fetchpriority="low">
 <link rel="preload" href="volunteers.js?v=11" as="script" fetchpriority="low">
 <link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
+<link rel="preload" href="nyar.js?v=1" as="script" fetchpriority="low">
 <link rel="preload" href="app/band.js?v=4" as="script" fetchpriority="low">
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -341,7 +346,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 }
 @media(max-width:340px){.good h3,.soc b{font-size:15px}.soc{padding:12px 10px}.good .tx{padding:12px 9px 14px}}
 
-/* Christmas: only switched on by script from 1 Dec to 6 Jan */
+/* Christmas: only switched on by script from 1 Dec until New Year takes over on 30 Dec */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
 #snow i{position:absolute;top:-24px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite;will-change:transform}
 #snow i.bx{border-radius:2px;background:linear-gradient(135deg,#fff,#9aa3b8);box-shadow:0 0 0 1px rgb(255 255 255/.5)}
@@ -367,6 +372,25 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 .xnote{margin:18px auto 0;max-width:36ch;font-size:15px;color:var(--ink);background:rgb(13 4 36/.82);border:1px solid var(--line);border-radius:14px;padding:8px 14px;position:relative;z-index:2}
 .xnote b{color:#fff}
 @media(prefers-reduced-motion:reduce){#snow i{animation-duration:40s!important}#lights b.lit{animation:none}}
+/* New Year: the class comes from the line in the head, 30 Dec to 6 Jan. Everything else about it is in nyar.js. */
+html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
+.ny nav:not([class]){background:rgb(5 10 36/.97);border-bottom-color:var(--sun)}
+.ny nav[aria-label]::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd23f 0 7px,transparent 7px 13px,#e9ecf8 13px 20px,transparent 20px 26px,#ff5cb2 26px 33px,transparent 33px 39px)}
+.ny .hero{background:linear-gradient(#040820 0%,#0c1a55 42%,#3a3f96 66%,#c98a2b 100%)}
+.ny .sun{background:linear-gradient(#fff3c4,#c98a2b)}
+.ny-new .hero{background:linear-gradient(#0b1a5c 0%,#4a3f9e 38%,#d9568f 70%,#ffc266 100%)}
+.ny-new .sun{background:linear-gradient(#ffe46b,#ff2d9c)}
+.ny .marq{background:linear-gradient(180deg,#ffe38a,#ffc93a)}
+.ny .listen{background:linear-gradient(180deg,var(--bg) 0%,#0e1c58 100%)}
+.ny .vote{background:linear-gradient(180deg,#12226b,#0b1540 70%)}
+.ny .petband{background:radial-gradient(70% 60% at 50% 0%,#12226b,#050a24 75%)}
+.ny .news,.ny .playband{background:linear-gradient(180deg,#0b1540,#050a24)}
+.ny .volband{background:radial-gradient(80% 60% at 50% 0%,#1b2f86,#050a24 75%)}
+.ny .hero .spn-fw{z-index:1}
+.ny #ny:empty{min-height:900px}
+@media(min-width:820px){.ny #ny:empty{min-height:470px}}
+.nynote{margin:18px auto 0;max-width:38ch;font-size:15px;color:var(--ink);background:rgb(4 8 32/.84);border:1px solid var(--sun);border-radius:14px;padding:8px 14px;position:relative;z-index:2}
+.nynote b,.nynote a{color:var(--sun)}
 </style>
 <script>
 /* Open at the top. A fresh visit (home-screen icon, desktop shortcut, bookmark, reload) starts at the top,
@@ -417,6 +441,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <section class="band petband" id="tuppen">
   <div class="wrap">
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Nytt varje dag">Statens Huvudlådeinstitut · New every day</p>
+    <div id="ny"></div>
     <h2 class="dayh" data-sv="I dag på Institutet">Today at the Institute</h2>
     <div class="bandtalk" id="bandtalk"></div>
     <div class="daily">
@@ -466,6 +491,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <div class="wrap">
     <h2 data-sv="Nu visas">Now showing</h2>
     <p class="lede" data-sv="Alla filmer från Statens Huvudlådeinstitut. Välj en i listan. I varje film gömmer sig en tupp. Han var inte bjuden.">Every film from Statens Huvudlådeinstitut, the State Institute for Head Boxes. Pick one from the list. Each has a rooster hidden in it. It was not invited.</p>
+    <div data-ny="sofa"></div>
     <div class="cinema">
       <div class="screen">
         <div class="box" id="cinebox"></div>
@@ -483,6 +509,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Dagens pussel">Statens Huvudlådeinstitut · The daily puzzle</p>
     <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="media/rooster.webp" alt=""></span></span></h2>
     <p class="lede" data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
+    <div data-ny="walk"></div>
     <div id="round"></div>
     <p class="spl-cta" data-sv="Gå rundan varje dag för att bygga en svit. Utmärkelserna samlas här och i appen Tuppen.">Walk the round every day to build a streak. Your medals collect here and in the Tuppen app.</p>
     <div class="medalsite" id="medalsite">
@@ -496,6 +523,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 </section>
 
 <section class="listen band" id="listen">
+  <div class="wrap"><div data-ny="bells"></div></div>
   <div class="wrap split">
     <div>
       <h2 data-sv="Lyssna">Listen</h2>
@@ -541,6 +569,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <h2 data-sv="Varför bära låda">Why wear a box</h2>
     <p data-sv="Ett huvud är säkrare, tystare och bättre inuti en folielåda. Institutet har studerat saken i många år, mest på skattebetalarnas bekostnad. Resultat hittills:">A head is safer, quieter and better inside a foil box. The Institute has studied this for many years, mostly at public expense. Findings so far:</p>
     <div class="bens" id="bens"></div>
+    <div data-ny="tin"></div>
     <p class="fine" data-sv="Institutets resultat är inte medicinska råd. Håll ansiktet fritt och andas som vanligt. Bär din låda.">The Institute's findings are not medical advice. Please keep your face uncovered and breathe normally. Bär din låda.</p>
     <aside class="rules" aria-labelledby="rulesh">
       <p class="kick" data-sv="Ordningsregler">Ordningsregler (House rules)</p>
@@ -565,6 +594,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Nyheter">Statens Huvudlådeinstitut · Nyheter (News)</p>
     <h2 data-sv="Nyheter från Institutet">News from the Institute</h2>
     <p class="lede" data-sv="Det senaste från bandet och tuppen, granskat av ingen.">The latest from the band and the rooster, checked by nobody.</p>
+    <div data-ny="vows"></div>
     <div class="clips swipe" id="clips" tabindex="0" role="group" aria-label="News" data-sv-aria="Nyheter"><p class="nx" data-sv="Nyheterna är på väg. Tuppen har dem.">The news is on its way. The rooster has it.</p></div>
     <button class="btn gh more" id="older" type="button" hidden>Older news</button>
   </div>
@@ -600,7 +630,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="sound.js?v=11"></script>
+<script src="sound.js?v=12"></script>
 <script src="days.js?v=1"></script>
 <script src="share.js?v=2"></script>
 <script src="loyalty.js?v=9"></script>
@@ -611,6 +641,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 <script src="radio.js?v=13"></script>
 <script src="volunteers.js?v=11"></script>
 <script src="testers.js?v=1"></script>
+<script src="nyar.js?v=1"></script>
 <script src="app/band.js?v=4"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.webp" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
@@ -683,14 +714,12 @@ if(SV){
 }
 {const a=$('lang');if(SV){a.href='?lang=en';a.hreflang='en';a.lang='en';a.classList.add('en');a.querySelector('span').textContent='In English';}}
 
-const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
+// Christmas until New Year takes over on 30 December. If nyar.js is missing, Christmas stays until 6 January, as it used to.
+const now=new Date(),ny=window.SPNyar?SPNyar.on(now):null,xmas=!ny&&(now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6));
 if(xmas){
  document.body.classList.add('xmas');
- lines.push(...(SV?['God Jul','Granen har också fått en låda','Till och med tuppen är festlig','Gott nytt år']:['God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive','Gott nytt år (Happy New Year)']));
- {const m=now.getMonth(),d=now.getDate();
-  if(m===11&&d===24)lines.unshift(SV?'Julafton. Tuppen har fått en låda. Han bad om två':'Julafton (Christmas Eve). The rooster has been given one box. He asked for two');
-  if(m===11&&d===31)lines.unshift(SV?'Nyårsafton. Institutet räknar ner från tolv. Tuppen börjar på nio':'Nyårsafton (New Year\'s Eve). The Institute will count down from twelve. The rooster will start at nine');
-  if(m===0&&d===1)lines.unshift(SV?'Nyårsdagen. Tuppen är kvar på nio':'Nyårsdagen (New Year\'s Day). The rooster is still on nine');}
+ lines.push(...(SV?['God Jul','Granen har också fått en låda','Till och med tuppen är festlig']:['God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive']));
+ if(now.getMonth()===11&&now.getDate()===24)lines.unshift(SV?'Julafton. Tuppen har fått en låda. Han bad om två':'Julafton (Christmas Eve). The rooster has been given one box. He asked for two');
  const sn=document.createElement('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
  const n=innerWidth<600?14:30;let h='';
  for(let k=0;k<n;k++){const sz=(3+Math.random()*5).toFixed(1),bx=k%5===0;h+=`<i class="${bx?'bx':''}" style="left:${(Math.random()*100).toFixed(1)}%;width:${bx?+sz+3:sz}px;height:${bx?+sz+3:sz}px;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*26).toFixed(1)}s"></i>`;}
@@ -704,6 +733,13 @@ if(xmas){
  fillLights();addEventListener('resize',fillLights);
  $('count').insertAdjacentHTML('afterbegin','<svg class="hat" viewBox="0 0 24 22" aria-hidden="true"><path d="M3 17 C6 7 12 2 20 4 L17 16 Z" fill="#e0203f"/><rect x="1" y="15" width="18" height="5" rx="2.5" fill="#fff"/><circle cx="20.5" cy="4.5" r="3" fill="#fff"/></svg>');
  document.querySelector('.cta').insertAdjacentHTML('afterend',(SV?'<p class="xnote"><b>God Jul.</b> Institutet har godkänt en dekoration per låda. Tuppen har tagit två.</p>':'<p class="xnote"><b>God Jul (Merry Christmas).</b> The Institute has approved one decoration per box. The rooster has taken two.</p>'));
+}
+if(ny){
+ const e=ny.md===1231,f=ny.md===101;
+ lines.unshift(...(SV?[e?'Nyårsafton. Institutet räknar ner från tolv. Tuppen börjar på nio':f?'Nyårsdagen. Tuppen är kvar på nio':ny.old?'Gott slut. Det gamla året hämtas nu':'God fortsättning. Tuppen är nere på '+ny.sign,'Fyrverkeriet är godkänt. Det är fyrkantigt','Adelaide går först. Sverige kommer efter','Lådan har varit på båda sidor']
+  :[e?'Nyårsafton (New Year\'s Eve). The Institute will count down from twelve. The rooster will start at nine':f?'Nyårsdagen (New Year\'s Day). The rooster is still on nine':ny.old?'Gott slut (a good end). The old year is being collected':'God fortsättning (a good continuation). The rooster is down to '+ny.sign,'The fireworks are approved. They are square','Adelaide goes first. Sweden follows','The box has been on both sides']));
+ const note=old=>(old?tr('<b>Gott slut (a good end).</b> The Institute has approved the fireworks. They are square.','<b>Gott slut.</b> Institutet har godkänt fyrverkeriet. Det är fyrkantigt.'):tr('<b>Gott nytt år (Happy New Year).</b> The year is approved. It was the only one handed in.','<b>Gott nytt år.</b> Året är godkänt. Det var det enda som lämnades in.'))+` <a href="#ny">${tr('To the jetty','Till bryggan')}</a>`;
+ document.querySelector('.cta').insertAdjacentHTML('afterend',`<p class="nynote">${note(ny.old)}</p>`);addEventListener('sp-newyear',()=>{document.querySelector('.nynote').innerHTML=note(false);});
 }
 const votes=[
  {u:'628611eb-f5ae-44ee-9de1-02252f8d7135',y:'UgQE7rP_kPs',t:'Blunt Force Cerebral Brain Haemorrhage',no:'A 1967 safety film',sno:'En säkerhetsfilm från 1967',d:'Heads go in foil boxes, to protect them from roosters.',sd:'Huvuden läggs i folielådor, för att skydda dem mot tuppar.'},
@@ -786,6 +822,10 @@ part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
+part('nyar',()=>{if(!ny)return;SPNyar.mount({sv:SV,base:'app/img/band/',roo:'media/rooster.webp',say});
+ // Where the sky is free: round the logo on a phone, on both sides of the stage on a computer.
+ SPNyar.sky($('top'),{max:innerWidth<820?210:300,low:.7,spots:(w,h)=>w<820?[Math.random()*w,(Math.random()<.6?.04+Math.random()*.2:.62+Math.random()*.14)*h]:[(Math.random()<.5?.02+Math.random()*.15:.83+Math.random()*.15)*w,(.1+Math.random()*.55)*h]});
+});
 part('stage',()=>SPBand.hero($('stage'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}));
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandfiles'));

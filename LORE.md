@@ -81,6 +81,25 @@ Rules for it:
 - **Never joke that the site, the app or the camera is watching or keeping anything about the visitor.** That is where the real camera is, and what we promise there is meant.
 - Colour is what the Institute cannot file. It comes in under the door.
 
+## The turn of the year (Årsskiftet)
+NEW (29 December 2026), for the New Year look on the site and in the app, 30 December to 6 January. `nyar.js` has all of it.
+The band asked for fireworks and Swedish traditions throughout. **The traditions are real and are said straight. Only the last sentence belongs to the Institute.** Look a new one up before it is used.
+
+What is ours:
+- **The fireworks are square.** The Institute approved fireworks (*fyrverkeri*) and read it as something with four corners (*fyrkant*). Now and then one is round. That is being looked into. Nobody explains the word.
+- **The Institute counts down from twelve. Tuppen starts at nine.** He holds up a sign with a 9. It is still 9 at midnight and on New Year's Day. From 2 January he goes down by one a day, so he is on 4 when the look goes away. Nobody has asked what happens at nought.
+- **Two midnights.** Adelaide goes first and Sweden nine and a half hours later. In between it is both years. What happens then gets no date.
+- The Institute's clock is square. In the new year it stands at 3:12. Nobody mentions it. (Mystery 1.)
+- They see the year in on a jetty. Nobody says which one, so do not either. (Mystery 2.)
+- The old year is collected, and handed back in good condition with one day missing. It was a Tuesday.
+- Tin: the Institute pours foil instead. The lump says what the year will be. It is often a box. That means a box.
+- The year walk: Tuppen goes every day. He has not said what he saw.
+- Resolutions: Rikko will open the gate (renewed from last year). Sinret will play one note less, which makes two. The box handed in a blank sheet, before the others. Tuppen promised nothing, and has kept it.
+- New Year's Day: the pizza comes in a box. Rikko and Sinret stand up when it is carried in.
+- The bells: the band offered to play. They were thanked.
+
+What is real, and where it was looked up (29 December 2026): the poem about the bells is read at midnight at Skansen, and on Swedish television every year since 1977; it was English from the start (Tennyson). Reading the year in melted tin, and *årsgång*, the silent walk to the church. Resolutions are a young custom in Sweden. Pizza, ski jumping and *Ivanhoe* (since 1982) on New Year's Day. All from the Nordic Museum. *Gott slut* is said on 30 and 31 December, *Gott nytt år* on 31 December and 1 January, *God fortsättning* again from 2 to 6 January (Språkbrevet).
+
 ## Radio Tuppen
 NEW (the station): on the air day and night. There is no next button; the rooster has it. The Institute reads one word about each of the four in every round, never more about one than another.
 - Rikko got the postcard again. His box "used to be" forty centimetres.

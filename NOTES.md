@@ -127,6 +127,18 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 - GitHub asks for no more than 100 GB a month from a site. The whole station is about 359 MB (41 songs, 72 MB of podcast and 8 MB of segues, and a round is about seven hours), once for each listener, so about 280 new listeners a month who hear all of it. An hour of listening is 40 to 70 MB however many songs there are. If it grows much more, think again.
 - `stand-tall` was handed in twice, the other time as "The Penis": the same recording in a thinner mix. It is on the air once. `life-play-along` is silent for seven seconds in the middle. That is how the tape is. `tonal-dump` was handed in again as "@BOBBYO1967": an older, shorter mix, not used.
 
+## New Year
+
+`nyar.js` is the New Year look on the website and in the app, every year from 30 December to 6 January by the visitor's own clock. Nobody has to switch it on or off. Christmas (snow and lights on the website) now runs from 1 to 29 December and does not come back in January.
+
+- The line in the head of each page puts `ny` on `<html>`, and `ny-new` from midnight. The colours hang on those two classes, in each page's own styles. The same dates are in `on()` in `nyar.js`. `nyar-test.js` checks that they agree, and that the line is the same in both pages.
+- `#ny` is the jetty with the clock. Each `data-ny="..."` is a Swedish tradition: `walk`, `tin`, `vows`, `sofa`, and on the website `bells`. Outside the eight days they are empty and take no room, so leave them where they are.
+- On the app's Home the jetty makes the page longer than it should be. It may, for eight days.
+- The traditions are real. What was looked up, and what is ours, is in "The turn of the year" in `LORE.md`. A new one: the words in both languages in `T`, a picture in `SC`, and a place in the pages.
+- The fireworks are square on purpose, and every thirteenth is round. They are still pictures moved with `transform` and `opacity`. They swell and fade and never flash, for the sake of people who are sensitive to it: keep it so. With less motion they stand still.
+- At midnight the count lies over the page, and a finger goes straight through it. It stays away from a game, the camera, a quiz, a film, the round and anybody who is writing (`busy`). In the app it shows on Home only; the other tabs get a line of text. The bells are silent while the radio plays.
+- To see another day, change the clock of the page and not the code: a try-out page puts its own `Date` in the head, before everything else.
+
 ## Test pilots for Google Play
 
 `testers.js` is the card that asks people to join the closed test, on the app's Home and on the website. It stays away until both addresses in `JOIN` are filled in, and nobody is asked before the band has said yes to it. The top of the file says how the Google group must be set.

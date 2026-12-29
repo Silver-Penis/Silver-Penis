@@ -6,6 +6,7 @@
                            for the small scenes in Visit Tuppen: clank (his steel bowl, x: how hard), grain, peck (x: which one in the row), gulp, slide, pour, splash, shake,
                            gargle, blub, drip, duck (a rubber one), pat, rub, coo, whiff, boing, thunder, rain (x: seconds), scribble, slowcluck, slap, slurp, crunch, munch,
                            steam, jig, page, yawn, snore, flap, baa, moose
+                           bell (a church bell at New Year, x: how hard)
                            fart (a new one every time; x: a kind from FARTS, or nothing for any)
    SPSound.tune(id, {onNote, onEnd})  plays a short old Swedish tune, one call of onNote per note. Returns {stop}. Silent, but still timed, when sound is off.
    SPSound.tuneFor(date)              which tune belongs to a day: Christmas tunes at Christmas, the frogs at midsummer
@@ -182,6 +183,8 @@
     tap: t => tone(near(720, 0.03), t, 0.055, 'sine', 0.55, 980),
     step: (t, x) => { const f = near(420 + 520 * Math.min(1, x || 0), 0.008); tone(f, t, 0.06, 'triangle', 0.7); tone(f * 2, t, 0.035, 'sine', 0.24); },
     box: t => ding(N.E6, t, 0.35, 0.4),
+    // A church bell some way off, for the turn of the year: the hum, the third that is a little sad, and the parts a phone can play. x: how hard.
+    bell: (t, x) => { const v = 0.5 + 0.5 * Math.min(1, x === undefined ? 0.6 : x); [[0.5, 0.3, 2.4], [1, 0.34, 2], [1.19, 0.2, 1.5], [1.5, 0.13, 1.2], [2, 0.24, 1.1], [2.67, 0.1, 0.7], [4.1, 0.06, 0.4]].forEach(([m, g, d]) => tone(523.25 * m, t, d * (0.6 + 0.4 * v), 'sine', g * v)); },
     ding: t => { ding(N.G5, t, 0.3, 0.35); ding(N.C6, t + 0.07, 0.4, 0.35); },
     // No: two dull knocks, going down.
     err: t => { [[233, 0], [175, 0.09]].forEach(([f, at]) => { tone(f, t + at, 0.12, 'square', 0.17, f * 0.86); tone(f * 3, t + at, 0.08, 'triangle', 0.32, f * 2.5); }); },
@@ -262,7 +265,7 @@
     static: (t, x) => { const d = Math.max(0.2, Math.min(1.2, x || 0.7)); hiss(t, d, 0.34, 700, 3400, 0.6, p => Math.sin(Math.PI * Math.pow(p, 0.7)) * (Math.random() < 0.86 ? 0.6 : 1.5)); tone(2300, t + d * 0.1, d * 0.42, 'sine', 0.05, 640); tone(520, t + d * 0.5, d * 0.4, 'sine', 0.045, 1500); }
   };
   // How much of each sound goes into the room. What is not here stays dry.
-  const AIR = { box: 0.14, ding: 0.2, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1, shutter: 0.08, clank: 0.18, thunder: 0.34, coo: 0.2, duck: 0.1, boing: 0.12, jig: 0.2, yawn: 0.2, baa: 0.24, moose: 0.3 };
+  const AIR = { box: 0.14, ding: 0.2, bell: 0.34, thud: 0.12, plonk: 0.3, crash: 0.34, catch: 0.1, crow: 0.3, stamp: 0.1, slow: 0.3, level: 0.24, gift: 0.26, egg: 0.32, win: 0.34, medal: 0.4, chime: 0.36, sad: 0.26, love: 0.22, pop: 0.08, squeak: 0.1, shutter: 0.08, clank: 0.18, thunder: 0.34, coo: 0.2, duck: 0.1, boing: 0.12, jig: 0.2, yawn: 0.2, baa: 0.24, moose: 0.3 };
   function air(x) { send = null; if (!x) return; try { if (openRoom()) { send = ctx.createGain(); send.gain.value = x; send.connect(room); } } catch (e) { send = null; } }
   function play(name, x) {
     if (!on || !unlocked || !ctx || !S[name] || document.hidden) return;                     // no clucking from inside a pocket

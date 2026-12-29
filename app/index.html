@@ -30,9 +30,13 @@ addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&
 function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
+<script>
+/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
+(function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
+</script>
 <script src="../guard.js?v=3"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
-<link rel="preload" href="../sound.js?v=11" as="script">
+<link rel="preload" href="../sound.js?v=12" as="script">
 <link rel="preload" href="../days.js?v=1" as="script">
 <link rel="preload" href="../share.js?v=2" as="script">
 <link rel="preload" href="../loyalty.js?v=9" as="script">
@@ -43,6 +47,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../radio.js?v=13" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
+<link rel="preload" href="../nyar.js?v=1" as="script">
 <link rel="preload" href="band.js?v=4" as="script">
 <link rel="preload" href="games.js?v=7" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
@@ -357,6 +362,14 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 #toast p{margin:0;font-size:16px;flex:1}
 #toast button{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#1a0626}
 
+/* New Year: the class comes from the line in the head, 30 Dec to 6 Jan. Everything else about it is in nyar.js. */
+html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
+.ny header{background:rgb(5 10 36/.97);border-bottom-color:var(--sun)}
+.ny header::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 2px);height:7px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd23f 0 7px,transparent 7px 13px,#e9ecf8 13px 20px,transparent 20px 26px,#ff5cb2 26px 33px,transparent 33px 39px)}
+.ny nav.tabs{background:rgb(5 10 36/.98);border-top-color:var(--sun)}
+.ny body{background:radial-gradient(circle,#fff 0 .9px,transparent 1.4px) 12px 9px/97px 113px,radial-gradient(circle,#ffd23f 0 .9px,transparent 1.4px) 60px 70px/149px 131px,var(--bg)}
+.ny #ny:empty{min-height:880px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -377,6 +390,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
     <button type="button" data-go="catch"><i><img src="img/foil.webp" alt="" width="38" height="38"></i><span data-sv="Fånga">Catch</span></button>
     <button type="button" data-go="radio"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 29 4" stroke="#d9dbe8" stroke-width="2.200" stroke-linecap="round"/><rect x="3" y="11" width="34" height="22" rx="5" fill="#eef0f7"/><circle cx="13" cy="22" r="7" fill="#1a0626"/><circle cx="13" cy="22" r="3.200" fill="#ff2d9c"/><rect x="23" y="16" width="11" height="5" rx="1.500" fill="#22e1ff"/><circle cx="25.500" cy="27" r="2.200" fill="#ff2d9c"/><circle cx="31.500" cy="27" r="2.200" fill="#ffd23f"/></svg></i><span>Radio</span></button>
   </nav>
+  <div id="ny"></div>
   <div id="almanac"></div>
 
   <div class="card" id="bandtalk"></div>
@@ -444,6 +458,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <section class="screen" id="s-play" aria-label="Games" data-sv-aria="Spel">
   <h2 data-sv="Spel">Games</h2>
   <p class="small" data-sv="Godkända av Institutet för användning på rasten. Dina rekord hamnar på topplistan, under ett volontärnummer från Institutet. Inga namn.">Approved by the Institute for use during breaks. Your best scores go on the scoreboard, under an Institute volunteer number. No names.</p>
+  <div data-ny="walk"></div>
   <div class="card" id="playround">
     <p class="kick" data-sv="Spel nr 1 · Dagens pussel">Game no. 1 · The daily puzzle</p>
     <h3 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h3>
@@ -481,6 +496,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
   <div id="qhome">
     <h2 data-sv="Quiz">Quizzes</h2>
     <p class="small" data-sv="Ditt bästa resultat hamnar på topplistan. Institutet minns de andra ändå.">Your best result goes on the scoreboard. The Institute remembers the others anyway.</p>
+    <div data-ny="tin"></div>
     <div class="card">
       <p class="kick" data-sv="Prov">Examination</p>
       <h3 data-sv="Silver Penis-quizet">The Silver Penis quiz</h3>
@@ -518,6 +534,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
   <p class="kick" data-sv="Statens Huvudlådeinstitut · Nyheter">Statens Huvudlådeinstitut · Nyheter (News)</p>
   <h2 data-sv="Nyheter från Institutet">News from the Institute</h2>
   <p class="small" data-sv="Det senaste från bandet och tuppen, granskat av ingen.">The latest from the band and the rooster, checked by nobody.</p>
+  <div data-ny="vows"></div>
   <div id="clips"><p data-sv="Nyheterna är på väg. Tuppen har dem.">The news is on its way. The rooster has it.</p></div>
   <button class="btn gh" id="older" type="button" hidden data-sv="Äldre nyheter">Older news</button>
   <div class="card advice" id="welcome" style="margin-top:26px">
@@ -537,6 +554,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <!-- WATCH -->
 <section class="screen" id="s-watch" aria-label="Watch and listen" data-sv-aria="Titta och lyssna">
   <h2 data-sv="Titta och lyssna">Watch and listen</h2>
+  <div data-ny="sofa"></div>
   <div class="links" style="margin-bottom:22px">
     <a class="lnk" id="wvote" hidden href="#" data-go-vote="1"><svg class="li" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 11 11 3h8l-1.5 8" fill="#fff"/><path d="M12.5 6.5l1.5 1.5 2.5-3" fill="none" stroke="#c40f6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11h22v13H3z" fill="#c3c9da"/><path d="M3 11h22v4H3z" fill="#eef0f7"/><path d="M8 13h12" stroke="#1a0626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-sv="Rösta på oss">Vote for us</b><span data-sv="Fyra filmer tävlar i Chroma Awards.">Four films are in the Chroma Awards.</span></div></a>
     <a class="lnk" href="../?from=app#doc" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#170838" stroke="#22e1ff" stroke-width="2.5"/><path d="M18 18l7 7" stroke="#22e1ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9.5a2.3 2.3 0 1 1 3 2.3c-.7.3-1 .7-1 1.4M12 15.8v.1" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-sv="Mysterium eller myt?">Mystery or Myth?</b><span data-sv="Dokumentären. Fem tuppar gömmer sig i den.">The documentary. Five roosters are hidden in it.</span></div></a>
@@ -572,7 +590,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 
 <div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
-<script src="../sound.js?v=11"></script>
+<script src="../sound.js?v=12"></script>
 <script src="../days.js?v=1"></script>
 <script src="../share.js?v=2"></script>
 <script src="../loyalty.js?v=9"></script>
@@ -583,6 +601,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 <script src="../radio.js?v=13"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
+<script src="../nyar.js?v=1"></script>
 <script src="band.js?v=4"></script>
 <script src="games.js?v=7"></script>
 <script>
@@ -594,7 +613,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=localStorage.getItem('sp.'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('sp.'+k,JSON.stringify(v));}catch(e){}}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
+const now=new Date(),xmas=!(window.SPNyar&&SPNyar.on(now))&&(now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6));
 if(xmas)document.body.classList.add('xmas');
 if(now<new Date('2027-02-12T00:00:00+11:00')){$('vote').hidden=false;$('wvote').hidden=false;$('wvote').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('[data-tab="home"]');if(t)t.click();setTimeout(()=>goTo($('vote')),60);});}
 /* Language: same choice as the website (shared storage), Swedish phones get Swedish */
@@ -621,6 +640,7 @@ part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 const song=new URLSearchParams(location.search).get('song');
+part('nyar',()=>{if(window.SPNyar)SPNyar.mount({sv:SV,base:'img/band/',roo:'img/rooster.png',say:t=>say(t),busy:()=>at!=='home'});});
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onFiles:toFiles}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
 part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
