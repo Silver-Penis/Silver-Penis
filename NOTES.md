@@ -124,8 +124,8 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 - A phone with the wrong time is put right by the time our own host gives with every answer (`setClock`).
 - In the list of songs only the round play button starts a song. The line under it never does. It moves the song that is picked, by a tap or drawn sideways, and a finger that scrolls past it moves nothing (`finger` in `radio.js`). The browser's own slider is left to the keys and the screen reader: it takes every touch, also from a page being scrolled.
 - A song picked in the list plays from the start. Afterwards, or on LIVE, the station comes back.
-- GitHub asks for no more than 100 GB a month from a site. The whole station is about 252 MB with the podcast (72 MB of it) and the segues (7 MB), for 26 songs; a round is about four hours and a quarter. That is once for each listener, so about 390 new listeners a month who hear all of it. If it grows much more, think again.
-- `stand-tall` was handed in twice, the other time as "The Penis": the same recording in a thinner mix. It is on the air once. `life-play-along` is silent for seven seconds in the middle. That is how the tape is.
+- GitHub asks for no more than 100 GB a month from a site. The whole station is about 359 MB (41 songs, 72 MB of podcast and 8 MB of segues, and a round is about seven hours), once for each listener, so about 280 new listeners a month who hear all of it. An hour of listening is 40 to 70 MB however many songs there are. If it grows much more, think again.
+- `stand-tall` was handed in twice, the other time as "The Penis": the same recording in a thinner mix. It is on the air once. `life-play-along` is silent for seven seconds in the middle. That is how the tape is. `tonal-dump` was handed in again as "@BOBBYO1967": an older, shorter mix, not used.
 
 ## Test pilots for Google Play
 
