@@ -1,5 +1,5 @@
 {
-  "name": "radio-tuppen",
+  "name": "radiotuppen",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./pub", "binding": "ASSETS", "run_worker_first": true },

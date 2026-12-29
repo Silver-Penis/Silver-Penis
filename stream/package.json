@@ -1,5 +1,5 @@
 {
-  "name": "radio-tuppen",
+  "name": "radiotuppen",
   "private": true,
   "type": "module",
   "scripts": { "build": "node cut.mjs", "deploy": "wrangler deploy", "try": "wrangler dev --port 8790 --var TEST:1" },
