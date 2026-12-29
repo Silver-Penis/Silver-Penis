@@ -35,15 +35,27 @@
     ['ivan-ortiz', 'Ivan Ortiz (Added Violin Mix)', '2:19', '2026-12-27T01:00:00Z'],
     ['bo-peep', 'Bo Peep', '4:41', '2026-12-27T01:00:00Z'],
     ['fingered-bomb', 'Fingered Bomb Salute', '4:57', '2026-12-27T01:00:00Z'],
-    ['mind-slop', 'Mind Slop', '33:45', '2026-12-27T00:05:00Z']];
+    ['mind-slop', 'Mind Slop', '33:45', '2026-12-27T00:05:00Z'],
+    ['tap-tap', 'Tap Tap', '5:45', '2026-12-29T09:00:00Z'],
+    ['hard-jam', 'Hard Jam', '1:42', '2026-12-29T09:00:00Z'],
+    ['long-shadows', 'The Long Shadows of Dawn', '6:27', '2026-12-29T09:00:00Z'],
+    ['i-hide', 'I Hide', '4:13', '2026-12-29T09:00:00Z'],
+    ['voiceless-ghosts', 'Voiceless Ghosts', '6:41', '2026-12-29T09:00:00Z'],
+    ['falling-pianos', 'Falling Pianos', '5:51', '2026-12-29T09:00:00Z'],
+    ['grimey-rap', 'Grimey Rap', '4:15', '2026-12-29T09:00:00Z'],
+    ['chugga-chugga', 'Chugga Chugga', '6:29', '2026-12-29T09:00:00Z'],
+    ['inspired-by-nobody', 'Inspired by Nobody', '7:15', '2026-12-29T09:00:00Z'],
+    ['substation-two', 'Substation Two', '4:06', '2026-12-29T09:00:00Z']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
   const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8],
     'your-breath': [0, 149.5], 'end-credits': [0, 150.3], 'stayed-awake': [0, 153.6], 'drunken-dream': [0, 262.6], 'two-states': [0, 320.4], 'halogen-tempo': [0, 340.9], 'big-beats': [0, 214.3], 'gorilla': [0, 342.4], 'up-in-the-air': [0, 242.8],
-    'stand-tall': [0, 389.4], 'blue-vw': [0, 302.3], 'life-play-along': [0, 198.8], 'why-do-we-dance': [0, 94.9], 'killer-verse': [0, 100.3], 'fake-plastic': [0, 184.7], 'ivan-ortiz': [0, 135.4], 'bo-peep': [0, 280.4], 'fingered-bomb': [0, 294.0], 'mind-slop': [0, 2021.6] };
+    'stand-tall': [0, 389.4], 'blue-vw': [0, 302.3], 'life-play-along': [0, 198.8], 'why-do-we-dance': [0, 94.9], 'killer-verse': [0, 100.3], 'fake-plastic': [0, 184.7], 'ivan-ortiz': [0, 135.4], 'bo-peep': [0, 280.4], 'fingered-bomb': [0, 294.0], 'mind-slop': [0, 2021.6],
+    'tap-tap': [0, 342.5], 'hard-jam': [0, 101.2], 'long-shadows': [0, 383.3], 'i-hide': [0, 250.4], 'voiceless-ghosts': [0, 400.2], 'falling-pianos': [0, 350.7], 'grimey-rap': [0, 252.3], 'chugga-chugga': [0, 388.9], 'inspired-by-nobody': [0, 433.4], 'substation-two': [0, 245.3] };
   // How loud each master is, measured in LUFS. On the air they are evened out to the quietest one, so nobody has to reach for the volume between songs. A song without a number gets the usual one.
   const LUFS = { 'midnight-light': -10.3, 'tonal-dump': -10, 'i-dont-wanna': -9.9, 'please-touch': -9.8, 'mind-blast': -10.8, odyssen: -13.1, 'spliffers-delight': -14,
     'your-breath': -13.0, 'end-credits': -13.0, 'stayed-awake': -13.0, 'drunken-dream': -13.0, 'two-states': -13.0, 'halogen-tempo': -13.1, 'big-beats': -13.0, 'gorilla': -13.0, 'up-in-the-air': -13.0,
-    'stand-tall': -13.5, 'blue-vw': -13.4, 'life-play-along': -13.5, 'why-do-we-dance': -13.5, 'killer-verse': -13.4, 'fake-plastic': -13.4, 'ivan-ortiz': -13.5, 'bo-peep': -13.4, 'fingered-bomb': -13.5, 'mind-slop': -13.9 };
+    'stand-tall': -13.5, 'blue-vw': -13.4, 'life-play-along': -13.5, 'why-do-we-dance': -13.5, 'killer-verse': -13.4, 'fake-plastic': -13.4, 'ivan-ortiz': -13.5, 'bo-peep': -13.4, 'fingered-bomb': -13.5, 'mind-slop': -13.9,
+    'tap-tap': -13.4, 'hard-jam': -13.5, 'long-shadows': -13.5, 'i-hide': -13.5, 'voiceless-ghosts': -13.5, 'falling-pianos': -13.5, 'grimey-rap': -13.4, 'chugga-chugga': -13.5, 'inspired-by-nobody': -13.4, 'substation-two': -13.5 };
   // A word about each of the four, read by the Institute: twelve seconds each, media/air/<name>.mp3. All four have equally many, and each round has one from each.
   const WORD = 12, WORDS = {
     r: [['r1', 'Rikko is tuning his guitar. It has five strings. He is saving the sixth.', 'Rikko stämmer sin gitarr. Den har fem strängar. Han sparar den sjätte.'], ['r2', 'Rikko has written a song about a gate. It is closed.', 'Rikko har skrivit en låt om en grind. Den är stängd.'],
