@@ -67,6 +67,7 @@ Nothing here may cost money. GitHub Pages, the free Firebase plan and GoatCounte
 
 Deadpan, Swedish, with a little Adelaide. The band and its Institute (Statens Huvudlådeinstitut) are treated with complete seriousness. Nobody winks, nobody explains. One plain fact, then one that cannot be right.
 
+- **Lean Orwellian** (the band, 29 December 2026), in all the lore: the Institute is a very polite authority that watches, counts, files and thanks you. Own words only, nothing from the book, no real politics, nobody hurt, and never a joke that the site, the app or the camera is watching the visitor. How to do it: "The Institute" in `LORE.md`.
 - Rikko, Sinret, the box and Tuppen get equal room. Tuppen is the accidental star: he turns up and is never announced.
 - The box and Tuppen never speak. Tuppen may hold up a sign.
 - The mysteries in `LORE.md` are never solved.

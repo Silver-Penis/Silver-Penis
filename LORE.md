@@ -54,6 +54,33 @@ NEW:
 - The weathervane in the Adelaide Hills points at him. Lately straight down.
 - Crowed in Sinret's gap. That will be the single.
 
+## The Institute (Statens Huvudlådeinstitut)
+NEW (29 December 2026). The band, that day: "It feels Orwellian, I like that and want to lean into it", in all the lore. So from here on the Institute is **a very polite authority**. It watches, counts, files and thanks you. It means well. That is what is odd about it.
+
+How it behaves:
+- It speaks through a loudspeaker: calm, kind, short sentences. "Deltagandet är frivilligt. Tack för att du deltar." (Taking part is voluntary. Thank you for taking part.)
+- It is never angry and never wrong. It is updated. The old answer was never given, and the new one has always applied.
+- It has a file on everybody, the moose included. The file is thin. It says "well-behaved, so far".
+- It counts what nobody asked it to count, and has a form for the rest. Everyone in the queue is waiting for the same form. Nobody has seen it.
+- One word has been taken out of the rules. There is a neat hole where it was.
+- The sky looks back. The Institute has been informed and says that this too is voluntary.
+- Rikko and Sinret believe in it completely. They fill in the forms with pleasure.
+- The box has been asked to come in for a talk. The box has not replied. That has been noted as a yes.
+- There is no file on Tuppen. There is a folder with his name, and in it a feather. He walks through the picture, and nobody says anything. He is not against the Institute. He is not interested.
+
+Lines that are ours, for posters and loudspeakers:
+- DU ÄR INTE BEVAKAD. DU ÄR OMTYCKT. (You are not being watched. You are appreciated.)
+- INGEN TITTAR. VI HAR KONTROLLERAT. (Nobody is looking. We have checked.)
+- GOD MORGON. DU ÄR RÄKNAD. (Good morning. You have been counted.)
+- ALLT ÄR SOM VANLIGT. DET ÄR NYTT. (Everything is as usual. This is new.)
+
+Rules for it:
+- Our own words only. Nothing from Orwell's book: no names, slogans, rooms or phrases.
+- No real governments, parties, leaders, wars, flags or uniforms. It is not about politics. The joke is on the Institute.
+- No threats, no punishment, nobody hurt. The worst that can happen is a letter.
+- **Never joke that the site, the app or the camera is watching or keeping anything about the visitor.** That is where the real camera is, and what we promise there is meant.
+- Colour is what the Institute cannot file. It comes in under the door.
+
 ## Radio Tuppen
 NEW (the station): on the air day and night. There is no next button; the rooster has it. The Institute reads one word about each of the four in every round, never more about one than another.
 - Rikko got the postcard again. His box "used to be" forty centimetres.
