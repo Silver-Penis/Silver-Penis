@@ -11,6 +11,7 @@
    SPRadio.deck(element, {sv, base})  draws the Institute's tape recorder. The reels turn when something is heard.
    SPRadio.hush()  everything quiet, before a film starts. Window event 'sp-quiet' (detail: the player that has just started) tells a page with films in it to stop them.
    SPRadio.soft(true|false)  plays quietly behind a game, where the phone allows it.
+   The podcast, Mystery or Myth?, has eight parts of a quarter of an hour. From CAST a part comes after every third song, and sometimes after five, in the order of the story.
    A NEW SONG: 1. a line at the end of ALL with the time it joins, an hour or more from now. 2. where it begins and ends in CUE. 3. how loud it is in LUFS. 4. the .mp3 (160 kbit/s) and the .jpg in media/.
    Never change or remove a line that is there: everybody's order would jump. To take a song off the air, give it a fifth value, the time it leaves. tests/radio-test.js looks at all of this. */
 (function () {
@@ -63,8 +64,13 @@
   // media/air/<name>.mp3, and what is said in media/air/words.json: {name: [English, Swedish]}. All of one kind are equally long, and every one of a kind is heard once before any is heard again.
   //   a advertisements, n news and sport, h the Institute talks, p callers and letters, g traffic, weather, lost property and small ads (dealt by chance), j the station's name, sung. l-<song>-1 and -2 come right before that song.
   const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air', 'mind-slop'];
-  const PLAN = 'agahanagapan', WV = 2;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
-  const even = f => Math.min(1, Math.pow(10, (-13.1 - (f in LUFS ? LUFS[f] : f in CUE || !/^([rsbt]\d|[anhpgj]\d\d|l-.+)$/.test(f) ? -10 : -14)) / 20));
+  const PLAN = 'agahanagapan', WV = 3;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
+  // THE PODCAST. From this time there is a part of Mystery or Myth? after every third song, and once or so a round after five. e1 to e8.mp3 in media/air/, a quarter of an hour each; e1 to e8.json has the words in both languages, and when.
+  // Between the other songs one voice leaves something behind (o-<song>-1 and -2, over the last chord), and another takes it along into the next song (l-<song>-N). Sometimes there is something in between. m: notices that keep the story going.
+  const CAST = '2026-12-31T08:00:00Z', PODS = [['Luggage', 'Bagage'], ['One of the Boxes', 'En av lådorna'], ['Overdue', 'Försenad'], ['Kiosk', 'Kiosk'], ['Dennis and the Light', 'Dennis och ljuset'], ['Other Ferry', 'Den andra färjan'], ['Window Four', 'Fönster fyra'], ['Not Yet', 'Inte än']];
+  const POD = 900000, NOTES = 12, ANY = 8, LEAVE = 6500, NOTE = 14000, WEAVE = 'am.np.ahm.ga.', LINKED2 = ['stand-tall', 'blue-vw', 'life-play-along', 'why-do-we-dance', 'killer-verse', 'fake-plastic', 'ivan-ortiz', 'bo-peep', 'fingered-bomb'], LEFT = [...LINKED, ...LINKED2];
+  const links = f => LINKED.includes(f) ? 3 : LINKED2.includes(f) ? 2 : 0;          // how many ways into a song there are. A song without any gets the station's name instead, and o-any-N when it is left
+  const even = f => Math.min(1, Math.pow(10, (-13.1 - (f in LUFS ? LUFS[f] : f in CUE || !/^([rsbt]\d|[anhpgjm]\d\d|[lo]-.+|e\d)$/.test(f) ? -10 : -14)) / 20));
 
   // ---- The running order. Whole milliseconds everywhere, so that every phone counts alike.
   const FIRST = Date.UTC(2026, 11, 27), WHO = ['r', 's', 'b', 't'], num = Object.fromEntries(ALL.map((s, k) => [s[0], k]));
@@ -86,7 +92,28 @@
   const often = (n, d) => mains(n).filter(x => x === d).length + Array.from({ length: n }, (_, k) => second(k + 1)).filter(x => x === d).length;
   function era(start, songs, fresh) {
     const n = songs.length, show = start >= time(SHOW); let all = songs.reduce((x, f) => x + size(f), 0) + 4 * WORD * 1000; if (show) { all += mains(n).reduce((x, d) => x + LONG[d], 0); for (let p = 1; p <= n; p++) all += LONG[second(p)]; }
-    eras.push({ no: eras.length, start, songs, fresh, all, show });
+    const cast = start >= time(CAST) && stops(n).length > 0; if (cast) all = songs.reduce((x, f) => x + size(f), 0) + stops(n).length * POD + 4 * WORD * 1000 + weave(n).reduce((x, d) => x + (d === 'm' ? NOTE : LONG[d] || 0), 0) + (n - stops(n).length) * LEAVE + n * LONG.l;
+    eras.push({ no: eras.length, start, songs, fresh, all, show, cast });
+  }
+  // How many songs before each part: threes and a few fives that together are all the songs, so that every round has equally many parts, whatever number of songs there is.
+  function stops(n) { for (let e = Math.floor(n / 3); e > 0; e--) { const five = (n - 3 * e) / 2; if (five >= 1 && five % 1 === 0 && five <= e) return Array.from({ length: e }, (_, k) => k < five ? 5 : 3); } return []; }
+  const weave = n => Array.from({ length: Math.max(0, n - stops(n).length - 4) }, (_, k) => WEAVE[k % WEAVE.length]).filter(d => d !== '.');
+  // A round with the podcast in it.
+  function castRound(e, k, list, next, seed, add) {
+    const n = list.length, all = stops(n), slow = list.map(f => size(f) > 6e5); let ends = [];
+    for (let j = 0; j < 24; j++) { const s = deal(all.length, seed + 61 * k + 17 * j).map(x => all[x]); let at = 0; ends = s.map(x => at += x); if (!s.some((x, i) => x === 5 && slow.slice(ends[i] - 5, ends[i]).some(Boolean))) break; }       // five songs, but not with a very long one among them
+    const things = [...WHO, ...weave(n)], gaps = n - all.length, pile = deal(gaps, seed + 97 * k + 11).map(x => things[x] || ''), used = {}, tune = round(TALK.j, seed + 5, k); let part = k * all.length, sung = 0;
+    const nth = d => { const m = d === 'm' ? NOTES : TALK[d], x = k * weave(n).filter(y => y === d).length + (used[d] = (used[d] || 0) + 1) - 1; return d + String(round(m, 7000 + e.no * 131 + d.charCodeAt(0) * 1009, Math.floor(x / m))[mod(x, m)] + 1).padStart(2, '0'); };
+    list.forEach((f, p) => {
+      add('song', f, size(f)); const nx = list[p + 1] || next, ways = links(nx); let way = ways ? mod(k + num[nx], ways === 3 ? 2 : ways) + 1 : 0;
+      if (ends.includes(p + 1)) { add('pod', 'e' + (mod(part++, PODS.length) + 1), POD); if (ways !== 3) way = 0; }
+      else {
+        add('talk', LEFT.includes(f) ? `o-${f}-${mod(k + num[f], 2) + 1}` : `o-any-${mod(k * 3 + p, ANY) + 1}`, LEAVE); const d = pile.shift();
+        if (WHO.includes(d)) { const j = WHO.indexOf(d), m = WORDS[d].length; add('word', WORDS[d][round(m, 5000 + j * 1009, Math.floor(k / m))[mod(k, m)]][0], WORD * 1000); } else if (d) add('talk', nth(d), d === 'm' ? NOTE : LONG[d]);
+        if (ways === 3 && (!d || k % 2)) way = 3;
+      }
+      add('talk', way ? `l-${nx}-${way}` : 'j' + String(tune[mod(sung++, TALK.j)] + 1).padStart(2, '0'), LONG.l);
+    });
   }
   const order = (e, k) => { const list = round(e.songs.length, 312000 + e.no * 7919, k).map(x => e.songs[x]); return !k && e.fresh.length ? e.fresh.concat(list.filter(f => !e.fresh.includes(f))) : list; };       // a new song is heard first
   function part(e, k) {            // round k of an era: what is played, and when
@@ -94,6 +121,7 @@
     const n = e.songs.length, seed = 312000 + e.no * 7919, out = [], list = order(e, k); let at = e.start + k * e.all;
     const say = deal(4, seed + 41 * k + 5), spot = [1, 2, 3, 4].map(j => Math.max(1, Math.ceil(j * n / 4)));
     const add = (kind, id, ms) => { out.push({ kind, id, start: at, end: at + ms, from: kind === 'song' ? CUE[id][0] : 0 }); at += ms; };
+    if (e.cast) { castRound(e, k, list, order(e, k + 1)[0], seed, add); if (made.size > 40) made.clear(); made.set(key, out); return out; }
     // The show: the main things are dealt over the songs that have no word after them. Number n of a kind since the beginning says which one it is.
     const main = e.show ? mains(n) : [], pile = deal(main.length, seed + 97 * k + 11).map(x => main[x]), used = {}, after = e.show ? order(e, k + 1)[0] : '';
     const talk = d => { const m = TALK[d], x = k * often(n, d) + (used[d] = (used[d] || 0) + 1) - 1, c = Math.floor(x / m); add('talk', d + String(round(m, 7000 + e.no * 131 + d.charCodeAt(0) * 1009, c)[mod(x, m)] + 1).padStart(2, '0'), LONG[d]); };
@@ -105,7 +133,7 @@
   function within(e, ms) { const p = part(e, Math.floor((ms - e.start) / e.all)); return p.find(x => ms < x.end) || p[p.length - 1]; }
   function find(ms) { let e = eras[0]; for (const x of eras) if (x.start <= ms) e = x; const it = within(e, ms), nx = eras[e.no + 1]; return nx && it.end > nx.start ? Object.assign({}, it, { end: nx.start }) : it; }
   era(FIRST, onAir(FIRST), []);
-  [...new Set(ALL.flatMap(s => [time(s[3]), time(s[4])]).filter(x => x > FIRST))].sort((a, b) => a - b).forEach(m => {      // a change waits until what is on the air has finished
+  [...new Set([...ALL.flatMap(s => [time(s[3]), time(s[4])]), time(CAST)].filter(x => x > FIRST))].sort((a, b) => a - b).forEach(m => {      // a change waits until what is on the air has finished
     const e = eras[eras.length - 1], now = onAir(m), it = within(e, Math.max(m, e.start)), start = Math.max(e.start, /^l-/.test(it.id) ? within(e, it.end).end : it.end); if (now.length) era(start, now, now.filter(f => !e.songs.includes(f)));
   });
 
@@ -131,10 +159,14 @@
   let said = {}, asked = 0;
   function words() { if (asked || typeof fetch !== 'function') return; asked = 1; fetch(base + 'air/words.json?v=' + WV).then(r => r.ok ? r.json() : Promise.reject()).then(w => { said = w; cards.forEach(c => { c.it = 0; }); paint(); }).catch(() => { asked = 0; }); }
 
+  // The words of a part of the podcast, to read along with. Fetched when it is on.
+  const scripts = {}, last = (l, at) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m][0] <= at) a = m + 1; else b = m; } return a - 1; };
+  function script(id) { if (scripts[id] || typeof fetch !== 'function') return; scripts[id] = {}; fetch(`${base}air/${id}.json?v=${WV}`).then(r => r.ok ? r.json() : Promise.reject()).then(w => { scripts[id] = w; tick(); }).catch(() => { delete scripts[id]; }); }
+
   const T = {
-    en: { on: 'Tune in', off: 'Turn off', play: 'Play', pause: 'Pause', back: 'Back to live', close: 'Turn off the radio', bar: 'Radio Tuppen', air: 'On the air', tapeB: 'From the tapes', drawB: 'No signal. From the drawer', now: 'Now', next: (s, h) => `Next: ${s}, ${h}`, share: 'Share', sent: s => `Radio Tuppen is playing ${s}. Everybody hears the same second.`, sentW: 'Radio Tuppen is on the air. Everybody hears the same second.', list: 'Coming up', word: w => ({ r: 'A word about Rikko', s: 'A word about Sinret', b: 'A word about the box', t: 'A word about the rooster', a: 'Advertisement', n: 'News and sport', h: 'The Institute speaks', p: 'Somebody is on the line', g: 'Reports from outside', j: 'Radio Tuppen' }[w]), soon: s => `Soon: ${s}`,
+    en: { on: 'Tune in', off: 'Turn off', play: 'Play', pause: 'Pause', back: 'Back to live', close: 'Turn off the radio', bar: 'Radio Tuppen', air: 'On the air', tapeB: 'From the tapes', drawB: 'No signal. From the drawer', now: 'Now', next: (s, h) => `Next: ${s}, ${h}`, share: 'Share', sent: s => `Radio Tuppen is playing ${s}. Everybody hears the same second.`, sentW: 'Radio Tuppen is on the air. Everybody hears the same second.', list: 'Coming up', word: w => ({ r: 'A word about Rikko', s: 'A word about Sinret', b: 'A word about the box', t: 'A word about the rooster', a: 'Advertisement', n: 'News and sport', h: 'The Institute speaks', p: 'Somebody is on the line', g: 'Reports from outside', j: 'Radio Tuppen', o: 'Something was left behind', m: 'A notice', e: 'Mystery or Myth?' }[w]), soon: s => `Soon: ${s}`, pod: (n, s) => `Mystery or Myth? ${n}. ${s}`, sentP: s => `Radio Tuppen is sending ${s}. Everybody hears the same second.`,
       line: 'Everybody hears the same second. There is no next button. The rooster has it.', odd: '3:12. The rooster is crowing. Sinret has stopped.', play1: s => `Play ${s}`, pause1: s => `Pause ${s}`, master: 'Restored master', orig: 'Original tape', tape: 'Threading the tape', where: s => `${s}: where in the song`, of: (a, b) => `${a} of ${b}`, wait: 'Tuning in.', err: 'No signal, and nothing in the drawer yet. The station carries on without you.', errS: 'Waiting for a signal.', deck: ['Start the tape recorder', 'Stop the tape recorder'], deckT: 'The tape recorder is from 1967. The rooster sits on the reel. He has been asked not to.' },
-    sv: { on: 'Lyssna', off: 'Stäng av', play: 'Spela', pause: 'Pausa', back: 'Till sändningen', close: 'Stäng av radion', bar: 'Radio Tuppen', air: 'I sändning', tapeB: 'Från banden', drawB: 'Ingen signal. Ur lådan', now: 'Nu', next: (s, h) => `Sedan: ${s}, ${h}`, share: 'Dela', sent: s => `Radio Tuppen spelar ${s}. Alla hör samma sekund.`, sentW: 'Radio Tuppen sänder. Alla hör samma sekund.', list: 'På gång', word: w => ({ r: 'Ett ord om Rikko', s: 'Ett ord om Sinret', b: 'Ett ord om lådan', t: 'Ett ord om tuppen', a: 'Reklam', n: 'Nyheter och sport', h: 'Institutet talar', p: 'Någon på tråden', g: 'Rapporter utifrån', j: 'Radio Tuppen' }[w]), soon: s => `Strax: ${s}`,
+    sv: { on: 'Lyssna', off: 'Stäng av', play: 'Spela', pause: 'Pausa', back: 'Till sändningen', close: 'Stäng av radion', bar: 'Radio Tuppen', air: 'I sändning', tapeB: 'Från banden', drawB: 'Ingen signal. Ur lådan', now: 'Nu', next: (s, h) => `Sedan: ${s}, ${h}`, share: 'Dela', sent: s => `Radio Tuppen spelar ${s}. Alla hör samma sekund.`, sentW: 'Radio Tuppen sänder. Alla hör samma sekund.', list: 'På gång', word: w => ({ r: 'Ett ord om Rikko', s: 'Ett ord om Sinret', b: 'Ett ord om lådan', t: 'Ett ord om tuppen', a: 'Reklam', n: 'Nyheter och sport', h: 'Institutet talar', p: 'Någon på tråden', g: 'Rapporter utifrån', j: 'Radio Tuppen', o: 'Något blev kvar', m: 'Ett meddelande', e: 'Mysterium eller myt?' }[w]), soon: s => `Strax: ${s}`, pod: (n, s) => `Mysterium eller myt? ${n}. ${s}`, sentP: s => `Radio Tuppen sänder ${s}. Alla hör samma sekund.`,
       line: 'Alla hör samma sekund. Det finns ingen nästa-knapp. Tuppen har den.', odd: '3:12. Tuppen gal. Sinret har stannat.', play1: s => `Spela ${s}`, pause1: s => `Pausa ${s}`, master: 'Restaurerad master', orig: 'Originalband', tape: 'Bandet läggs på', where: s => `${s}: var i låten`, of: (a, b) => `${a} av ${b}`, wait: 'Söker in stationen.', err: 'Ingen signal, och inget i lådan än. Stationen fortsätter utan dig.', errS: 'Väntar på signal.', deck: ['Starta bandspelaren', 'Stanna bandspelaren'], deckT: 'Bandspelaren är från 1967. Tuppen sitter på rullen. Han har ombetts att låta bli.' }
   };
   const CSS = `
@@ -154,6 +186,10 @@
 .spa .s{font-weight:700;font-size:18px;line-height:1.2;overflow-wrap:break-word}
 .spa .s.w{font-weight:500;font-size:16px;line-height:1.3}
 .spa .s.w.k{font-size:15px;line-height:1.35;color:#e4dcf7}.spa.big .s.w.k{font-size:17px}
+.spa .pt,.spa .cp{display:none}.spa.pod .pt,.spa.pod .cp{display:block}
+.spa .pt{font-weight:700;font-size:16px;line-height:1.25;color:#ffd23f}.spa .cp{font-size:14px;line-height:1.3;color:#c9bfe6;min-height:1.3em}
+.spa.pod .nw{grid-template-columns:64px minmax(0,1fr);align-items:start}.spa.pod .cv{width:64px;height:64px}.spa.pod .s{min-height:8.4em;margin-top:6px;font-weight:500;font-size:16px;line-height:1.4;color:#f3eefe}
+.spa.big.pod .nw{grid-template-columns:minmax(0,1fr)}.spa.big.pod .cv{width:100%;height:auto}.spa.big.pod .s{min-height:7em;font-size:18px}.spa.big .pt{font-size:19px}.spa .pg li.w.p{color:#ffd23f}@media(min-width:400px){.spa.pod .s{min-height:7em}.spa.big.pod .s{min-height:5.6em}}
 .spa .ln{position:relative;height:4px;border-radius:2px;margin:9px 0 6px;background:#3a2470;overflow:hidden}
 .spa .ln i{position:absolute;inset:0;background:linear-gradient(90deg,#ff2d9c,#ffd23f);transform:scaleX(0);transform-origin:0 50%}
 .spa .tm{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9bfe6;font-variant-numeric:tabular-nums}
@@ -247,7 +283,8 @@
   let cur = null, spare = null; const mine = m => !!cur && (m === cur.a || m === spare.a);
   const title = f => ALL[num[f]][1], secs = l => String(l).split(':').reduce((a, x) => a * 60 + (+x || 0), 0), mmss = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
   const wordOf = id => WORDS[id[0]].find(w => w[0] === id)[sv ? 2 : 1], label = it => it.id[0] === 'l' ? t.soon(title(it.id.slice(2, -2))) : t.word(it.id[0]);
-  const name = it => it.kind === 'song' ? title(it.id) : it.kind === 'talk' ? label(it) : wordOf(it.id), lines = it => it.kind === 'talk' && said[it.id] ? said[it.id][sv ? 1 : 0] : name(it);
+  const podOf = id => t.pod(id[1], PODS[id[1] - 1][sv ? 1 : 0]);
+  const name = it => it.kind === 'song' ? title(it.id) : it.kind === 'pod' ? podOf(it.id) : it.kind === 'talk' ? label(it) : wordOf(it.id), lines = it => it.kind === 'talk' && said[it.id] ? said[it.id][sv ? 1 : 0] : name(it);
   const file = it => base + (it.kind === 'song' ? it.id : 'air/' + it.id) + '.mp3';
   const long = () => { const a = cur && cur.a; return a && isFinite(a.duration) && a.duration > 1 ? a.duration : secs(ALL[num[picked]][2]); };
   const level = it => even(it.id) * (soft ? 0.55 : 1), here = () => mode === 'live';
@@ -264,7 +301,7 @@
   const DRAWER = 'sp-air', AV = 1, box = async () => caches.open(DRAWER), key = it => new URL(file(it) + '?a=' + AV, location.href).href;
   let kept = new Set(), getting = null, whole = false;
   function look() {
-    return box().then(async c => { const keys = (await c.keys()).map(r => r.url), on = onAir(now()), ok = new Set([...on.map(id => key({ kind: 'song', id })), ...WHO.flatMap(w => WORDS[w].map(x => key({ kind: 'word', id: x[0] }))), ...Object.entries(TALK).flatMap(([d, m]) => Array.from({ length: m }, (_, k) => key({ kind: 'talk', id: d + String(k + 1).padStart(2, '0') }))), ...LINKED.flatMap(f => [1, 2].map(k => key({ kind: 'talk', id: `l-${f}-${k}` })))]); kept = new Set(); for (const u of keys) if (ok.has(u)) kept.add(u); else await c.delete(u); }).catch(() => {});
+    return box().then(async c => { const keys = (await c.keys()).map(r => r.url), on = onAir(now()), ok = new Set([...on.map(id => key({ kind: 'song', id })), ...WHO.flatMap(w => WORDS[w].map(x => key({ kind: 'word', id: x[0] }))), ...Object.entries(TALK).flatMap(([d, m]) => Array.from({ length: m }, (_, k) => key({ kind: 'talk', id: d + String(k + 1).padStart(2, '0') }))), ...LEFT.flatMap(f => [...[1, 2, 3].slice(0, links(f)).map(k => `l-${f}-${k}`), `o-${f}-1`, `o-${f}-2`]).map(id => key({ kind: 'talk', id })), ...Array.from({ length: NOTES }, (_, k) => key({ kind: 'talk', id: 'm' + String(k + 1).padStart(2, '0') })), ...Array.from({ length: ANY }, (_, k) => key({ kind: 'talk', id: `o-any-${k + 1}` })), ...PODS.map((_, k) => key({ kind: 'pod', id: 'e' + (k + 1) }))]); kept = new Set(); for (const u of keys) if (ok.has(u)) kept.add(u); else await c.delete(u); }).catch(() => {});
   }
   function keep(it) {
     const k = key(it); if (kept.has(k)) return Promise.resolve(); if (getting) return getting;
@@ -409,15 +446,16 @@
     const m = navigator.mediaSession, it = cur && cur.it; if (!m || !it) return; joined = joined || now(); const at = here();
     const h = (n, f) => { try { m.setActionHandler(n, f); } catch (e) {} };
     h('play', () => again()); h('pause', pause); h('stop', stop); h('nexttrack', at ? null : () => live()); h('previoustrack', at ? null : () => seek(0)); h('seekto', at ? null : e => { if (e && e.seekTime >= 0) seek(e.seekTime); });
-    if (window.MediaMetadata) try { m.metadata = new MediaMetadata({ title: name(it), artist: 'Silver Penis', album: 'Radio Tuppen', artwork: [it.kind === 'song' ? { src: new URL(base + it.id + '.jpg', location.href).href, sizes: '960x540', type: 'image/jpeg' } : { src: new URL(base + '../app/icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+    if (window.MediaMetadata) try { m.metadata = new MediaMetadata({ title: name(it), artist: 'Silver Penis', album: 'Radio Tuppen', artwork: [pic(it) ? { src: new URL(base + pic(it) + '.jpg', location.href).href, sizes: '960x540', type: 'image/jpeg' } : { src: new URL(base + '../app/icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
   }
   // How far it has come, for the line on the lock screen.
   function place() { const m = navigator.mediaSession, it = cur && cur.it; if (!m || !m.setPositionState || !it) return; const all = here() ? (it.end - it.start) / 1000 : long(), p = here() ? (now() - it.start) / 1000 : resumeAt; try { m.setPositionState({ duration: all, playbackRate: 1, position: Math.max(0, Math.min(all, p)) }); } catch (e) {} }
 
   // ---- What is seen
   const PIC = { r: ['../app/img/band/rikko-mini.webp', 'bx'], s: ['../app/img/band/sinret-mini.webp', 'bx'], b: ['../app/img/band/box.webp', 'bx'], t: ['', 'ro'] };
-  const face = id => id[0] in PIC ? id[0] : WHO[(id.charCodeAt(0) + +id.slice(1)) % 4];         // the four take turns in the picture when somebody else talks
-  function cover(img, it) { const s = it.kind === 'song' ? it.id : it.id[0] === 'l' ? it.id.slice(2, -2) : '', p = s ? null : PIC[face(it.id)], [src, c] = s ? [base + s + '.jpg', ''] : [p[0] ? base + p[0] : roo || base + 'rooster.png', p[1]]; if (img.dataset.s !== src) { img.dataset.s = src; img.className = c; img.src = src; } }
+  const pic = it => it.kind === 'song' ? it.id : it.kind === 'pod' ? 'mystery' : /^[lo]-(?!any)/.test(it.id) ? it.id.slice(2, -2) : '';          // whose picture is shown
+  const face = id => id[0] in PIC ? id[0] : WHO[(id.charCodeAt(0) + (parseInt(id.replace(/\D+/g, ''), 10) || 0)) % 4];         // the four take turns in the picture when somebody else talks
+  function cover(img, it) { const s = pic(it), p = s ? null : PIC[face(it.id)], [src, c] = s ? [base + s + '.jpg', ''] : [p[0] ? base + p[0] : roo || base + 'rooster.png', p[1]]; if (img.dataset.s !== src) { img.dataset.s = src; img.className = c; img.src = src; } }
   const put = (e, x) => { if (e.textContent !== x) e.textContent = x; }, hm = ms => new Date(ms - skew - shift).toLocaleTimeString(sv ? 'sv-SE' : 'en-AU', { hour: 'numeric', minute: '2-digit' });
   let sthlm = null; try { sthlm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: 'numeric', minute: '2-digit', hour12: false }); } catch (e) {}
   const odd = () => !!sthlm && /^(0?3|15):12$/.test(sthlm.format(now()));                  // he crows at 3:12, Swedish time, twice a day
@@ -429,10 +467,11 @@
     if (!cards.size || document.hidden) return; const n = now(), it = find(n), len = (it.end - it.start) / 1000, at = Math.min(len, (n - it.start) / 1000);
     cards.forEach(c => {
       if (c.it !== it.start) {
-        c.it = it.start; cover(c.q('.cv img'), it); const s = c.q('.s'); s.classList.toggle('w', it.kind !== 'song'); s.classList.toggle('k', it.kind === 'talk'); put(s, lines(it));
+        c.it = it.start; cover(c.q('.cv img'), it); const s = c.q('.s'); s.classList.toggle('w', it.kind !== 'song'); s.classList.toggle('k', it.kind === 'talk'); put(s, lines(it)); const pod = it.kind === 'pod'; c.e.classList.toggle('pod', pod); put(c.q('.pt'), pod ? podOf(it.id) : ''); if (pod) script(it.id);
         let x = find(it.end); while (x.kind !== 'song') x = find(x.end); put(c.q('.nx'), t.next(title(x.id), hm(x.start)));
-        if (c.big) { const l = c.q('.pg'); l.textContent = ''; let y = find(it.end); for (let k = 0; k < 10; k++) { while (/^[lj]/.test(y.id) && y.kind === 'talk') y = find(y.end); const li = document.createElement('li'), b = document.createElement('b'), w = document.createElement('span'); if (y.kind !== 'song') li.className = 'w'; b.textContent = hm(y.start); w.textContent = y.kind === 'song' ? title(y.id) : t.word(y.id[0]); li.append(b, w); l.appendChild(li); y = find(y.end); } }
+        if (c.big) { const l = c.q('.pg'); l.textContent = ''; let y = find(it.end); for (let k = 0; k < 10; k++) { while (/^[ljo]/.test(y.id) && y.kind === 'talk') y = find(y.end); const li = document.createElement('li'), b = document.createElement('b'), w = document.createElement('span'); if (y.kind !== 'song') li.className = y.kind === 'pod' ? 'w p' : 'w'; b.textContent = hm(y.start); w.textContent = y.kind === 'song' ? title(y.id) : y.kind === 'pod' ? podOf(y.id) : t.word(y.id[0]); li.append(b, w); l.appendChild(li); y = find(y.end); } }
       }
+      if (it.kind === 'pod') { const w = scripts[it.id], l = w && w.l, i = l ? last(l, at) : -1, h = w && w.c ? w.c[Math.max(0, last(w.c, at))] : null; put(c.q('.s'), i < 0 || at - l[i][0] > 14 ? '' : l[i][sv ? 2 : 1]); put(c.q('.cp'), h ? h[sv ? 2 : 1] : ''); }
       c.q('.ln i').style.transform = `scaleX(${(at / len).toFixed(4)})`; put(c.q('.tm').firstChild, mmss(at)); put(c.q('.tm').lastChild, mmss(len)); put(c.q('.ft'), failed && open ? t.err : o ? t.odd : t.line);
     });
   }
@@ -491,9 +530,9 @@
   function mount(el, opt) {
     if (!el) return; opt = set(opt); roo = opt.img || roo; const big = !!opt.big;
     el.classList.add('spa'); if (big) el.classList.add('big');
-    el.innerHTML = `<div class="hd">${SET}<div><p class="t">${t.bar}</p><p class="ch">${t.air}</p></div></div><div class="nw"><div class="cv"><img alt=""></div><div><p class="s"></p><div class="ln"><i></i></div><p class="tm"><span></span><span></span></p></div></div><p class="nx"></p><div class="row"><button type="button" class="go" data-nosnd>${t.on}</button><button type="button" class="sh">${t.share}</button></div><p class="ft">${t.line}</p>${big ? `<h2 class="pgh">${t.list}</h2><ol class="pg"></ol>` : ''}`;
+    el.innerHTML = `<div class="hd">${SET}<div><p class="t">${t.bar}</p><p class="ch">${t.air}</p></div></div><div class="nw"><div class="cv"><img alt=""></div><div><p class="pt"></p><p class="cp"></p><p class="s"></p><div class="ln"><i></i></div><p class="tm"><span></span><span></span></p></div></div><p class="nx"></p><div class="row"><button type="button" class="go" data-nosnd>${t.on}</button><button type="button" class="sh">${t.share}</button></div><p class="ft">${t.line}</p>${big ? `<h2 class="pgh">${t.list}</h2><ol class="pg"></ol>` : ''}`;
     const c = { e: el, big, it: 0, q: s => el.querySelector(s) };
-    c.q('.go').addEventListener('click', toggle); c.q('.sh').addEventListener('click', e => { if (!window.SPShare) return; const it = find(now()); SPShare.send(it.kind === 'song' ? t.sent(title(it.id)) : t.sentW, SPShare.link(opt.link || 'app/?go=radio', sv), { sv, btn: e.currentTarget }); });
+    c.q('.go').addEventListener('click', toggle); c.q('.sh').addEventListener('click', e => { if (!window.SPShare) return; const it = find(now()); SPShare.send(it.kind === 'song' ? t.sent(title(it.id)) : it.kind === 'pod' ? t.sentP(podOf(it.id)) : t.sentW, SPShare.link(opt.link || 'app/?go=radio', sv), { sv, btn: e.currentTarget }); });
     cards.add(c); if (!tickT) { tickT = setInterval(tick, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); }); look(); setTimeout(setClock, 1500); } words(); paint();
   }
   // One thing at a time. The radio is stopped for good when something else starts: it does not come back in the middle of a film.
@@ -505,5 +544,5 @@
   document.addEventListener('play', e => hush(e.target), true);
   window.SPRadio = { mount, songs, deck, toggle, hush: () => hush(null), soft(v) { soft = !!v; if (cur && cur.it && open && want) fade(cur, level(cur.it), 500); }, get on() { return open && want && !failed; },
     // For the tests and the try-out page.
-    _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, SHOW, TALK, LONG, LINKED, FIRST, eras, find, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
+    _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, SHOW, TALK, LONG, LINKED, FIRST, CAST, PODS, POD, NOTES, NOTE, ANY, LEAVE, LEFT, links, stops, weave, eras, find, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
 })();

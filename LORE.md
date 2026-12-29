@@ -94,12 +94,22 @@ NEW (the show, 26 December 2026): advertisements, news, callers and bulletins be
 - Tuppen has a table at the market with eggs on it. He has never said that they are for sale. He won a prize for newcomers and ate the envelope.
 - Others who turned up: Göran (interference), Gunnar (in the tent), Kent (a moose), Kevin (in the cupboard), Birgitta (in the lift), the man in window four.
 
+## The podcast, Mystery or Myth? (radio, eight parts)
+NEW (29 December 2026). A man looks for Rikko and Sinret for seven days. **They are in the room with him the whole time, and nobody ever says so.** Whoever writes for it must keep that rule: the listener is always ahead of him, and he always has a reasonable explanation.
+- **The narrator.** Name changed; he was not told to what. Speaks through a voice machine, for his safety. Without it he sounds kind. At nine, on 12 May 1969 at 3:12, he answered the telephone in his aunt's kitchen in Hudiksvall. A kind man, out of breath, somebody knocking on a pipe behind him, asked him something. He said no. The man said: not yet. He remembers the answer and not the question.
+- **Who they are to him.** His engineer, who came with the room, comes in sideways and nods (Sinret). His neighbour upstairs, who never gets past the fifth string (Rikko). The foil thing on the stool, where he keeps his notes and puts his coffee (the box). The radiator, which knocks three, one, two, eats biscuits and is not connected to anything (Tuppen).
+- **The cards.** Tuppen drops one in each part: They, Are, In, The, Room, With, You, Still. In Swedish: De, Är, I, Samma, Rum, Som, Du, Fortfarande. The titles of the parts begin with L, O, O, K, D, O, W, N.
+- **The others.** Pernilla, his assistant, who knows from the first week and is always interrupted. The man from the Institute, who counts the folds. The Industry Man, whose industry is foil, and the Foil Aunts he works for (88 and 90; they have a corner of the real box in the good drawer). The customs man, who looked inside a box in 1967 and saw a jetty. Shirley at the kiosk in Semaphore, who has posted Rikko's cards since 1969: they are from Sinret. Trevor from the council: the jetty grows a step a year. Dr Holm, who measures silence. The verger with the organ. Gun-Britt, who has Rikko's gate. The man in window four, who has written down who goes in and out since October 1967.
+- **What it adds.** The band's albums hold no record: each has a flat foil box in it. The Institute has a short jetty in the basement. Something that comes down can go on, straight through. Rikko and Sinret own the building.
+- **How it ends.** Everybody comes to tell him, sees them, and says nothing. He turns round, and says that nobody is there. At 3:12 he rings the box's number twice. That was a lie, his second. If you find somebody you have to stop looking, and they had made it so nice for him. So he begins again.
+- **What stays open.** The telephone rang five times that week in 1967. He has rung twice. Three are left. Who they are from, and what they say, is not for us to know.
+
 ## The mysteries (keep them open)
 1. **312.** He crows at 3:12, Sinret stops at 3:12, the foil has 312 folds.
 2. **The jetty and the sea.** Rikko's postcards show a jetty. The box sounds like Semaphore, which has one.
 3. **12 May 1969.** Tuppen's day, the library book's due date, one of the dates on the newspaper in the box.
 4. **What is missing.** Rikko's sixth string, Sinret's key, the word the Institute took out.
-5. **Who rang?** Neither of them started the band.
+5. **Who rang?** Neither of them started the band. The podcast moved this one: it knows two of the five calls, and not that one.
 
 ## Adelaide, so far
 Glenelg tram, Semaphore jetty, Port Adelaide, Norwood (a magpie), Hahndorf (one of the places the organ may have been), Gawler (one of the places Rikko may have grown up), frog cakes, Adelaide Hills (the weathervane), 41 degrees. Post has gone to Adelaide since 1977; nobody moved.
