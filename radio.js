@@ -52,11 +52,11 @@
     ['delayed-symmetry', 'Delayed Symmetry', '9:23', '2026-12-29T04:30:00Z'],
     ['floating-point', 'Floating Point', '6:45', '2026-12-29T04:30:00Z'],
     ['childrens-toys', "Children's Toys (Less Drums)", '4:38', '2026-12-29T04:30:00Z'],
-    ['aural-sax', 'Aural Sax During a Golden Shower', '6:59', '2026-12-31T09:00:00Z'],
-    ['bottom-ii', 'I Feel My Bottom in the Shower II', '1:25', '2026-12-31T09:00:00Z'],
-    ['boring-song', 'Such a Boring Song', '5:46', '2026-12-31T09:00:00Z'],
-    ['mental-second', 'Mental the 2nd', '3:07', '2026-12-31T09:00:00Z'],
-    ['downward-dog', 'Downward Facing Dog', '3:16', '2026-12-31T09:00:00Z']];
+    ['aural-sax', 'Aural Sax During a Golden Shower', '6:59', '2026-12-30T06:15:00Z'],
+    ['bottom-ii', 'I Feel My Bottom in the Shower II', '1:25', '2026-12-30T06:15:00Z'],
+    ['boring-song', 'Such a Boring Song', '5:46', '2026-12-30T06:15:00Z'],
+    ['mental-second', 'Mental the 2nd', '3:07', '2026-12-30T06:15:00Z'],
+    ['downward-dog', 'Downward Facing Dog', '3:16', '2026-12-30T06:15:00Z']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
   const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8],
     'your-breath': [0, 149.5], 'end-credits': [0, 150.3], 'stayed-awake': [0, 153.6], 'drunken-dream': [0, 262.6], 'two-states': [0, 320.4], 'halogen-tempo': [0, 340.9], 'big-beats': [0, 214.3], 'gorilla': [0, 342.4], 'up-in-the-air': [0, 242.8],
