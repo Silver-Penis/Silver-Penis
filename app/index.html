@@ -44,7 +44,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../scores.js?v=5" as="script">
 <link rel="preload" href="../round.js?v=6" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
-<link rel="preload" href="../radio.js?v=14" as="script">
+<link rel="preload" href="../radio.js?v=15" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="../nyar.js?v=2" as="script">
@@ -598,7 +598,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="../scores.js?v=5"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
-<script src="../radio.js?v=14"></script>
+<script src="../radio.js?v=15"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
 <script src="../nyar.js?v=2"></script>
@@ -987,7 +987,8 @@ addEventListener('load',()=>setTimeout(()=>{if(news)return;fetch('../news.json')
 const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53'],['spliffers-delight','Spliffers Delight','1:06'],
   ['your-breath','Your Breath','2:30',1],['end-credits','End Credits','2:31',1],['stayed-awake','I Stayed Awake','2:34',1],['drunken-dream','A Drunken Dream','4:24',1],['two-states','Two States','5:21',1],['halogen-tempo','Halogen Tempo','5:42',1],['big-beats','Big Ass Beats','3:36',1],['gorilla','Gorilla With Guitars','5:44',1],['up-in-the-air','Up in the Air','4:04',1],
   ['stand-tall','Stand Tall','6:31',1],['blue-vw','Blue VW','5:03',1],['life-play-along','Life, Play Along','3:21',1],['why-do-we-dance','Why Do We Dance','1:37',1],['killer-verse','Killer Verse','1:41',1],['fake-plastic','My Fake Plastic Vagina (Missing the 80s)','3:05',1],['ivan-ortiz','Ivan Ortiz (Added Violin Mix)','2:19',1],['bo-peep','Bo Peep','4:41',1],['fingered-bomb','Fingered Bomb Salute','4:57',1],['mind-slop','Mind Slop','33:45'],
-  ['tap-tap','Tap Tap','5:45',1],['hard-jam','Hard Jam','1:42',1],['long-shadows','The Long Shadows of Dawn','6:27',1],['i-hide','I Hide','4:13',1],['voiceless-ghosts','Voiceless Ghosts','6:41',1],['falling-pianos','Falling Pianos','5:51',1],['grimey-rap','Grimey Rap','4:15',1],['chugga-chugga','Chugga Chugga','6:29',1],['inspired-by-nobody','Inspired by Nobody','7:15',1],['substation-two','Substation Two','4:06',1],['slow-jam','Slow Jam','6:48',1],['deep-alien','Deep Alien','8:23',1],['delayed-symmetry','Delayed Symmetry','9:23',1],['floating-point','Floating Point','6:45',1],['childrens-toys',"Children's Toys (Less Drums)",'4:38',1]];
+  ['tap-tap','Tap Tap','5:45',1],['hard-jam','Hard Jam','1:42',1],['long-shadows','The Long Shadows of Dawn','6:27',1],['i-hide','I Hide','4:13',1],['voiceless-ghosts','Voiceless Ghosts','6:41',1],['falling-pianos','Falling Pianos','5:51',1],['grimey-rap','Grimey Rap','4:15',1],['chugga-chugga','Chugga Chugga','6:29',1],['inspired-by-nobody','Inspired by Nobody','7:15',1],['substation-two','Substation Two','4:06',1],['slow-jam','Slow Jam','6:48',1],['deep-alien','Deep Alien','8:23',1],['delayed-symmetry','Delayed Symmetry','9:23',1],['floating-point','Floating Point','6:45',1],['childrens-toys',"Children's Toys (Less Drums)",'4:38',1],
+  ['aural-sax','Aural Sax During a Golden Shower','6:59',1],['bottom-ii','I Feel My Bottom in the Shower II','1:25',1],['boring-song','Such a Boring Song','5:46',1],['mental-second','Mental the 2nd','3:07',1],['downward-dog','Downward Facing Dog','3:16',1]];
 part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'../media/',img:'img/rooster.png'}));
 part('songs',()=>SPRadio.songs($('tracks'),tracks,{sv:SV,base:'../media/',img:'img/rooster.png'}),$('tracks'));
 part('notes',()=>SPBand.notes($('tracks'),tracks.map(x=>x[0]),{sv:SV}));
