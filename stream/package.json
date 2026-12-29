@@ -1,0 +1,8 @@
+{
+  "name": "radio-tuppen",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node cut.mjs", "deploy": "wrangler deploy", "try": "wrangler dev --port 8790 --var TEST:1" },
+  "dependencies": { "@ffmpeg-installer/ffmpeg": "^1.1.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
