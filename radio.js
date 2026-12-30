@@ -24,7 +24,7 @@
     ['drunken-dream', 'A Drunken Dream', '4:24'],
     ['two-states', 'Two States', '5:21'],
     ['halogen-tempo', 'Halogen Tempo', '5:42'],
-    ['big-beats', 'Big Ass Beats', '3:36'],
+    ['big-beats', 'Big Ass Beats', '3:36', '', '2026-12-30T06:15:00Z'],
     ['gorilla', 'Gorilla With Guitars', '5:44'],
     ['up-in-the-air', 'Up in the Air', '4:04'],
     ['stand-tall', 'Stand Tall', '6:31', '2026-12-27T01:00:00Z'],
@@ -56,19 +56,20 @@
     ['bottom-ii', 'I Feel My Bottom in the Shower II', '1:25', '2026-12-30T06:15:00Z'],
     ['boring-song', 'Such a Boring Song', '5:46', '2026-12-30T06:15:00Z'],
     ['mental-second', 'Mental the 2nd', '3:07', '2026-12-30T06:15:00Z'],
-    ['downward-dog', 'Downward Facing Dog', '3:16', '2026-12-30T06:15:00Z']];
+    ['downward-dog', 'Downward Facing Dog', '3:16', '2026-12-30T06:15:00Z'],
+    ['big-beats-heavenly', 'Big Ass Beats (heavenly remaster)', '4:31', '2026-12-30T06:15:00Z']];
   // The second where the song begins, and the second where it has faded so far that the next one may start.
   const CUE = { 'midnight-light': [0, 173.9], 'tonal-dump': [0, 314.9], 'i-dont-wanna': [0, 201.8], 'please-touch': [0, 112.1], 'mind-blast': [0, 214.3], odyssen: [0.2, 275.1], 'spliffers-delight': [0.1, 64.8],
     'your-breath': [0, 149.5], 'end-credits': [0, 150.3], 'stayed-awake': [0, 153.6], 'drunken-dream': [0, 262.6], 'two-states': [0, 320.4], 'halogen-tempo': [0, 340.9], 'big-beats': [0, 214.3], 'gorilla': [0, 342.4], 'up-in-the-air': [0, 242.8],
     'stand-tall': [0, 389.4], 'blue-vw': [0, 302.3], 'life-play-along': [0, 198.8], 'why-do-we-dance': [0, 94.9], 'killer-verse': [0, 100.3], 'fake-plastic': [0, 184.7], 'ivan-ortiz': [0, 135.4], 'bo-peep': [0, 280.4], 'fingered-bomb': [0, 294.0], 'mind-slop': [0, 2021.6],
     'tap-tap': [0, 342.5], 'hard-jam': [0, 101.2], 'long-shadows': [0, 383.3], 'i-hide': [0, 250.4], 'voiceless-ghosts': [0, 400.2], 'falling-pianos': [0, 350.7], 'grimey-rap': [0, 252.3], 'chugga-chugga': [0, 388.9], 'inspired-by-nobody': [0, 433.4], 'substation-two': [0, 245.3], 'slow-jam': [0, 406.4], 'deep-alien': [0, 501.4], 'delayed-symmetry': [0, 555.0], 'floating-point': [4, 402.6], 'childrens-toys': [0, 275.5],
-    'aural-sax': [0, 418.4], 'bottom-ii': [0, 84.9], 'boring-song': [9, 340.5], 'mental-second': [0, 181], 'downward-dog': [0, 194.3] };
+    'aural-sax': [0, 418.4], 'bottom-ii': [0, 84.9], 'boring-song': [9, 340.5], 'mental-second': [0, 181], 'downward-dog': [0, 194.3], 'big-beats-heavenly': [0, 268.8] };
   // How loud each master is, measured in LUFS. On the air they are evened out to the quietest one, so nobody has to reach for the volume between songs. A song without a number gets the usual one.
   const LUFS = { 'midnight-light': -10.3, 'tonal-dump': -10, 'i-dont-wanna': -9.9, 'please-touch': -9.8, 'mind-blast': -10.8, odyssen: -13.1, 'spliffers-delight': -14,
     'your-breath': -13.0, 'end-credits': -13.0, 'stayed-awake': -13.0, 'drunken-dream': -13.0, 'two-states': -13.0, 'halogen-tempo': -13.1, 'big-beats': -13.0, 'gorilla': -13.0, 'up-in-the-air': -13.0,
     'stand-tall': -13.5, 'blue-vw': -13.4, 'life-play-along': -13.5, 'why-do-we-dance': -13.5, 'killer-verse': -13.4, 'fake-plastic': -13.4, 'ivan-ortiz': -13.5, 'bo-peep': -13.4, 'fingered-bomb': -13.5, 'mind-slop': -13.9,
     'tap-tap': -13.4, 'hard-jam': -13.5, 'long-shadows': -13.5, 'i-hide': -13.5, 'voiceless-ghosts': -13.5, 'falling-pianos': -13.5, 'grimey-rap': -13.4, 'chugga-chugga': -13.5, 'inspired-by-nobody': -13.4, 'substation-two': -13.5, 'slow-jam': -13.5, 'deep-alien': -13.5, 'delayed-symmetry': -13.5, 'floating-point': -13.4, 'childrens-toys': -13.4,
-    'aural-sax': -13.5, 'bottom-ii': -13.4, 'boring-song': -13.5, 'mental-second': -13.4, 'downward-dog': -13.4 };
+    'aural-sax': -13.5, 'bottom-ii': -13.4, 'boring-song': -13.5, 'mental-second': -13.4, 'downward-dog': -13.4, 'big-beats-heavenly': -13.5 };
   // A word about each of the four, read by the Institute: twelve seconds each, media/air/<name>.mp3. All four have equally many, and each round has one from each.
   const WORD = 12, WORDS = {
     r: [['r1', 'Rikko is tuning his guitar. It has five strings. He is saving the sixth.', 'Rikko stämmer sin gitarr. Den har fem strängar. Han sparar den sjätte.'], ['r2', 'Rikko has written a song about a gate. It is closed.', 'Rikko har skrivit en låt om en grind. Den är stängd.'],
@@ -88,11 +89,11 @@
   // media/air/<name>.mp3, and what is said in media/air/words.json: {name: [English, Swedish]}. All of one kind are equally long, and every one of a kind is heard once before any is heard again.
   //   a advertisements, n news and sport, h the Institute talks, p callers and letters, g traffic, weather, lost property and small ads (dealt by chance), j the station's name, sung. l-<song>-1 and -2 come right before that song.
   const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air', 'mind-slop'];
-  const PLAN = 'agahanagapan', WV = 5;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
+  const PLAN = 'agahanagapan', WV = 6;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
   // THE PODCAST. From this time there is a part of Mystery or Myth? after every third song, and once or so a round after five. e1 to e8.mp3 in media/air/, a quarter of an hour each; e1 to e8.json has the words in both languages, and when.
   // Between the other songs one voice leaves something behind (o-<song>-1 and -2, over the last chord), and another takes it along into the next song (l-<song>-N). Sometimes there is something in between. m: notices that keep the story going.
   const CAST = '2026-12-29T04:30:00Z', PODS = [['Luggage', 'Bagage'], ['One of the Boxes', 'En av lådorna'], ['Overdue', 'Försenad'], ['Kiosk', 'Kiosk'], ['Dennis and the Light', 'Dennis och ljuset'], ['Other Ferry', 'Den andra färjan'], ['Window Four', 'Fönster fyra'], ['Not Yet', 'Inte än']];
-  const POD = 900000, NOTES = 12, ANY = 8, LEAVE = 6500, NOTE = 14000, WEAVE = 'am.np.ahm.ga.', LINKED2 = ['stand-tall', 'blue-vw', 'life-play-along', 'why-do-we-dance', 'killer-verse', 'fake-plastic', 'ivan-ortiz', 'bo-peep', 'fingered-bomb', 'tap-tap', 'hard-jam', 'long-shadows', 'i-hide', 'voiceless-ghosts', 'falling-pianos', 'grimey-rap', 'chugga-chugga', 'inspired-by-nobody', 'substation-two', 'slow-jam', 'deep-alien', 'delayed-symmetry', 'floating-point', 'childrens-toys', 'aural-sax', 'bottom-ii', 'boring-song', 'mental-second', 'downward-dog'], LEFT = [...LINKED, ...LINKED2];
+  const POD = 900000, NOTES = 12, ANY = 8, LEAVE = 6500, NOTE = 14000, WEAVE = 'am.np.ahm.ga.', LINKED2 = ['stand-tall', 'blue-vw', 'life-play-along', 'why-do-we-dance', 'killer-verse', 'fake-plastic', 'ivan-ortiz', 'bo-peep', 'fingered-bomb', 'tap-tap', 'hard-jam', 'long-shadows', 'i-hide', 'voiceless-ghosts', 'falling-pianos', 'grimey-rap', 'chugga-chugga', 'inspired-by-nobody', 'substation-two', 'slow-jam', 'deep-alien', 'delayed-symmetry', 'floating-point', 'childrens-toys', 'aural-sax', 'bottom-ii', 'boring-song', 'mental-second', 'downward-dog', 'big-beats-heavenly'], LEFT = [...LINKED, ...LINKED2];
   const links = f => LINKED.includes(f) ? 3 : LINKED2.includes(f) ? 2 : 0;          // how many ways into a song there are. A song without any gets the station's name instead, and o-any-N when it is left
   const even = f => Math.min(1, Math.pow(10, (-13.1 - (f in LUFS ? LUFS[f] : f in CUE || !/^([rsbt]\d|[anhpgjm]\d\d|[lo]-.+|e\d)$/.test(f) ? -10 : -14)) / 20));
 
