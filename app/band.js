@@ -312,6 +312,7 @@
   function notes(el, keys, o) { if (!el) return; o = o_(o); const t = o.t; [...el.children].forEach((r, i) => { const n = t.notes[keys[i]], d = r.querySelector('.nm'); if (!n || !d) return; const p = document.createElement('p'); p.className = 'sbd-n'; p.innerHTML = `<b class="r">Rikko:</b> ${esc(n[0])} <b class="s">Sinret:</b> ${esc(n[1])}`; d.after(p); }); }
 
   const CSS = `
+.sbd [hidden]{display:none!important}
 .sbd-st{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:14px;background:#f2e6cf;isolation:isolate;margin:0 0 12px}
 .sbd-st .sun{position:absolute;left:50%;bottom:-14%;width:50%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:repeating-conic-gradient(#d8452f 0 9deg,#c03a28 9deg 18deg)}
 .sbd-st .fl{position:absolute;left:0;right:0;bottom:0;height:15%;background:#a9d0c0}

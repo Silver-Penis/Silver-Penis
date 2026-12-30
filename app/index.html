@@ -48,8 +48,8 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../radio.js?v=16" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
-<link rel="preload" href="../nyar.js?v=2" as="script">
-<link rel="preload" href="band.js?v=4" as="script">
+<link rel="preload" href="../nyar.js?v=3" as="script">
+<link rel="preload" href="band.js?v=5" as="script">
 <link rel="preload" href="games.js?v=7" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -624,8 +624,8 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="../radio.js?v=16"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
-<script src="../nyar.js?v=2"></script>
-<script src="band.js?v=4"></script>
+<script src="../nyar.js?v=3"></script>
+<script src="band.js?v=5"></script>
 <script src="games.js?v=7"></script>
 <script>
 (()=>{
@@ -663,7 +663,7 @@ part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 const song=new URLSearchParams(location.search).get('song');
-part('nyar',()=>{if(window.SPNyar)SPNyar.mount({sv:SV,base:'img/band/',roo:'img/rooster.png',say:t=>say(t),busy:()=>at!=='home'||!!(window.SPFly&&SPFly.on)});});
+part('nyar',()=>{if(window.SPNyar)SPNyar.mount({sv:SV,slim:true,base:'img/band/',roo:'img/rooster.png',say:t=>say(t),busy:()=>at!=='home'||!!(window.SPFly&&SPFly.on)});});
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onFiles:toFiles}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
 part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));

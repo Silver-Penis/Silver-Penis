@@ -13,7 +13,7 @@
     en: {
       kick: 'Årsskiftet · The turn of the year', trad: 'Swedish New Year',
       hi: { old: ['Gott slut', 'It means “a good end”. Swedes may say it for two days.'], day: ['Gott nytt år', 'Happy New Year.'], on: ['God fortsättning', 'It means “a good continuation”. It is said until the sixth.'] },
-      left: y => `Left of ${y}`, used: y => `Used of ${y}`, u: ['days', 'hours', 'min', 'sec'], u1: 'day', about: (d, h, m) => `${d ? d + ' days, ' : ''}${h} hours and ${m} minutes`,
+      left: y => `Left of ${y}`, used: y => `Used of ${y}`, u: ['days', 'hours', 'min', 'sec'], u1: 'day', about: (d, h, m) => `${d ? d + (d > 1 ? ' days, ' : ' day, ') : ''}${h} hours and ${m} minutes`,
       ad: 'Adelaide', se: 'Sweden',
       gap: { before: 'Adelaide goes first. Sweden follows nine and a half hours later.', both: 'It is both years at the moment. What happens now gets no date.', after: 'Both have gone over. Nobody has come back.' },
       day: {
@@ -40,7 +40,7 @@
     sv: {
       kick: 'Institutet · Årsskiftet', trad: 'Svenskt nyår',
       hi: { old: ['Gott slut', 'Hälsningen gäller i två dagar.'], day: ['Gott nytt år', 'Hälsningen gäller från och med nu.'], on: ['God fortsättning', 'Hälsningen gäller till och med den sjätte.'] },
-      left: y => `Kvar av ${y}`, used: y => `Använt av ${y}`, u: ['dagar', 'timmar', 'min', 'sek'], u1: 'dag', about: (d, h, m) => `${d ? d + ' dagar, ' : ''}${h} timmar och ${m} minuter`,
+      left: y => `Kvar av ${y}`, used: y => `Använt av ${y}`, u: ['dagar', 'timmar', 'min', 'sek'], u1: 'dag', about: (d, h, m) => `${d ? d + (d > 1 ? ' dagar, ' : ' dag, ') : ''}${h} timmar och ${m} minuter`,
       ad: 'Adelaide', se: 'Sverige',
       gap: { before: 'Adelaide går först. Sverige kommer nio och en halv timme senare.', both: 'Just nu är det båda åren. Det som händer nu får inget datum.', after: 'Båda har gått över. Ingen har kommit tillbaka.' },
       day: {
@@ -149,7 +149,7 @@
 
   // ---- Swedish traditions, one in each part
   function strip(el, k, o) {
-    const t = o.t, x = t[k]; el.className = 'spn spn-strip ' + k;
+    const t = o.t, x = t[k]; el.className = 'spn spn-strip ' + k + (o.slim ? '' : ' wide');
     el.innerHTML = `${art(k, o)}<div class="tx"><p class="k">${t.trad}</p><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><p class="i">${esc(x[2])}</p>${k === 'vows' ? `<dl>${t.vow.map(v => `<div><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join('')}</dl>` : ''}${k === 'tin' ? `<p class="ans" role="status"></p><button type="button" class="spn-btn" data-nosnd>${t.pour}</button>` : ''}${k === 'bells' ? `<button type="button" class="spn-btn" data-nosnd>${t.ring}</button>` : ''}</div>`;
     const sc = el.querySelector('.spn-sc'), again = (e, c, ms) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove(c), ms); }; sky(sc, { max: 170, low: k === 'sofa' ? .24 : .4 });
     if (k === 'tin') {
@@ -166,7 +166,7 @@
   // ---- The jetty and the clock
   let me = null;
   function board(el, o) {
-    const t = o.t; el.className = 'spn spn-main';
+    const t = o.t; el.className = 'spn spn-main' + (o.slim ? '' : ' wide');   // slim: the app's column is narrow on a computer too
     el.innerHTML = `${art('main', o)}<div class="tx"><p class="k">${t.kick}</p><h2 class="hi"></h2><p class="sub"></p><p class="lab"></p><div class="cd" aria-hidden="true">${t.u.map((u, i) => `<span data-u="${i}"><b><i></i><i></i></b><small>${u}</small></span>`).join('')}</div><p class="spn-vh about"></p>
       <div class="two"><span><small>${t.ad}</small><b></b></span><span><small>${t.se}</small><b></b></span><p></p></div><p class="memo"></p><button type="button" class="spn-btn" data-nosnd></button></div>`;
     const q = s => el.querySelector(s), sc = q('.spn-sc'); sc.setAttribute('role', 'img'); const k = sky(sc, { max: 210, low: .4, spots: (w, h) => [(Math.random() < .5 ? rnd(.06, .32) : rnd(.68, .94)) * w, rnd(.14, .4) * h] });
@@ -338,9 +338,9 @@
 @media(max-width:380px){.spn .two{grid-template-columns:auto 1fr}.spn .two span{justify-self:start}.spn .two p{grid-column:1/-1}}
 
 @media(min-width:820px){
-.spn-main{display:grid;grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);align-items:stretch}.spn-main .spn-sc{aspect-ratio:auto;min-height:440px}
-.spn-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);align-items:stretch;margin-block:28px}.spn-strip .spn-sc{aspect-ratio:auto;min-height:270px}
-.spn-main .tx{padding:26px 28px}.spn-strip .tx{padding:22px 26px;align-self:center}.spn .hi{font-size:40px!important}
+.spn-main.wide{display:grid;grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);align-items:stretch}.spn-main.wide .spn-sc{aspect-ratio:auto;min-height:440px}
+.spn-strip.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);align-items:stretch;margin-block:28px}.spn-strip.wide .spn-sc{aspect-ratio:auto;min-height:270px}
+.spn-main.wide .tx{padding:26px 28px}.spn-strip.wide .tx{padding:22px 26px;align-self:center}.spn.wide .hi{font-size:40px!important}
 }
 @media(prefers-reduced-motion:reduce){.spn *,.spn-mid{animation:none!important;transition:none!important}.spn-sc .rail{transform:translate(-30%,-16%)}.spn-sc .jump img{transform:translate(220%,60%) rotate(-8deg)}}`;
 
