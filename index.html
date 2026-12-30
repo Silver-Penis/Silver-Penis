@@ -799,8 +799,10 @@ show(0,false);
 $('dplay').addEventListener('click',()=>{hush();$('dbox').innerHTML=tube('UxDvFx3vp30',tr('Mystery or Myth?','Mysterium eller myt?'));});
 
 part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'media/',img:'media/rooster.webp'}));
-part('songs',()=>SPRadio.songs($('tracks'),films.filter(f=>f.f).map(f=>[f.f,f.t,f.len]),{sv:SV,base:'media/',img:'media/rooster.webp'}),$('tracks'));
-part('notes',()=>SPBand.notes($('tracks'),films.filter(f=>f.f).map(f=>f.f),{sv:SV}));
+// The songs that have a film, and then those that have none.
+const songs=[...films.filter(f=>f.f).map(f=>[f.f,f.t,f.len]),['big-beats-heavenly','Big Ass Beats (heavenly remaster)','4:31']];
+part('songs',()=>SPRadio.songs($('tracks'),songs,{sv:SV,base:'media/',img:'media/rooster.webp'}),$('tracks'));
+part('notes',()=>SPBand.notes($('tracks'),songs.map(s=>s[0]),{sv:SV}));
 $('disc').innerHTML=disc.map(([a,y])=>`<li><span>${esc(a)}</span><span>${y}</span></li>`).join('');
 $('timeline').innerHTML=timeline.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
 $('bens').innerHTML=bens.map(([s,e])=>`<div class="ben"><span class="sv">${esc(s)}</span>${e?`<span class="en">(${esc(e)})</span>`:''}</div>`).join('');

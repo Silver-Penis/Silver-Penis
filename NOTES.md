@@ -12,7 +12,7 @@ Before a push to `main` (it is live a few minutes later):
 
 Where things are added:
 
-- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `tracks` in `app/index.html` and to the station: see "Radio Tuppen" below.
+- A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `tracks` in `app/index.html` and to the station: see "Radio Tuppen" below. A song without a film gets into the website's Listen list by a line in `songs` there.
 - A quiz question: at the end of both `pool` and `poolSV` in `app/index.html`, in the same order.
 - News: `news.json`, newest first, both languages.
 - A new kind of record on the visitor's device: a rule in `guard.js` and a line in `tests/guard-test.js`.
