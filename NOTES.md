@@ -181,6 +181,13 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 - A page left open from before the eight days, or from before they ended, is opened again when somebody comes back to it (`turn`), because phones keep the app open for days. Not in the middle of anything, not over the radio and not without a signal.
 - To see another day, change the clock of the page and not the code: a try-out page puts its own `Date` in the head, before everything else.
 
+## The premiere of Mind Slop
+
+`slop.js` is one card on the website and on the app's Home, and one line on the radio's own page. It counts down to `AT`, midnight in Melbourne and 14:00 in Stockholm on 31 December 2026, turns into "Watch it now" by itself and is gone four days later. After that it can be taken out: the script, its lines in the three pages and in `app/sw.js`, `media/mind-slop-lift.webp` and `tests/slop-test.js`. It leads to the band's own channel, so the Google and itch.io versions leave it out.
+
+- On the radio the film has eight notices, `m91` to `m98` in `media/air/`. `PREMIERE` in `radio.js` puts each of them in the place of one ordinary bit that comes once between `EVE` and `TILL`, and is exactly as long. So the order stays as it is, to the second, and the stream needs no new build. The stream itself plays the ordinary bits.
+- This is the way to put any short notice on the air for a day. `radio-test.js` checks that nothing moves.
+
 ## Test pilots for Google Play
 
 `testers.js` is the card that asks people to join the closed test, on the app's Home and on the website. It stays away until both addresses in `JOIN` are filled in, and nobody is asked before the band has said yes to it. The top of the file says how the Google group must be set.

@@ -100,6 +100,13 @@ What is ours:
 
 What is real, and where it was looked up (29 December 2026): the poem about the bells is read at midnight at Skansen, and on Swedish television every year since 1977; it was English from the start (Tennyson). Reading the year in melted tin, and *årsgång*, the silent walk to the church. Resolutions are a young custom in Sweden. Pizza, ski jumping and *Ivanhoe* (since 1982) on New Year's Day. All from the Nordic Museum. *Gott slut* is said on 30 and 31 December, *Gott nytt år* on 31 December and 1 January, *God fortsättning* again from 2 to 6 January (Språkbrevet).
 
+## The film Mind Slop (31 December 2026)
+
+- The Institute shows it. The doors open at midnight in Melbourne and at two in the afternoon in Stockholm. The Institute has looked at both clocks, and they are both right.
+- Thirty-six minutes, eleven chapters, one ladybug (en nyckelpiga) in each. Nobody has said why, and nobody is to be told.
+- The audience is asked to sit down, and to open their lid.
+- The lift is full. Everybody in it wears a suit, a cap and a foil box. The cap lies on the box. Which floor they are going to is not known.
+
 ## Radio Tuppen
 NEW (the station): on the air day and night. There is no next button; the rooster has it. The Institute reads one word about each of the four in every round, never more about one than another.
 - Rikko got the postcard again. His box "used to be" forty centimetres.

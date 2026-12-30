@@ -39,12 +39,14 @@ footer a{flex:1 1 200px;display:grid;place-items:center;min-height:48px;padding:
 <header><a href="../"><img src="../media/logo.webp" alt="Silver Penis" width="1200" height="157"></a><button type="button" class="lang" id="lang" lang="sv">Svenska</button></header>
 <main>
 <p class="duo"><img src="../media/duo.webp" alt="Rikko and Sinret with foil boxes on their heads, either side of a chrome rooster" data-sv="Rikko och Sinret med folielådor på huvudet, på var sin sida om en kromtupp" width="1280" height="720"></p>
+<div id="slop"></div>
 <div id="radio"></div>
 </main>
 <footer><a href="../app/" data-sv="Tuppens app, gratis">Tuppen’s app, free</a><a href="../" data-sv="Till bandets webbplats">The band’s website</a></footer>
 <script src="../sound.js?v=11"></script>
 <script src="../share.js?v=2"></script>
-<script src="../radio.js?v=16"></script>
+<script src="../radio.js?v=17"></script>
+<script src="../slop.js?v=1"></script>
 <script>
 /* Language: the same choice as on the website and in the app. */
 const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search).get('lang');
@@ -53,6 +55,7 @@ const SV=lang==='sv';
 if(SV){document.documentElement.lang='sv';document.querySelectorAll('[data-sv]').forEach(e=>{if(e.tagName==='IMG')e.alt=e.dataset.sv;else e.textContent=e.dataset.sv;});$('lang').lang='en';$('lang').textContent='English';}
 $('lang').addEventListener('click',()=>{const n=SV?'en':'sv';try{localStorage.setItem('sp-lang',n);}catch(e){}location.href='./?lang='+n;});
 SPRadio.mount($('radio'),{sv:SV,base:'../media/',big:true,link:'radio/'});
+if(window.SPSlop)SPSlop.mount($('slop'),{sv:SV,line:true});
 if(window.SPCount)SPCount();
 </script>
 </body>

@@ -89,7 +89,7 @@
   // media/air/<name>.mp3, and what is said in media/air/words.json: {name: [English, Swedish]}. All of one kind are equally long, and every one of a kind is heard once before any is heard again.
   //   a advertisements, n news and sport, h the Institute talks, p callers and letters, g traffic, weather, lost property and small ads (dealt by chance), j the station's name, sung. l-<song>-1 and -2 come right before that song.
   const SHOW = '2026-12-27T00:00:00Z', TALK = { a: 36, n: 16, h: 20, p: 14, g: 25, j: 10 }, LONG = { a: 17000, n: 14000, h: 10000, p: 14500, g: 16000, j: 7500, l: 7500 }, LINKED = ['midnight-light', 'tonal-dump', 'i-dont-wanna', 'please-touch', 'mind-blast', 'odyssen', 'spliffers-delight', 'your-breath', 'end-credits', 'stayed-awake', 'drunken-dream', 'two-states', 'halogen-tempo', 'big-beats', 'gorilla', 'up-in-the-air', 'mind-slop'];
-  const PLAN = 'agahanagapan', WV = 6;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
+  const PLAN = 'agahanagapan', WV = 7;      // what follows a song when it is not a word about one of the four, dealt again each round. WV: raise it when words.json is changed
   // THE PODCAST. From this time there is a part of Mystery or Myth? after every third song, and once or so a round after five. e1 to e8.mp3 in media/air/, a quarter of an hour each; e1 to e8.json has the words in both languages, and when.
   // Between the other songs one voice leaves something behind (o-<song>-1 and -2, over the last chord), and another takes it along into the next song (l-<song>-N). Sometimes there is something in between. m: notices that keep the story going.
   const CAST = '2026-12-29T04:30:00Z', PODS = [['Luggage', 'Bagage'], ['One of the Boxes', 'En av lådorna'], ['Overdue', 'Försenad'], ['Kiosk', 'Kiosk'], ['Dennis and the Light', 'Dennis och ljuset'], ['Other Ferry', 'Den andra färjan'], ['Window Four', 'Fönster fyra'], ['Not Yet', 'Inte än']];
@@ -156,7 +156,11 @@
     if (made.size > 40) made.clear(); made.set(key, out); return out;
   }
   function within(e, ms) { const p = part(e, Math.floor((ms - e.start) / e.all)); return p.find(x => ms < x.end) || p[p.length - 1]; }
-  function find(ms) { let e = eras[0]; for (const x of eras) if (x.start <= ms) e = x; const it = within(e, ms), nx = eras[e.no + 1]; return nx && it.end > nx.start ? Object.assign({}, it, { end: nx.start }) : it; }
+  function real(ms) { let e = eras[0]; for (const x of eras) if (x.start <= ms) e = x; const it = within(e, ms), nx = eras[e.no + 1]; return nx && it.end > nx.start ? Object.assign({}, it, { end: nx.start }) : it; }
+  // THE PREMIERE of the film Mind Slop. On the day before it, these places in the order say something else, exactly as long. Only the sound and the words are others: the order and every second of it stay as they are,
+  // so the stream at TuneIn keeps in step without being built again. After TILL nothing of it is left. The names must be places that come once between EVE and TILL (tests/radio-test.js looks).
+  const EVE = Date.UTC(2026, 11, 31, 3), TILL = Date.UTC(2026, 11, 31, 13), PREMIERE = { a03: 'm91', a21: 'm95', a25: 'm97', m05: 'm96', n13: 'm92', a06: 'm91', m11: 'm96', p05: 'm94', n16: 'm92', g24: 'm93', a05: 'm91', p10: 'm94', a31: 'm95', h09: 'm98' };
+  function find(ms) { const it = real(ms), x = it.start >= EVE && it.end <= TILL && PREMIERE[it.id]; return x ? Object.assign({}, it, { id: x }) : it; }
   era(FIRST, onAir(FIRST), []);
   [...new Set([...ALL.flatMap(s => [time(s[3]), time(s[4])]), time(CAST)].filter(x => x > FIRST))].sort((a, b) => a - b).forEach(m => {      // a change waits until what is on the air has finished
     const e = eras[eras.length - 1], now = onAir(m), it = within(e, Math.max(m, e.start)), start = Math.max(e.start, /^l-/.test(it.id) ? within(e, it.end).end : it.end); if (now.length) era(start, now, now.filter(f => !e.songs.includes(f)));
@@ -575,5 +579,5 @@
   document.addEventListener('play', e => hush(e.target), true);
   window.SPRadio = { mount, songs, deck, toggle, hush: () => hush(null), soft(v) { soft = !!v; if (cur && cur.it && open && want) fade(cur, level(cur.it), 500); }, get on() { return open && want && !failed; },
     // For the tests and the try-out page.
-    _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, SHOW, TALK, LONG, LINKED, FIRST, CAST, PODS, POD, NOTES, NOTE, ANY, LEAVE, LEFT, links, stops, weave, eras, find, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
+    _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, SHOW, TALK, LONG, LINKED, FIRST, CAST, PODS, POD, NOTES, NOTE, ANY, LEAVE, LEFT, links, stops, weave, eras, find, real, EVE, TILL, PREMIERE, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
 })();

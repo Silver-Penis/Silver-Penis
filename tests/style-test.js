@@ -1,6 +1,6 @@
 // node tests/style-test.js  — the styles a shared script brings with it touch its own cards only, never something else on the page that happens to have the same class.
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'); let bad = 0, n = 0; const ok = (c, m, x) => { n++; if (!c) { bad++; console.log('FAIL', m, x === undefined ? '' : x); } };
-const FILES = ['almanac.js', 'pet.js', 'radio.js', 'round.js', 'loyalty.js', 'scores.js', 'volunteers.js', 'testers.js', 'nyar.js', 'app/band.js'], OWN = /\.(sp[a-z]|sbd|alm)/;      // every class of ours begins like this
+const FILES = ['almanac.js', 'pet.js', 'radio.js', 'round.js', 'loyalty.js', 'scores.js', 'volunteers.js', 'testers.js', 'nyar.js', 'slop.js', 'app/band.js'], OWN = /\.(sp[a-z]|sbd|alm)/;      // every class of ours begins like this
 for (const f of FILES) {
   const s = fs.readFileSync(path.join(root, f), 'utf8'), i = s.search(/const (CSS|css) = `/); ok(i >= 0, 'the styles were found in ' + f); if (i < 0) continue;
   const css = s.slice(s.indexOf('`', i) + 1, s.indexOf('`;', i)).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\$\{[^}]*\}/g, ''); let d = 0, sel = '', frames = -1; const out = [];

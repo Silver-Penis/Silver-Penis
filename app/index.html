@@ -45,10 +45,11 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../scores.js?v=6" as="script">
 <link rel="preload" href="../round.js?v=6" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
-<link rel="preload" href="../radio.js?v=16" as="script">
+<link rel="preload" href="../radio.js?v=17" as="script">
 <link rel="preload" href="../volunteers.js?v=11" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="../nyar.js?v=3" as="script">
+<link rel="preload" href="../slop.js?v=1" as="script">
 <link rel="preload" href="band.js?v=5" as="script">
 <link rel="preload" href="games.js?v=7" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
@@ -402,6 +403,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
     <button type="button" data-go="catch" data-was hidden><i><img src="img/foil.webp" alt="" width="38" height="38"></i><span data-sv="Fånga">Catch</span></button>
     <button type="button" data-go="radio"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 29 4" stroke="#d9dbe8" stroke-width="2.200" stroke-linecap="round"/><rect x="3" y="11" width="34" height="22" rx="5" fill="#eef0f7"/><circle cx="13" cy="22" r="7" fill="#1a0626"/><circle cx="13" cy="22" r="3.200" fill="#ff2d9c"/><rect x="23" y="16" width="11" height="5" rx="1.500" fill="#22e1ff"/><circle cx="25.500" cy="27" r="2.200" fill="#ff2d9c"/><circle cx="31.500" cy="27" r="2.200" fill="#ffd23f"/></svg></i><span>Radio</span></button>
   </nav>
+  <div id="slop"></div>
   <div id="ny"></div>
   <div id="almanac"></div>
 
@@ -621,10 +623,11 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="../scores.js?v=6"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
-<script src="../radio.js?v=16"></script>
+<script src="../radio.js?v=17"></script>
 <script src="../volunteers.js?v=11"></script>
 <script src="../testers.js?v=1"></script>
 <script src="../nyar.js?v=3"></script>
+<script src="../slop.js?v=1"></script>
 <script src="band.js?v=5"></script>
 <script src="games.js?v=7"></script>
 <script>
@@ -663,6 +666,7 @@ part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 const song=new URLSearchParams(location.search).get('song');
+part('slop',()=>{if(window.SPSlop)SPSlop.mount($('slop'),{sv:SV,base:'../media/'});},$('slop'));
 part('nyar',()=>{if(window.SPNyar)SPNyar.mount({sv:SV,slim:true,base:'img/band/',roo:'img/rooster.png',say:t=>say(t),busy:()=>at!=='home'||!!(window.SPFly&&SPFly.on)});});
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onFiles:toFiles}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
