@@ -75,6 +75,7 @@
     if ('book' in v) { const b = obj(v.book); if (!b) delete v.book; else {
       for (const [k, hi] of [['far', 1e6], ['row', 1e6], ['cards', 12], ['since', 1e6]]) if (k in b) set(b, k, int(b[k], 0, hi, undefined));
       if ('stamps' in b) b.stamps = Array.isArray(b.stamps) ? b.stamps.filter(isDay) : []; ['medals', 'got'].forEach(k => { if (k in b) b[k] = each(b[k], day); });
+      if ('air' in b) { const a = obj(b.air); if (!a) delete b.air; else { ['p', 'g', 'b', 'big'].forEach(k => { if (k in a) set(a, k, int(a[k], 0, 1e9, 0)); }); if ('aff' in a) a.aff = each(a.aff, day); if ('done' in a) a.done = Array.isArray(a.done) ? [...new Set(a.done.filter(x => typeof x === 'string'))] : []; if ('trail' in a && typeof a.trail !== 'string') a.trail = ''; } }
       ['daily', 'err'].forEach(k => { if (!(k in b)) return; const x = obj(b[k]); if (!x || !isDay(x.d) || x.d > on(1.5)) { b[k] = {}; return; } ['n', 'best', 'done'].forEach(q => { if (q in x) set(x, q, int(x[q], 0, 1e6, undefined)); }); });
     } }
     return v;

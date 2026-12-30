@@ -126,7 +126,7 @@ NEW (29 December 2026). A man looks for Rikko and Sinret for seven days. **They 
 ## Low-Flying Rooster (Lågflygande tupp)
 NEW (30 December 2026). At 3:12 in the morning Tuppen goes out. Nobody has asked where. What stands in his way was left there by the band and the Institute, and nobody has come to fetch it. Ten places, always in this order. He comes home and goes out again. It is not said how he gets home.
 
-- **In the air:** his tail does the flapping, and that has been noted. The ceiling is soft. A foil box on his head takes one bump. The seventh note of every tune is missing. That is Sinret's.
+- **In the air:** he is driven by air, his own. It is green. Officially it is the tail that does it, and that has been noted. When the loudspeaker has to say something about it, it was the floor, or the chair, which has been spoken to. In Swedish, fart means speed, and that is all it means. The ceiling is soft. A foil box on his head takes one bump. The seventh note of every tune is missing. That is Sinret's.
 - **The studio:** boxes at the top are stored upside down. Copies are stamped COPY / KOPIA. Tape on the floor: where the box stands, and 40 cm away, where it was found. Rikko's amplifier goes from nothing to LAGOM. The guitar falls over by itself. It has five strings.
 - **The Institute:** the filing cabinets go up and down. Paragraph 4 has a hole in it. The lift has a button for BASEMENT and one for JETTY.
 - **Falun:** the farm auction is still going on. Lot 7 is a gate. The gates shut before he is there. Hens follow him with their heads. The smoke is square.
@@ -138,6 +138,8 @@ NEW (30 December 2026). At 3:12 in the morning Tuppen goes out. Nobody has asked
 - **Glenelg:** the next tram is this tram. Ice cream, later. A gull walks backwards in a box.
 - **A jetty:** it is longer than last time. There is a sign and no name on it. The moon is square. A telephone rings, and stops when he comes. Then it is Stockholm again, forty to the left.
 - **Who turns up:** Birgitta, whose lift only goes up. Kevin, and his coffee. Göran. The man in window four. Twenty-four in all, and none of them expected.
+- **The Air Department (Luftavdelningen):** a part of the Institute that keeps the account of his air. It counts the puffs, gives thirty small orders, three in force at a time, and thanks you for each. It measures him in weather, from Still air to Climate. The air report is read as if it were for ships. It is always polite, and the ventilation is voluntary.
+- **The affected (Berörda):** one thing in each place notices when he passes close by, and none of them has complained in writing. The QUIET sign says THANK YOU. The queue fans itself with its numbers. Three hens lie down. The church candles burn green. Kent the moose, who reads by the lake, has a clothes peg with him. The northern lights turn greener and deny it. A satellite changes its orbit. The koala holds its nose, asleep. The big wheel goes round by itself. The square moon shuts its eyes.
 - **The postcards:** twelve, always of the same jetty, which is one board longer each time. No sender. The last one says "Not yet".
 - **His signs when he has landed:** Not yet, Later, 9, and one with nothing on it.
 - The mysteries stay open: 312, the jetty, the missing note and who rang are all in it, and none of them is answered.

@@ -80,17 +80,25 @@
   if (!window.SPSound || !SPSound.add) return;
   const third = { 0: 4, 2: 3, 4: 3, 5: 4, 7: 4, 9: 3, 11: 3 };
   SPSound.add(k => {
-    // Five flaps, a tenth of a second each, worked out once and kept: a soft push of air with a little body in it, so that a phone can play it.
-    const FL = [[620, 1500, 520, 300], [700, 1300, 470, 310], [560, 1700, 560, 330], [780, 1450, 500, 270], [640, 1200, 600, 350]], bufs = []; let lastFlap = -1;
+    // What drives him, worked out once and kept: thirteen soft puffs, a tenth of a second or so each, and the last three longer. A slow flutter with most of the edge taken off, and air around it. Kept low and never twice the same in a row, because it is heard a thousand times.
+    // Of each: how long, the flutter at the start and at the end, how open it is, how much air.
+    const PF = [[.1, 150, 96, 760, .5], [.12, 128, 108, 640, .6], [.09, 176, 120, 820, .5], [.13, 116, 88, 600, .55], [.11, 140, 158, 700, .6], [.1, 190, 140, 780, .7], [.14, 104, 92, 560, .5], [.09, 160, 104, 900, .8], [.12, 132, 84, 680, .45], [.11, 122, 136, 620, .7], [.3, 112, 70, 620, .4], [.36, 92, 104, 560, .45], [.26, 138, 78, 700, .35]], bufs = []; let lastFlap = -1, flapAt = 0;
     const flapBuf = i => {
       if (bufs[i] && bufs[i].r === k.ctx.sampleRate) return bufs[i].b;
-      const [f0, f1, b0, b1] = FL[i], r = k.ctx.sampleRate, n = Math.round(r * .1), b = k.ctx.createBuffer(1, n, r), d = b.getChannelData(0); let lo = 0, bp = 0, ph = 0, top = 0;
+      const [len, f0, f1, cut, air] = PF[i], r = k.ctx.sampleRate, n = Math.round(r * len), b = k.ctx.createBuffer(1, n, r), d = b.getChannelData(0), q = 1 - Math.exp(-6.2832 * cut * 3 / r), h = 1 - Math.exp(-6.2832 * 520 / r), W = 6.2832 * (430 + i * 37 % 190) / r, A = Math.sin(W) / 5, C = 2 * Math.cos(W); let ph = 0, l1 = 0, l2 = 0, l3 = 0, l4 = 0, y1 = 0, y2 = 0, w = 0, amp = 1, open = .28, pow = 0, top = 0;
       for (let j = 0; j < n; j++) {
-        const p = j / n, f = 2 * Math.sin(Math.PI * (f0 + (f1 - f0) * Math.sin(Math.PI * Math.min(1, p * 1.3))) / r), x = Math.random() * 2 - 1;
-        lo += f * bp; const hi = x - lo - .9 * bp; bp += f * hi; ph += (b0 + (b1 - b0) * p) / r;
-        const env = Math.min(1, p / .07) * Math.pow(1 - p, 1.7); d[j] = (bp * .55 + Math.sin(ph * 6.2832) * .5 + Math.sin(ph * 12.566) * .16) * env; top = Math.max(top, Math.abs(d[j]));
+        const p = j / n; ph += f0 * (len > .2 ? 1.05 : 1.14) * Math.pow(f1 / f0, p) * (1 + .05 * Math.sin(p * 9 + i)) / r; if (ph >= 1) { ph -= 1; amp = .72 + Math.random() * .28; open = .22 + Math.random() * .1; }
+        w += ((Math.random() * 2 - 1) - w) * .22; const v = (ph < open ? Math.sin(Math.PI * ph / open) * amp : -.1) + w * air * (.35 + .65 * (1 - p));
+        l1 += (v - l1) * q; l2 += (l1 - l2) * q; l3 += (l2 - l3) * h; const u = l2 - l3; l4 += (u - l4) * h; const y = (A * u + C * y1 - (1 - A) * y2) / (1 + A); y2 = y1; y1 = y;      // a hollow note in the middle, for a small speaker
+        const env = Math.min(1, p * len / .008) * Math.pow(Math.min(1, (1 - p) / (len > .2 ? .45 : .75)), 1.4); d[j] = (u - l4 + y * 2.2) * env; pow += d[j] * d[j]; top = Math.max(top, Math.abs(d[j]));
       }
-      for (let j = 0; j < n; j++) d[j] /= top; bufs[i] = { r, b }; return b;
+      const g = Math.min(.95 / top, .3 / Math.sqrt(pow / n)); for (let j = 0; j < n; j++) d[j] *= g; bufs[i] = { r, b }; return b;
+    };
+    // x: big, a longer one; bun, lower; box, heard from inside a foil box; far, there is not much air out there. Quick ones after each other are quieter.
+    const puff = (t, x) => {
+      let i = Math.floor(Math.random() * 10); if (i === lastFlap) i = (i + 1) % 10; if (x === 'big') i = 10 + Math.floor(Math.random() * 3); lastFlap = i; const quick = t - flapAt < .34; flapAt = t;
+      const s = k.ctx.createBufferSource(), g = k.ctx.createGain(); s.buffer = flapBuf(i); s.playbackRate.value = k.near(x === 'bun' ? .74 : x === 'far' ? .86 : 1, .07); g.gain.value = k.near(x === 'big' ? .3 : quick ? .22 : .29, .1); let o = g;
+      if (x === 'box' || x === 'far') { const f = k.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = x === 'box' ? 620 : 520; g.gain.value *= 1.05; g.connect(f); o = f; } s.connect(g); o.connect(k.out); s.start(t);
     };
     const put = (b, t, vol) => { const s = k.ctx.createBufferSource(), g = k.ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(k.out); s.start(t); };
     // A plucked string a long way across the room.
@@ -119,7 +127,9 @@
     const slowly = x => { const q = room(x), more = () => { if (!q.go) return; if (q.go(5000)) q.go = null; else setTimeout(more, 60); }; setTimeout(more, 200); };
     return {
       flyReady: (t, x) => { if (x) slowly(x); },
-      flyFlap: t => { let i = Math.floor(Math.random() * 5); if (i === lastFlap) i = (i + 1) % 5; lastFlap = i; put(flapBuf(i), t, k.near(.235, .08)); },
+      flyFlap: puff,
+      // The last word, some time after he has landed. It is a small one.
+      flyAfter: t => { const s = k.ctx.createBufferSource(), g = k.ctx.createGain(); s.buffer = flapBuf(2); s.playbackRate.value = k.near(1.75, .06); g.gain.value = .2; s.connect(g); g.connect(k.out); s.start(t); },
       // One gate, one note of an old tune. x: {m: the note, two: he went through the middle, so somebody sings along, tone: the instrument of the place}
       flyNote: (t, x) => {
         const f = m => 440 * Math.pow(2, (m + 12 - 69) / 12), n = [x.m]; if (x.two) n.push(x.m + (third[((x.m % 12) + 12) % 12] || 4));
@@ -146,7 +156,7 @@
       flyStrings: t => { [220, 293.7, 392, 493.9, 659.3].forEach((f, i) => pluck(k.near(f, .004), t + i * .075, .17 - i * .012, .9)); },
       flySign: t => { k.tone(610, t, .05, 'triangle', .3, 480); k.tone(1500, t, .03, 'sine', .14, 1200); k.hiss(t, .09, .34, 1200, 2600, 1, p => Math.sin(Math.PI * p)); },
       flyTop: t => { k.tone(1320, t, .16, 'sine', .16); k.tone(2090, t, .1, 'sine', .08); k.tone(300, t, .06, 'triangle', .3, 220); },
-      flyDoor: t => { for (let i = 0; i < 5; i++) flapBuf(i); for (const x of ['studio', 'inst']) ready(x);      // everything slow is made ready here, while he is still standing on his box
+      flyDoor: t => { for (let i = 0; i < 13; i++) flapBuf(i); for (const x of ['studio', 'inst']) ready(x);      // everything slow is made ready here, while he is still standing on his box
         k.tone(330, t, .06, 'triangle', .36, 250); k.hiss(t + .03, .3, .22, 700, 1500, 2, p => Math.sin(Math.PI * p) * (.6 + .4 * Math.sin(p * 60))); k.cluck(t + .3, 1350, 1.7); },
       flyPluck: (t, x) => pluck(x || 392, t, .05, .7),
       // ---- the Institute: every drawer in the cabinet, and then a stamp
@@ -252,7 +262,7 @@ window.SPFlightMore = X => {
   const pipes = (x, cols, band, y0, y1) => { [1, 22, 43].forEach((X0, i) => { x.fillStyle = flat(x, X0, X0 + 20, ...cols); x.fillRect(X0, y0, 20, y1 - y0); x.strokeStyle = INK; x.lineWidth = 1.6; x.strokeRect(X0, y0 - 3, 20, y1 - y0 + 6); }); if (band) { box(x, 0, 17, 64, 13, 2, band, INK, 1.6); for (let i = 0; i < 5; i++) dot(x, 8 + i * 12, 23.5, 2.4, '#ffd23f'); } };
   const SILV = ['#5a5c78', '#f4f6ff', '#aab0c8', '#4a4c66'], GOLD = ['#8a5510', '#ffe9a0', '#e0a83a', '#7a4a10'];
   const church = {
-    id: 'church', name: L('A church', 'En kyrka'), say: L('The organ has one pipe missing. That is the gap.', 'Orgeln saknar en pipa. Det är luckan.'), tw: 1500, fw: 320, uh: 48, flip: true, cap: '#080620', bits: ['note', 'note', 'vane'], tone: 'organ', amb: [['flyWheeze'], ['flyRope']], bang: [[.04, 'flyPipes']],
+    aff: { x: 1290, y: 390, r: 130, snd: 'flyWarm', d: L('The candles burned green. The verger has made a note.', 'Ljusen brann grönt. Kyrkvaktmästaren har gjort en anteckning.') }, id: 'church', name: L('A church', 'En kyrka'), say: L('The organ has one pipe missing. That is the gap.', 'Orgeln saknar en pipa. Det är luckan.'), tw: 1500, fw: 320, uh: 48, flip: true, cap: '#080620', bits: ['note', 'note', 'vane'], tone: 'organ', amb: [['flyWheeze'], ['flyRope']], bang: [[.04, 'flyPipes']],
     talk: L(['Please turn to number 312. It has been turned.', 'The organ is ours. This has been decided by several.', 'You may sit. The benches have asked for company.'], ['Var god slå upp nummer 312. Det är uppslaget.', 'Orgeln är vår. Det har flera beslutat.', 'Ni får sitta. Bänkarna har bett om sällskap.']),
     lines: L(['That was the missing note. Thank you.', 'He came in between two chords.', 'The verger has written it down as a visit.', 'Three towns have claimed the landing.', 'The hymn had eleven verses. It has nine.', 'Sinret left room for it.'], ['Det var tonen som saknades. Tack.', 'Han kom in mellan två ackord.', 'Kyrkvaktmästaren har skrivit upp det som ett besök.', 'Tre orter gör anspråk på landningen.', 'Psalmen hade elva verser. Den har nio.', 'Sinret lämnade plats för det.']),
     units: [[SILV, 0], [GOLD, 0], [SILV, '#5a2a4a']].map(([c, b]) => x => pipes(x, c, b, 0, 48)),
@@ -288,7 +298,7 @@ window.SPFlightMore = X => {
     art: () => ({}),
     live(c, A) {
       const t = A.t; if (A.on(40, 100)) [48, 76, 104, 132].forEach((X0, i) => { c.fillStyle = '#fff6e0'; c.fillRect(X0 - 2.5, 116 - (i % 3 ? 0 : -3), 5, 11); lamp(c, X0, 114 + (i % 3 ? 0 : 3), t, i); });
-      if (A.on(1240, 110)) for (let i = 0; i < 5; i++) lamp(c, 1250 + i * 20, 396 + i % 2 * 5, t, i + 4);
+      if (A.on(1240, 110)) for (let i = 0; i < 5; i++) { const y = 396 + i % 2 * 5, g = A.aff >= 0 ? Math.min(1, A.aff * 6) * Math.min(1, Math.max(0, 3 - A.aff) * 2) : 0; lamp(c, 1250 + i * 20, y, t, i + 4); if (g > 0) { const h = (34 + Math.sin(t * 9 + i * 2) * 8) * g; path(c, [[1244 + i * 20, y - 2], [1250 + i * 20 + Math.sin(t * 11 + i) * 3, y - h], [1256 + i * 20, y - 2]], '#a9dc45'); dot(c, 1250 + i * 20, y - 5, 3, '#efffa8', 6); } }
       if (A.on(SEAT - 80, 170)) A.man('sinp', SEAT, 0, Math.sin(t * 1.9) * .03 + A.nod * .09, A.nod * 4);
       if (A.on(VERGER - 40, 80)) { const dx = A.hx - VERGER, dy = A.hy - 424, d = Math.hypot(dx, dy) || 1; eyes(c, VERGER, 560, 158, dx / d, dy / d); }
       if (A.on(ROPE - 20, 40)) { const w = Math.sin(t * 1.3) * 7; c.strokeStyle = '#d9b06a'; c.lineWidth = 4; c.beginPath(); c.moveTo(ROPE, 0); c.quadraticCurveTo(ROPE, 200, ROPE + w, 396); c.stroke(); box(c, ROPE + w - 6, 392, 12, 46, 5, '#c4106c', INK, 1.6); }
@@ -300,10 +310,10 @@ window.SPFlightMore = X => {
   };
 
   /* ================================================================ Lake Siljan */
-  const KENT = 690, CHAIR = 1100, SHORE = 508;
+  const PEG = [128, 44], KENT = 690, CHAIR = 1100, SHORE = 508;
   const reeds = (x, seed, h0, h1, band) => { const r = rng(seed); x.lineCap = 'butt'; for (let i = 0; i < 13; i++) { const X0 = 3.5 + i * 4.75, col = ['#e3bf78', '#c9964a', '#f0d79a', '#a8743a', '#d9ab5e'][i * 7 % 5]; path(x, [[X0, h1 + 2], [X0, h0 - 2]], 0, '#4a2a1e', 5.4); path(x, [[X0, h1 + 2], [X0, h0 - 2]], 0, col, 3.6); const y = 6 + r() * 38; path(x, [[X0 - 2, y], [X0 + 2, y]], 0, '#7a4e26', 1.6); } if (band) { box(x, 0, 19, 64, 10, 3, '#d9b06a', '#2a1a10', 1.6); path(x, [[10, 19], [18, 29]], 0, '#8a5a2a', 2); path(x, [[34, 19], [42, 29]], 0, '#8a5a2a', 2); } };
   const siljan = {
-    id: 'siljan', name: 'Siljan', say: L('A lake. The upper reeds are a reflection.', 'En sjö. Den övre vassen är en spegling.'), tw: 1500, fw: 360, uh: 50, flip: true, cap: '#141a4a', bits: ['reed', 'reed', 'vane'], tone: 'glass', amb: [['flyLoon'], ['flyPlop'], ['flyPlop']], bang: [[.05, 'flySplash']],
+    aff: { x: 806, y: 420, r: 140, snd: 'flyPage', d: L('The moose has a clothes peg. He had it with him.', 'Älgen har en klädnypa. Han hade den med sig.') }, id: 'siljan', name: 'Siljan', say: L('A lake. The upper reeds are a reflection.', 'En sjö. Den övre vassen är en spegling.'), tw: 1500, fw: 360, uh: 50, flip: true, cap: '#141a4a', bits: ['reed', 'reed', 'vane'], tone: 'glass', amb: [['flyLoon'], ['flyPlop'], ['flyPlop']], bang: [[.05, 'flySplash']],
     talk: L(['Please whisper. The keyboard is resting.', 'The lake is open. The lake has always been open.', 'The moose is on page four. We are not to tell him.'], ['Var god viska. Klaviaturen vilar.', 'Sjön är öppen. Sjön har alltid varit öppen.', 'Älgen är på sidan fyra. Vi ska inte berätta.']),
     lines: L(['The keyboard did not wake up. Thank you.', 'He met his reflection. They nodded.', 'The moose looked up. Then he found the line again.', 'The reeds gave way. That is all they do.', 'The lake has been told. It took it calmly.', 'He was dry the whole time. This is being looked into.'], ['Klaviaturen vaknade inte. Tack.', 'Han mötte sin spegelbild. De nickade.', 'Älgen tittade upp. Sedan hittade han raden igen.', 'Vassen vek sig. Det är allt den gör.', 'Sjön är underrättad. Den tog det lugnt.', 'Han var torr hela tiden. Det utreds.']),
     units: [[3, 0], [8, 1], [21, 0]].map(([s, b]) => x => reeds(x, s, 0, 50, b)), lip: ['#ffe9b8', '#8a5a2a'],
@@ -335,7 +345,7 @@ window.SPFlightMore = X => {
       keys: make(120, 60, x => { x.save(); x.translate(8, 34); x.rotate(-.12); box(x, 0, -14, 104, 24, 4, INK); for (let i = 0; i < 12; i++) if (i !== 7) { x.fillStyle = '#efeafc'; x.fillRect(4 + i * 8, -4, 7, 12); } path(x, [[40, -18], [108, -18], [108, 14], [34, 14]], '#d0247f'); x.fillStyle = '#ffd23f'; for (let i = 0; i < 4; i++) x.fillRect(48 + i * 15, -18, 5, 32); x.restore(); }) }),
     live(c, A) {
       const t = A.t, a = A.art; if (A.on(KENT - 90, 260)) { // he reads. He turns the page. It is the same page.
-        const q = t % 5, turn = q < .5 ? q / .5 : 1, look = Math.sin(t * 1.6) * 2.4; c.save(); c.translate(KENT + 34, 352 + Math.sin(t * .9) * 1.5); A.put(a.head, 0, 0); dot(c, 64 + look, 58, 2.6, '#1a0626'); c.restore(); c.save(); c.translate(KENT + 122, 452); path(c, [[0, 0], [-32, -12], [-32, -46], [0, -34]], '#fffdf0', INK, 1.6); path(c, [[0, 0], [32, -12], [32, -46], [0, -34]], '#fffdf0', INK, 1.6); c.fillStyle = 'rgba(44,17,99,.5)'; for (let i = 0; i < 4; i++) { c.fillRect(-26, -38 + i * 7, 20, 1.6); c.fillRect(7, -34 + i * 7 - 6, 20, 1.6); } if (turn < 1) { const k = Math.cos(turn * Math.PI); path(c, [[0, 0], [32 * k, -12], [32 * k, -46], [0, -34]], '#e9e2c8', INK, 1.2); } c.restore();
+        let peg = false; const q = t % 5, turn = q < .5 ? q / .5 : 1, look = Math.sin(t * 1.6) * 2.4; c.save(); const up = A.aff >= 0 ? Math.min(1, A.aff * 4) * Math.min(1, Math.max(0, 3.2 - A.aff) * 4) * 44 : 0; c.translate(KENT + 34, 352 - up + Math.sin(t * .9) * 1.5); A.put(a.head, 0, 0); dot(c, 64 + look, 58, 2.6, '#1a0626'); c.restore(); peg = A.aff >= 0; c.save(); c.translate(KENT + 122, 452); path(c, [[0, 0], [-32, -12], [-32, -46], [0, -34]], '#fffdf0', INK, 1.6); path(c, [[0, 0], [32, -12], [32, -46], [0, -34]], '#fffdf0', INK, 1.6); c.fillStyle = 'rgba(44,17,99,.5)'; for (let i = 0; i < 4; i++) { c.fillRect(-26, -38 + i * 7, 20, 1.6); c.fillRect(7, -34 + i * 7 - 6, 20, 1.6); } if (turn < 1) { const k = Math.cos(turn * Math.PI); path(c, [[0, 0], [32 * k, -12], [32 * k, -46], [0, -34]], '#e9e2c8', INK, 1.2); } c.restore(); if (peg) { const u = Math.min(1, A.aff * 5); c.save(); c.translate(KENT + PEG[0], 352 + PEG[1] - (1 - u) * 60); c.rotate(.35); box(c, -5, -26, 5, 34, 2, '#e0a83a', INK, 1.5); box(c, 1, -26, 5, 34, 2, '#ffd23f', INK, 1.5); c.fillStyle = '#8b8fa8'; c.fillRect(-6, -10, 13, 4); c.restore(); }
       }
       if (A.on(CHAIR - 80, 170)) { A.put(a.keys, CHAIR - 58, 452 + Math.sin(t * 1.4) * 2.2); c.textAlign = 'center'; for (let i = 0; i < 3; i++) { const q = (t * .3 + i / 3) % 1; c.globalAlpha = Math.sin(q * Math.PI) * .8; write(c, 'Z', CHAIR + 34 + q * 22 + Math.sin(q * 7) * 4, 452 - q * 60, 12 + q * 10, BIG, '#fff'); } c.globalAlpha = 1; }
       if (A.on(1190, 140)) A.man('sin', 1236, 0, -.05 + Math.sin(t * 1.2) * .02);
@@ -353,7 +363,7 @@ window.SPFlightMore = X => {
   const storey = (x, k, y0) => { box(x, 1, y0, 62, 46 - y0, 0, PAINT[k][0], INK, 2); x.fillStyle = PAINT[k][1]; for (let i = 0; i < 6; i++) x.fillRect(6 + i * 10, y0 + 2, 1.6, 42 - y0); for (const X0 of [10, 38]) { x.fillStyle = '#fff6e0'; x.fillRect(X0 - 2.5, 12, 21, 23); x.fillStyle = (k + X0) % 3 ? '#ffd98a' : '#33306a'; x.fillRect(X0, 14.5, 16, 18); x.fillStyle = '#fff6e0'; x.fillRect(X0 + 7, 14, 2, 19); } };
   const house = (x, X0, w, h, k, y) => { y = y || G; path(x, [[X0 - 8, y - h], [X0 + w / 2, y - h - w * .38], [X0 + w + 8, y - h]], '#eef4ff'); x.fillStyle = PAINT[k][0]; x.fillRect(X0, y - h, w, h); x.fillStyle = PAINT[k][1]; for (let i = 6; i < w; i += 9) x.fillRect(X0 + i, y - h, 1.5, h); for (let i = 12; i < w - 16; i += 30) { x.fillStyle = '#fff6e0'; x.fillRect(X0 + i - 2, y - h + 14, 20, 24); x.fillStyle = '#ffd98a'; x.fillRect(X0 + i, y - h + 16, 16, 20); x.fillStyle = '#fff6e0'; x.fillRect(X0 + i + 7, y - h + 16, 2, 20); } };
   const kiruna = {
-    id: 'kiruna', name: 'Kiruna', say: L('The town is being moved. It may come towards him.', 'Staden flyttas. Den kan komma emot honom.'), tw: 1500, fw: 360, uh: 46, cap: '#020617', bits: ['snow', 'snow', 'stick'], tone: 'ice', amb: [['flySnow'], ['flyReverse']], bang: [[.04, 'flyRoof']],
+    aff: { high: 190, snd: 'flyWire', d: L('The northern lights have turned greener. They deny it.', 'Norrskenet har blivit grönare. Det nekar.') }, id: 'kiruna', name: 'Kiruna', say: L('The town is being moved. It may come towards him.', 'Staden flyttas. Den kan komma emot honom.'), tw: 1500, fw: 360, uh: 46, cap: '#020617', bits: ['snow', 'snow', 'stick'], tone: 'ice', amb: [['flySnow'], ['flyReverse']], bang: [[.04, 'flyRoof']],
     talk: L(['The town is moving. You may stay where you were.', 'Home is eleven kilometres to the right. It was here.', 'Please hold on to your doors.'], ['Staden flyttar. Ni får stanna där ni var.', 'Hemma är elva kilometer åt höger. Det var här.', 'Var god håll i era dörrar.']),
     lines: L(['That house was not there yesterday. Nor was he.', 'The box is forty centimetres to the left.', 'He has been moved with the rest of the town.', 'The snow kept his shape. It has been filed.', 'The house apologised. It is new here.', 'It is night until January. He is not late.'], ['Det huset stod inte där i går. Det gjorde inte han heller.', 'Lådan står fyrtio centimeter till vänster.', 'Han har flyttats med resten av staden.', 'Snön behöll hans form. Den är arkiverad.', 'Huset bad om ursäkt. Det är nytt här.', 'Det är natt till januari. Han är inte sen.']),
     units: [0, 1, 2, 3].map(k => x => storey(x, k, 0)), lip: ['#ffffff', '#bcd0ee'],
@@ -379,7 +389,7 @@ window.SPFlightMore = X => {
     top(x) { x.fillStyle = '#020617'; x.fillRect(0, 0, 240, 4); for (let i = 0; i < 17; i++) path(x, [[i * 14, 3], [i * 14 + 10, 3], [i * 14 + 5, 10 + (i * 7 % 12)]], 'rgba(200,225,255,.75)'); },
     art: make => ({ old: make(150, 150, x => { house(x, 14, 118, 74, 0, 128); box(x, 4, 126, 140, 8, 2, '#e0a83a', INK, 2); [22, 50, 98, 126].forEach(X0 => { dot(x, X0, 140, 8, '#0a0818'); dot(x, X0, 140, 3, '#aab0c8'); }); }) }),
     live(c, A) {
-      const t = A.t; for (let k = 0; k < 2; k++) { const y = 96 + k * 66, g = c.createLinearGradient(0, y - 30, 0, y + 120), col = k ? '150,110,255' : '90,255,180'; g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.35, `rgba(${col},.34)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); const f = i => Math.sin(i * .008 + t * (.35 + k * .15) + k * 2) * 30 + Math.sin(i * .021 - t * .3) * 10; for (let i = 0; i <= 1500; i += 30) c.lineTo(i, y + f(i)); for (let i = 1500; i >= 0; i -= 30) c.lineTo(i, y + 120); c.fill(); }
+      const t = A.t, gr = A.aff >= 0 ? Math.min(1, A.aff * 3) * Math.min(1, Math.max(0, 3.2 - A.aff) * 1.5) : 0; for (let k = 0; k < 2; k++) { const y = 96 + k * 66, g = c.createLinearGradient(0, y - 30, 0, y + 120), col = gr > 0 ? '170,240,60' : k ? '150,110,255' : '90,255,180'; g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.35, `rgba(${col},${(.34 + gr * .42).toFixed(2)})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); const f = i => Math.sin(i * .008 + t * (.35 + k * .15) + k * 2) * 30 + Math.sin(i * .021 - t * .3) * 10; for (let i = 0; i <= 1500; i += 30) c.lineTo(i, y + f(i)); for (let i = 1500; i >= 0; i -= 30) c.lineTo(i, y + 120); c.fill(); }
       if (A.on(KBOX - 60, 130)) foil(c, KBOX - 36, 430, 56);
       { const X0 = 1010 - (t * 7 % 420); if (A.on(X0, 150)) A.put(A.art.old, X0, 410 + Math.sin(t * 9) * .7); }                                          // a house on its way
       if (A.on(1190, 70)) eyes(c, 1222, 560, 152, Math.sin(t * .8) > 0 ? 1 : -1, .3);
@@ -395,7 +405,7 @@ window.SPFlightMore = X => {
   const HOLE = 560;
   const module = (x, k) => { x.save(); x.beginPath(); x.rect(1, 1, 62, 54); x.clip(); foil(x, k ? -8 : 1, -4, k ? 80 : 63); x.fillStyle = 'rgba(30,40,130,.3)'; x.fillRect(0, 0, 64, 56); x.restore(); box(x, 1, 1, 62, 54, 4, 0, '#0a0828', 2.2); if (k === 1) { box(x, 9, 14, 46, 28, 2, '#1d3fae', '#0a0828', 1.6); for (let i = 1; i < 5; i++) path(x, [[9 + i * 9.2, 14], [9 + i * 9.2, 42]], 0, '#8fd8ff', 1.2); path(x, [[9, 28], [55, 28]], 0, '#8fd8ff', 1.2); } else if (k === 2) { dot(x, 32, 28, 14, '#0a0828'); dot(x, 32, 28, 10.5, '#ffd98a'); dot(x, 28, 24, 3, '#fff'); } for (const [a, b] of [[6, 6], [58, 6], [6, 50], [58, 50]]) dot(x, a, b, 1.7, '#0a0828'); };
   const space = {
-    id: 'space', name: L('Space', 'Rymden'), say: L('He falls slower here. Nobody has asked him to.', 'Han faller långsammare här. Ingen har bett honom.'), tw: 1500, fw: 320, uh: 56, flip: true, cap: '#03010d', bits: ['foil1', 'vane', 'foil1'], tone: 'wide', amb: [['flyBeep'], ['flyBeep'], ['flyHatch']], bang: [[.05, 'flyFloat']],
+    aff: { x: 1196, y: 226, r: 110, snd: 'flyTube', d: L('A satellite has changed its orbit. No reason was given.', 'En satellit har bytt bana. Inget skäl angavs.') }, id: 'space', name: L('Space', 'Rymden'), say: L('He falls slower here. Nobody has asked him to.', 'Han faller långsammare här. Ingen har bett honom.'), tw: 1500, fw: 320, uh: 56, flip: true, cap: '#03010d', bits: ['foil1', 'vane', 'foil1'], tone: 'wide', amb: [['flyBeep'], ['flyBeep'], ['flyHatch']], bang: [[.05, 'flyFloat']],
     talk: L(['The sky has been informed. It is voluntary.', 'There is no down here. The Institute has chosen one.', 'The lids are open. Please do not close them from above.'], ['Himlen är informerad. Det är frivilligt.', 'Det finns inget nedåt här. Institutet har valt ett.', 'Locken är öppna. Var god stäng dem inte ovanifrån.']),
     lines: L(['He fell in the direction that was chosen.', 'No sound was heard. It has been written down anyway.', 'The lid was open. Something may come back.', 'He is the first rooster here. There is a form.', 'The floor has been sent up. It arrived first.', 'The egg passed. It did not stop.'], ['Han föll åt det håll som var valt.', 'Inget ljud hördes. Det har antecknats ändå.', 'Locket var öppet. Något kan komma tillbaka.', 'Han är första tuppen här. Det finns en blankett.', 'Golvet har skickats upp. Det kom först.', 'Ägget passerade. Det stannade inte.']),
     units: [0, 1, 2].map(k => x => module(x, k)), lip: ['#fff3b0', '#e0a010'],
@@ -420,7 +430,7 @@ window.SPFlightMore = X => {
     top(x) { x.fillStyle = '#03010d'; x.fillRect(0, 0, 240, 5); x.fillStyle = '#5a5f86'; x.fillRect(0, 5, 240, 2.5); for (let i = 0; i < 6; i++) { box(x, i * 40 + 12, 5, 16, 9, 2, '#2f2a62', '#8b84d8', 1.4); dot(x, i * 40 + 20, 14, 2.4, i % 2 ? '#ff5cb2' : '#7feaff'); } },
     art: make => ({ sat: make(150, 60, x => { for (const X0 of [2, 100]) { box(x, X0, 18, 48, 24, 2, '#2f5bd8', INK, 2); for (let i = 1; i < 5; i++) path(x, [[X0 + i * 9.6, 18], [X0 + i * 9.6, 42]], 0, '#a8f0ff', 1.2); } x.fillStyle = '#d7dbe8'; x.fillRect(48, 28, 54, 4); foil(x, 54, 9, 42); }) }),
     live(c, A) {
-      const t = A.t; if (A.on(1080, 230)) { c.save(); c.translate(1196 + Math.sin(t * .3) * 26, 226 + Math.cos(t * .4) * 12); c.rotate(.4 + Math.sin(t * .25) * .2); A.put(A.art.sat, -75, -30); c.restore(); }
+      const t = A.t; if (A.on(1080, 230)) { c.save(); const u = A.aff >= 0 ? Math.sin(Math.min(1, A.aff / 3.1) * Math.PI) : 0; c.translate(1196 + Math.sin(t * .3) * 26, 226 + Math.cos(t * .4) * 12 - u * 150); c.rotate(.4 + Math.sin(t * .25) * .2 + (A.aff >= 0 ? Math.min(1, A.aff / 3.1) * TAU : 0)); A.put(A.art.sat, -75, -30); c.restore(); }
       { const X0 = 1500 - (t * 46 % 1900), y = 118 + Math.sin(t * .8) * 24; if (A.on(X0 - 30, 60)) { c.save(); c.translate(X0, y); c.rotate(t * .9); A.put(A.egg, -22, -30); c.restore(); } }                                      // it came back once
       const q = t % 6 / .9; if (q < 1) { const n = Math.floor(t / 6), X0 = 300 + n * 377 % 1000 - q * 190, y = 70 + n * 71 % 200 + q * 70; path(c, [[X0, y], [X0 + 60, y - 22]], 0, `rgba(255,255,255,${(Math.sin(q * Math.PI) * .7).toFixed(2)})`, 2); }
       if (A.on(HOLE - 40, 80)) for (let i = 0; i < 4; i++) { const u = (t * .22 + i / 4) % 1; dot(c, HOLE + Math.sin(u * 8 + i) * (10 + u * 22), 380 - u * 260, 2.6, `rgba(255,240,170,${(Math.sin(u * Math.PI) * .9).toFixed(2)})`); }
@@ -438,7 +448,7 @@ window.SPFlightMore = X => {
   const leaf = (x, X0, Y, a, l, col) => { x.save(); x.translate(X0, Y); x.rotate(a); x.fillStyle = col; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * .2, l * .5, 0, l); x.quadraticCurveTo(-l * .2, l * .5, 0, 0); x.fill(); x.restore(); };
   const gum = (x, X0, h, k) => { const c = '#2a0f3a'; x.lineCap = 'round'; path(x, [[X0, G], [X0 + 6, G - h * .5], [X0 - 4, G - h * .78]], 0, c, 11 * k); path(x, [[X0 + 5, G - h * .5], [X0 + 38 * k, G - h * .8]], 0, c, 6 * k); path(x, [[X0, G - h * .66], [X0 - 34 * k, G - h * .9]], 0, c, 5 * k); x.lineCap = 'butt'; for (const [a, b, r] of [[-4, .86, 34], [40, .86, 28], [-38, .94, 26], [12, 1, 30]]) for (let i = 0; i < 3; i++) dot(x, X0 + a * k + (i - 1) * r * .6 * k, G - h * b + Math.abs(i - 1) * 7, r * .66 * k, i % 2 ? '#3a1a4a' : '#4a2450', r * .44 * k); };
   const adl = {
-    id: 'hills', name: 'Adelaide Hills', say: L('41 degrees. The warm air holds him up in places.', '41 grader. Den varma luften bär honom här och där.'), tw: 1500, fw: 360, uh: 60, flip: true, cap: '#2a0f4d', bits: ['leaf', 'leaf', 'vane'], warm: true, tone: 'banjo', amb: [['flyCicada'], ['flyVane'], ['flyCicada']], bang: [[.04, 'flyBranch']],
+    aff: { x: 934, y: 352, r: 110, snd: 'flyBranch', d: L('The koala is holding its nose. It is otherwise asleep.', 'Koalan håller för nosen. I övrigt sover den.') }, id: 'hills', name: 'Adelaide Hills', say: L('41 degrees. The warm air holds him up in places.', '41 grader. Den varma luften bär honom här och där.'), tw: 1500, fw: 360, uh: 60, flip: true, cap: '#2a0f4d', bits: ['leaf', 'leaf', 'vane'], warm: true, tone: 'banjo', amb: [['flyCicada'], ['flyVane'], ['flyCicada']], bang: [[.04, 'flyBranch']],
     talk: L(['It is 41 degrees. It is a dry sort of 41.', 'The weathervane is correct. The wind has been adjusted.', 'The eggs are on a table. That is all we can say.'], ['Det är 41 grader. Det är torra 41.', 'Vindflöjeln har rätt. Vinden har justerats.', 'Äggen ligger på ett bord. Mer kan vi inte säga.']),
     lines: L(['The weathervane saw it coming. It was pointing.', 'It was the tree that stood still. We have asked.', 'He was carried for a while. Nobody has claimed it.', 'It is 41 degrees on the ground too.', 'The koala woke up. It has been given a day off.', 'Post has gone to Adelaide since 1977. Now also a rooster.'], ['Vindflöjeln såg det komma. Den pekade.', 'Det var trädet som stod still. Vi har frågat.', 'Han bars en stund. Ingen har tagit på sig det.', 'Det är 41 grader på marken också.', 'Koalan vaknade. Den har fått ledigt.', 'Post har gått till Adelaide sedan 1977. Nu även en tupp.']),
     units: [11, 23, 37].map((s, i) => x => { trunk(x, s, 0, 60); if (i === 1) { dot(x, 34, 30, 9, '#3a1a2a', 12); dot(x, 34, 30, 5, '#1a0a18', 7); } }), lip: ['#fbeedd', '#c07a5a'],
@@ -466,7 +476,7 @@ window.SPFlightMore = X => {
     live(c, A) {
       const t = A.t, a = A.art; if (A.on(PUMP[0] - 50, 100)) { c.save(); c.translate(PUMP[0], PUMP[1]); c.rotate(t * 1.1); A.put(a.fan, -48, -48); c.restore(); }
       if (A.on(VANE[0] - 60, 120)) { const dx = A.hx - VANE[0], dy = A.hy - VANE[1], f = dx < 0 ? -1 : 1; c.save(); c.translate(VANE[0], VANE[1] + 10); c.scale(f, 1); c.rotate(Math.atan2(dy, Math.abs(dx) || 1) + Math.sin(t * 5) * .03); A.put(a.vane, -44, -44); c.restore(); }        // it points at him
-      if (A.on(KOALA - 60, 120)) { const X0 = KOALA + 18, y = 352, sl = Math.sin(t * .7), blink = t % 6 > 3.8; dot(c, X0, y + 24, 23, '#8f8ba2', 27); dot(c, X0 - 17, y - 14, 11, '#b9b4c8'); dot(c, X0 + 17, y - 14 + sl * 1.2, 11, '#b9b4c8'); dot(c, X0, y - 4, 19, '#a5a0b8', 17); dot(c, X0, y, 5, '#2b2336', 8); for (const k of [-9, 9]) if (blink) dot(c, X0 + k, y - 7, 2.4, '#1a0626'); else path(c, [[X0 + k - 3, y - 7], [X0 + k + 3, y - 6]], 0, '#1a0626', 1.8); path(c, [[X0 - 20, y + 20], [X0 - 32, y + 12]], 0, '#8f8ba2', 9); }
+      if (A.on(KOALA - 60, 120)) { const X0 = KOALA + 18, y = 352, sl = Math.sin(t * .7), blink = t % 6 > 3.8; dot(c, X0, y + 24, 23, '#8f8ba2', 27); dot(c, X0 - 17, y - 14, 11, '#b9b4c8'); dot(c, X0 + 17, y - 14 + sl * 1.2, 11, '#b9b4c8'); dot(c, X0, y - 4, 19, '#a5a0b8', 17); dot(c, X0, y, 5, '#2b2336', 8); for (const k of [-9, 9]) if (blink) dot(c, X0 + k, y - 7, 2.4, '#1a0626'); else path(c, [[X0 + k - 3, y - 7], [X0 + k + 3, y - 6]], 0, '#1a0626', 1.8); path(c, [[X0 - 20, y + 20], [X0 - 32, y + 12]], 0, '#8f8ba2', 9); if (A.aff >= 0) { for (const k of [-9, 9]) { dot(c, X0 + k, y - 7, 3.4, '#a5a0b8'); path(c, [[X0 + k - 4, y - 7], [X0 + k + 4, y - 7]], 0, '#1a0626', 2); } path(c, [[X0 + 22, y + 26], [X0 + 4, y + 3]], 0, '#8f8ba2', 9); dot(c, X0 + 2, y + 1, 8, '#b9b4c8', 9); } }
       if (A.on(1050, 120)) [[1080, 0], [1140, 1]].forEach(([X0, k]) => { const ch = Math.sin(t * 6 + k * 2) * 1.5, up = Math.sin(t * .5 + k * 2) > .5 ? -7 : 0; path(c, [[X0 - 12, 540], [X0 - 12, 558]], 0, '#2a1a2a', 4); path(c, [[X0 + 10, 540], [X0 + 10, 558]], 0, '#2a1a2a', 4); for (let i = 0; i < 6; i++) dot(c, X0 + Math.cos(i * 1.047) * 13, 530 + Math.sin(i * 1.047) * 6, 10, '#f4ecdc', 9); dot(c, X0 - 24, 526 + up + ch, 8, '#3a2a3a', 7); dot(c, X0 - 26, 524 + up, 1.4, '#fff'); });
       c.strokeStyle = 'rgba(255,240,200,.16)'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { c.beginPath(); for (let X0 = 0; X0 <= 1500; X0 += 50) c.lineTo(X0, 452 + i * 16 + Math.sin(X0 * .03 + t * 3 + i) * 3); c.stroke(); }
     },
@@ -481,7 +491,7 @@ window.SPFlightMore = X => {
   const pole = (x, k) => { x.fillStyle = 'rgba(8,20,50,.55)'; x.fillRect(6, 0, 52, 48); path(x, [[8, 0], [56, 48]], 0, '#1f5a5a', 7); path(x, [[56, 0], [8, 48]], 0, '#1f5a5a', 7); path(x, [[8, 0], [56, 48]], 0, '#4fb0a0', 4); path(x, [[56, 0], [8, 48]], 0, '#4fb0a0', 4); for (const X0 of [1, 52]) { x.fillStyle = flat(x, X0, X0 + 11, '#2f7a72', '#a8f0d8', '#2f7a72'); x.fillRect(X0, 0, 11, 48); path(x, [[X0, -3], [X0, 51]], 0, INK, 1.8); path(x, [[X0 + 11, -3], [X0 + 11, 51]], 0, INK, 1.8); dot(x, X0 + 5.5, 8, 1.8, INK); dot(x, X0 + 5.5, 40, 1.8, INK); } if (k) { box(x, 9, 11, 46, 26, 3, k === '9' ? '#c4106c' : '#fffaf0', INK, 2); x.textAlign = 'center'; write(x, k, 32, 29.5, 17, BIG, k === '9' ? '#fff' : '#1f5a5a', 40); } };
   const palm = (x, X0, h) => { path(x, [[X0, 560], [X0, 560 - h]], 0, '#2a1a4a', 6); for (let i = 0; i < 9; i++) { const w = 12 + i * 6.5, y = 560 - h + i * h * .085; path(x, [[X0 - w, y + 7], [X0, y - 5], [X0 + w, y + 7]], 0, '#2f2a5e', 5); } };
   const glenelg = {
-    id: 'glenelg', name: 'Glenelg', say: L('When the bell rings, a gap will move. Once.', 'När klockan ringer flyttar sig en lucka. En gång.'), tw: 1500, fw: 320, uh: 48, cap: '#1a1a5a', bits: ['spring', 'vane', 'spring'], tone: 'brass', amb: [['flyGull'], ['flyWave'], ['flyWave']], bang: [[.04, 'flyWire']],
+    aff: { x: 300, y: 366, r: 130, snd: 'flyBell', d: L('The big wheel went round by itself. Tickets are still valid.', 'Pariserhjulet gick av sig självt. Biljetterna gäller ändå.') }, id: 'glenelg', name: 'Glenelg', say: L('When the bell rings, a gap will move. Once.', 'När klockan ringer flyttar sig en lucka. En gång.'), tw: 1500, fw: 320, uh: 48, cap: '#1a1a5a', bits: ['spring', 'vane', 'spring'], tone: 'brass', amb: [['flyGull'], ['flyWave'], ['flyWave']], bang: [[.04, 'flyWire']],
     talk: L(['The tram has come. Rikko only wanted to check.', 'The next tram is this tram.', 'The bell is for the gap. It is not for you.'], ['Spårvagnen har kommit. Rikko ville bara kontrollera.', 'Nästa vagn är den här vagnen.', 'Klockan gäller luckan. Den gäller inte er.']),
     lines: L(['The tram waited. That was kind of it.', 'Rikko let that one go too.', 'The bell had rung. It had also been rung.', 'He got off between two stops.', 'The wire is still humming. It is in A.', 'The sea has been here all day. Nobody has asked it.'], ['Vagnen väntade. Det var vänligt av den.', 'Rikko lät den också gå.', 'Klockan hade ringt. Den hade också blivit ringd.', 'Han gick av mellan två hållplatser.', 'Ledningen surrar fortfarande. Det går i A.', 'Havet har varit här hela dagen. Ingen har frågat det.']),
     units: ['', L('STOP', 'STOPP'), '', '9'].map(k => x => pole(x, k)), lip: ['#fffdf0', '#c4106c'],
@@ -506,7 +516,7 @@ window.SPFlightMore = X => {
     art: make => ({ tram: make(330, 134, x => { path(x, [[150, 18], [166, 2], [184, 18]], 0, INK, 3); box(x, 4, 18, 322, 94, 14, '#8a1f3a', INK, 3); box(x, 8, 40, 314, 34, 4, '#fff3d0', INK, 2); for (let i = 0; i < 9; i++) box(x, 16 + i * 34, 44, 28, 26, 3, i === 4 ? '#3a1a2a' : '#ffe9a0', INK, 1.6); box(x, 150, 40, 32, 70, 2, '#5a1228', INK, 2); path(x, [[166, 42], [166, 110]], 0, INK, 2); x.fillStyle = '#ffd23f'; x.fillRect(8, 82, 138, 4); x.fillRect(186, 82, 136, 4); foil(x, 50, 46, 22); box(x, 120, 22, 92, 14, 2, INK); x.textAlign = 'center'; write(x, L('NOT IN SERVICE', 'EJ I TRAFIK'), 166, 33, 10, BIG, '#ffd23f', 84); [50, 84, 246, 280].forEach(X0 => { dot(x, X0, 116, 13, INK); dot(x, X0, 116, 5, '#aab0c8'); }); }),
       wheel: make(190, 190, x => { x.translate(95, 95); x.strokeStyle = '#fffdf0'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 80, 0, 7); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 60, 0, 7); x.stroke(); for (let i = 0; i < 5; i++) { x.save(); x.rotate(i * TAU / 10); path(x, [[-80, 0], [80, 0]], 0, '#fffdf0', 2); x.restore(); } dot(x, 0, 0, 9, '#ffd23f'); }) }),
     live(c, A) {
-      const t = A.t, a = A.art; if (A.on(WHEEL[0] - 100, 200)) { const r = t * .16; c.save(); c.translate(WHEEL[0], WHEEL[1]); c.rotate(r); A.put(a.wheel, -95, -95); c.restore(); for (let i = 0; i < 10; i++) { const q = r + i * TAU / 10, X0 = WHEEL[0] + Math.cos(q) * 80, y = WHEEL[1] + Math.sin(q) * 80; box(c, X0 - 9, y, 18, 15, 4, ['#ff5cb2', '#22e1ff', '#ffd23f'][i % 3], INK, 1.5); } }
+      const t = A.t, a = A.art; if (A.on(WHEEL[0] - 100, 200)) { const u = A.aff >= 0 ? Math.min(1, A.aff / 3.1) : 0, r = t * .16 + u * u * (3 - 2 * u) * TAU * 2; c.save(); c.translate(WHEEL[0], WHEEL[1]); c.rotate(r); A.put(a.wheel, -95, -95); c.restore(); for (let i = 0; i < 10; i++) { const q = r + i * TAU / 10, X0 = WHEEL[0] + Math.cos(q) * 80, y = WHEEL[1] + Math.sin(q) * 80; box(c, X0 - 9, y, 18, 15, 4, ['#ff5cb2', '#22e1ff', '#ffd23f'][i % 3], INK, 1.5); } }
       // The tram comes. It stops. It waits. It goes. He only wanted to check.
       const q = t % 15, X0 = q < 3 ? 1200 - (1 - Math.pow(1 - q / 3, 2)) * 700 : q < 8 ? 500 : 500 - Math.pow((q - 8) / 3.5, 2) * 760, open = clamp(Math.min(q - 3.3, 7.7 - q) * 3, 0, 1); if (X0 > -340 && q < 12 && A.on(X0, 330)) { A.put(a.tram, X0, 424 + (q < 3 || q > 8 ? Math.sin(t * 24) * .6 : 0)); if (open > 0) { c.fillStyle = '#ffe9a0'; c.fillRect(X0 + 166 - 14 * open, 466, 28 * open, 66); } }
       if (A.on(HALT - 80, 170)) A.man(q > 7.6 && q < 10.5 ? 'rikw' : 'riki', HALT + 6, 0, clamp((X0 - 420) / 900, -.05, .12) + Math.sin(t * 1.5) * .02);
@@ -521,7 +531,7 @@ window.SPFlightMore = X => {
 
   /* ================================================================ a jetty */
   const jetty = {
-    id: 'jetty', name: L('A jetty', 'En brygga'), say: L('It grows a board at a time.', 'Den växer en planka i taget.'), tw: 2200, fw: 400, uh: 64, cap: '#080428', bits: ['stick', 'vane', 'stick'], quiet: true, tone: 'sea', amb: [['flyWave'], ['flyBoard'], ['flyBoard'], ['flyBoard']], bang: [[.05, 'flySplash']],
+    aff: { x: 560, y: 150, r: 130, snd: 'flyFolder', d: L('The moon shut its eyes. It has seen the jetty before.', 'Månen blundade. Den har sett bryggan förut.') }, id: 'jetty', name: L('A jetty', 'En brygga'), say: L('It grows a board at a time.', 'Den växer en planka i taget.'), tw: 2200, fw: 400, uh: 64, cap: '#080428', bits: ['stick', 'vane', 'stick'], quiet: true, tone: 'sea', amb: [['flyWave'], ['flyBoard'], ['flyBoard'], ['flyBoard']], bang: [[.05, 'flySplash']],
     talk: L(['We cannot say which jetty. We have not been asked.', 'The jetty was shorter this morning. Thank you.'], ['Vi kan inte säga vilken brygga. Ingen har frågat.', 'Bryggan var kortare i morse. Tack.']),
     lines: L(['He landed on the jetty. It had just arrived.', 'Which jetty? Thank you for asking.', 'There was nothing in his way. He found it.', 'The sea made room.'], ['Han landade på bryggan. Den hade just kommit.', 'Vilken brygga? Tack för frågan.', 'Det fanns ingenting i vägen. Han hittade det.', 'Havet makade på sig.']),
     units: [x => foil(x, 0, 0, 64)],
@@ -535,7 +545,7 @@ window.SPFlightMore = X => {
     floor(x) { x.fillStyle = lin(x, 0, 60, '#2a2080', '#080428'); x.fillRect(0, 0, 400, 62); const r = rng(2); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(200,220,255,${(.1 + r() * .22).toFixed(2)})`; x.fillRect(r() * 370, 4 + r() * 52, 16 + r() * 24, 1.8); } },
     top(x) { x.fillStyle = '#080428'; x.fillRect(0, 0, 240, 3); x.fillStyle = '#2f2270'; [[0, 12], [50, 15], [104, 11], [150, 16], [200, 12], [240, 12]].forEach(([X0, r]) => { x.beginPath(); x.ellipse(X0, 0, r * 2, r, 0, 0, Math.PI); x.fill(); }); },
     art: make => ({ board: [0, 1, 2].map(i => make(30, 60, x => { box(x, .5, 0, 28, 11, 1.5, ['#a8734a', '#94633f', '#b98050'][i], '#1a0c18', 1.8); path(x, [[5, 4], [22, 5]], 0, 'rgba(40,16,20,.4)', 1.2); dot(x, 4.5, 5.5, 1.3, '#1a0c18'); dot(x, 24.5, 5.5, 1.3, '#1a0c18'); })), leg: make(16, 62, x => { box(x, 3, 8, 10, 60, 2, '#6b452e', '#1a0c18', 1.8); }) }),
-    live(c, A) { const t = A.t; for (let i = 0; i < 14; i++) { const X0 = i * 160 + Math.sin(t * .5 + i) * 20; if (A.on(X0, 90)) { c.fillStyle = 'rgba(200,220,255,.16)'; c.fillRect(X0, 424 + i * 37 % 110, 70 + Math.sin(t * 1.3 + i * 2) * 18, 2.4); } } },
+    live(c, A) { const t = A.t; if (A.aff >= 0 && A.on(510, 100)) { const u = Math.min(1, A.aff * 5) * Math.min(1, Math.max(0, 3.2 - A.aff) * 5); c.fillStyle = '#e3d6a8'; c.fillRect(521, 111, 78, 34 * u); if (u > .8) for (const k of [541, 579]) path(c, [[k - 9, 138], [k - 4, 142], [k + 4, 142], [k + 9, 138]], 0, '#5a4a30', 2.6); path(c, [[552, 170], [568, 170]], 0, '#5a4a30', 2.6); } for (let i = 0; i < 14; i++) { const X0 = i * 160 + Math.sin(t * .5 + i) * 20; if (A.on(X0, 90)) { c.fillStyle = 'rgba(200,220,255,.16)'; c.fillRect(X0, 424 + i * 37 % 110, 70 + Math.sin(t * 1.3 + i * 2) * 18, 2.4); } } },
     // What stands at the edge, close to him: the boards, and everybody. d0: where the jetty begins, d1: where it ends, both in the picture.
     front(c, { d0, d1, VW, hx, t, art, man, put, nod, dt, calm }) {
       const F = SKY, W = 29, reach = Math.min(d1, hx + 190); for (let i = Math.max(0, Math.floor((-60 - d0) / W)); ; i++) { const X0 = d0 + 40 + i * W; if (X0 > VW + 10 || X0 + W > d1 - 20) break; const k = clamp((reach - X0) / 46, 0, 1); if (k <= 0) break; if (i % 4 === 0) put(art.leg, X0 + 7, F + (1 - k) * 60); const e = 1 - Math.pow(1 - k, 3); c.save(); c.translate(X0 + 14, F + 5 - (1 - e) * 90); c.rotate(calm ? 0 : (1 - e) * 2.4); c.globalAlpha = Math.min(1, k * 2); put(art.board[i % 3], -14.5, -5); c.restore(); }
@@ -605,7 +615,7 @@ window.SPFlightMore = X => {
       x.fillStyle = '#ffd98a'; lit.forEach(p => x.fillRect(p[0], p[1], 1.8, 2.4));
     }
     const studio = {
-      id: 'studio', name: L('The studio', 'Studion'), say: '', tw: 1420, fw: 480, uh: 64, flip: true, cap: '#0a0320', bits: ['vane'], tone: 'studio', amb: [['flyPluck', 220], ['flyPluck', 293.7], ['flyPluck', 392], ['flyPluck', 493.9], ['flyPluck', 659.3]], bang: [],
+      aff: { x: 207, y: 296, r: 90, snd: 'flySay', d: L('A sign in the studio has changed its mind.', 'En skylt i studion har ändrat sig.') }, id: 'studio', name: L('The studio', 'Studion'), say: '', tw: 1420, fw: 480, uh: 64, flip: true, cap: '#0a0320', bits: ['vane'], tone: 'studio', amb: [['flyPluck', 220], ['flyPluck', 293.7], ['flyPluck', 392], ['flyPluck', 493.9], ['flyPluck', 659.3]], bang: [],
       talk: L(['Silence is being recorded. Please go on.', 'The rooster may pass. He has passed.'], ['Tystnaden spelas in. Var god fortsätt.', 'Tuppen får passera. Han har passerat.']),
       lines: L(['The flight has been entered as a walk.', 'The boxes were there first. We have asked them.', 'Landing is voluntary. Thank you for landing.', 'No box was hurt. One of them is surprised.', 'The gap was where it should be. So was the box.', 'His tail does the flapping. This has been noted.', 'Sinret is still going in. Please use the other side.', 'Rikko heard it. He says it was in A.', 'The box has been thanked for its patience.', 'The time is as usual.', 'This was the first attempt. They all are.', 'One note was missing. That was Sinret.', 'The ceiling is soft. We do not know since when.', 'Nobody has asked where he is going.', 'The boxes at the top are stored upside down.', 'The guitar fell over by itself. Five strings.'],
         ['Flygningen har förts in som en promenad.', 'Lådorna var där först. Vi har frågat dem.', 'Landning är frivillig. Tack för landningen.', 'Ingen låda kom till skada. En av dem är förvånad.', 'Luckan var där den skulle. Det var lådan också.', 'Det är stjärten som flaxar. Det är noterat.', 'Sinret är fortfarande på väg in. Använd andra sidan.', 'Rikko hörde det. Han säger att det gick i A.', 'Lådan har tackats för sitt tålamod.', 'Klockan är som vanligt.', 'Det här var första försöket. Det är de alla.', 'En ton saknades. Det var Sinret.', 'Taket är mjukt. Vi vet inte sedan när.', 'Ingen har frågat vart han ska.', 'Lådorna högst upp förvaras upp och ner.', 'Gitarren föll av sig själv. Fem strängar.']),
@@ -653,6 +663,7 @@ window.SPFlightMore = X => {
           const sh = Math.max(0, Math.min(78, A.at(WIN[0]) * 34 + 34)), k = a.sky.width / 330; c.drawImage(a.sky, (78 - sh) * k, 0, WIN[2] * k, a.sky.height, WIN[0], WIN[1], WIN[2], WIN[3]);
           c.fillStyle = 'rgba(255,255,255,.8)'; for (let j = 0; j < 16; j++) { const r = 1.3 + j % 3 * .6; c.fillRect(WIN[0] + (j * 71.7 + Math.sin(t * .8 + j) * 8 + 300) % (WIN[2] - 2), WIN[1] + (j * 53.1 + t * (15 + j % 4 * 6)) % (WIN[3] - 2), r, r); } A.put(a.bars, WIN[0], WIN[1]);
         }
+        if (A.aff >= 0 && A.on(DOOR, 100)) { const w = 78 + Math.max(0, 1 - A.aff * 4) * 14; box(c, DOOR + 35 - w / 2, 283, w, 26, 5, '#a9dc45', INK, 2); c.textAlign = 'center'; write(c, L('THANK YOU', 'TACK'), DOOR + 35, 301, 14, BIG, '#122604', w - 8); }
         if (A.on(DOOR, 100)) { const push = Math.max(0, Math.sin(t * 1.7)) * (Math.sin(t * .45) > 0 ? 1 : .3); c.save(); c.beginPath(); c.rect(DOOR, 300, 150, 260); c.clip(); A.man('sin', DOOR + 30 + push * 3, .05 + push * .02, .03 + push * .05); c.restore(); }       // Sinret is going in. He has been going in since 1967.
         if (A.on(RIK - 70, 150)) A.man('rik', RIK, Math.sin(t * 1.6) * .012, Math.sin(t * 1.6 + .6) * .03 + A.nod * .07, A.nod * 3);
         if (A.on(930, 190)) {
@@ -672,7 +683,7 @@ window.SPFlightMore = X => {
     /* ================================================================ the Institute */
     const TUBE = 62, BOXX = 486, RULE = 852, STAMP = 1010, PEOPLE = [[640, { coat: '#b8465f', hair: '#e8d9b0', hat: '#7a2440' }, 150], [694, { coat: '#3f6fa8', hair: '#4a2b1a' }, 168], [744, { coat: '#d9a441', hair: '#a8431f', trousers: '#27405a' }, 112]];
     const inst = {
-      id: 'inst', name: L('The Institute', 'Institutet'), say: L('Please take a number. It will be kept.', 'Var god ta en nummerlapp. Den sparas.'), tw: 1500, fw: 320, uh: 40, cap: '#06161f', bits: ['paper', 'paper', 'vane'], tone: 'inst', amb: [['flyType'], ['flyType'], ['flyThump', .16], ['flyTube']], bang: [[.05, 'flyDrawers'], [.8, 'flyThump', .5]],
+      aff: { x: 692, y: 430, r: 160, snd: 'flyCard', d: L('The queue has found a use for its numbers.', 'Kön har hittat en användning för sina nummerlappar.') }, id: 'inst', name: L('The Institute', 'Institutet'), say: L('Please take a number. It will be kept.', 'Var god ta en nummerlapp. Den sparas.'), tw: 1500, fw: 320, uh: 40, cap: '#06161f', bits: ['paper', 'paper', 'vane'], tone: 'inst', amb: [['flyType'], ['flyType'], ['flyThump', .16], ['flyTube']], bang: [[.05, 'flyDrawers'], [.8, 'flyThump', .5]],
       talk: L(['To the queue: it is going well. It has always gone well.', 'You need not stand. You need not sit.', 'Tuppen is asked to flap in his own time.', 'The form is ready. Nobody has seen it.'], ['Till kön: det går bra. Det har alltid gått bra.', 'Ni behöver inte stå. Ni behöver inte sitta.', 'Tuppen ombeds flaxa i egen takt.', 'Blanketten är klar. Ingen har sett den.']),
       lines: L(['The drawer was shut. It has been shut again.', 'He has been filed under T. Then under Ö.', 'There is no file on Tuppen. There is a feather.', 'The box has number 312. We are on 311.', 'There is a form for flying indoors. Nobody has seen it.', 'The cabinets move a little. They have been informed.', 'Please do not help. It is being helped.', 'The queue saw nothing. It has been thanked.', 'The wall was moved yesterday. It has always been there.', 'One word has been taken out of this sentence.', 'We wish him a pleasant floor.', 'The drawer for roosters is full of boxes.'],
         ['Lådan var stängd. Den har stängts igen.', 'Han har sorterats under T. Sedan under Ö.', 'Det finns ingen akt om Tuppen. Det finns en fjäder.', 'Lådan har nummer 312. Vi är på 311.', 'Det finns en blankett för flygning inomhus. Ingen har sett den.', 'Skåpen rör sig lite. De är informerade.', 'Var god hjälp inte till. Det får redan hjälp.', 'Kön såg ingenting. Den har tackats.', 'Väggen flyttades i går. Den har alltid stått där.', 'Ett ord har tagits bort ur den här meningen.', 'Vi önskar honom ett trevligt golv.', 'Lådan för tuppar är full av lådor.']),
@@ -706,7 +717,7 @@ window.SPFlightMore = X => {
         const a = A.art, t = A.t, k = t % 5.5 / 2.6; if (k < 1) { const X = 1500 * (1 - k); box(c, X, TUBE - 6.5, 44, 13, 6, '#ff5cb2'); box(c, X + 13, TUBE - 6.5, 18, 13, 0, '#fffdf0'); }                    // a letter on its way to somebody
         if (A.on(446, 124)) { c.textAlign = 'center'; c.font = BIG.replace('%', 40); c.fillStyle = Math.sin(t * 13) * Math.sin(t * 2.1) > .93 ? '#7a1040' : '#ff5cb2'; c.fillText('311', 508, 199); }
         if (A.on(BOXX - 90, 130)) A.put(a.box, BOXX - 33 - (A.moved || A.i % 2 ? 40 : 0), 425);                                                              // the box waits. It is never seen to move.
-        if (A.on(610, 170)) PEOPLE.forEach(([X, , h], i) => { const dx = A.hx - X, dy = A.hy - (560 - h * .86), d = Math.hypot(dx, dy) || 1; eyes(c, X, 560, h, dx / d, dy / d); });
+        if (A.on(610, 170)) PEOPLE.forEach(([X, , h], i) => { const dx = A.hx - X, dy = A.hy - (560 - h * .86), d = Math.hypot(dx, dy) || 1; eyes(c, X, 560, h, dx / d, dy / d); if (A.aff >= 0) { const u = Math.min(1, A.aff * 5) * Math.min(1, Math.max(0, 3.2 - A.aff) * 4), Y = 560 - h * .86 + 4, a = Math.sin(A.aff * 17 + i) * .55; path(c, [[X + h * .15, 560 - h * .5], [X + 15, Y + 14]], 0, '#eab590', 5 * u); c.save(); c.translate(X + 15, Y + 12); c.rotate(a); box(c, -7, -24 * u, 15, 22 * u, 1, '#fffdf0', INK, 1.4); if (u > .9) { c.textAlign = 'center'; write(c, '312', .5, -10, 7, BIG, '#c4106c'); } c.restore(); } });
         if (A.on(STAMP - 80, 180)) { const q = t % 1.8, d = q < .12 ? q / .12 : q < .3 ? 1 : Math.max(0, 1 - (q - .3) / .6); c.fillStyle = '#fffdf0'; c.fillRect(STAMP - 60 + (q > 1 ? (q - 1) * 70 : 0), 470, 44, 4); A.put(a.arm, STAMP - 58, 374 + d * 32); }
       },
       seen: [
@@ -721,7 +732,7 @@ window.SPFlightMore = X => {
     const HEN = [[250, '#f4efe2'], [286, '#b5552e'], [320, '#e0c48a']], LOTS = 560, BID = 780, HOUSE = 1010, WHEEL = [1330, 196];
     const plank = (x, wood, dark) => { for (const Y of [3, 14, 25, 36]) box(x, 0, Y, 64, 7.5, 1.5, wood, '#2a1020', 1.6); path(x, [[7, 42], [57, 5]], 0, '#2a1020', 8.6); path(x, [[7, 42], [57, 5]], 0, dark, 5.6); box(x, 0, 0, 8, 46, 1.5, wood, '#2a1020', 1.6); box(x, 56, 0, 8, 46, 1.5, wood, '#2a1020', 1.6); };
     const falun = {
-      id: 'falun', name: 'Falun', say: L('A farm auction. Every gate is for sale but one.', 'Gårdsauktion. Alla grindar är till salu utom en.'), tw: 1500, fw: 360, uh: 46, cap: '#17103f', bits: ['stick', 'stick', 'vane'], tone: 'falun', amb: [['flyCow'], ['flyHen']], bang: [[.04, 'flyTimber']],
+      aff: { x: 286, y: 446, r: 190, snd: 'flyHen', d: L('Three hens are lying down. It is entirely voluntary.', 'Tre höns har lagt sig. Det är helt frivilligt.') }, id: 'falun', name: 'Falun', say: L('A farm auction. Every gate is for sale but one.', 'Gårdsauktion. Alla grindar är till salu utom en.'), tw: 1500, fw: 360, uh: 46, cap: '#17103f', bits: ['stick', 'stick', 'vane'], tone: 'falun', amb: [['flyCow'], ['flyHen']], bang: [[.04, 'flyTimber']],
       talk: L(['Lot 7: a gate. It is open. That is included.', 'Going once. It has gone once before.', 'The tall gentleman is bidding against himself.'], ['Utrop 7: en grind. Den är öppen. Det ingår.', 'Första. Den har sålts förut.', 'Den långe herrn bjuder över sig själv.']),
       lines: L(['The gate was open. That was the gate’s mistake.', 'Rikko was bidding on that one.', 'Sold. To the rooster on the ground.', 'The gate is closed. There is a song about it.', 'The hens have seen better. They did not say when.', 'Damage to the gate: none. It has been sold as new.', 'He has bought a lamp. Nobody knows how.', 'The countryside is closed for a moment.', 'The gate swings by itself. We have thanked it.', 'Somebody nodded. That counts as a bid.', 'The scarecrow did not move. It is considering it.', 'Going twice.'],
         ['Grinden var öppen. Det var grindens misstag.', 'Rikko budade på just den.', 'Såld. Till tuppen på marken.', 'Grinden är stängd. Det finns en sång om det.', 'Hönorna har sett bättre. De sa inte när.', 'Skador på grinden: inga. Den har sålts som ny.', 'Han har köpt en lampa. Ingen vet hur.', 'Landet är stängt en stund.', 'Grinden svänger av sig själv. Vi har tackat den.', 'Någon nickade. Det räknas som ett bud.', 'Fågelskrämman rörde sig inte. Den överväger det.', 'Andra.']),
@@ -762,7 +773,7 @@ window.SPFlightMore = X => {
         const a = A.art, t = A.t; if (A.on(WHEEL[0] - 40, 80)) { c.save(); c.translate(WHEEL[0], WHEEL[1] - 14); c.rotate(t * .7); A.put(a.wheel, -35, -35); c.restore(); }
         if (A.on(440, 480)) { for (let i = 0; i < 15; i++) { const X = 452 + i * 30.5, d = Math.sin((i + .5) / 15 * Math.PI) * 26, w = Math.sin(t * 2.6 + i) * 3; path(c, [[X, 200 + d], [X + 20, 200 + d], [X + 10 + w, 222 + d]], ['#ff2d9c', '#22e1ff', '#ffd23f'][i % 3]); } c.textAlign = 'center'; c.font = BIG.replace('%', 26); box(c, 578, 236, 196, 40, 4, '#fff6e0', '#d0247f', 2.4); write(c, L('FARM AUCTION', 'GÅRDSAUKTION'), 676, 265, 25, BIG, '#d0247f', 182); }
         // The hens follow him with their heads. It is not admiration.
-        if (A.on(230, 130)) HEN.forEach(([X], i) => { A.put(a.hen[i], X - 20, 435); const dx = A.hx - X, dy = A.hy - 446, f = dx < 0 ? -1 : 1, q = t * .8 + i * 1.7, peck = q % 5 < .5 ? Math.sin(q % 5 * 6.283) * .9 : 0; c.save(); c.translate(X + 12, 446); c.scale(f, 1); c.rotate(Math.max(-1, Math.min(.8, Math.atan2(dy, Math.abs(dx)))) * .8 + peck); A.put(a.head[i], -11, -16); c.restore(); });
+        if (A.on(230, 130)) HEN.forEach(([X], i) => { const down = A.aff - i * .18; if (down > 0) { const k = Math.min(1, down * 5) * Math.min(1, Math.max(0, 3 - A.aff) * 6); c.save(); c.translate(X, 460); c.rotate(-Math.PI * .92 * k); c.translate(0, -8 * k); A.put(a.hen[i], -20, -25); A.put(a.head[i], 1, -30); c.restore(); return; } A.put(a.hen[i], X - 20, 435); const dx = A.hx - X, dy = A.hy - 446, f = dx < 0 ? -1 : 1, q = t * .8 + i * 1.7, peck = q % 5 < .5 ? Math.sin(q % 5 * 6.283) * .9 : 0; c.save(); c.translate(X + 12, 446); c.scale(f, 1); c.rotate(Math.max(-1, Math.min(.8, Math.atan2(dy, Math.abs(dx)))) * .8 + peck); A.put(a.head[i], -11, -16); c.restore(); });
         // Rikko puts his hand up every time a gate has been passed. He has not bought one yet.
         if (A.on(BID - 70, 150)) A.man(A.nod > 0 ? 'rikw' : 'riki', BID, 0, Math.sin(t * 1.4) * .02 + (A.nod > 0 ? -.05 : 0), 0);
         if (A.on(BID + 60, 80)) { const q = A.nod > .6 ? (1 - A.nod) * 2.5 : A.nod > 0 ? 1 : 0; c.save(); c.translate(BID + 112, 478); c.rotate(-.5 + Math.min(1, q) * .5); c.fillStyle = '#e9c98c'; c.fillRect(-26, -3, 26, 4); box(c, -36, -10, 12, 18, 2, '#c9682f'); c.restore(); }
@@ -800,14 +811,16 @@ window.SPFlightMore = X => {
    The flying is in flight-core.js, the places in flight-places.js, the sounds in flight-sound.js. This file draws, listens for the finger and keeps the count.
    Walls, floors and boxes are painted once per screen size and then only moved. Everything is drawn in the flight's own units; one unit is S pixels. */
 (function () {
-  const C = SPFlightCore, { SKY, GROUND, AHEAD, DT, ROUTE } = C, TAU = 6.2832, BACK = .4;
+  const C = SPFlightCore, { SKY, GROUND, AHEAD, DT, ROUTE } = C, TAU = 6.2832, BACK = .4, AGAIN = .55;      // AGAIN: how long after a landing a tap means another flight. The taps that were already on their way do not count
   const snd = (n, x) => { if (window.SPSound) SPSound.play(n, x); }, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = p => 1 - Math.pow(1 - p, 3);
   const soon = (n, x) => setTimeout(() => snd(n, x), 0);               // for sounds that nobody waits for: they are put together between two pictures
   const T = {
-    en: { tap: 'Tap', folder: 'In the folder', again: 'Tap to fly again', best: 'Best', newBest: 'New best', drill: 'Practice', day: 'Today’s flight', signs: ['Not yet', 'Later', '9', ''],
-      alt: 'Tuppen flies from place to place. Tap to flap. This game needs eyes and quick hands.', said: (n, l) => `${n} ${n === 1 ? 'gate' : 'gates'}. ${l}`, zero: ['He reached the first box. It was expecting him.', 'The flight was short. It has been rounded up.'] },
-    sv: { tap: 'Tryck', folder: 'I mappen', again: 'Tryck för att flyga igen', best: 'Rekord', newBest: 'Nytt rekord', drill: 'Övning', day: 'Dagens flygning', signs: ['Inte än', 'Senare', '9', ''],
-      alt: 'Tuppen flyger från plats till plats. Tryck för att flaxa. Det här spelet kräver syn och snabba händer.', said: (n, l) => `${n} ${n === 1 ? 'grind' : 'grindar'}. ${l}`, zero: ['Han kom till första lådan. Den väntade honom.', 'Flygningen var kort. Den har avrundats uppåt.'] }
+    en: { force: ['calm', 'light', 'moderate', 'fresh', 'near gale', 'storm'], sky: ['Good visibility ahead.', 'Poor visibility behind.', 'Windows may be opened.', 'A warning is being written.', 'Skagerrak has not been affected.', 'Hats are advised.', 'It is expected to pass.', 'In Swedish, fart means speed.'],
+      exc: ['That was the floor.', 'It was the chair. We have spoken to it.', 'Somebody has opened a window. Thank you.', 'The sound you heard was planned.', 'It is weather. It passes.', 'In Swedish, fart means speed. That is all.', 'Nobody has said anything. That is also noted.', 'Officially it is the tail.', 'The ventilation is voluntary.', 'The box would like it known that it was not the box.'], tap: 'Tap', folder: 'In the folder', again: 'Tap to fly again', best: 'Best', newBest: 'New best', drill: 'Practice', day: 'Today’s flight', signs: ['Not yet', 'Later', '9', ''],
+      alt: 'Tuppen flies from place to place. Tap to flap. This game needs eyes and quick hands.', said: (n, l) => `${n} ${n === 1 ? 'gate' : 'gates'}. ${l}`, near: (n, p) => `${n} ${n === 1 ? 'gate' : 'gates'} from: ${p}`, here: 'LAST SEEN HERE', air: 'Air report', puffs: 'puffs', zero: ['He reached the first box. It was expecting him.', 'The flight was short. It has been rounded up.'] },
+    sv: { force: ['stiltje', 'svag', 'måttlig', 'frisk', 'kuling', 'storm'], sky: ['God sikt framåt.', 'Dålig sikt bakåt.', 'Fönster får öppnas.', 'En varning håller på att skrivas.', 'Skagerrak är inte berört.', 'Hatt rekommenderas.', 'Det väntas gå över.', 'Farten var god.'],
+      exc: ['Det var golvet.', 'Det var stolen. Vi har talat med den.', 'Någon har öppnat ett fönster. Tack.', 'Ljudet ni hörde var planerat.', 'Det är väder. Det går över.', 'På engelska betyder fart något annat. Vi har slagit upp det.', 'Ingen har sagt något. Det är också noterat.', 'Officiellt är det stjärten.', 'Ventilationen är frivillig.', 'Lådan vill att det ska framgå att det inte var lådan.'], tap: 'Tryck', folder: 'I mappen', again: 'Tryck för att flyga igen', best: 'Rekord', newBest: 'Nytt rekord', drill: 'Övning', day: 'Dagens flygning', signs: ['Inte än', 'Senare', '9', ''],
+      alt: 'Tuppen flyger från plats till plats. Tryck för att flaxa. Det här spelet kräver syn och snabba händer.', said: (n, l) => `${n} ${n === 1 ? 'grind' : 'grindar'}. ${l}`, near: (n, p) => `${n} ${n === 1 ? 'grind' : 'grindar'} från: ${p}`, here: 'SÅGS SIST HÄR', air: 'Luftrapport', puffs: 'puffar', zero: ['Han kom till första lådan. Den väntade honom.', 'Flygningen var kort. Den har avrundats uppåt.'] }
   };
   // Where his picture is cut, in shares of its side. His tail does the flapping, a feather at a time.
   const PV = [.37, .52], FEATHER = [
@@ -827,16 +840,29 @@ window.SPFlightMore = X => {
   };
   const fika = d => { const m = d.getMonth() + 1, dd = d.getDate(), E = window.SPDays && SPDays.easter(d.getFullYear()); return m === 12 ? 'lussekatt' : E && m < 4 && d < new Date(E.getFullYear(), E.getMonth(), E.getDate() - 46) ? 'semla' : m === 3 && dd >= 18 ? 'vaffla' : m >= 6 && m <= 8 ? 'tarta' : 'bulle'; };
 
+  // What he leaves behind him: always green, in the shape that has been chosen in the folder. Each is painted in 40 by 40.
+  const blob = (x, X, Y, r) => { const g = x.createRadialGradient(X - r * .15, Y - r * .2, 0, X, Y, r); [[0, '236,255,170,.95'], [.35, '196,238,98,.9'], [.62, '150,205,58,.62'], [.84, '120,178,40,.22'], [1, '111,168,32,0']].forEach(q => g.addColorStop(q[0], `rgba(${q[1]})`)); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); };
+  const GAS = {
+    '': x => { blob(x, 13, 23, 13); blob(x, 27, 24, 13); blob(x, 20, 15, 14); blob(x, 20, 24, 11); },
+    sq: x => { x.fillStyle = '#a9dc45'; x.strokeStyle = '#5d8f1a'; x.lineWidth = 2.5; x.beginPath(); x.rect(6, 6, 28, 28); x.fill(); x.stroke(); x.fillStyle = '#efffa8'; x.fillRect(10, 10, 11, 5); },
+    ring: x => { x.lineWidth = 9; x.strokeStyle = 'rgba(111,168,32,.55)'; x.beginPath(); x.arc(20, 20, 13.5, 0, 7); x.stroke(); x.lineWidth = 5; x.strokeStyle = '#c4ee62'; x.stroke(); },
+    heart: x => { x.fillStyle = '#b4e44e'; x.strokeStyle = '#5d8f1a'; x.lineWidth = 2.2; x.beginPath(); x.moveTo(20, 35); x.bezierCurveTo(-6, 17, 8, 1, 20, 12); x.bezierCurveTo(32, 1, 46, 17, 20, 35); x.fill(); x.stroke(); },
+    box: x => { const f = (p, c) => { x.beginPath(); p.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0], q[1])); x.closePath(); x.fillStyle = c; x.fill(); x.stroke(); }; x.strokeStyle = '#4c7a12'; x.lineWidth = 1.8; x.lineJoin = 'round'; f([[4, 12], [20, 5], [36, 12], [20, 19]], '#efffa8'); f([[4, 12], [20, 19], [20, 36], [4, 28]], '#b4e44e'); f([[36, 12], [20, 19], [20, 36], [36, 28]], '#86bd2c'); },
+    storm: x => { blob(x, 12, 17, 11); blob(x, 28, 17, 11); blob(x, 20, 11, 11); x.fillStyle = '#ffe14d'; x.strokeStyle = '#7a5a00'; x.lineWidth = 1.4; x.beginPath(); [[22, 18], [13, 29], [19, 29], [16, 39], [28, 26], [21, 26], [25, 18]].forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0], q[1])); x.closePath(); x.fill(); x.stroke(); },
+    ice: x => { x.fillStyle = '#d9ffe6'; x.strokeStyle = '#7fc9a0'; x.lineWidth = 3; x.beginPath(); for (let i = 0; i < 6; i++) x.lineTo(20 + Math.cos(i * 1.047) * 15, 20 + Math.sin(i * 1.047) * 15); x.closePath(); x.fill(); x.stroke(); }
+  };
+
   function start(host, E) {
-    const sv = !!E.sv, t = T[sv ? 'sv' : 'en'], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, img = {}, Q = E.query || {}, film = E.film || null, tell = (ev, x) => { if (E.on) E.on(ev, x); };
+    const sv = !!E.sv, t = T[sv ? 'sv' : 'en'], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, img = {}, Q = E.query || {}, film = E.film || null, tell = (ev, x) => { const r = E.on && E.on(ev, x); if (typeof r === 'string' && r) say('', r, 3); };      // the folder may have something to say at once
     let rand = Math.random;
     const cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', t.alt); host.appendChild(cv); let c = cv.getContext('2d', { alpha: false });
     const live = document.createElement('p'); live.className = 'vh'; live.setAttribute('aria-live', 'polite'); host.appendChild(live);
     if (!c.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
     let W = 0, H = 0, S = 1, D = 1, VW = 0, BX = 0, top = 0, art = null, raf = 0, last = 0, acc = 0, stopped = false, X = null, places = [], sizing = 0;
-    let mode = 'wait', s, seed = Q.seed || (Date.now() % 1e9), best = E.get('best', 0), was = 0, crowed = false, flights = 0, from = E.from || 0, now = 0, day = 0, jobs = [], tick = 0, doorT = 0, news = [];      // now: the place he is in. day: the seed of today's flight, when that is the one
+    let aff = null, puffs = 0, bigAt = 0, excAt = -99; let mode = 'wait', s, seed = Q.seed || (Date.now() % 1e9), best = E.get('best', 0), was = 0, crowed = false, flights = 0, from = E.from || 0, now = 0, day = 0, jobs = [], tick = 0, doorT = 0, news = [];      // now: the place he is in. day: the seed of today's flight, when that is the one
     let T0 = 0, taps = [], deadT = 0, hold = 0, body = null, bits = [], notes = [], pop = 0, ban = null, sign = 0, line = '', shake = 0, old = 0, slow = 0, sight = null, wait = [];
     const bags = {}, me = { tail: 0, comb: 0, combV: 0, feet: 0, sq: 0, lean: 0, blink: 0, blinkAt: 2, beak: 0, wear: 0, idle: 0, act: '', actT: 0 };      // what moves on him
+    let trail = ''; const shape = () => { trail = E.trail ? E.trail() : ''; };
     let tune = [], noteI = 0, nod = 0, level = 0, extra = 4;
 
     /* ---------------------------------------------------------------- painting, once per screen size */
@@ -847,7 +873,7 @@ window.SPFlightMore = X => {
       const band = (bod, head, k, neck) => { const h = 560 * k, w = 280 * k, r = [make(w, h, x => x.drawImage(img[bod], 0, 0, w, h), .8), make(w, h, x => x.drawImage(img[head], 0, 0, w, h), .8)]; r.neck = neck; return r; };
       const lip = (hi, lo) => make(70, 8, x => { box(x, 0, 0, 70, 8, 2.5, '#0d0424'); box(x, 1.2, 1.2, 67.6, 5.6, 1.8, hi ? hi : chrome(x, 0, 7)); if (lo) { x.fillStyle = lo; x.fillRect(1.2, 5, 67.6, 1.8); } });
       art = { lip, fe: FEATHER.map(p => cut(p, 1)), comb: cut(COMB, 1), legs: cut(LEGS, 1), body: cut(NOTBODY, 0),
-        vane: make(20, 20, x => { x.translate(10, 10); vane(x); }), paper: make(20, 20, x => { box(x, 4, 2, 13, 16, 1, '#fffdf0', '#0a1a24', 1); x.fillStyle = 'rgba(18,58,76,.5)'; for (let i = 0; i < 4; i++) x.fillRect(6, 5 + i * 3, 9 - i % 2 * 3, 1.2); }), stick: make(20, 20, x => box(x, 1, 8, 18, 5, 1, '#f0d9a4', '#2a1020', 1.2)),
+        gas: Object.fromEntries(Object.keys(GAS).map(k => [k, make(40, 40, GAS[k])])), here: make(116, 24, x => { box(x, 1.5, 1.5, 113, 21, 3, '#ffd23f', '#1a0626', 2); x.textAlign = 'center'; write(x, t.here, 58, 16.5, 12, BIG, '#1a0626', 104); }), vane: make(20, 20, x => { x.translate(10, 10); vane(x); }), paper: make(20, 20, x => { box(x, 4, 2, 13, 16, 1, '#fffdf0', '#0a1a24', 1); x.fillStyle = 'rgba(18,58,76,.5)'; for (let i = 0; i < 4; i++) x.fillRect(6, 5 + i * 3, 9 - i % 2 * 3, 1.2); }), stick: make(20, 20, x => box(x, 1, 8, 18, 5, 1, '#f0d9a4', '#2a1020', 1.2)),
         sign: t.signs.map(str => make(84, 74, x => { x.fillStyle = '#c98a4a'; box(x, 39, 38, 6, 35, 0, '#c98a4a', '#1a0626', 1.8); box(x, 3, 3, 78, 38, 4, '#fffaf0', '#1a0626', 2.4); x.textAlign = 'center'; if (str) write(x, str, 42, 22 + (str.length < 3 ? 10.5 : 7), str.length < 3 ? 30 : 21, BIG, '#1a0626', 68); })),
         hat: make(20, 20, x => X.foil(x, 1, 1, 18)), foil: make(34, 34, x => X.foil(x, 1, 1, 32)), bun: make(34, 34, x => { x.translate(17, 17); BUN[fika(new Date())](x, 30); }), halo: make(70, 70, x => X.glow(x, 35, 35, 34, '255,255,255', .42)),
         card: make(40, 34, x => { x.translate(20, 17); x.rotate(-.1); box(x, -17, -12, 34, 24, 2, '#fffdf0', '#1a0626', 1.6); x.fillStyle = '#ff8c6a'; x.fillRect(-14, -9, 17, 18); x.fillStyle = '#3f5aa8'; x.fillRect(-14, 1, 17, 8); x.fillStyle = '#7a4a34'; x.fillRect(-14, 1, 12, 2.2); x.fillStyle = '#c4106c'; x.fillRect(9, -8, 5, 6); x.fillStyle = 'rgba(26,6,38,.5)'; for (let i = 0; i < 3; i++) x.fillRect(6, 2 + i * 3, 8, 1); }),
@@ -876,7 +902,10 @@ window.SPFlightMore = X => {
       const r = host.getBoundingClientRect(); if (!r.width || !r.height) return; const w0 = r.width, h0 = r.height;
       // Everybody sees 240 ahead of him, from the narrowest phone to a computer: a wide screen shows a tall picture in the middle.
       const s1 = Math.max(Math.min(h0 / (SKY + GROUND), w0 / (film ? 349 : 304)), .2), vw = film ? 349 : Math.min(w0 / s1, 420), w = Math.round(vw * s1), d = Math.min(window.devicePixelRatio || 1, 2);
-      if (art && w === W && d === D && (h0 === H || film)) return; S = s1; W = w; H = h0; D = d; VW = vw; BX = VW - AHEAD; if (film) H = Math.round((SKY + GROUND) * S); top = H / S - SKY - GROUND;
+      if (art && w === W && d === D && (h0 === H || film)) return;
+      // Only the height has changed, as when a phone hides its address bar: nothing has to be painted again, and the flight is not disturbed.
+      if (art && w === W && d === D && Math.abs(s1 - S) < 1e-6) { H = h0; top = H / S - SKY - GROUND; cv.height = Math.round(H * D); cv.style.height = H + 'px'; draw(); return; }
+      S = s1; W = w; H = h0; D = d; VW = vw; BX = VW - AHEAD; if (film) H = Math.round((SKY + GROUND) * S); top = H / S - SKY - GROUND;
       cv.width = Math.round(W * D); cv.height = Math.round(H * D); cv.style.width = W + 'px'; cv.style.height = H + 'px'; build(); if (E.sized) E.sized(W);
     }
 
@@ -889,19 +918,33 @@ window.SPFlightMore = X => {
     const later = (secs, f) => wait.push({ at: T0 + secs, f, flight: flights });
     function fresh() {
       if (film) { rand = C.rng(312); Object.keys(bags).forEach(k => delete bags[k]); }
-      s = C.flight(film ? 312 : day || Q.seed || seed, C.P, { from, card: !day && !film && E.card ? E.card() : -1 }); seed = (seed * 16807 + 11) % 2147483647; was = day ? E.dayBest() : best; news = []; crowed = false; bits = []; notes = []; pop = 0; ban = null; body = null; hold = 0; noteI = 0; me.lean = 0; me.feet = 0; me.act = ''; shake = 0; slow = 0; sight = null; now = s.k; doorT = T0; me.jet = 0; if (art) want(true);
+      if (day && E.today) day = E.today();      // after midnight there is another one
+      aff = null; s = C.flight(film ? 312 : day || Q.seed || seed, C.P, { from, card: !day && !film && E.card ? E.card() : -1 }); seed = (seed * 16807 + 11) % 2147483647; was = day ? E.dayBest() : best; news = []; crowed = false; bits = []; notes = []; pop = 0; ban = null; me.kind = ''; body = null; hold = 0; noteI = 0; me.lean = 0; me.feet = 0; me.act = ''; shake = 0; slow = 0; sight = null; now = s.k; doorT = T0; me.jet = 0; shape(); if (art) want(true);
       tune = window.SPSound ? SPSound._parse(SPSound._tunes[TUNES[film ? 0 : (Math.floor(Date.now() / 864e5) + flights) % TUNES.length]][3]).notes : [];
     }
     function flap() {
       s.flap(); me.tail = 1; me.sq = 1; me.combV -= 9; me.beak = Math.max(me.beak, .12);
-      if (!calm) for (let i = 0; i < 3; i++) bits.push({ k: 'puff', x: s.x - 16 - rand() * 6, y: s.y + 6, vx: -30 - rand() * 60, vy: 40 + rand() * 60, t: .34, d: .34, r: 2 + rand() * 2.5 });
+      gas(s.x - 13, s.y + 9, me.kind === 'big' ? 6 : me.kind === 'bun' ? 4 : 3, me.kind === 'big' ? 1.5 : 1); touch(); tell('flap', me.kind);
+      if (me.kind === 'big' && !ban && T0 - excAt > 25 && rand() < .6) { excAt = T0; say('', t.exc[deal('exc', t.exc.length)], 3.4, true); soon('flySay', now); }
+    }
+    // What drives him. Officially it is the tail. Now and then there is a larger one, never two close together; after a bun they are rounder, and under a foil box they are heard from inside it.
+    const kind = () => { puffs++; if (puffs - bigAt > 9 && rand() < .09) { bigAt = puffs; return 'big'; } return slow > 0 ? 'bun' : s.worn ? 'box' : ROUTE[s.k].float ? 'far' : ''; };
+    function gas(x, y, n, z) {
+      const cold = places[now].id === 'kiruna', far = !!ROUTE[now].float; if (calm) n = 1;
+      for (let i = 0; i < n; i++) { const d = (far ? 1.25 : .62) * (z > 1 ? 1.35 : 1) * (.85 + rand() * .3); bits.push({ k: 'gas', cold, x: x - i * 5 - rand() * 4, y: y + i * 3 + (rand() - .5) * 8, vx: calm ? 0 : 45 - rand() * 75, vy: calm ? 0 : far ? (rand() - .5) * 40 : 10 + rand() * 62, t: d, d, r: (6 + rand() * 4) * z, a: rand() * 6 }); }
+    }
+    // Some things in a place notice, if he is close enough. Each of them once in a flight.
+    function touch() {
+      const pl = places[now], q = pl.aff; if (!q || aff || s.aff === now) return; const d = s.doors.find(d => d.k === now && d.in), base = d ? d.x : -BX, wx = (((BX + (s.x - BX - base) * BACK + (pl.shift || 0)) % pl.tw) + pl.tw) % pl.tw;
+      if (q.high ? s.y > q.high : q.x - wx < 10 || q.x - wx > 130 || Math.abs(q.y - s.y) > q.r) return;      // it is a little ahead of him, so that it is seen 
+      s.aff = now; aff = { k: now, t: 0 }; soon(q.snd); tell('aff', { id: pl.id === 'again' ? 'studio' : pl.id, d: q.d });
     }
     // The finger is answered here, at once: the sound starts now, and the flap goes into the step that belongs to this moment.
     function press(at) {
-      if (mode === 'dead') { if (T0 - deadT < .32) return; old = calm ? 0 : .16; flights++; fresh(); mode = 'fly'; room(true); ahead(); tell('flight', { from, day }); }
-      else if (mode === 'ready') { mode = 'fly'; flights++; me.act = ''; snd('cluck'); ahead(); tell('flight', { from, day }); }
+      if (mode === 'dead') { if (T0 - deadT < AGAIN) return; old = calm ? 0 : .16; flights++; fresh(); mode = 'fly'; room(true); ahead(); tell('flight', { from, day }); }
+      else if (mode === 'ready') { mode = 'fly'; flights++; me.act = ''; room(true); snd('cluck'); ahead(); tell('flight', { from, day }); }
       else if (mode === 'pause') { mode = 'fly'; last = 0; room(true); }
-      snd('flyFlap'); taps.push(at || 0);
+      me.kind = kind(); snd('flyFlap', me.kind); taps.push(at || 0);
     }
     function passed() {
       const g = s.last, i = noteI++ % Math.max(1, tune.length), n = tune[i], gap = i === GAP, pl = places[g.k], since = g.n - ROUTE[g.k].at; pop = 1; level = 1; nod = 1;
@@ -924,10 +967,14 @@ window.SPFlightMore = X => {
       pl.bang.forEach(([a, n, x]) => later(a, () => soon(n, x)));
       body = { x: s.x, y: s.y, vx: g && d.face ? -70 : 0, vy: d.by === 'over' ? 60 : -190, r: me.lean, vr: d.by === 'over' ? 4 : -7, down: false }; const b = { ...body }; let to = 0; for (let i = 0; i < 400; i++) { to = fall(b); if (b.vy > 0 && b.y >= to) break; } body.low = to < 290; body.to = to; burst(7);
       const isBest = !from && s.score > was && s.score > 0; if (!from && !day && s.score > best) { best = s.score; E.set('best', best); }
-      const n = s.score - s.from; sign = deal('sign', 4); line = s.score ? pl.lines[deal('line' + now, pl.lines.length)] : t.zero[Math.floor(rand() * 2)]; body.best = isBest; live.textContent = t.said(n, line);
+      const n = s.score - s.from; sign = deal('sign', 4); line = s.score ? deal('report', 3) ? pl.lines[deal('line' + now, pl.lines.length)] : report() : t.zero[Math.floor(rand() * 2)]; body.best = isBest; const next = ROUTE.find(q => q.at > s.score), left = next ? next.at - s.score : 99;
+      body.tag = from ? t.drill : isBest && was > 0 ? (day ? t.day + '. ' : '') + t.newBest : day ? `${t.day}. ${t.best} ${Math.max(was, s.score)}` : left < 5 ? t.near(left, places[C.placeAt(next.at)].name) : isBest ? t.newBest : `${t.best} ${best}`; live.textContent = t.said(n, line);
       later(.24, () => { snd('flySign'); if (isBest && !crowed) { crowed = true; me.beak = 1.1; later(.42, () => snd('crow')); } });
-      snd('flyRoom', false); ban = null; const more = E.on && E.on('end', { score: s.score, from, day, n, k: now, low: to > SKY - 40, best: isBest }); if (more) news.unshift(...more); if (film) later(4.5, () => { flights++; fresh(); mode = 'fly'; room(true); });
+      if (rand() < .4) later(1.9, () => { if (!body || !body.down) return; gas(body.x - 13, body.y + 9, 2, .7); snd('flyAfter'); me.tail = .5; });
+      snd('flyRoom', false); ban = null; const more = E.on && E.on('end', { score: s.score, from, day, n, k: now, low: to > SKY - 40, best: isBest, flaps: s.flaps }); if (more) news.unshift(...more); if (film) later(4.5, () => { flights++; fresh(); mode = 'fly'; room(true); });
     }
+    // The Institute reads the weather after some of the flights. It is about him.
+    const report = () => { const n = s.flaps, k = [10, 25, 50, 100, 200].findIndex(q => n < q); return `${t.air}: ${n} ${t.puffs}, ${t.force[k < 0 ? 5 : k]}. ${t.sky[deal('sky', t.sky.length)]}`; };
     function burst(n) { if (calm) return; const kinds = places[now].bits; for (let i = 0; i < n; i++) bits.push({ k: kinds[i % kinds.length], x: s.x + (rand() - .5) * 16, y: s.y + (rand() - .5) * 16, vx: (rand() - .5) * 190, vy: -60 - rand() * 130, t: 2.2, d: 2.2, r: rand() * 6 }); }
     function happened(ev) {
       if (ev !== 'gate' && ev !== 'hit') tell(ev, { place: ROUTE[s.k].id, from });
@@ -945,7 +992,7 @@ window.SPFlightMore = X => {
       return land;
     }
     function step() {
-      T0 += DT; if (wait.length) { const due = wait.filter(w => w.at <= T0); if (due.length) { wait = wait.filter(w => w.at > T0); due.forEach(w => { if (w.flight === flights) w.f(); }); } }
+      T0 += DT; if (aff && (aff.t += DT) > 3.2) aff = null; if (wait.length) { const due = wait.filter(w => w.at <= T0); if (due.length) { wait = wait.filter(w => w.at > T0); due.forEach(w => { if (w.flight === flights) w.f(); }); } }
       if (hold > 0) { hold -= DT; return; }
       if (mode === 'fly') {
         slow = Math.max(0, slow - DT * 1.6); const ev = s.step(); if (ev) happened(ev); if (mode !== 'fly') return;
@@ -973,7 +1020,7 @@ window.SPFlightMore = X => {
       if (body && body.down) body.r += ((T0 - body.at > 2.2 ? -.2 : 0) - body.r) * DT * (T0 - body.at > 2.2 ? 4 : 16);                 // after a while he looks up at his own sign
       me.blinkAt -= DT; if (me.blinkAt < 0) { me.blink = .13; me.blinkAt = 1.6 + rand() * 3; } me.blink = Math.max(0, me.blink - DT);
       pop = Math.max(0, pop - DT * 4.5); level += ((mode === 'fly' ? .22 : .04) - level) * DT * 5; nod = Math.max(0, nod - DT * 2); shake = Math.max(0, shake - DT * 5); if (ban && (ban.t -= DT) <= 0) ban = null; old = Math.max(0, old - DT);
-      for (const b of bits) { b.t -= DT; if (b.k === 'puff') { b.x += b.vx * DT; b.y += b.vy * DT; } else if (b.k === 'hat' || b.k === 'stick') { b.vy += 760 * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.r += 9 * DT; if (b.y > SKY - 6 && b.vy > 0) { b.y = SKY - 6; b.vy *= -.45; b.vx *= .6; } } else { b.vx *= .985; b.vy = Math.min(46, b.vy + 260 * DT); b.x += (b.vx + Math.sin(b.t * 5 + b.r) * 26) * DT; b.y = Math.min(SKY - 2, b.y + b.vy * DT); } }
+      for (const b of bits) { b.t -= DT; if (b.k === 'puff') { b.x += b.vx * DT; b.y += b.vy * DT; } else if (b.k === 'gas') { b.vx *= .985; b.vy = b.cold && b.t < b.d * .55 ? b.vy + 700 * DT : b.vy * .97; b.x += b.vx * DT; b.y = Math.min(SKY - 3, b.y + b.vy * DT); } else if (b.k === 'hat' || b.k === 'stick') { b.vy += 760 * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.r += 9 * DT; if (b.y > SKY - 6 && b.vy > 0) { b.y = SKY - 6; b.vy *= -.45; b.vx *= .6; } } else { b.vx *= .985; b.vy = Math.min(46, b.vy + 260 * DT); b.x += (b.vx + Math.sin(b.t * 5 + b.r) * 26) * DT; b.y = Math.min(SKY - 2, b.y + b.vy * DT); } }
       for (const n of notes) { n.t -= DT; if (n.k === 'spark') { n.x = s.x; n.y = s.y; } else { n.y -= 46 * DT; n.x += (mode === 'fly' ? 118 : 0) * DT; } }
       if (bits.length && bits.some(b => b.t <= 0)) bits = bits.filter(b => b.t > 0); if (notes.length && notes.some(n => n.t <= 0)) notes = notes.filter(b => b.t > 0);
     }
@@ -992,7 +1039,7 @@ window.SPFlightMore = X => {
         for (let i = Math.floor((off + q.a) / p.tw); i * p.tw - off < q.b; i++) {
           const L = i * p.tw - off, sx = Math.max(0, q.a - L), sw = Math.min(p.tw - sx, q.b - L - sx + 1), k = a.wall.width / p.tw; if (sw <= 0) continue;
           c.drawImage(a.wall, sx * k, 0, sw * k, a.wall.height, L + sx, 0, sw, SKY); c.save(); c.translate(L, 0);
-          p.live(c, { art: a.art, egg: art.egg, t: tt, i, put, man, nod, level, on: (x, w) => L + x + w > q.a && L + x < q.b, at: x => (L + x) / VW, hx: BX - L, hy: body ? body.y : s.y, moved: sight && sight.k === q.k && sight.d.move && sight.on && sight.d.move(sight.t) });
+          const af = aff && aff.k === q.k ? aff.t : -1; p.live(c, { aff: af, art: a.art, egg: art.egg, t: tt, i, put, man, nod, level, on: (x, w) => L + x + w > q.a && L + x < q.b, at: x => (L + x) / VW, hx: BX - L, hy: body ? body.y : s.y, moved: sight && sight.k === q.k && sight.d.move && sight.on && sight.d.move(sight.t) });
           if (sight && !sight.on && sight.k === q.k && sight.d.near && L + sight.d.near > VW * .4 && L + sight.d.near < VW * .8) sight.on = true;
           c.restore();
         }
@@ -1004,8 +1051,9 @@ window.SPFlightMore = X => {
         if (cut) c.restore();
       }
     }
+    let here = -1e3;
     function stacks(ox) {
-      const w = C.P.w;
+      const w = C.P.w; here = -1e3;
       for (const g of s.gates) {
         const gx = g.x - ox; if (gx > VW + 6) break; if (gx < -w - 10) continue; const p = places[g.k], A = at(g.k), uh = p.uh, a = g.hit ? T0 - g.hit : 9, jig = a < .7 && !calm ? Math.sin(a * 46) * Math.exp(-a * 7) * 5 : 0, lean = g.hit ? 1 - Math.exp(-a * 12) : 0, m = s.mid(g), hi = m - g.g / 2, lo = m + g.g / 2, open = s.open(g), n = A.units.length;
         const piece = (im, y, my, r, flip, sx) => { c.save(); c.translate(gx + w / 2 + jig * my + (sx === undefined ? 0 : w / 2 * (1 - sx)), y + uh / 2); if (r) c.rotate(r); c.scale(sx === undefined ? 1 : sx, flip ? -1 : 1); c.drawImage(im, -w / 2, -uh / 2, w, uh); c.restore(); };
@@ -1016,6 +1064,8 @@ window.SPFlightMore = X => {
         const lw = 70 * (A.wing ? sx : 1); put(A.lip, gx - 3 + 70 - lw + (g.side === 'over' ? jig : 0), hi - 8, lw, 8); put(A.lip, gx - 3 + 70 - lw + (g.side === 'under' ? jig + lean * 4 : 0), lo, lw, 8);
         if (g.sh && g.told && !g.done) { const q = T0 - g.told, r = calm ? 0 : Math.sin(q * 22) * .5 * Math.exp(-q * 1.4); c.save(); c.translate(gx + w / 2, hi - 46); c.rotate(r); X.path(c, [[-13, 12], [-9, -4], [0, -13], [9, -4], [13, 12]], '#ffd23f', '#1a0626', 2.2); X.dot(c, 0, 14, 4, '#1a0626'); c.restore(); }
       }
+      // Where his best flight ended, written on the floor. It is not in the way of anything.
+      if (was > 0 && !from) { const g = s.gates.find(q => q.n === was); if (g && g.x0 - ox < VW + 140 && g.x0 - ox > -80) here = g.x0 - ox - 26; }
       // What he stands on before he leaves.
       const x = -ox - 32; if (x > -70) { const A = art.stand; for (let u = 275, i = 0; u < SKY; u += 64, i++) put(A[i % 3], x, u, 64, 64); }
     }
@@ -1049,12 +1099,14 @@ window.SPFlightMore = X => {
       if (slow > 0) { c.fillStyle = `rgba(255,170,70,${(.13 * Math.min(1, slow)).toFixed(3)})`; c.fillRect(-9, -top, VW + 18, SKY + top); }
       stacks(ox);
       for (const q of P) { const A = at(q.k), tile = (im, w, y) => { for (let x = -(((ox - q.base) % w + w) % w) + Math.floor(q.a / w) * w; x < q.b; x += w) { const a = Math.max(x, q.a), b = Math.min(x + w, q.b); if (b > a) c.drawImage(im, (a - x) / im.w * im.width, 0, (b - a) / im.w * im.width, im.height, a, y, b - a + .7, im.h); } }; tile(A.top, 240, 0); if (top > 0) { c.fillStyle = places[q.k].cap; c.fillRect(q.a - (q.a ? 0 : 9), -top - 9, q.b - q.a + 18, top + 9.5); } tile(A.floor, places[q.k].fw, SKY); if (places[q.k].front) places[q.k].front(c, { d0: q.base - ox, d1: q.x1 === undefined ? 1e6 : q.x1 - ox, VW, hx: s.x - ox, t: calm ? 0 : T0, art: A.art, man, put, nod, calm }); }
+      if (here > -900 && mode !== 'dead') put(art.here, here, SKY + 18);
       const px = body ? body.x : s.x, py = body ? body.y : mode === 'ready' ? 250 : s.y; c.fillStyle = `rgba(4,0,16,${clamp((py - 120) / 900, .06, .42).toFixed(2)})`; c.beginPath(); c.ellipse(px - ox, SKY + 7, 12 + py / 40, 3.5, 0, 0, 7); c.fill();
       for (const q of s.picks) if (!q.gone && !(q.what === 'box' && s.worn) && q.x - ox < VW + 40) { const b = calm ? 0 : Math.sin(T0 * 3.4) * 5; c.save(); c.translate(q.x - ox, q.y + b); put(art.halo, -35, -35); c.rotate(calm ? 0 : Math.sin(T0 * 2.1) * .12); put(art[q.what === 'box' ? 'foil' : q.what], q.what === 'card' ? -20 : -17, -17); c.restore(); }
-      for (const b of bits) { if (b.k === 'puff') { X.dot(c, b.x - ox, b.y, b.r * (1.7 - b.t / b.d), `rgba(226,218,255,${(b.t / b.d * .55).toFixed(2)})`); } else { c.save(); c.globalAlpha = Math.min(1, b.t * 2); c.translate(b.x - ox, b.y); c.rotate(b.k === 'hat' || b.k === 'stick' ? b.r : b.r + Math.sin(b.t * 5 + b.r) * .8); put(art[b.k], -10, -10); c.restore(); } }
+      for (const b of bits) { if (b.k === 'gas') { const q = 1 - b.t / b.d, ice = b.cold && q > .45, r = ice ? 5 : b.r * (1 + q * 1.5); c.globalAlpha = ice ? Math.min(1, b.t / b.d * 3) : .85 * Math.min(1, q * 9) * (1 - q * q); c.save(); c.translate(b.x - ox, b.y); if (ice || trail === 'sq' || trail === 'box') c.rotate(ice ? b.a : Math.sin(b.a + T0 * 2) * .3); put(art.gas[ice ? 'ice' : trail] || art.gas[''], -r, -r, r * 2, r * 2); c.restore(); c.globalAlpha = 1; } else if (b.k === 'puff') { X.dot(c, b.x - ox, b.y, b.r * (1.7 - b.t / b.d), `rgba(226,218,255,${(b.t / b.d * .55).toFixed(2)})`); } else { c.save(); c.globalAlpha = Math.min(1, b.t * 2); c.translate(b.x - ox, b.y); c.rotate(b.k === 'hat' || b.k === 'stick' ? b.r : b.r + Math.sin(b.t * 5 + b.r) * .8); put(art[b.k], -10, -10); c.restore(); } }
       for (const n of notes) glyph(n, ox);
       tuppen(px - ox, py, body ? body.r : me.lean, mode === 'fly' && s.grace > 0);
       c.textAlign = 'center'; if (mode === 'ready') { if (on) { const p = calm ? 1 : 1 + Math.sin(T0 * 5) * .04; c.save(); c.translate(VW / 2, 172); c.scale(p, p); X.write(c, t.tap, 0, 0, 34, X.BIG, '#fff', 0, 7); c.restore(); } } else score(px - ox, py);
+      if (mode === 'pause' && on) X.write(c, t.tap, VW / 2, 172, 34, X.BIG, '#fff', 0, 7);
       if (slow > 0) { c.fillStyle = '#ffd23f'; c.fillRect(0, SKY, VW * slow / 5, 3.5); }
       if (ban && mode !== 'dead') said();
       if (old > 0) { c.fillStyle = `rgba(13,4,36,${(old / .16 * .85).toFixed(2)})`; c.fillRect(-9, -top - 9, VW + 18, SKY + GROUND + top + 18); }
@@ -1074,8 +1126,8 @@ window.SPFlightMore = X => {
       const m = VW / 2, a = mode === 'dead' ? T0 - deadT : 0, { write, BIG, TXT } = X;
       if (mode !== 'dead' || a < .2) { const p = 1 + (calm ? 0 : pop * .28); c.save(); c.translate(m, 68); c.scale(p, p); write(c, String(s.score), 0, 0, 46, BIG, s.last && s.last.mid && pop > 0 ? '#9df3ff' : '#fff', 0, 8); c.restore(); return; }
       const k = ease(clamp((a - .2) / .22, 0, 1)), w = Math.min(286, VW - 20), y = body.low ? body.to + 36 + (1 - k) * 30 : 60 - (1 - k) * 30, fz = Math.max(15, 14.5 / S), small = Math.max(14.5, 14 / S); c.globalAlpha = k; c.font = TXT.replace('%', fz); const L = fold(c, line, w - 18), N = news.length ? fold(c, `${t.folder}: ${news.slice(0, 2).join(', ')}${news.length > 2 ? ' +' + (news.length - 2) : ''}`, w - 18) : [], more = (L.length + N.length - 1) * fz * 1.2;
-      X.box(c, m - w / 2, y, w, 134 + more, 14, 'rgba(13,4,36,.86)', body.best ? '#ffd23f' : 'rgba(255,92,178,.75)', 2); write(c, String(s.score), m, y + 53, 52, BIG, '#fff'); write(c, day ? t.day : from ? t.drill : body.best ? t.newBest : `${t.best} ${best}`, m, y + 74, small, BIG, '#ffd23f', w - 20);
-      L.forEach((q, i) => write(c, q, m, y + 97 + i * fz * 1.2, fz, TXT, '#f3eefe', w - 14)); N.forEach((q, i) => write(c, q, m, y + 97 + (L.length + i) * fz * 1.2, fz, TXT, '#ffd23f', w - 14)); c.globalAlpha = k * (a > .32 ? 1 : .3); write(c, t.again, m, y + 121 + more, small, BIG, '#7feaff', w - 20); c.globalAlpha = 1;
+      X.box(c, m - w / 2, y, w, 134 + more, 14, 'rgba(13,4,36,.86)', body.best ? '#ffd23f' : 'rgba(255,92,178,.75)', 2); write(c, String(s.score), m, y + 53, 52, BIG, '#fff'); write(c, body.tag, m, y + 74, small, BIG, '#ffd23f', w - 20);
+      L.forEach((q, i) => write(c, q, m, y + 97 + i * fz * 1.2, fz, TXT, '#f3eefe', w - 14)); N.forEach((q, i) => write(c, q, m, y + 97 + (L.length + i) * fz * 1.2, fz, TXT, '#ffd23f', w - 14)); c.globalAlpha = k * (a > AGAIN ? 1 : .3); write(c, t.again, m, y + 121 + more, small, BIG, '#7feaff', w - 20); c.globalAlpha = 1;
       // The sign. He has had it with him the whole time.
       const q = clamp((a - .24) / .2, 0, 1), r = calm ? q : q < 1 ? ease(q) * 1.12 : 1 + .12 * Math.exp(-(a - .44) * 9); if (q > 0) { c.save(); c.translate(clamp(px - 4, 46, VW - 46), py - 12); c.rotate(calm ? -.05 : -.05 + Math.sin(a * 3.2) * .05 * Math.exp(-a * .4) + (body.down ? 0 : .1)); c.scale(r, r); put(art.sign[sign], -42, -74); c.restore(); tuppen(px, py, body.r); }
     }
@@ -1084,7 +1136,7 @@ window.SPFlightMore = X => {
       if (!last) last = at; let d = (at - last) / 1000; last = at; if (d < 0) d = 0; if (d > 1 && mode === 'fly') { pause(); d = 0; } d = Math.min(d, .1);
       if (mode === 'pause' && !taps.length) { if (jobs.length) jobs.shift().f(); draw(); return; }
       acc += mode === 'fly' && slow > 0 ? d * .625 : d; let left = Math.floor(acc / DT + 1e-6); acc -= left * DT;        // after a bun everything takes its time
-      while (left > 0) { const when = at - (left - 1) * DT * 1000 - acc * 1000; if (taps.length && taps[0] <= when) { taps.shift(); if (mode === 'fly') flap(); } if (film && mode === 'fly' && s.score < film.stop && C.pilot(s)) flap(); step(); left--; }
+      while (left > 0) { const when = at - (left - 1) * DT * 1000 - acc * 1000; if (taps.length && taps[0] <= when) { taps.shift(); if (mode === 'fly') flap(); } if (film && mode === 'fly' && s.score < film.stop && C.pilot(s)) { me.kind = kind(); snd('flyFlap', me.kind); flap(); } step(); left--; }
       while (taps.length) { taps.shift(); if (mode === 'fly') flap(); }
       // One piece of the next place at a time, and only while there is nothing close in front of him.
       if (jobs.length && (mode !== 'fly' || !(tick++ % 5))) { const g = s.gates.find(q => !q.done); if (mode !== 'fly' || !g || g.x - s.x > 80) jobs.shift().f(); }
@@ -1095,6 +1147,11 @@ window.SPFlightMore = X => {
     function thumb(d, cv2) {
       const [x0, y0, z] = d.at, w = cv2.width, x = cv2.getContext('2d'), old = c, k = w / z, p = places[d.k], mk = (a, b, f) => { const o = document.createElement('canvas'); o.width = Math.ceil(a * k); o.height = Math.ceil(b * k); const q = o.getContext('2d'); q.scale(k, k); f(q); o.w = a; o.h = b; return o; }, A = shelf[d.k] = shelf[d.k] || { art: p.art(mk), wing: p.wing && mk(64, p.uh, p.wing) };
       x.save(); x.fillStyle = X.lin(x, 0, w, '#3b1f86', '#1a0a48'); x.fillRect(0, 0, w, w); x.scale(k, k); x.translate(-x0, -y0); const P = { art: A.art, wing: A.wing, egg: art.egg, put: (a, X0, Y, W1, H1) => x.drawImage(a, X0, Y, W1 || a.w, H1 || a.h), vane, man: (who, X0, tl, h, lift) => { c = x; try { man(who, X0, tl, h, lift); } finally { c = old; } } }; (d.thumb || ((q, a) => d.draw(q, d.when || 1.8, a)))(x, P); x.restore();
+    }
+    // Whoever goes home in the middle of a flight keeps what was flown.
+    function leave() {
+      if (film || !(mode === 'fly' || mode === 'pause') || !(s.score > s.from)) return; const isBest = !from && s.score > was; mode = 'left'; if (!from && !day && s.score > best) { best = s.score; E.set('best', best); }
+      if (E.on) E.on('end', { score: s.score, from, day, n: s.score - s.from, k: now, low: true, best: isBest, left: true, flaps: s.flaps });
     }
     function pause() { if (mode !== 'fly') return false; mode = 'pause'; taps = []; snd('flyRoom', false); if (E.onPause) E.onPause(); return true; }
 
@@ -1107,8 +1164,8 @@ window.SPFlightMore = X => {
       i.src = src; });
     const ready = Promise.all([...Object.keys(E.img).map(async k => { img[k] = await load(E.img[k]); }), ...['italic 900 20px Montserrat', '500 16px Jost'].map(f => document.fonts ? document.fonts.load(f, 'Åaö').catch(() => 0) : 0)]).then(() => { X = SPFlightPlaces({ img, sv }); places = X.places; fresh(); size(); mode = film ? 'fly' : 'ready'; ro.observe(host); raf = requestAnimationFrame(frame); });
     return {
-      ready, pause, room, go(n, d) { from = n || 0; day = d || 0; fresh(); mode = 'ready'; taps = []; me.idle = 2; }, get day() { return day; }, wear, thumb,
-      stop() { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); snd('flyRoom', false); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', quiet); removeEventListener('blur', blur); removeEventListener('pagehide', blur); host.innerHTML = ''; },
+      ready, pause, room, go(n, d) { leave(); flights++; from = n || 0; day = d || 0; fresh(); mode = 'ready'; taps = []; me.idle = 2; }, get day() { return day; }, wear, thumb, shape, gas: (cv2, k) => { const x = cv2.getContext('2d'); x.clearRect(0, 0, cv2.width, cv2.height); x.save(); x.scale(cv2.width / 40, cv2.height / 40); (GAS[k] || GAS[''])(x); x.restore(); },
+      stop() { leave(); stopped = true; cancelAnimationFrame(raf); ro.disconnect(); snd('flyRoom', false); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', quiet); removeEventListener('blur', blur); removeEventListener('pagehide', blur); host.innerHTML = ''; },
       get mode() { return mode; }, get s() { return s; }, get from() { return from; }, get places() { return places; }, get sight() { return sight; }, get all() { return [...places.flatMap((p, k) => p.seen.map(d => ({ ...d, k, place: p.name }))), ...X.anywhere.map(d => ({ ...d, k: 1, place: sv ? 'Var som helst' : 'Anywhere' }))]; }, get jobs() { return jobs.length; }, get pic() { return img; }, src: E.img.roo, get view() { return { S, W, H, VW, BX, top, D }; }, _press: press,
       _set(o) { if ('sign' in o) sign = o.sign; if ('line' in o) line = o.line; if ('slow' in o) slow = o.slow; if (o.sight) { const all = [...places.flatMap(p => p.seen), ...X.anywhere], d = all.find(q => q.id === o.sight); sight = { d, t: o.t || 0, on: !d.near, k: now, wx: null }; } if (o.act) { me.act = o.act; me.actT = 0; } if (o.say) say(...o.say); }
     };
@@ -1135,28 +1192,73 @@ window.SPFlightMore = X => {
     { id: 'meet', n: 1, day: 1, t: ['Meet somebody who was not expected.', 'Möt någon som inte var väntad.'] }, { id: 'daily', n: 5, t: ['Pass five gates in today’s flight.', 'Passera fem grindar i dagens flygning.'] }, { id: 'two', n: 2, t: ['Fly through the middle of two gates in a row.', 'Flyg genom mitten på två grindar i rad.'] },
     { id: 'land', n: 1, t: ['End a flight standing on something other than the floor.', 'Avsluta en flygning stående på något annat än golvet.'] }, { id: 'nine', n: 9, t: ['Pass nine gates in one flight. Tuppen has asked for nine.', 'Passera nio grindar i samma flygning. Tuppen har bett om nio.'] }, { id: 'sum', n: 25, day: 1, t: ['Pass twenty-five gates today, all flights together.', 'Passera tjugofem grindar i dag, alla flygningar tillsammans.'] },
     { id: 'bump', n: 1, day: 1, t: ['Let a foil box take a bump for him.', 'Låt en folielåda ta en smäll åt honom.'] }];
-  // Eight medals. what: the record it is read from, and how much is needed. Their names and lines are in loyalty.js, with the others.
-  const MEDALS = [['out', 'far', 5, '5'], ['chord', 'far', 45, '♫'], ['moved', 'far', 100, '←'], ['down', 'far', 140, '↕\uFE0E'], ['jetty', 'far', 312, '312'], ['lagom', 'row', 5, '='], ['all', 'seen', 24, '24'], ['notyet', 'cards', 12, '✉\uFE0E']].map(([id, what, n, sign]) => {
+  // The Air Department. He is driven by air, so somebody has to keep an account of it. Thirty orders, three open at a time, and a new kind of weather for every third. Nothing here is lost, nothing runs out, and none of it touches the score.
+  // f: what it is read from (r: this flight, a: everything so far). at: only when a flight is over. The order they stand in is the order they are given; new ones go last.
+  const some = o => Object.keys(o || {}).length;
+  const ORDERS = [
+    ['p50', 50, (r, a) => a.p, 'Release fifty puffs, all flights together. They are being counted.', 'Släpp femtio puffar, alla flygningar tillsammans. De räknas.'],
+    ['g5', 5, r => r.g, 'Pass five gates in one flight. Leave the air as you found it.', 'Passera fem grindar i samma flygning. Lämna luften som du fann den.'],
+    ['a1', 1, (r, a) => some(a.aff), 'Fly close to something until it reacts.', 'Flyg nära något tills det reagerar.'],
+    ['m1', 1, r => r.mid, 'Fly through the middle of one gate. The middle is recommended.', 'Flyg genom mitten på en grind. Mitten rekommenderas.'],
+    ['t1', 1, r => r.top, 'Bump into the ceiling once. Say nothing about it.', 'Flyg in i taket en gång. Säg ingenting om det.'],
+    ['f8', 1, r => r.g === 8 && r.fl <= 30 ? 1 : 0, 'Pass eight gates on at most thirty puffs. Lagom is enough.', 'Passera åtta grindar på högst trettio puffar. Lagom räcker.'],
+    ['p200', 200, (r, a) => a.p, 'Two hundred puffs in all. A window has been ordered.', 'Tvåhundra puffar totalt. Ett fönster är beställt.'],
+    ['x5', 1, (r, a, e) => e && r.g === 5 ? 1 : 0, 'Stop after exactly five gates. Look as if you meant to.', 'Stanna efter precis fem grindar. Se ut som om det var meningen.'],
+    ['m2', 2, r => r.row, 'Fly through the middle of two gates in a row.', 'Flyg genom mitten på två grindar i rad.'],
+    ['b2', 2, (r, a) => a.big, 'Two of the larger kind. They cannot be planned, only released.', 'Två av den större sorten. De kan inte planeras, bara släppas.'],
+    ['g12', 12, r => r.g, 'Pass twelve gates in one flight. The Institute is after ten.', 'Passera tolv grindar i samma flygning. Institutet kommer efter tio.'],
+    ['w3', 3, r => r.box, 'Pass three gates with a foil box on. It is worse in there.', 'Passera tre grindar med en folielåda på. Det är värre där inne.'],
+    ['a2', 2, (r, a) => some(a.aff), 'Get a reaction in two different places.', 'Få en reaktion på två olika platser.'],
+    ['g100', 100, (r, a) => a.g, 'One hundred gates, all flights together.', 'Hundra grindar, alla flygningar tillsammans.'],
+    ['x9', 1, (r, a, e) => e && r.g === 9 ? 1 : 0, 'Stop after exactly nine gates. There is no reason. There is a form.', 'Stanna efter precis nio grindar. Det finns inget skäl. Det finns en blankett.'],
+    ['m4', 4, r => r.mid, 'Fly through the middle of four gates in one flight.', 'Flyg genom mitten på fyra grindar i samma flygning.'],
+    ['p500', 500, (r, a) => a.p, 'Five hundred puffs in all. The ventilation has written to thank him.', 'Femhundra puffar totalt. Ventilationen har skrivit och tackat.'],
+    ['l1', 1, (r, a, e) => e && r.land ? 1 : 0, 'End a flight on something other than the floor.', 'Avsluta en flygning på något annat än golvet.'],
+    ['f15', 1, r => r.g === 15 && r.fl <= 54 ? 1 : 0, 'Pass fifteen gates on at most fifty-four puffs. Save some for later.', 'Passera femton grindar på högst femtiofyra puffar. Spara lite till senare.'],
+    ['g25', 25, r => r.g, 'Pass twenty-five gates in one flight. Falun has been told to open a window.', 'Passera tjugofem grindar i samma flygning. Falun har ombetts öppna ett fönster.'],
+    ['a3', 3, (r, a) => some(a.aff), 'Get a reaction in three different places.', 'Få en reaktion på tre olika platser.'],
+    ['t4', 4, r => r.top, 'Four ceilings in one flight. Up there the air is used.', 'Fyra tak i samma flygning. Där uppe är luften begagnad.'],
+    ['b5', 5, (r, a) => a.b, 'Let five foil boxes take a bump for him, in all.', 'Låt fem folielådor ta en smäll åt honom, totalt.'],
+    ['b10', 10, (r, a) => a.big, 'Ten of the larger kind. It was the chair each time.', 'Tio av den större sorten. Det var stolen varje gång.'],
+    ['g300', 300, (r, a) => a.g, 'Three hundred gates, all flights together.', 'Trehundra grindar, alla flygningar tillsammans.'],
+    ['m8', 8, r => r.mid, 'Fly through the middle of eight gates in one flight.', 'Flyg genom mitten på åtta grindar i samma flygning.'],
+    ['p1500', 1500, (r, a) => a.p, 'Fifteen hundred puffs in all. This is now a climate matter.', 'Femtonhundra puffar totalt. Det här är nu en klimatfråga.'],
+    ['x17', 1, (r, a, e) => e && r.g === 17 ? 1 : 0, 'Stop after exactly seventeen gates. Somebody is standing there with a stamp.', 'Stanna efter precis sjutton grindar. Någon står där med en stämpel.'],
+    ['a4', 4, (r, a) => some(a.aff), 'Get a reaction in four different places.', 'Få en reaktion på fyra olika platser.'],
+    ['g45', 45, r => r.g, 'Reach the church in one flight. Please hold it in until then.', 'Nå kyrkan i en flygning. Håll dig gärna tills dess.']];
+  const WEATHER = [['Still air', 'Stiltje'], ['Draught', 'Drag'], ['Breath of air', 'Fläkt'], ['Breeze', 'Bris'], ['Fresh breeze', 'Frisk bris'], ['Near gale', 'Kuling'], ['Half a storm', 'Halv storm'], ['Storm', 'Storm'], ['Hurricane', 'Orkan'], ['Low pressure', 'Lågtryck'], ['Climate', 'Klimat']];
+  // What he leaves behind him can be chosen. rank: from which weather.
+  const TRAILS = [['', 0, 'Cloud', 'Moln'], ['sq', 1, 'Square', 'Fyrkant'], ['ring', 2, 'Ring', 'Ring'], ['heart', 4, 'Heart', 'Hjärta'], ['box', 6, 'Small box', 'Liten låda'], ['storm', 8, 'Thunder', 'Åska']];
+  // Ten medals. what: the record it is read from, and how much is needed. Their names and lines are in loyalty.js, with the others.
+  const MEDALS = [['out', 'far', 5, '5'], ['chord', 'far', 45, '♫'], ['moved', 'far', 100, '←'], ['down', 'far', 140, '↕\uFE0E'], ['jetty', 'far', 312, '312'], ['lagom', 'row', 5, '='], ['all', 'seen', 24, '24'], ['notyet', 'cards', 12, '✉\uFE0E'], ['air', 'orders', 30, '≈'], ['wind', 'aff', 10, '10']].map(([id, what, n, sign]) => {
     const m = (window.SPLoyal ? SPLoyal._all : []).find(q => q[0] === 'f-' + id) || ['', '', id, '', id, '', '', '']; return { id, what, n, sign, t: [m[2], m[4]], d: [m[3], m[5]], how: [m[6], m[7]].map(q => q.replace(/ (in Low-Flying Rooster|i Lågflygande tupp)/, '')) }; });
 
   function book(E) {
-    const sv = !!E.sv, i = sv ? 1 : 0, L = (a, b) => sv ? b : a, today = () => ymd(new Date()), B = () => ({ far: 0, row: 0, cards: 0, since: 1, stamps: [], daily: {}, err: {}, medals: {}, got: {}, ...E.get('book', {}) });
-    const save = b => E.set('book', b), stats = b => (b = b || B(), { far: b.far, row: b.row, cards: b.cards, seen: Object.keys(E.get('seen', {})).length, stamps: b.stamps.length }), errand = () => ERR[nr(today()) % ERR.length], WL = window.SPWear ? SPWear.list.filter(w => w.set === 'fly') : [];
-    const dayNo = () => { const d = today(); return (nr(d) * 7919 + 312) % 2147483647; }; let run = {}, fresh = [];
+    const sv = !!E.sv, i = sv ? 1 : 0, L = (a, b) => sv ? b : a, today = () => ymd(new Date()), B = () => ({ far: 0, row: 0, cards: 0, since: 1, stamps: [], daily: {}, err: {}, medals: {}, got: {}, ...E.get('book', {}) }), AIR = b => (b.air = { p: 0, g: 0, b: 0, big: 0, aff: {}, done: [], trail: '', ...(b.air || {}) }), rank = b => Math.min(10, Math.floor(AIR(b).done.length / 3));
+    const save = b => E.set('book', b), stats = b => (b = b || B(), { far: b.far, row: b.row, cards: b.cards, seen: Object.keys(E.get('seen', {})).length, stamps: b.stamps.length, orders: AIR(b).done.length, aff: some(b.air.aff) }), errand = () => ERR[nr(today()) % ERR.length], WL = window.SPWear ? SPWear.list.filter(w => w.set === 'fly') : [];
+    const dayNo = () => { const d = today(); return (nr(d) * 7919 + 312) % 2147483647; }; let run = { g: 0, fl: 0, mid: 0, row: 0, box: 0, top: 0 }, fresh = [];
+    const open3 = b => ORDERS.filter(o => !AIR(b).done.includes(o[0])).slice(0, 3);
+    // One order at a time is carried out, so that each is noticed. Answers with what the loudspeaker should say.
+    function orders(b, end) {
+      const a = AIR(b), o = open3(b).find(o => o[2](run, a, end) >= o[1]); if (!o) return ''; a.done.push(o[0]); run.o = 1; const n = a.done.length, up = n % 3 === 0, w = WEATHER[rank(b)][i], sh = up && TRAILS.find(q => q[1] === n / 3); setTimeout(() => snd(up ? 'flyMedal' : 'flyStamp'), 200);
+      if (up) fresh.push(L(`weather: ${w}`, `väder: ${w}`)); if (sh) fresh.push(L(`a new shape: ${sh[2].toLowerCase()}`, `en ny form: ${sh[3].toLowerCase()}`)); return up ? L(`Order ${n} of 30 carried out. New weather: ${w}.`, `Order ${n} av 30 utförd. Nytt väder: ${w}.`) : L(`Order ${n} of 30 carried out. The Air Department says thank you.`, `Order ${n} av 30 utförd. Luftavdelningen tackar.`);
+    }
     // Everything that happens in the air comes through here. Answers, at the end of a flight, with what is new in the folder.
     function on(ev, x) {
-      const b = B(), d = today(), e = errand(); if (b.err.d !== d) b.err = { d, n: 0 }; if (b.daily.d !== d) b.daily = { d, best: 0, n: 0 };
+      if (ev === 'flap') { run.fl++; run.p = (run.p || 0) + 1; if (x === 'big') run.big = (run.big || 0) + 1; return; }      // written down at the next gate, not while he is flapping
+      const b = B(), d = today(), e = errand(), a = AIR(b); let word = ''; if (run.p) { a.p += run.p; run.p = 0; } if (run.big) { a.big += run.big; run.big = 0; } if (b.err.d !== d) b.err = { d, n: 0 }; if (b.daily.d !== d) b.daily = { d, best: 0, n: 0 };
       const up = (id, to) => { if (e.id !== id || b.err.done) return; b.err.n = e.day ? b.err.n + (to || 1) : Math.max(b.err.n, to); if (b.err.n >= e.n) { b.err.n = e.n; b.err.done = 1; b.stamps.push(d); fresh.push(L('a stamp for today’s errand', 'en stämpel för dagens ärende')); setTimeout(() => snd('flyStamp'), 250); } };
-      if (ev === 'flight') { run = { mid: 0, row: 0, box: 0, top: 0, day: x.day }; fresh = []; if (x.day) b.daily.n++; b.since++; up('three'); }
-      else if (ev === 'gate') { run.row = x.mid ? run.row + 1 : 0; if (x.mid) up('mid3', ++run.mid); up('two', run.row); b.row = Math.max(b.row, run.row); if (x.worn) up('box5', ++run.box); up('sum'); if (x.day) { up('daily', x.score); if (x.score > b.daily.best) b.daily.best = x.score; } if (!x.from) b.far = Math.max(b.far, x.score); up('nine', x.score - x.from); }
-      else if (ev === 'top') up('top3', ++run.top); else if (ev === 'sight') up('meet'); else if (ev === 'bump') up('bump');
+      if (ev === 'flight') { run = { g: 0, fl: 0, p: run.p || 0, mid: 0, row: 0, box: 0, top: 0, day: x.day }; fresh = []; if (x.day) b.daily.n++; b.since++; up('three'); }
+      else if (ev === 'gate') { a.g++; run.g = x.score - x.from; run.row = x.mid ? run.row + 1 : 0; if (x.mid) up('mid3', ++run.mid); up('two', run.row); b.row = Math.max(b.row, run.row); if (x.worn) up('box5', ++run.box); word = '?'; up('sum'); if (x.day === dayNo()) { up('daily', x.score); if (x.score > b.daily.best) b.daily.best = x.score; } if (!x.from) b.far = Math.max(b.far, x.score); up('nine', x.score - x.from); }
+      else if (ev === 'top') { up('top3', ++run.top); word = '?'; } else if (ev === 'sight') up('meet'); else if (ev === 'bump') { a.b++; up('bump'); word = '?'; }
+      else if (ev === 'aff') { a.aff[x.id] = a.aff[x.id] || d; orders(b); save(b); return x.d; }
       else if (ev === 'end') {
-        if (x.n === 7) up('seven', 1); if (!x.low) up('land', 1);
+        if (x.n === 7 && !x.left) up('seven', 1); if (!x.low) up('land', 1); run.g = x.n; run.land = !x.low; orders(b, !x.left); if (run.o) fresh.push(L(`order ${a.done.length} of 30`, `order ${a.done.length} av 30`));
         const D = stats(b); for (const m of MEDALS) if (!b.medals[m.id] && D[m.what] >= m.n) { b.medals[m.id] = d; if (window.SPLoyal) SPLoyal.award('f-' + m.id); fresh.push(L('the medal ', 'medaljen ') + `“${m.t[i]}”`); setTimeout(() => snd('flyMedal'), 900); }
         for (const w of WL) if (!b.got[w.id] && w.ok(D)) { b.got[w.id] = d; const n = w.n[i]; fresh.push(n[0].toLowerCase() + n.slice(1)); }
         save(b); const out = fresh; fresh = []; return out;
       }
-      save(b);
+      if (word) word = orders(b); save(b); return word || undefined;
     }
     // Where the next postcard waits: in every third flight, a little over half as far as he has ever been.
     const card = () => { const b = B(); return b.cards < POST.length && b.since >= 3 ? Math.max(5, Math.min(90, Math.round(b.far * .55))) : -1; };
@@ -1187,19 +1289,27 @@ window.SPFlightMore = X => {
     // A place he has reached can be practised from there. Such a flight says Practice, and does not count for the scoreboard.
     const far = () => { const n = E.all ? 999 : B().far, R = SPFlightCore.ROUTE.slice(1, 10), P = E.game().places, l = R.map((r, k) => [r.at, P[k + 1].name]).filter(r => n >= r[0]); return `<div class="sheet" style="margin:12px 0 0"><b>${L('Practice', 'Övning')}</b><p>${l.length ? L('Only flights from Stockholm count.', 'Bara flygningar från Stockholm räknas.') : L('When he has reached a place, you can begin there. He has reached the studio.', 'När han har nått en plats går det att börja där. Han har nått studion.')}</p>${l.length ? `<div class="row">${l.map(r => `<button type="button" data-f="${r[0]}">${esc(r[1])}</button>`).join('')}</div>` : ''}</div>`; };
     function draw(el, tab) {
-      const b = B(), D = stats(b), G = E.game(), all = E.all, tabs = [['day', L('Today', 'I dag')], ['met', L('Met', 'Möten')], ['post', L('Post', 'Post')], ['shelf', L('Shelf', 'Hyllan')]], days = window.SPLoyal ? SPLoyal.line('fly') : ''; let h = `<h2>${L('The folder', 'Mappen')}</h2><div class="tabs" role="group" aria-label="${L('Pages', 'Sidor')}">${tabs.map(t => `<button type="button" data-t="${t[0]}" aria-pressed="${t[0] === tab}">${t[1]}</button>`).join('')}</div>`;
+      const b = B(), D = stats(b), G = E.game(), all = E.all, tabs = [['day', L('Today', 'I dag')], ['met', L('Met', 'Möten')], ['post', L('Post', 'Post')], ['shelf', L('Shelf', 'Hyllan')], ['air', L('Air', 'Luft')]], days = window.SPLoyal ? SPLoyal.line('fly') : ''; let h = `<h2>${L('The folder', 'Mappen')}</h2><div class="tabs" role="group" aria-label="${L('Pages', 'Sidor')}">${tabs.map(t => `<button type="button" data-t="${t[0]}" aria-pressed="${t[0] === tab}">${t[1]}</button>`).join('')}</div>`;
       if (tab === 'day') { const q = b.daily.d === today() ? b.daily : { best: 0, n: 0 }; h += `<div class="sheet"><b>${L('Today’s flight', 'Dagens flygning')}, ${when()}</b><p>${q.n ? L(`Best ${q.best}, in ${q.n} ${q.n === 1 ? 'flight' : 'flights'}. Fly it as often as you like.`, `Bäst ${q.best}, på ${q.n} ${q.n === 1 ? 'flygning' : 'flygningar'}. Flyg den så ofta du vill.`) : L('The same gates for everybody, today only.', 'Samma grindar för alla, bara i dag.')}</p><button type="button" class="go sm" data-x="fly">${L('Fly it', 'Flyg den')}</button>${q.n ? `<button type="button" class="gh" data-x="share">${L('Share the result', 'Dela resultatet')}</button>` : ''}</div>${errandLine()}${far()}<p class="ln">${L(`Stamps: ${D.stamps}.`, `Stämplar: ${D.stamps}.`)}${days ? '<br>' + esc(days) : ''}</p>`; }
+      else if (tab === 'air') {
+        const a = AIR(b), k = rank(b), n = a.done.length, left = open3(b), P = G.places.slice(0, 10);
+        h += `<div class="sheet"><b>${L('The Air Department', 'Luftavdelningen')}</b><p class="wx">${WEATHER[k][i]}</p><p class="lad" aria-hidden="true">${WEATHER.slice(1).map((q, j) => `<i class="${j < k ? 'on' : ''}"></i>`).join('')}</p><p>${L(`Orders: ${n} of 30. Puffs released: ${a.p}.`, `Order: ${n} av 30. Släppta puffar: ${a.p}.`)}</p></div>`
+          + (left.length ? `<div class="er"><b>${L('Orders in force', 'Gällande order')}</b><ul class="ord">${left.map(o => { const v = Math.min(o[1], o[2](run, a) || 0); return `<li>${esc(o[3 + i])}${o[1] > 1 ? ` <span class="ct">${v} ${L('of', 'av')} ${o[1]}</span>` : ''}</li>`; }).join('')}</ul></div>` : `<p class="er ok">${L('All thirty orders are carried out. The air has been returned.', 'Alla trettio order är utförda. Luften är återlämnad.')}</p>`)
+          + `<div class="sheet" style="margin:12px 0"><b>${L('What he leaves behind', 'Det han lämnar efter sig')}</b><div class="shp">${TRAILS.map(q => { const ok = all || k >= q[1]; return `<button type="button" data-s="${q[0]}" aria-pressed="${(a.trail || '') === q[0]}"${ok ? '' : ' disabled'}><canvas width="80" height="80" aria-hidden="true"></canvas><small>${ok ? q[2 + i] : WEATHER[q[1]][i]}</small></button>`; }).join('')}</div></div>`
+          + `<div class="sheet"><b>${L('Affected', 'Berörda')}: ${D.aff} ${L('of', 'av')} 10</b><p>${L('In every place there is something that notices, if he is close enough.', 'På varje plats finns något som märker det, om han är nära nog.')}</p><ul class="ord">${P.map(p => a.aff[p.id] || all ? `<li>${esc(p.aff.d)}</li>` : `<li class="no">${esc(p.name)}: ${L('no reports.', 'inga rapporter.')}</li>`).join('')}</ul></div>`;
+      }
       else if (tab === 'met') { const had = E.get('seen', {}), A = G.all; h += `<p class="ln" data-x="say" aria-live="polite">${L(`${D.seen} of ${A.length}. Press a picture.`, `${D.seen} av ${A.length}. Tryck på en bild.`)}</p><div class="grid">${A.map((d, k) => { const ok = all || had[d.id]; return `<button type="button" class="tile" data-m="${k}"><canvas width="184" height="184" aria-hidden="true"></canvas><small>${soft(ok ? d.n : d.place)}</small></button>`; }).join('')}</div>`; }
       else if (tab === 'post') { const n = all ? 12 : D.cards; h += n ? `<button type="button" class="pc" data-x="turn" aria-label="${L('Turn the card', 'Vänd på kortet')}"><canvas width="600" height="400"></canvas></button><p class="ln" data-x="say" aria-live="polite"></p>` : `<p class="ln">${L('No post yet. A card waits in the air in every third flight.', 'Ingen post än. Ett kort väntar i luften i var tredje flygning.')}</p>`; h += `<div class="nums">${POST.map((p, k) => `<button type="button" data-p="${k}"${k < n ? '' : ' disabled'}>${k + 1}</button>`).join('')}</div>`; }
       else { h += `<p class="ln">${L('What he wears changes how he looks. Nothing else.', 'Det han har på sig ändrar hur han ser ut. Inget annat.')}</p><div class="grid">${[{ id: '', n: [L('Nothing', 'Ingenting'), 'Ingenting'], none: 1 }, ...WL, ...(window.SPWear ? SPWear.list.filter(w => w.set === 'care' && (all || SPWear.has(w))) : [])].map(w => { const ok = w.none || w.set === 'care' || all || b.got[w.id]; return `<button type="button" class="tile" data-w="${w.id}" aria-pressed="${wear() === w.id}"${ok ? '' : ' disabled'}><span class="ro"><img src="${G.src}" alt="">${ok && w.svg ? `<img class="o" src="${SPWear.url(w)}" alt="" style="width:${w.at[0]}%;left:${w.at[1]}%;top:${w.at[2]}%;rotate:${w.at[3]}deg">` : ''}</span><small>${soft(ok ? w.n[i] : w.how[i])}</small></button>`; }).join('')}</div><div class="medals">${MEDALS.map(m => { const ok = all || b.medals[m.id]; return `<div class="${ok ? '' : 'no'}">${medal(m, ok)}<span><b>${esc(m.t[i])}</b><br>${esc(ok ? m.d[i] : m.how[i])}</span></div>`; }).join('')}</div>`; }
       el.innerHTML = h + `<button type="button" class="gh cl" data-x="close">${L('Close the folder', 'Stäng mappen')}</button>`;
       const x = k => el.querySelector(`[data-x="${k}"]`); el.querySelectorAll('[data-t]').forEach(t => t.onclick = () => { snd('flyPage'); draw(el, t.dataset.t); }); x('close').onclick = () => { snd('flyPage'); E.close(); };
       if (tab === 'day') { el.querySelectorAll('[data-f]').forEach(q => { q.onclick = () => E.fly(+q.dataset.f, 0); }); x('fly').onclick = () => E.fly(0, dayNo()); if (x('share')) x('share').onclick = ev => send(ev.currentTarget, shareText()); }
+      if (tab === 'air') el.querySelectorAll('[data-s]').forEach(t => { const ok = !t.disabled; if (ok) G.gas(t.firstChild, t.dataset.s); t.onclick = () => { const q = B(); AIR(q).trail = t.dataset.s; save(q); G.shape(); snd('flyFlap', 'big'); el.querySelectorAll('[data-s]').forEach(o => o.setAttribute('aria-pressed', o === t)); }; });
       if (tab === 'met') { const had = E.get('seen', {}), A = G.all; el.querySelectorAll('[data-m]').forEach(t => { const d = A[+t.dataset.m], ok = all || had[d.id], cv = t.firstChild, c = cv.getContext('2d'); if (ok) G.thumb(d, cv); else { c.fillStyle = '#1d0f42'; c.fillRect(0, 0, 184, 184); c.fillStyle = '#54389c'; c.textAlign = 'center'; c.font = 'italic 900 84px Montserrat,sans-serif'; c.fillText('?', 92, 122); } t.onclick = () => { snd(ok ? 'flyPage' : 'flyLand'); el.querySelectorAll('.tile').forEach(q => q.classList.toggle('on', q === t)); x('say').innerHTML = `<span><b>${esc(ok ? d.n : d.place)}</b><br>${ok ? esc(d.d) : L('Somebody is said to be here.', 'Någon ska finnas här.')}</span>`; }; }); }
       if (tab === 'post' && x('turn')) { const c = x('turn').firstChild.getContext('2d'); let n = (all ? 12 : D.cards) - 1, side = 1; const show = () => { (side ? back : jetty)(c, 600, 400, n); x('say').textContent = side ? '' : L(`Card ${n + 1}. A jetty.`, `Kort ${n + 1}. En brygga.`); x('turn').setAttribute('aria-label', side ? POST[n][i] : L('A jetty', 'En brygga')); el.querySelectorAll('[data-p]').forEach(q => q.setAttribute('aria-pressed', +q.dataset.p === n)); }; x('turn').onclick = () => { side = 1 - side; snd('flyPage'); show(); }; el.querySelectorAll('[data-p]').forEach(q => q.onclick = () => { n = +q.dataset.p; snd('flyPage'); show(); }); show(); }
       if (tab === 'shelf') el.querySelectorAll('[data-w]').forEach(t => t.onclick = () => { if (!SPWear.put(t.dataset.w)) return; if (t.dataset.w && window.SPLoyal) SPLoyal.award('dress'); snd('flyDress'); el.querySelectorAll('[data-w]').forEach(o => o.setAttribute('aria-pressed', o === t)); G.wear(); });
     }
-    return { on, card, gotCard, draw, errandLine, stats, dayNo, dayBest, send, shareText, _post: POST, _err: ERR, _medals: MEDALS };
+    return { on, card, gotCard, draw, errandLine, stats, dayNo, dayBest, send, shareText, _post: POST, _err: ERR, _medals: MEDALS, _orders: ORDERS, _weather: WEATHER, _trails: TRAILS, trail: () => AIR(B()).trail };
   }
   window.SPFlightBook = book;
 })();
@@ -1228,10 +1338,13 @@ window.SPFlightMore = X => {
 .spfly .foot button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;border:1.5px solid rgba(190,160,255,.4);background:transparent;font-size:14px}
 .spfly .snd .sndt{display:inline!important}
 .spfly .er{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1.5px dashed rgba(255,210,63,.55);font-size:16px;line-height:1.35;text-align:left}.spfly .er b{color:#ffd23f}.spfly .er .ct{color:#9df3ff;white-space:nowrap}.spfly .er .st{display:inline-block;border:2px solid #ff5cb2;color:#ff5cb2;border-radius:6px;padding:0 7px;font:italic 900 13px/1.6 Montserrat,sans-serif;rotate:-5deg}
-.spfly .tabs{display:flex;gap:4px;margin:8px 0 12px}.spfly .tabs button{flex:1 1 0;min-width:0;min-height:44px;padding:2px;border-radius:12px;border:1.5px solid rgba(190,160,255,.4);background:#1d0d44;font-size:14px}.spfly .tabs button[aria-pressed=true]{background:#c40f6c;border-color:#ff5cb2}
+.spfly .tabs{display:flex;gap:4px;margin:8px 0 12px}.spfly .tabs button{flex:1 1 auto;min-width:0;min-height:44px;padding:2px 1px;border-radius:12px;border:1.5px solid rgba(190,160,255,.4);background:#1d0d44;font-size:14px}.spfly .tabs button[aria-pressed=true]{background:#c40f6c;border-color:#ff5cb2}
 .spfly .fl-card.wide{max-width:430px;padding:18px 14px 16px}.spfly .sheet{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 12px 14px;margin:0 0 12px}.spfly .sheet p{margin:4px 0 10px}.spfly .sheet .row{margin:0}.spfly .go.sm{min-height:46px;padding:6px 26px;font-size:17px}
 .spfly .gh{min-height:44px;padding:4px 16px;border-radius:99px;border:1.5px solid rgba(190,160,255,.5);background:transparent;font-size:15px;margin:0 0 0 8px}.spfly .gh.cl{margin:16px 0 0}.spfly .ln{margin:10px 0;font-size:16px;line-height:1.35;min-height:2.7em;display:grid;align-content:center}
 .spfly textarea{width:100%;box-sizing:border-box;margin:10px 0 0;border-radius:10px;border:1px solid #54389c;background:#12062f;color:#fff;font:500 16px Jost,sans-serif;padding:8px}
+.spfly .wx{font:italic 900 26px/1.1 Montserrat,sans-serif;color:#c4ee62;margin:6px 0!important}.spfly .lad{display:flex;gap:4px;margin:0 0 8px!important}.spfly .lad i{flex:1;height:9px;border-radius:3px;background:#2b1d55;border:1px solid #54389c}.spfly .lad .on{background:#a9dc45;border-color:#efffa8}
+.spfly .ord{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;text-align:left;font-size:16px;line-height:1.3}.spfly .ord li{padding:0 0 0 15px;position:relative}.spfly .ord li::before{content:'';position:absolute;left:0;top:.42em;width:7px;height:7px;background:#a9dc45}.spfly .ord .no{opacity:.75}.spfly .ord .no::before{background:#54389c}
+.spfly .shp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}.spfly .shp button{min-height:84px;padding:6px 2px;border-radius:12px;border:1.5px solid rgba(190,160,255,.4);background:#1d0d44;display:grid;justify-items:center;gap:2px}.spfly .shp button[aria-pressed=true]{border-color:#c4ee62;background:#2b3a14}.spfly .shp button:disabled{opacity:.6}.spfly .shp canvas{width:44px;height:44px}.spfly .shp small{font-size:14px;line-height:1.15}
 .spfly .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.spfly .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px 6px;border-radius:12px;border:1.5px solid rgba(190,160,255,.3);background:#1a0a40;min-width:0;min-height:0}.spfly .tile canvas{width:100%;border-radius:9px}.spfly .tile small{font:500 14px/1.2 Jost,sans-serif;overflow-wrap:anywhere}.spfly .tile.on,.spfly .tile[aria-pressed=true]{border-color:#22e1ff;background:#123a5c}.spfly .tile:disabled{opacity:.62}
 .spfly .ro{position:relative;width:78%;margin:12px 0 2px}.spfly .ro img{display:block;width:100%}.spfly .ro .o{position:absolute}.spfly .tile:disabled .ro img{filter:brightness(.35)}
 .spfly .pc{width:100%;padding:0;border:0;background:none}.spfly .pc canvas{width:100%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5)}.spfly .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.spfly .nums button{min-height:44px;padding:0;border-radius:10px;border:1.5px solid rgba(190,160,255,.4);background:#1d0d44}.spfly .nums button:disabled{opacity:.35}.spfly .nums button[aria-pressed=true]{border-color:#22e1ff;background:#123a5c}
@@ -1256,17 +1369,19 @@ window.SPFlightMore = X => {
       return out;
     }
     const img = {}; for (const k in PICS) img[k] = o.home + 'app/img/' + PICS[k] + '.webp';
-    const game = SPFlight.start(stage, { sv, img, get, set, film, from: film ? film.from || 0 : 0, on: film ? null : on, card: film ? null : book.card, gotCard: book.gotCard, wear: () => window.SPWear ? SPWear.now() : '', dayBest: book.dayBest, radio: () => !!(window.SPRadio && SPRadio.on), meter: window.SPFlyMeter,
+    const game = SPFlight.start(stage, { sv, img, get, set, film, from: film ? film.from || 0 : 0, on: film ? null : on, card: film ? null : book.card, gotCard: book.gotCard, wear: () => window.SPWear ? SPWear.now() : '', dayBest: book.dayBest, today: book.dayNo, trail: book.trail, radio: () => !!(window.SPRadio && SPRadio.on), meter: window.SPFlyMeter,
       busy: () => !!shown || !!film, shown: () => !shown, sized: w => host.style.setProperty('--flw', w + 'px'), onPause: () => { if (!film) card('pause'); } });
+    const down = () => game.mode === 'dead';
     function fly(n, d) { game.go(n, d); card(''); snd('flyDoor'); game.room(true); }
     function folder(tab) { if (shown !== 'folder') behind = shown; shown = 'folder'; cover.hidden = false; pz.hidden = true; box.classList.add('wide'); book.draw(box, tab || 'day'); cover.scrollTop = 0; if (!shut && window.SPBack) shut = SPBack.open(() => { shut = null; if (shown === 'folder') card(behind); }); }
     function card(kind) {
       if (over) return; if (shut) { const f = shut; shut = null; f(); } shown = kind; cover.hidden = !kind; pz.hidden = !!kind || !!film; box.classList.remove('wide'); if (!kind) { stage.querySelector('canvas').focus({ preventScroll: true }); return; } cover.scrollTop = 0; const day = game.day, best = get('best', 0);
-      box.innerHTML = (kind === 'start' ? `<h1>${L('Low-Flying Rooster', 'Lågflygande tupp')}</h1><p>${L('It is 3:12 in the morning. Tuppen is going out. Nobody has asked where.', 'Klockan är 3.12 på natten. Tuppen går ut. Ingen har frågat vart.')}</p><p>${L('One tap is one flap. A foil box on his head takes one bump.', 'Ett tryck är ett flax. En folielåda på huvudet tål en smäll.')}</p><button class="go" data-b="go" type="button">${L('Open the door', 'Öppna dörren')}</button>`
+      box.innerHTML = (kind === 'start' ? `<h1>${L('Low-Flying Rooster', 'Lågflygande tupp')}</h1><p>${L('It is 3:12 in the morning. Tuppen is going out. Nobody has asked where.', 'Klockan är 3.12 på natten. Tuppen går ut. Ingen har frågat vart.')}</p><p>${L('One tap is one puff. Officially it is the tail. A foil box on his head takes one bump.', 'Ett tryck är en puff. Officiellt är det stjärten. En folielåda på huvudet tål en smäll.')}</p><button class="go" data-b="go" type="button">${L('Open the door', 'Öppna dörren')}</button>`
+        : down() ? `<h2>${L('On the ground', 'På marken')}</h2><p>${L('He is resting. The air is not.', 'Han vilar. Det gör inte luften.')}</p><button class="go" data-b="go" type="button">${L('Fly again', 'Flyg igen')}</button>`
         : `<h2>${L('Paused', 'Pausat')}</h2><p>${L('He is waiting.', 'Han väntar.')}</p><button class="go" data-b="go" type="button">${L('Carry on', 'Fortsätt')}</button>`)
         + `<div class="row two"><button type="button" data-b="folder">${L('The folder', 'Mappen')}</button><button type="button" data-b="day">${day ? L('Ordinary flight', 'Vanlig flygning') : L('Today’s flight', 'Dagens flygning')}</button></div>${book.errandLine()}<div class="foot"><button type="button" data-b="leave">${L('Leave', 'Gå hem')}</button>${best ? `<button type="button" data-b="share">${L('Share', 'Dela')}</button>` : ''}</div>`;
       const b = k => box.querySelector(`[data-b="${k}"]`); if (window.SPSound) SPSound.button(box.querySelector('.foot'), { sv, cls: 'snd' });
-      b('go').onclick = () => { card(''); if (kind === 'start') { snd('flyDoor'); game.room(true); } }; b('folder').onclick = () => { snd('flyPage'); folder(); }; b('day').onclick = () => fly(0, day ? 0 : book.dayNo()); b('leave').onclick = () => o.close();
+      const again = kind === 'pause' && down(); b('go').onclick = () => { if (again) { fly(game.from, game.day); return; } card(''); if (kind === 'start') { snd('flyDoor'); game.room(true); } }; b('folder').onclick = () => { snd('flyPage'); folder(); }; b('day').onclick = () => fly(0, day ? 0 : book.dayNo()); b('leave').onclick = () => o.close();
       if (best) b('share').onclick = e => book.send(e.currentTarget, L(`Tuppen went out at 3:12 and passed ${best} ${best === 1 ? 'gate' : 'gates'}. Nobody has asked where he was going.`, `Tuppen gick ut klockan 3.12 och passerade ${best} ${best === 1 ? 'grind' : 'grindar'}. Ingen har frågat vart han skulle.`));
       b('go').focus({ preventScroll: true });
     }

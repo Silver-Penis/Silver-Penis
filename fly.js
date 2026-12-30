@@ -10,7 +10,7 @@
      at: [width, left, top, turn] in hundredths of his picture; hat: it sits where the comb is; n: its name; how: how it is earned; ok(D): whether it is, from the flying record. */
 (function () {
   const OLD = false;      // <- the switch. true: Catch the boxes is back
-  const FILE = 'flight.js?v=1';
+  const FILE = 'flight.js?v=2';
   const S = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 8}" height="${h * 8}">${body}</svg>`, K = 'stroke="#1a0626" stroke-linejoin="round" stroke-linecap="round"';
   const LIST = [
     { id: 'box', set: 'care', level: 1, at: [27, 55, -11, 8], n: ['A foil box', 'En folielåda'], svg: S(30, 26, '<path d="M2 8 15 3 28 8 15 12Z" fill="#f1f3f9"/><path d="M2 8 15 12 15 24 2 20Z" fill="#c9ccdb"/><path d="M15 12 28 8 28 20 15 24Z" fill="#a4a8bd"/><path d="M2 8 15 3 28 8 28 20 15 24 2 20Z M2 8 15 12 28 8 M15 12V24" fill="none" stroke="#2a2440" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 13l5 2M19 16l6-2M18 6l4 1" stroke="#fff" stroke-width=".9" opacity=".8"/>') },
