@@ -20,7 +20,9 @@ Where things are added:
 - A talk between Rikko and Sinret: at the end of `talks` in `app/band.js`, in both languages, the same people in the same order. Take turns with who begins, and let the box and Tuppen have the last word about equally often. `band-test.js` counts.
 - A page in one of the four files, or a line under a new song: `files` and `notes` in `app/band.js`.
 - A piece of daily advice: at the end of `ADVICE` in `almanac.js`. How many there are must not be a number that 7 goes into, or some of them never come up.
-- A place in Catch the boxes: `STOPS` in `app/games.js`, and what it looks like in `scenery`. The points for each thing, the speed and `at` for the places that are there stay as they are, or the scoreboard is no longer fair.
+- Something in Low-Flying Rooster: see "Low-Flying Rooster" below.
+- Something for Tuppen to wear: `LIST` in `fly.js`, with how it is earned. It then shows in Visit Tuppen and in the air by itself. An outfit changes how he looks and nothing else.
+- Catch the boxes is retired. Its places (`STOPS` in `app/games.js`), points and speed stay as they are.
 - New lore: first in `LORE.md`, then on the pages. The mysteries are never solved. (A comment in `app/band.js` still says the record is with the film files. It has moved here.)
 - A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
 
@@ -38,6 +40,39 @@ House rules:
 - Pictures that are seen first are WebP (`media/logo.webp`, `rooster.webp`, `rooster-l.webp`, `duo.webp`, `duo-s.webp`). The PNG and JPG files of the same names are the originals, and are still used for icons and link previews. If one is redrawn, make both.
 - Whatever opens on top of the page (a game, a dialog, the camera, another tab in the app) goes through `SPBack.open` in `guard.js`, so that the phone's Back button closes it instead of leaving. When it is closed in any other way, call what `SPBack.open` gave back.
 - Never reset scores, streaks or medals.
+
+## Low-Flying Rooster
+
+One tap is one flap. It took over from Catch the boxes. `flight.js` is the whole game, about 80 KB on the way to a phone. `fly.js` is small and on both pages: the wardrobe, and the door (`SPFly.open`), which fetches `flight.js` when somebody presses, not before. The app keeps both offline.
+
+- **Undo.** `OLD = true` in `fly.js` brings Catch the boxes back: its card, buttons, links, medals and quiz questions. Then raise the number of `fly.js` and `V`. The app's shortcut keeps its new name until the manifest is changed as well. The last version before the change is commit c679a13 (sp-app-v76). Nothing saved in either game is touched, whichever way it goes.
+- **Numbers.** Changed `flight.js`? Raise its number in two places: `FILE` in `fly.js`, and the list in `app/sw.js`. Since `fly.js` is changed by that, raise its number too, everywhere as usual. `fly-test.js` checks.
+- **Inside `flight.js`**, in this order: the flying (`SPFlightCore`: `P` is his weight and the gaps, `ROUTE` where each place begins and how its gates move), the sounds, the places, the drawing (`SPFlight`), the folder (`SPFlightBook`: postcards, errands, medals), the cards (`SPFlightShow`). A new line for a landing goes last in `lines` of its place, in both languages.
+- **Saved** under `sp-fly`: `best`, `seen` and `book`. What he wears is kept in `sp-pet`, with him. Days in a row are `fly` in `sp-loyal`, and the eight medals begin with `f-`.
+- **Fair.** Only ordinary flights from Stockholm count for the best and the scoreboard. Practice begins at a place he has reached. Today's flight is the same for everybody and has its own best.
+- **Retired medals.** The three from Catch the boxes are shown only to those who have them (`CATCH` in `loyalty.js`). The all-rounder takes either game.
+- **Counted**, with the visitor counter: `/fly/flight` for a flight and `/fly/place/...` for a place reached. Nothing about who.
+- **Radio.** If the station is on, the notes at the gates are left out.
+- **A shop.** `SHOP` in `fly.js` is empty. While it is, no shop, lock or price shows anywhere.
+- **For filming:** `app/?go=film&n=45` flies by itself from gate 45, tall picture, no buttons, the same flight every time. A tap ends it. It is not linked from anywhere.
+- **The scoreboard** is `lb_fly` and `lb_fly_se`, and needs these rules in the database, next to the ones for the other boards (Firebase console, project silver-penis-tuppen, Firestore Database, Rules). Without them a score waits on the phone and is sent later:
+
+```
+match /lb_fly/{uid} {
+  allow read: if request.auth != null;
+  allow create, update: if flown(uid);
+}
+match /lb_fly_se/{uid} {
+  allow read: if request.auth != null;
+  allow create, update: if flown(uid);
+}
+function flown(uid) {
+  return request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['s']) && request.resource.data.s is int
+    && request.resource.data.s >= 1 && request.resource.data.s <= 5000
+    && (resource == null || request.resource.data.s >= resource.data.s);
+}
+```
 
 ## Tuppens Volunteers (selfies in a foil box)
 

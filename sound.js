@@ -269,7 +269,7 @@
   function air(x) { send = null; if (!x) return; try { if (openRoom()) { send = ctx.createGain(); send.gain.value = x; send.connect(room); } } catch (e) { send = null; } }
   function play(name, x) {
     if (!on || !unlocked || !ctx || !S[name] || document.hidden) return;                     // no clucking from inside a pocket
-    const late = ctx.state === 'running' ? 0.01 : 0.06; wake(2);
+    const late = ctx.state === 'running' ? (QUICK[name] ? 0.002 : 0.01) : 0.06; wake(2);
     try { air(AIR[name]); S[name](ctx.currentTime + late, x); } catch (e) {} finally { send = null; }
   }
 
@@ -341,6 +341,14 @@
     return me;
   }
 
+  // ---- Another file may bring its own sounds, so that the page does not carry them until they are wanted (the flying game does).
+  // make(kit) returns {name: (t, x) => ...}; air says how much of each goes into the room; quick are the names that must answer a finger at once.
+  const QUICK = {};
+  function add(make, air2, quick) {
+    Object.assign(S, make({ tone, hiss, piano, ding, cluck, voice, near, get ctx() { return ctx; }, get out() { return master; }, get send() { return send; } }));
+    Object.assign(AIR, air2 || {}); (quick || []).forEach(n => { QUICK[n] = 1; });
+  }
+
   const btns = [];
   function label(b) {
     const sv = b._sv;
@@ -365,5 +373,5 @@
   });
   // For checking: SPSound._peak(ms) listens for ms milliseconds and gives the loudest level heard (0 to 1).
   function peak(ms) { return new Promise(res => { if (!meter) return res(-1); const a = new Float32Array(meter.fftSize); let p = 0; const t = setInterval(() => { meter.getFloatTimeDomainData(a); for (const v of a) p = Math.max(p, Math.abs(v)); }, 10); setTimeout(() => { clearInterval(t); res(p); }, ms || 600); }); }
-  window.SPSound = { play, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, _squeak: squeakWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
+  window.SPSound = { play, add, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, _squeak: squeakWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
 })();

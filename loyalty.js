@@ -1,7 +1,7 @@
 /* The Institute's records: daily streaks and medals. Shared by the website and the app.
    Everything is kept on this device only (localStorage 'sp-loyal'). Nothing is sent anywhere.
    SPLoyal.init({sv})           call once per page, after the page's language is known. Counts today's visit.
-   SPLoyal.mark(kind, info)     something happened today: 'round' {secs, calm, date}, 'care', 'catch' {score}, 'shell' {run}, 'quiz' {score}
+   SPLoyal.mark(kind, info)     something happened today: 'round' {secs, calm, date}, 'care', 'catch' {score}, 'shell' {run}, 'quiz' {score}, 'fly' {score}
    SPLoyal.award(id)            give a medal by id (hidden rooster hunts, care grade A)
    SPLoyal.hold(true|false)     keep the celebration pops waiting while a game is being played
    SPLoyal.done(kind)           has this already happened today?
@@ -13,11 +13,12 @@
   const KEY = 'sp-loyal';
   let SV = false;
   const L = (en, sv) => SV ? sv : en;
-  const KINDS = ['visit', 'round', 'care', 'catch', 'shell', 'quiz'];
+  const KINDS = ['visit', 'round', 'care', 'fly', 'catch', 'shell', 'quiz'];
   const NAME = {
     visit: ['Visits to the Institute', 'Besök på Institutet'],
     round: ["The Rooster's Round", 'Tuppens Runda'],
     care: ['Looking after Tuppen', 'Vård av Tuppen'],
+    fly: ['Low-Flying Rooster', 'Lågflygande tupp'],
     catch: ['Catch the boxes', 'Fånga lådorna'],
     shell: ['Which box?', 'Vilken låda?'],
     quiz: ['The band quiz', 'Bandquizet']
@@ -60,6 +61,15 @@
     ['lv5', '★', 'Trusted', 'Your standing with Tuppen is Trusted. He lets you see him eat.', 'Betrodd', 'Din ställning hos Tuppen är Betrodd. Han låter dig se honom äta.', 'Reach the standing Trusted with Tuppen.', 'Nå ställningen Betrodd hos Tuppen.'],
     ['lv9', '♛', 'Fellow rooster', 'The highest standing there is. The Institute has issued you a comb. It is imaginary.', 'Medtupp', 'Den högsta ställningen som finns. Institutet har tilldelat dig en kam. Den är inbillad.', 'Reach the standing Fellow rooster with Tuppen.', 'Nå ställningen Medtupp hos Tuppen.'],
 
+    ['f-out', '5', 'Out', 'He went out. Five gates noticed.', 'Ute', 'Han gick ut. Fem grindar märkte det.', 'Pass five gates in Low-Flying Rooster.', 'Passera fem grindar i Lågflygande tupp.'],
+    ['f-chord', '♫', 'Between two chords', 'He has reached the church. Three towns are proud.', 'Mellan två ackord', 'Han har nått kyrkan. Tre orter är stolta.', 'Reach the church in Low-Flying Rooster.', 'Nå kyrkan i Lågflygande tupp.'],
+    ['f-moved', '←', 'Forwarded', 'He has reached Kiruna. It has since been moved.', 'Eftersänd', 'Han har nått Kiruna. Det har flyttats sedan dess.', 'Reach Kiruna in Low-Flying Rooster.', 'Nå Kiruna i Lågflygande tupp.'],
+    ['f-down', '↕', 'No down', 'He has reached space. He landed anyway.', 'Inget nedåt', 'Han har nått rymden. Han landade ändå.', 'Reach space in Low-Flying Rooster.', 'Nå rymden i Lågflygande tupp.'],
+    ['f-jetty', 312, 'Some jetty', 'Nobody has asked which one. Thank you.', 'Någon brygga', 'Ingen har frågat vilken. Tack.', 'Pass 312 gates in Low-Flying Rooster.', 'Passera 312 grindar i Lågflygande tupp.'],
+    ['f-lagom', '=', 'Lagom', 'Five gates in a row, through the middle. Not more.', 'Lagom', 'Fem grindar i rad, genom mitten. Inte mer.', 'Go through the middle of five gates in a row in Low-Flying Rooster.', 'Flyg genom mitten på fem grindar i rad i Lågflygande tupp.'],
+    ['f-all', 24, 'Nobody is missing', 'He has met them all. They say the same about him.', 'Ingen saknas', 'Han har mött alla. De säger detsamma om honom.', 'Meet all twenty-four in Low-Flying Rooster.', 'Möt alla tjugofyra i Lågflygande tupp.'],
+    ['f-notyet', '✉', 'Not yet', 'All twelve postcards. The thirteenth has been posted.', 'Inte än', 'Alla tolv vykorten. Det trettonde är postat.', 'Pick up all twelve postcards in Low-Flying Rooster.', 'Plocka upp alla tolv vykort i Lågflygande tupp.'],
+    // These three belong to Catch the boxes, which is retired. Whoever has them keeps them, and nobody else is shown them (GONE, below).
     ['catch50', '◆', 'Safe hands', 'Fifty heads saved in one go. The pianos have been informed.', 'Trygga händer', 'Femtio huvuden räddade på en gång. Pianona har underrättats.', 'Score 50 in Catch the boxes (app).', 'Få 50 poäng i Fånga lådorna (appen).'],
     ['catch150', '◆', 'Many heads saved', 'One hundred and fifty. The Institute has run out of boxes.', 'Många huvuden räddade', 'Hundrafemtio. Institutet har slut på lådor.', 'Score 150 in Catch the boxes (app).', 'Få 150 poäng i Fånga lådorna (appen).'],
     ['space', '★', 'Weightless', 'You caught boxes in space. Down was only a suggestion.', 'Viktlös', 'Du fångade lådor i rymden. Nedåt var bara ett förslag.', 'Get as far as space in Catch the boxes (app).', 'Kom ända till rymden i Fånga lådorna (appen).'],
@@ -89,6 +99,8 @@
   ];
   const YEAR = ['semla', 'vaffel', 'valborg', 'klackt', 'spdag', 'midsommar', 'krafta', 'bulle', 'lucia', 'xmas'];
   const BY = Object.fromEntries(M.map(m => [m[0], m]));
+  // The medals of the game that is not there: today Catch the boxes, or the flying ones if fly.js brings the old game back. They are shown only to those who have them, and count only for them.
+  const CATCH = ['catch50', 'catch150', 'space'], old = () => !!(window.SPFly && SPFly.old), gone = id => old() ? /^f-/.test(id) : CATCH.includes(id), shown = d => M.filter(m => d.b[m[0]] || !gone(m[0]));
   const STREAK = { visit: [3, 7, 30, 100], round: [3, 7, 14, 30, 100], care: [3, 7, 14, 30, 100] };
   const PRE = { visit: 'v', round: 'r', care: 'c' };
 
@@ -241,6 +253,7 @@
     r1: ['round', 'bronze', 'pink', 'tick'], rfast: ['gear', 'silver', 'cyan', 'watch'], rflash: ['burst', 'gold', 'violet', 'bolt'], r3: ['round', 'bronze', 'pink'], r7: ['hex', 'silver', 'pink'], r14: ['flower', 'silver', 'violet'], r30: ['burst', 'gold', 'pink'], r100: ['star', 'holo', 'pink'],
     shine: ['burst', 'silver', 'cyan', 'spark'], fav: ['flower', 'gold', 'red', 'bun'], wish: ['round', 'silver', 'violet', 'think'], ball: ['round', 'silver', 'blue', 'ball'], read: ['hex', 'bronze', 'brown', 'scroll'], tuck: ['round', 'silver', 'night', 'moon'], dress: ['flower', 'silver', 'pink', 'bow'], makeup: ['hex', 'gold', 'red', 'heart'], mem10: ['hex', 'silver', 'violet', 'book'], lv5: ['burst', 'gold', 'violet', 'star'], lv9: ['star', 'holo', 'orange', 'crown'],
     c1: ['flower', 'silver', 'red', 'heart'], cA: ['burst', 'gold', 'green'], c3: ['round', 'bronze', 'green'], c7: ['hex', 'silver', 'green'], c14: ['flower', 'silver', 'blue'], c30: ['burst', 'gold', 'green'], c100: ['star', 'holo', 'green'],
+    'f-out': ['round', 'bronze', 'violet'], 'f-chord': ['hex', 'silver', 'violet', 'organ'], 'f-moved': ['flower', 'silver', 'cyan', 'wheels'], 'f-down': ['burst', 'gold', 'night', 'planet'], 'f-jetty': ['star', 'holo', 'cyan'], 'f-lagom': ['round', 'gold', 'green', 'lagom'], 'f-all': ['burst', 'gold', 'orange'], 'f-notyet': ['hex', 'gold', 'blue', 'letter'],
     catch50: ['hex', 'silver', 'orange', 'box'], catch150: ['burst', 'gold', 'red', 'box'], space: ['star', 'holo', 'night', 'planet'], shell5: ['round', 'silver', 'violet', 'eye'], shell10: ['burst', 'gold', 'cyan', 'eye'], quiz8: ['flower', 'gold', 'violet'], allround: ['star', 'holo', 'violet', 'star'], hunt: ['burst', 'gold', 'red', 'cock'], foto: ['round', 'silver', 'cyan', 'camera'], wall: ['burst', 'gold', 'pink', 'frame'],
     fika: ['flower', 'gold', 'brown', 'cup'], klam: ['hex', 'silver', 'green', 'sofa'], name: ['flower', 'gold', 'pink', 'cake'], r312: ['gear', 'holo', 'night', 'alarm'],
     semla: ['flower', 'silver', 'brown', 'semla'], vaffel: ['flower', 'gold', 'red', 'waffle'], valborg: ['burst', 'gold', 'night', 'flame'], klackt: ['burst', 'gold', 'green', 'chick'], spdag: ['star', 'holo', 'pink', 'crown'], midsommar: ['flower', 'gold', 'blue', 'frog'], krafta: ['gear', 'gold', 'blue', 'cray'], bulle: ['flower', 'gold', 'orange', 'bun'], lucia: ['burst', 'gold', 'red', 'candles'], xmas: ['hex', 'silver', 'cyan', 'flake']
@@ -255,6 +268,10 @@
     bolt: `<path d="M5 -20 -13 4H-2L-6 20 13 -5H2Z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
     heart: `<path d="M0 17C-28 -1 -15 -18 -5 -14 -2 -13 0 -9 0 -9S2 -13 5 -14C15 -18 28 -1 0 17Z" ${W}/><path d="M-11 -4C-11 -8 -8 -10 -6 -9.5" fill="none" stroke="#ff7ab0" stroke-width="3" stroke-linecap="round"/>`,
     box: `<path d="M0 -17 16 -9 0 -1 -16 -9Z" fill="#fff"/><path d="M-16 -9 0 -1V18L-16 9Z" fill="#c9d2e8"/><path d="M16 -9 0 -1V18L16 9Z" fill="#8d98b8"/><circle cx="-11" cy="3" r="2" fill="#1b0c40"/><circle cx="-5" cy="6" r="2" fill="#1b0c40"/><path d="M-8 -13 8 -5" stroke="#8d98b8" stroke-width="2"/>`,
+    organ: `<path d="M-17 15V-4h6V15zM-9 15V-11h6V15zM11 15V-4h6V15z" ${W}/><path d="M7 15V-11H1V15" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path ${LN} stroke-width="4" d="M-18 17H18"/>`,
+    wheels: `<path d="M-15 -4 0 -17 15 -4V9H-15Z" ${W}/><path d="M-9 -1H-2V9H-9ZM4 -1H10V5H4Z" fill="#c4106c"/><circle cx="-9" cy="13" r="5" fill="#1b0c40" stroke="#fff" stroke-width="2.5"/><circle cx="9" cy="13" r="5" fill="#1b0c40" stroke="#fff" stroke-width="2.5"/>`,
+    lagom: `<path d="M-17 -13H17V-6H-17ZM-17 6H17V13H-17Z" ${W}/><path d="M-11 0H11" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 7.3"/>`,
+    letter: `<path d="M-18 -12H18V12H-18Z" ${W}/><path d="M-18 -12 0 3 18 -12" fill="none" stroke="#1d2a6e" stroke-width="3" stroke-linejoin="round"/><path d="M-9 8C-5 6 4 7 9 8" fill="none" stroke="#c4106c" stroke-width="2.6" stroke-linecap="round"/>`,
     eye: `<path d="M-19 0Q0 -19 19 0 0 19 -19 0Z" ${W}/><circle r="8" fill="#ff8412"/><circle r="4.5" fill="#1b0c40"/><circle cx="3" cy="-3" r="2" ${W}/>`,
     star: `<path d="M0 -19 5.5 -6.5 19 -5 9 4 12 18 0 11 -12 18 -9 4 -19 -5 -5.5 -6.5Z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,
     cock: `<path d="M-9 -8C-13 -15 -7 -18 -5 -13 -5 -21 3 -21 2 -13 6 -19 12 -15 7 -8Z" fill="#ff2d4a" stroke="#fff" stroke-width="1.5"/><path d="M-9 -7C-7 -13 8 -13 9 -4 10 4 13 10 16 18H-13C-9 10 -10 2 -9 -7Z" ${W}/><path d="M-9 -4 -19 0 -9 3Z" fill="#ffd23f"/><path d="M-8 4C-13 7 -11 14 -7 12 -4 10 -5 6 -8 4Z" fill="#ff2d4a"/><circle cx="-2" cy="-4" r="2.400" fill="#1b0c40"/><path d="M3 5C6 9 8 13 9 17M-1 10C1 12 2 15 2 17" fill="none" stroke="#9aa3b8" stroke-width="2" stroke-linecap="round"/>`,
@@ -388,7 +405,7 @@
     if (kind === 'catch') { if (info.score >= 50) award('catch50'); if (info.score >= 150) award('catch150'); if (info.score >= 280) award('space'); }
     if (kind === 'shell') { if (info.run >= 5) award('shell5'); if (info.run >= 10) award('shell10'); }
     if (kind === 'quiz' && info.score >= 8) award('quiz8');
-    if (['round', 'catch', 'shell', 'quiz'].every(k => load().played.includes(k))) award('allround');
+    if (['round', 'fly', 'shell', 'quiz'].every(k => load().played.includes(k) || k === 'fly' && load().played.includes('catch'))) award('allround');       // one of the two is enough
     changed();
     return res;
   }
@@ -519,14 +536,14 @@
   }
   function draw(el) {
     const at = el.contains && el.contains(document.activeElement) ? document.activeElement.dataset.m || 'more' : '';      // whoever was reading a medal keeps their place
-    const d = load(), got = M.filter(m => d.b[m[0]]).length, open = isOpen(), kn = typeof d.kn === 'number' ? Math.max(0, Math.min(2, d.kn)) : 1;
+    const d = load(), all = shown(d), got = all.filter(m => d.b[m[0]]).length, open = isOpen(), kn = typeof d.kn === 'number' ? Math.max(0, Math.min(2, d.kn)) : 1;
     // Most recent first: by date, and among the same day the one awarded last.
     const recent = Object.keys(d.b).filter(id => BY[id]).map((id, i) => [id, d.b[id], i]).sort((x, y) => y[1] < x[1] ? -1 : y[1] > x[1] ? 1 : y[2] - x[2]).slice(0, 3);
     const sum = ['round', 'care', 'visit'].map(k => `<span><b>${live(d.s[k], d)}</b> ${esc(L(['Round', 'Care', 'Visits'][['round', 'care', 'visit'].indexOf(k)], ['Runda', 'Vård', 'Besök'][['round', 'care', 'visit'].indexOf(k)]))}</span>`).join('');
     const rows = KINDS.filter(k => k === 'visit' || k === 'round' || k === 'care' || (d.s[k] && d.s[k].best)).map(k => {
-      const st = d.s[k]; return `<tr><th scope="row">${esc(L(NAME[k][0], NAME[k][1]))}</th><td><b>${live(st, d)}</b> · ${esc(L('best', 'bäst'))} ${st ? st.best : 0}</td></tr>`;
+      const st = d.s[k]; return `<tr><th scope="row">${esc(L(NAME[k][0], NAME[k][1]))}${gone(k === 'catch' ? 'space' : k === 'fly' ? 'f-out' : '') ? esc(L(' (retired)', ' (i pension)')) : ''}</th><td><b>${live(st, d)}</b> · ${esc(L('best', 'bäst'))} ${st ? st.best : 0}</td></tr>`;
     }).join('');
-    el.innerHTML = `<div class="spl-top"><div class="spl-sum" aria-label="${esc(L('Days in a row', 'Dagar i rad'))}">${sum}</div><span class="spl-n">${esc(L(`${got} of ${M.length} medals`, `${got} av ${M.length} utmärkelser`))}</span></div>
+    el.innerHTML = `<div class="spl-top"><div class="spl-sum" aria-label="${esc(L('Days in a row', 'Dagar i rad'))}">${sum}</div><span class="spl-n">${esc(L(`${got} of ${all.length} medals`, `${got} av ${all.length} utmärkelser`))}</span></div>
 <p class="spl-rl">${esc(L('Most recent', 'Senast'))}</p>
 <div class="spl-g spl-recent">${recent.length ? recent.map(r => medal(BY[r[0]], r[1])).join('') : `<p class="spl-none">${esc(L('No medals yet. Walk today\'s round to earn your first.', 'Inga utmärkelser än. Gå dagens runda för att få din första.'))}</p>`}</div>
 <div class="spl-more${open ? ' open' : ''}"><div class="spl-in">
@@ -536,19 +553,20 @@
 <p class="spl-rl">${esc(L('The Swedish year', 'Det svenska året'))}</p>
 <div class="spl-g">${YEAR.map(id => medal(BY[id], d.b[id])).join('')}</div>
 <p class="spl-rl">${esc(L('Every other medal', 'Alla andra utmärkelser'))}</p>
-<div class="spl-g">${M.filter(m => !YEAR.includes(m[0])).map(m => medal(m, d.b[m[0]])).join('')}</div>
+<div class="spl-g">${all.filter(m => !YEAR.includes(m[0]) && !gone(m[0])).map(m => medal(m, d.b[m[0]])).join('')}</div>
+${all.some(m => gone(m[0])) ? `<p class="spl-rl">${esc(L('Retired. The game has gone home. The medal is yours.', 'I pension. Spelet har gått hem. Utmärkelsen är din.'))}</p><div class="spl-g">${all.filter(m => gone(m[0])).map(m => medal(m, 1)).join('')}</div>` : ''}
 </div></div>
 <p class="spl-say">${esc(L('Tap a medal to read what it is for. Medals stay on this device.', 'Tryck på en utmärkelse för att läsa vad den gäller. Utmärkelserna stannar på den här enheten.'))}</p>
-<button type="button" class="spl-tg" aria-expanded="${open}">${esc(open ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${open ? '▲' : '▼'}</span></button>`;
+<button type="button" class="spl-tg" aria-expanded="${open}">${esc(open ? L('Show less', 'Visa mindre') : L(`Show all ${all.length} medals and streaks`, `Visa alla ${all.length} utmärkelser och sviter`))}<span aria-hidden="true">${open ? '▲' : '▼'}</span></button>`;
     wakeUp(el);
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
       show(b.dataset.m, d.b[b.dataset.m]);
     }));
     el.querySelector('.spl-tg').addEventListener('click', () => {
-      const o = !isOpen(); try { localStorage.setItem(OPEN, o ? '1' : '0'); } catch (e) {}
+      const o = !isOpen(), all = shown(load()); try { localStorage.setItem(OPEN, o ? '1' : '0'); } catch (e) {}
       const mo = el.querySelector('.spl-more'), tg = el.querySelector('.spl-tg');
       mo.classList.toggle('open', o); tg.setAttribute('aria-expanded', String(o));
-      tg.innerHTML = `${esc(o ? L('Show less', 'Visa mindre') : L(`Show all ${M.length} medals and streaks`, `Visa alla ${M.length} utmärkelser och sviter`))}<span aria-hidden="true">${o ? '▲' : '▼'}</span>`;
+      tg.innerHTML = `${esc(o ? L('Show less', 'Visa mindre') : L(`Show all ${all.length} medals and streaks`, `Visa alla ${all.length} utmärkelser och sviter`))}<span aria-hidden="true">${o ? '▲' : '▼'}</span>`;
       if (!o) el.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
     });
     if (at) { const b = el.querySelector(at === 'more' ? '.spl-tg' : `[data-m="${at}"]`); if (b) b.focus({ preventScroll: true }); }

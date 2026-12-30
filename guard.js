@@ -69,6 +69,16 @@
     if ('sulk' in v) set(v, 'sulk', num(v.sulk, 0, n, undefined)); if ('wear' in v && typeof v.wear !== 'string') delete v.wear;
     return v;
   }
+  function fly(v) {                                                                    // Low-Flying Rooster
+    if (!obj(v)) return undefined; const day = x => isDay(x) ? x : x ? on(0) : undefined;
+    if ('best' in v) set(v, 'best', int(v.best, 0, 1e6, undefined)); if ('seen' in v) v.seen = each(v.seen, x => int(x, 1, 1e6, x ? 1 : undefined));
+    if ('book' in v) { const b = obj(v.book); if (!b) delete v.book; else {
+      for (const [k, hi] of [['far', 1e6], ['row', 1e6], ['cards', 12], ['since', 1e6]]) if (k in b) set(b, k, int(b[k], 0, hi, undefined));
+      if ('stamps' in b) b.stamps = Array.isArray(b.stamps) ? b.stamps.filter(isDay) : []; ['medals', 'got'].forEach(k => { if (k in b) b[k] = each(b[k], day); });
+      ['daily', 'err'].forEach(k => { if (!(k in b)) return; const x = obj(b[k]); if (!x || !isDay(x.d) || x.d > on(1.5)) { b[k] = {}; return; } ['n', 'best', 'done'].forEach(q => { if (q in x) set(x, q, int(x[q], 0, 1e6, undefined)); }); });
+    } }
+    return v;
+  }
   const board = v => obj(v) && typeof v.at === 'number' && Array.isArray(v.w) && Array.isArray(v.s) && [...v.w, ...v.s].every(x => obj(x) && typeof x.id === 'string' && isFinite(x.s)) ? v : undefined;
   const RULES = {
     'sp-loyal': loyal,
@@ -76,6 +86,7 @@
     'sp-round-x': days(half),
     'sp-alm': v => { if (!obj(v)) return undefined; if ('t' in v && !isDay(v.t)) delete v.t; if ('s' in v && !isDay(v.s)) delete v.s; if ('n' in v) set(v, 'n', int(v.n, 0, 1e6, undefined)); return v; },
     'sp-pet': pet,
+    'sp-fly': fly,
     'sp-finds': v => { if (!obj(v)) return undefined; v.got = each(v.got, x => isDay(x) ? x : x ? on(0) : undefined); if (v.last && !isDay(v.last)) v.last = ''; if (v.id && typeof v.id !== 'string') v.id = ''; return v; },
     'sp-pet-rank': v => obj(v) && ['at', 'n', 'x'].every(k => isFinite(v[k]) && typeof v[k] === 'number') && ['sn', 'sx'].every(k => v[k] == null || typeof v[k] === 'number') ? v : undefined,
     'sp-pet-auth': v => { if (!obj(v)) return undefined; if (typeof v.id !== 'string' || typeof v.uid !== 'string' || !isFinite(v.exp)) { if (typeof v.rt !== 'string') return undefined; v.id = ''; v.exp = 0; } return v; },

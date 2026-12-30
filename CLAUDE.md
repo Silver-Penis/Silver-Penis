@@ -17,7 +17,8 @@ The website and the app of the comedy electronic band Silver Penis. The app is c
 | App, one page with five tabs (Home, Play, Quiz, News, Watch) | `app/index.html` |
 | Offline copy and app version `V` | `app/sw.js` |
 | Rikko, Sinret, the box: stage, daily talk, files, band practice | `app/band.js` |
-| Catch the boxes, Which box? | `app/games.js` |
+| Low-Flying Rooster, on the website and in the app | `flight.js` (the game), `fly.js` (its door, and everything Tuppen can wear) |
+| Which box?, and Catch the boxes, which is retired | `app/games.js` |
 | The Rooster's Round, the daily puzzle | `round.js` |
 | Visit Tuppen, the care game | `pet.js` |
 | Streaks and medals | `loyalty.js` |
@@ -52,8 +53,8 @@ No try-out needed: a news item, a new public film or quiz questions that were as
 
 ## Never touch
 
-- **What visitors have saved.** Do not rename, reset or reuse a storage key (`sp-pet`, `sp-loyal`, `sp-finds`, `sp-round` and the others in `RULES` in `guard.js`). It holds their rooster, streaks and medals. It belongs to the web address too, so the address stays.
-- **The scoring** in any game, and the names of the scoreboards. Old scores must stay comparable.
+- **What visitors have saved.** Do not rename, reset or reuse a storage key (`sp-pet`, `sp-loyal`, `sp-finds`, `sp-round`, `sp-fly` and the others in `RULES` in `guard.js`). It holds their rooster, streaks and medals. It belongs to the web address too, so the address stays.
+- **The scoring** in any game, and the names of the scoreboards. Old scores must stay comparable. In Low-Flying Rooster that means the numbers in `P` and `ROUTE` at the top of `flight.js`. What belongs to Catch the boxes stays too, though the game is retired.
 - **Issue no. 1, "Tuppen is guarding the volunteer photos".** Leave it open and locked, with its title and its text. It remembers the time of the last photo.
 - **`.github/workflows/volunteer-photo.yml`.** It sends the band an email when a photo or a report waits. Change it only when that is the job.
 - **The `admins` record in the database.** It is the only key to the desk where photos are approved.

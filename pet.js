@@ -23,7 +23,8 @@
   const TREATS = ['kottbulle', 'sill', 'kanel', 'knacke', 'salmiak', 'lingon'];
   const TICON = { kottbulle: '🧆', sill: '🐟', kanel: '🥐', knacke: '🍘', salmiak: '🍬', lingon: '🍒' };
   // What he can wear, and the bond level that unlocks it. The Christmas hat comes with the season.
-  const WEAR = [['box', 1], ['bow', 2], ['beret', 4], ['shades', 6], ['crown', 8]];
+  // The list itself is SPWear in fly.js, together with what he has earned by flying.
+  const CLOTHES = window.SPWear ? SPWear.list.filter(w => w.set !== 'pack') : [], WEAR = CLOTHES.filter(w => w.set === 'care').map(w => [w.id, w.level]), worn = id => CLOTHES.find(w => w.id === id);
   // Worldwide and Swedish ranking (Firebase project silver-penis-tuppen, free plan). The sign-in is in scores.js.
   const FB = { project: 'silver-penis-tuppen' };
   // A keeper counts as Swedish when the browser is set to Swedish time. Only that yes or no is used, never a location.
@@ -251,7 +252,7 @@
       factsT: 'Known facts', factsNone: 'Nothing yet. He is a private rooster.',
       facts: ['He has a middle name. It is also Tuppen.', 'He is afraid of the dishwasher. He respects it.', 'He was in Borlänge in 1967. He does not talk about Borlänge.', 'He sleeps on one leg. Always the left. The right one is for emergencies.', 'He can count to eleven. He sees no reason to go further.', 'He has never once been on time. He has never once been late.', 'He keeps one of your hairs in his collection. It is labelled.', 'When you are gone he sits facing the door. When you come back he turns around, quickly.', 'He would wear the box for you. He has thought about it.'],
       wardT: 'Wardrobe', wNone: 'Nothing', wLock: n => `At ${n}`,
-      wear: { box: 'A foil box', bow: 'A bow tie', beret: 'A beret', shades: 'Sunglasses', crown: 'A crown', santa: 'A Christmas hat' },
+      flyT: 'Earned in Low-Flying Rooster',
       wearOn: ['He wears it as if he had always worn it.', 'He looks at his reflection. He approves, quietly.'],
       wearOff: 'He is himself again. He always was.',
       radio: 'He is listening to the radio. He moves his head. He is not dancing.',
@@ -380,7 +381,7 @@
       factsT: 'Kända fakta', factsNone: 'Inget än. Han är en tillbakadragen tupp.',
       facts: ['Han har ett mellannamn. Det är också Tuppen.', 'Han är rädd för diskmaskinen. Han respekterar den.', 'Han var i Borlänge 1967. Han pratar inte om Borlänge.', 'Han sover på ett ben. Alltid det vänstra. Det högra är för nödlägen.', 'Han kan räkna till elva. Han ser ingen anledning att gå längre.', 'Han har aldrig en enda gång kommit i tid. Han har aldrig en enda gång kommit för sent.', 'Han har ett av dina hårstrån i sin samling. Det är märkt.', 'När du är borta sitter han vänd mot dörren. När du kommer tillbaka vänder han sig om, snabbt.', 'Han skulle bära lådan för dig. Han har tänkt på det.'],
       wardT: 'Garderob', wNone: 'Ingenting', wLock: n => `Vid ${n}`,
-      wear: { box: 'En folielåda', bow: 'En fluga', beret: 'En basker', shades: 'Solglasögon', crown: 'En krona', santa: 'En tomteluva' },
+      flyT: 'Från Lågflygande tupp',
       wearOn: ['Han bär den som om han alltid hade burit den.', 'Han tittar på sin spegelbild. Han godkänner, tyst.'],
       wearOff: 'Han är sig själv igen. Det var han hela tiden.',
       radio: 'Han lyssnar på radion. Han rör på huvudet. Han dansar inte.',
@@ -484,13 +485,8 @@
 .spp.big .pet.peck{animation:spp-peck .32s ease}
 .spp.big .ln{min-height:1.5em;max-width:34ch;margin:0 auto}
 .spp .tag{color:#c9bfe6;font-size:15px;margin:2px auto 6px;max-width:32ch}
-.spp .w{position:absolute;pointer-events:none;overflow:visible}
+.spp .pet .w,.spp.big .pet .w{position:absolute;pointer-events:none;overflow:visible;height:auto;max-width:none;filter:none}
 .spp .w-santa{width:32%;left:52%;top:-6%;rotate:14deg}
-.spp .w-box{width:27%;left:55%;top:-11%;rotate:8deg}
-.spp .w-bow{width:15%;left:66%;top:39%}
-.spp .w-beret{width:31%;left:55%;top:0;rotate:-10deg}
-.spp .w-shades{width:16%;left:60%;top:20%}
-.spp .w-crown{width:20%;left:60%;top:-6%;rotate:6deg}
 .spp .lid{position:absolute;width:6%;left:68.25%;top:18.5%;overflow:visible;pointer-events:none}
 .spp .lid>*{display:none}
 .spp .bod[data-face="shut"] .l-shut,.spp .bod[data-face="joy"] .l-joy,.spp .bod[data-face="brow"] .l-brow{display:inline}
@@ -529,6 +525,7 @@
 .spp .tray div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .spp .tray button,.spp .ward button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:2px;padding:7px 4px;border-radius:12px;background:#22104a;border:1px solid #3a2470;text-align:center}
 .spp .tray button span,.spp .ward button span{font-size:24px;line-height:1.15}
+.spp .ward button img{display:block;width:34px;height:28px;object-fit:contain}
 .spp .tray button small,.spp .ward button small{font-size:12px;color:#c9bfe6;line-height:1.2}
 .spp .tray button.cv{border-color:#ffd23f}
 .spp .tray button:focus-visible,.spp .ward button:focus-visible,.spp .bond .fm:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
@@ -772,16 +769,12 @@
       : ['Peck.', 'He has looked at you. That is all.', 'Tuppen does not take requests.', 'He will not discuss it.', 'It knows where you live.', 'Peck. Peck.', 'He was here the whole time.', 'Do not turn around.', 'The rooster has noted your tap.']) : '';
   }
 
-  // Things he can wear, drawn over his picture.
+  // Things he can wear, drawn over his picture. The Christmas hat is only the season's; the rest is in the list in fly.js.
   const WSVG = {
-    santa: HAT,
-    box: '<svg class="w w-box" viewBox="0 0 30 26" aria-hidden="true"><path d="M2 8 15 3 28 8 15 12Z" fill="#f1f3f9"/><path d="M2 8 15 12 15 24 2 20Z" fill="#c9ccdb"/><path d="M15 12 28 8 28 20 15 24Z" fill="#a4a8bd"/><path d="M2 8 15 3 28 8 28 20 15 24 2 20Z M2 8 15 12 28 8 M15 12V24" fill="none" stroke="#2a2440" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 13l5 2M19 16l6-2M18 6l4 1" stroke="#fff" stroke-width=".9" opacity=".8"/></svg>',
-    bow: '<svg class="w w-bow" viewBox="0 0 24 14" aria-hidden="true"><path d="M12 7 2 1V13ZM12 7 22 1V13Z" fill="#ff2d9c" stroke="#3a1030" stroke-linejoin="round"/><circle cx="12" cy="7" r="2.6" fill="#ff7fc4" stroke="#3a1030"/></svg>',
-    beret: '<svg class="w w-beret" viewBox="0 0 30 16" aria-hidden="true"><ellipse cx="15" cy="10" rx="14" ry="5.5" fill="#2b2140" stroke="#0d0618"/><path d="M14 5q1-4 3-3" stroke="#0d0618" stroke-width="1.6" fill="none"/></svg>',
-    shades: '<svg class="w w-shades" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 4H16" stroke="#111" stroke-width="1.8"/><path d="M14 2h14v4a7 5.5 0 0 1-14 0z" fill="#111" stroke="#555" stroke-width=".8"/><path d="M18 4l5-1" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/></svg>',
-    crown: '<svg class="w w-crown" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 16V5l6 5 5-8 5 8 6-5v11Z" fill="#ffd23f" stroke="#7a5200" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="12" r="1.8" fill="#ff2d9c"/></svg>'
+    santa: HAT
   };
-  const WICON = { '': '🐓', santa: '🎄', box: '📦', bow: '🎀', beret: '🎨', shades: '🕶️', crown: '👑' };
+  const wsvg = id => { const w = worn(id); return w ? `<img class="w" src="${SPWear.url(w)}" alt="" draggable="false" style="width:${w.at[0]}%;left:${w.at[1]}%;top:${w.at[2]}%;rotate:${w.at[3]}deg">` : ''; };
+  const WICON = { '': '🐓', box: '📦', bow: '🎀', beret: '🎨', shades: '🕶️', crown: '👑' };
   // His eye: closed (asleep or blinking), pleased, or under a cross eyebrow.
   const LID = '<svg class="lid" viewBox="0 0 24 30" aria-hidden="true"><g class="l-shut"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 18q7 6 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g class="l-joy"><circle cx="12" cy="18" r="8.5" fill="#dfe2ec"/><path d="M5 21q7-8 14 0" stroke="#1a1030" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path class="l-brow" d="M3 5 21 11" stroke="#1a1030" stroke-width="2.8" stroke-linecap="round"/></svg>';
   const DISC = '<svg viewBox="0 0 60 28" aria-hidden="true"><path d="M2 12v4c0 6 12 10.5 28 10.5S58 22 58 16v-4z" fill="#e08a00" stroke="#1a0626" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="30" cy="12" rx="28" ry="10.5" fill="#ffd23f" stroke="#1a0626" stroke-width="2.4"/><ellipse cx="30" cy="11.5" rx="18.5" ry="6.3" fill="none" stroke="#e08a00" stroke-width="1.8"/><g class="spin"><ellipse cx="21" cy="11.5" rx="6" ry="2.9" fill="#ff2d9c"/><ellipse cx="38" cy="11.5" rx="4.5" ry="2.2" fill="#fff"/></g></svg>';
@@ -881,7 +874,8 @@
       return s.shine < 25 ? 'dull' : k;
     }
     // No Christmas hat in Visit Tuppen since 24 Dec (Chris asked); opt.hat is no longer used here.
-    const wearing = () => { const w = s.wear || ''; if (w === 'santa') return ''; const x = WEAR.find(v => v[0] === w); return x && level(s.bond) >= x[1] ? w : ''; };
+    const name = id => worn(id).n[opt.sv ? 1 : 0];
+    const wearing = () => { const w = s.wear || ''; if (w === 'santa') return ''; const x = worn(w); return x && (x.set === 'care' ? level(s.bond) >= x.level : SPWear.has(x)) ? w : ''; };
     function say(line, ms) { said = line; saidAt = Date.now(); const e = r('ln'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); draw(); clearTimeout(el._spp); el._spp = setTimeout(() => { said = null; draw(); }, ms || 5500); }
 
     // While the sponge is at work the shine you see climbs with it (cap), although the whole polish is already saved.
@@ -911,7 +905,7 @@
       P0.setProperty('--gleam', Math.max(0, Math.min(0.9, (sh - 70) / 30)).toFixed(2)); r('pose').classList.toggle('shiny', sh > 70);
       P0.setProperty('--dull', `saturate(${(1 - 0.5 * rust).toFixed(2)}) brightness(${(1 - 0.12 * rust).toFixed(2)})`);
       if (!blinkT) r('bod').dataset.face = k === 'asleep' || k === 'meh' ? 'shut' : k === 'angry' ? 'brow' : k === 'happy' ? 'joy' : '';
-      const w = wearing(); if (r('wear').dataset.w !== w) { r('wear').innerHTML = w ? WSVG[w] : ''; r('wear').dataset.w = w; }
+      const w = wearing(); if (r('wear').dataset.w !== w) { r('wear').innerHTML = wsvg(w); r('wear').dataset.w = w; }
       r('towel').classList.toggle('on', s.tuck === nightKey());
       const think = k === 'asleep' ? (s.water < 40 ? '💧' : s.food < 40 ? '🌾' : '') : s.water < 40 ? '💧' : s.food < 40 ? '🌾' : s.shine < 35 ? '🧽' : wishOpen() ? (w0[0] === 'treat' ? TICON[w0[1]] : { polish: '🧽', play: 'DISC', read: '📜' }[w0[1]]) : L >= 4 && k === 'happy' ? '♥' : '';
       if (r('want').dataset.v !== think) { r('want').dataset.v = think; if (think === 'DISC') r('want').innerHTML = DISC; else r('want').textContent = think; }
@@ -930,10 +924,11 @@
       const e = r('file'); e.hidden = !openFile; if (!openFile) return;
       const L = level(s.bond), P = PERS[s.pers], tn = id => `${TICON[id]} ${t.treats[id]}`, row = (h, v) => `<div><dt>${h}</dt><dd>${v}</dd></div>`;
       const facts = t.facts.slice(0, L), cur = wearing();
-      const wl = [['', 0]].concat(WEAR);
+      const wl = [['', 0]].concat(WEAR), flown = window.SPFly && SPFly.old ? [] : CLOTHES.filter(w => w.set === 'fly');
       e.innerHTML = `<dl>${row(t.persT, L >= 2 ? `<b>${t.pers[s.pers][0]}</b> ${t.pers[s.pers][1]}` : t.persWait(t.lv[2]))}${row(t.favT, s.kn.fav ? tn(P.fav) : t.unknown)}${row(t.noT, s.kn.no ? tn(P.no) : t.unknown)}${row(t.actT, s.kn.act ? t.acts[P.act] : t.unknown)}</dl>
 <p class="fh">${t.factsT}</p>${facts.length ? `<ul class="facts">${facts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="dim">${t.factsNone}</p>`}
-<p class="fh">${t.wardT}</p><div class="ward">${wl.map(([id, lv]) => { const ok = L >= lv; return `<button type="button" data-w="${id}" aria-pressed="${cur === id}"${ok ? '' : ' disabled'}><span aria-hidden="true">${ok ? WICON[id] : '🔒'}</span><small>${ok ? (id ? t.wear[id] : t.wNone) : t.wLock(t.lv[lv])}</small></button>`; }).join('')}</div>
+<p class="fh">${t.wardT}</p><div class="ward">${wl.map(([id, lv]) => { const ok = L >= lv; return `<button type="button" data-w="${id}" aria-pressed="${cur === id}"${ok ? '' : ' disabled'}><span aria-hidden="true">${ok ? WICON[id] : '🔒'}</span><small>${ok ? (id ? name(id) : t.wNone) : t.wLock(t.lv[lv])}</small></button>`; }).join('')}</div>
+${flown.length ? `<p class="fh">${t.flyT}</p><div class="ward">${flown.map(w => { const ok = SPWear.has(w); return `<button type="button" data-w="${w.id}" aria-pressed="${cur === w.id}"${ok ? '' : ' disabled'}><span aria-hidden="true">${ok ? `<img src="${SPWear.url(w)}" alt="">` : '🔒'}</span><small>${esc(ok ? name(w.id) : w.how[opt.sv ? 1 : 0])}</small></button>`; }).join('')}</div>` : ''}
 ${(s.mem || []).length ? `<p class="fh">${t.memH}</p><ul class="lg">${s.mem.slice().reverse().map(x => `<li><time>${esc(x[0].slice(5).split('-').reverse().join('/'))}</time>${esc(x[1] === 'lv' ? t.memT.lv(t.lv[x[2]] || '') : t.memT[x[1]] || '')}</li>`).join('')}</ul>` : ''}
 ${s.diary ? `<p class="fh" id="${el.id || 'spp'}-log">${t.logT}</p>${logHtml(s.diary)}` : ''}<p class="dim">${t.grow}</p>`;
     }
@@ -1370,7 +1365,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     function levelUp(L) {
       if (!L) return;
       remember('lv', L); save(s);
-      setTimeout(() => { const wn = WEAR.find(w => w[1] === L); say(t.lvUp(t.lv[L]) + ' ' + (wn ? t.newWear(t.wear[wn[0]]) : t.newFact), 9000); snd('stamp'); setTimeout(() => snd('medal'), 260); ['♥', '✦', '♥', '✦', '♥'].forEach((c, i) => setTimeout(() => pop(c, 'tw', 15 + i * 17, 12 + (i % 2) * 18), i * 110)); anim('hop'); drawFile(); }, 1500);
+      setTimeout(() => { const wn = WEAR.find(w => w[1] === L); say(t.lvUp(t.lv[L]) + ' ' + (wn ? t.newWear(name(wn[0])) : t.newFact), 9000); snd('stamp'); setTimeout(() => snd('medal'), 260); ['♥', '✦', '♥', '✦', '♥'].forEach((c, i) => setTimeout(() => pop(c, 'tw', 15 + i * 17, 12 + (i % 2) * 18), i * 110)); anim('hop'); drawFile(); }, 1500);
     }
     // Doing what he wished for today counts once, and he says so.
     function wished(a) { const w = wish(s); if (w[0] !== 'act' || w[1] !== a || !wishOpen()) return [0, '']; s.cv = today(); remember('wish'); return [earn(s, 'crave', 3), ' ' + t.wishOk]; }
@@ -1519,6 +1514,8 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
       if (h === 'snow') for (let i = 0; i < 16; i++) { const b = add('❄'); b.style.left = (Math.random() * 95) + '%'; b.style.fontSize = (10 + Math.random() * 10) + 'px'; b.animate([{ transform: 'translateY(-20px)', opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `translateY(${ht + 10}px) translateX(${(Math.random() - .5) * 40}px)`, opacity: .6 }], { duration: 3500 + Math.random() * 2500, delay: i * 220, easing: 'linear' }).onfinish = () => b.remove(); }
     }
     addEventListener('sp-newday', () => { s = load(); save(s); draw(); drawFinds(); });
+    addEventListener('sp-wear', () => { s = load(); draw(); drawFile(); });      // he changed in the folder of Low-Flying Rooster
+    addEventListener('sp-fly', () => drawFile());
     const sync = () => window.SPPetNoRank ? Promise.resolve() : syncRank(grade(s), s.total).then(showRank, () => {});
     sync();
     // Little things he does by himself while you watch: blinking, pecking, looking about, a glint when he is polished.

@@ -123,6 +123,26 @@ NEW (29 December 2026). A man looks for Rikko and Sinret for seven days. **They 
 - **How it ends.** Everybody comes to tell him, sees them, and says nothing. He turns round, and says that nobody is there. At 3:12 he rings the box's number twice. That was a lie, his second. If you find somebody you have to stop looking, and they had made it so nice for him. So he begins again.
 - **What stays open.** The telephone rang five times that week in 1967. He has rung twice. Three are left. Who they are from, and what they say, is not for us to know.
 
+## Low-Flying Rooster (Lågflygande tupp)
+NEW (30 December 2026). At 3:12 in the morning Tuppen goes out. Nobody has asked where. What stands in his way was left there by the band and the Institute, and nobody has come to fetch it. Ten places, always in this order. He comes home and goes out again. It is not said how he gets home.
+
+- **In the air:** his tail does the flapping, and that has been noted. The ceiling is soft. A foil box on his head takes one bump. The seventh note of every tune is missing. That is Sinret's.
+- **The studio:** boxes at the top are stored upside down. Copies are stamped COPY / KOPIA. Tape on the floor: where the box stands, and 40 cm away, where it was found. Rikko's amplifier goes from nothing to LAGOM. The guitar falls over by itself. It has five strings.
+- **The Institute:** the filing cabinets go up and down. Paragraph 4 has a hole in it. The lift has a button for BASEMENT and one for JETTY.
+- **Falun:** the farm auction is still going on. Lot 7 is a gate. The gates shut before he is there. Hens follow him with their heads. The smoke is square.
+- **The church:** the organ has one pipe missing, and he flies through where it was. The benches asked for company. Hymn 312.
+- **Lake Siljan:** the upper reeds are a reflection. The keyboard has its own chair. A boat is rowed by nobody, and the box is steering.
+- **Kiruna:** the houses have wheels. A letter box runs after its house. The sun comes up to have a look, and goes down again.
+- **Space:** the Institute has sent up its own floor. A postman hangs upside down with a letter for somebody else. The piano from the fourth floor is still going.
+- **The Adelaide Hills:** no wind today. Warm air. Somebody has put eggs on a table.
+- **Glenelg:** the next tram is this tram. Ice cream, later. A gull walks backwards in a box.
+- **A jetty:** it is longer than last time. There is a sign and no name on it. The moon is square. A telephone rings, and stops when he comes. Then it is Stockholm again, forty to the left.
+- **Who turns up:** Birgitta, whose lift only goes up. Kevin, and his coffee. Göran. The man in window four. Twenty-four in all, and none of them expected.
+- **The postcards:** twelve, always of the same jetty, which is one board longer each time. No sender. The last one says "Not yet".
+- **His signs when he has landed:** Not yet, Later, 9, and one with nothing on it.
+- The mysteries stay open: 312, the jetty, the missing note and who rang are all in it, and none of them is answered.
+- Never the band's whole name in the game: the copies for other shops use the same file.
+
 ## The mysteries (keep them open)
 1. **312.** He crows at 3:12, Sinret stops at 3:12, the foil has 312 folds.
 2. **The jetty and the sea.** Rikko's postcards show a jetty. The box sounds like Semaphore, which has one.
@@ -137,6 +157,7 @@ Falun, Hudiksvall, Kiruna, Ystad, Lake Siljan, Stockholm Central, the last bun, 
 
 ## Where it is used
 - `app/band.js`: 21 daily talks (`talks`), 4 files of 5 pages (`files`), song lines (`notes`). English and Swedish.
+- `flight.js`: the ten places, twenty-four meetings, twelve postcards and the lines after a landing.
 - Quiz questions about them in both pools (`pool` and `poolSV`) in `app/index.html`.
 - Pictures: `app/img/band/`, loose parts made by `sprites.py`, which is kept with the band's film files.
 - News: every second item is about Rikko, Sinret or the box.

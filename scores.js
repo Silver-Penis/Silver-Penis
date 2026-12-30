@@ -1,7 +1,7 @@
 /* The Institute's scoreboards. One worldwide top 10 and one Sweden top 10 per game.
    Each browser signs in anonymously (the same sign-in Tuppen uses) and keeps one score per game.
    Nobody types a name: everyone is shown as an Institute volunteer number made from their anonymous id.
-   Use: SPScores.submit(game, score); SPScores.panel(element, game, {sv}). Games: catch, shell, quiz, round_YYYYMMDD (time in seconds, lower is better).
+   Use: SPScores.submit(game, score); SPScores.panel(element, game, {sv}). Games: fly, catch (retired, its board stays), shell, quiz, round_YYYYMMDD (time in seconds, lower is better).
    SPScores.place(game, {sv})   Promise of { place, versus }: two finished sentences, your place and how Sweden is doing against the rest of the world
    SPScores.crowd(game, {sv})   Promise of one sentence: how many people have been here today
    SPScores.signIn()            Promise of the anonymous sign-in, { id, uid }: also used for Tuppen's care grade in pet.js, so one visitor is one volunteer
@@ -17,7 +17,7 @@
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const low = g => g.indexOf('round_') === 0;               // lower is better
   const better = (g, a, b) => low(g) ? a < b : a > b;
-  const MOST = { catch: 5000, shell: 500 };                 // half an hour of perfect play: the lists leave out anything above it
+  const MOST = { fly: 1500, catch: 5000, shell: 500 };      // half an hour of perfect play and then some: the lists leave out anything above it
   const fit = (g, s) => low(g) ? Math.min(36000, Math.max(5, s)) : s;   // the database takes no Round under five seconds or over ten hours
   const fmt = (g, s) => low(g) ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
   function vol(uid) { let h = 2166136261; for (let i = 0; i < uid.length; i++) { h ^= uid.charCodeAt(i); h = Math.imul(h, 16777619); } return 1000 + ((h >>> 0) % 9000); }
