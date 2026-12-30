@@ -313,7 +313,8 @@ nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:
 .nx{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.clip{rotate:none!important}}
 .follow{background:linear-gradient(180deg,#1d0a45,#0d0424);overflow:hidden}
-.socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:1101px){.soc:last-child{grid-column:span 2}}
 @media(max-width:1100px){.socials{grid-template-columns:repeat(6,minmax(0,1fr))}.soc{grid-column:span 2}.soc:nth-child(n+4){grid-column:span 3}}
 .soc{display:block;padding:18px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .soc b{display:block;font:italic 800 19px Montserrat,sans-serif;color:var(--cyan)}
