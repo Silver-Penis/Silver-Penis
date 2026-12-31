@@ -41,6 +41,10 @@ House rules:
 - Whatever opens on top of the page (a game, a dialog, the camera, another tab in the app) goes through `SPBack.open` in `guard.js`, so that the phone's Back button closes it instead of leaving. When it is closed in any other way, call what `SPBack.open` gave back.
 - Never reset scores, streaks or medals.
 
+## Files for radio stations
+
+`press/` holds a 320 kbit/s MP3 and a cover of Big Ass Beats (heavenly remaster). Radio stations have been given the addresses, so the files stay where they are, under the same names. Nothing on the site or in the app links to them, on purpose.
+
 ## Low-Flying Rooster
 
 One tap is one flap. It took over from Catch the boxes. `flight.js` is the whole game, about 80 KB on the way to a phone. `fly.js` is small and on both pages: the wardrobe, and the door (`SPFly.open`), which fetches `flight.js` when somebody presses, not before. The app keeps both offline.
