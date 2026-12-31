@@ -10,6 +10,8 @@ Before a push to `main` (it is live a few minutes later):
 2. Changed a shared script? Raise its `?v=` number in `index.html`, `app/index.html` and `app/sw.js`, and raise `V` in `app/sw.js`. In each page the number stands twice, once at the top (preload) and once at the end. Changed only `app/index.html`? Raise `V`.
 3. Run `for t in tests/*-test.js; do node $t; done`. All of them must pass. `words-test.js` finds a version number or a Swedish line that was forgotten.
 
+The address in small letters: some sites (Audiomack is one) turn every web address into small letters, and GitHub Pages tells them from capitals. The repository `silver-penis.github.io` in the same account catches those visitors and sends them here, with what stands after `?` and `#`. It has a page each for the website, the app, the radio and the three Swedish addresses, and its `404.html` puts the capitals right for the rest. A new page here that has its own link preview needs a folder there too (without one it still works, through the 404). Use the address with the capitals wherever a site keeps them.
+
 Where things are added:
 
 - A film: `films` in `index.html`. With `f:` it has a song file in `media/` too, and then the song also goes into `tracks` in `app/index.html` and to the station: see "Radio Tuppen" below. A song without a film gets into the website's Listen list by a line in `songs` there.
