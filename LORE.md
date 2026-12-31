@@ -44,6 +44,7 @@ NEW:
 - Has a telephone number nobody has rung. Somebody rang the band in the beginning.
 - Lined with a page from an Adelaide newspaper with a notice about a lost rooster, put in before there was one.
 - It sits on a wooden stool.
+- The Institute has measured the perfect face: as wide as it is high, with four corners. The box was only there to hold the ruler. (31 December 2026. A box is what gets measured, never a visitor: see the rules for the Institute.)
 
 ## Tuppen
 OLD: Chrome, hot pink comb. Never explains himself. Chrome egg from space, nine months on the synth as a lamp, hatched 12 May 1969 (Mind Blast); the old news says he walked into the studio that day. Crows at 3:12. Rides lifts. Banned from a bakery. Sent to Silver Penis Day instead of the band, not let in (1970). Seen as a weathervane in the Adelaide Hills. More facts about him in his own file under Visit Tuppen (`facts` in pet.js).
