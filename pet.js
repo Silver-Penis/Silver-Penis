@@ -758,11 +758,11 @@
     if (--toGo <= 0 && n % 10 && n % 25) {   // the counted taps keep their own lines, so he holds it in until the next one
       toGo = nextFart();
       if (window.SPSound) SPSound.play('fart');
-      if (navigator.vibrate) navigator.vibrate([30, 20, 45, 20, 60]);
+      if (window.SPSound && SPSound.buzz) SPSound.buzz([30, 20, 45, 20, 60]);
       return { fart: true, line: pick(FART[sv ? 'sv' : 'en']) };
     }
     if (window.SPSound) SPSound.play(n % 25 === 0 ? 'crow' : 'cluck');
-    if (navigator.vibrate && n % 5 === 1) navigator.vibrate(18);
+    if (n % 5 === 1 && window.SPSound && SPSound.buzz) SPSound.buzz(18);
     if (n === 100) return sv ? 'Hundra tryck. Institutet vill gärna växla några ord med dig.' : 'One hundred taps. The Institute would like a word.';
     if (n % 10 === 0) return sv ? `Du har tryckt på tuppen ${n} gånger. Han har inte tryckt tillbaka.` : `You have tapped the rooster ${n} times. He has not tapped you back.`;
     return n % 3 === 1 ? pick(sv ? ['Hack.', 'Han har tittat på dig. Det är allt.', 'Tuppen tar inte emot önskemål.', 'Han vill inte prata om det.', 'Den vet var du bor.', 'Hack. Hack.', 'Han var här hela tiden.', 'Vänd dig inte om.', 'Tuppen har noterat ditt tryck.']
@@ -1297,7 +1297,7 @@ ${n ? `<button type="button" class="fm" aria-expanded="${openF}">${openF ? t.fLe
     const ROUND = [[0, .62, .66], [280, .8, .5], [560, .56, .4], [840, .74, .14], [1120, .46, .46], [1400, .2, .26], [1680, .27, .62], [1960, .54, .74], [2240, .74, .62], [2500, .6, .42]], SHORT = [[0, .5, .66], [260, .78, .5], [520, .54, .4], [780, .72, .18]];
     const FAR = 1.12;                                        // out of reach, beside him
     function toot() {
-      gasAt = Date.now(); snd('fart'); if (navigator.vibrate) navigator.vibrate([30, 20, 45, 20, 60]);
+      gasAt = Date.now(); snd('fart'); if (window.SPSound && SPSound.buzz) SPSound.buzz([30, 20, 45, 20, 60]);
       pet.classList.remove('peck', 'toot'); void pet.offsetWidth; pet.classList.add('toot'); puff(); face('joy', 1100);
       say(pick((Math.random() < .7 ? RUBFART : FART)[opt.sv ? 'sv' : 'en']), 5000);
     }

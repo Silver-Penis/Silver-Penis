@@ -963,7 +963,7 @@ window.SPFlightMore = X => {
     }
     function met() { const had = { ...E.get('seen', {}) }; had[sight.d.id] = (had[sight.d.id] || 0) + 1; E.set('seen', had); if (had[sight.d.id] === 1) news.push(sight.d.n); soon(sight.d.snd); tell('sight', sight.d.id); }
     function crash() {
-      mode = 'dead'; deadT = T0; hold = .07; shake = calm ? 0 : 1; const d = s.dead, g = d.g, pl = places[now]; if (g) { g.hit = T0; g.side = d.by; } snd('flyHit'); if (navigator.vibrate) try { navigator.vibrate(35); } catch (e) {}
+      mode = 'dead'; deadT = T0; hold = .07; shake = calm ? 0 : 1; const d = s.dead, g = d.g, pl = places[now]; if (g) { g.hit = T0; g.side = d.by; } snd('flyHit'); if (window.SPSound && SPSound.buzz) SPSound.buzz(35);
       pl.bang.forEach(([a, n, x]) => later(a, () => soon(n, x)));
       body = { x: s.x, y: s.y, vx: g && d.face ? -70 : 0, vy: d.by === 'over' ? 60 : -190, r: me.lean, vr: d.by === 'over' ? 4 : -7, down: false }; const b = { ...body }; let to = 0; for (let i = 0; i < 400; i++) { to = fall(b); if (b.vy > 0 && b.y >= to) break; } body.low = to < 290; body.to = to; burst(7);
       const isBest = !from && s.score > was && s.score > 0; if (!from && !day && s.score > best) { best = s.score; E.set('best', best); }
@@ -983,7 +983,7 @@ window.SPFlightMore = X => {
       else if (ev === 'box') { me.wear = 0; snd('flyWear'); notes.push({ k: 'spark', x: s.x, y: s.y, t: .5, d: .5 }); }
       else if (ev === 'bun') { slow = 5; snd('flyBun'); notes.push({ k: 'spark', x: s.x, y: s.y, t: .5, d: .5 }); }
       else if (ev === 'card') { snd('flyCard'); notes.push({ k: 'spark', x: s.x, y: s.y, t: .5, d: .5 }); const m = E.gotCard && E.gotCard(); if (m) news.push(m); }
-      else if (ev === 'bump') { snd('flyBump'); shake = calm ? 0 : .6; me.sq = 1; me.combV += 16; bits.push({ k: 'hat', x: s.x + 6, y: s.y - 20, vx: -50, vy: -260, t: 1.8, d: 1.8, r: 0 }); burst(3); if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {} }
+      else if (ev === 'bump') { snd('flyBump'); shake = calm ? 0 : .6; me.sq = 1; me.combV += 16; bits.push({ k: 'hat', x: s.x + 6, y: s.y - 20, vx: -50, vy: -260, t: 1.8, d: 1.8, r: 0 }); burst(3); if (window.SPSound && SPSound.buzz) SPSound.buzz(20); }
     }
     // How he comes down: past a gate, onto the lower half of it, or to the floor. Answers with the height he will stand at.
     function fall(b) {

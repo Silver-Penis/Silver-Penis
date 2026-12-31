@@ -25,6 +25,7 @@ Where things are added:
 - Catch the boxes is retired. Its places (`STOPS` in `app/games.js`), points and speed stay as they are.
 - New lore: first in `LORE.md`, then on the pages. The mysteries are never solved. (A comment in `app/band.js` still says the record is with the film files. It has moved here.)
 - A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
+- The speaker button (`sound.js`): off means quiet, so it stops the radio and the songs too (`SPRadio.sound`), and they carry on when it is pressed again. A small shake of the phone goes through `SPSound.buzz`, so that it stops with the sound.
 
 House rules:
 
@@ -145,7 +146,7 @@ match /volunteer_reporters/{uid} {
 
 The rules above are the ones in the database since 26 December 2026, when the ones for reports were added. The gallery has been open since the day before. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
 
-What became of your picture: a picture that is turned down or taken down is deleted, so the database has nothing to say about it. The phone remembers what it saw last (`sp-vol-in`: waiting or hung, and whose), and when it is gone the card says so in one kind line until the visitor presses Noted. It is said only when it is known: the same visitor as then, looked at twice, and never when the database could not be reached.
+What became of your picture: a picture that is turned down or taken down is deleted, so the database has nothing to say about it. The phone remembers what it saw last (`sp-vol-in`: waiting or hung, and whose), and when it is gone the card says so in one kind line until the visitor presses Noted. It is said only when it is known: the same visitor as then, looked at twice, and never when the database could not be reached. The card stands far down the page, so an answer that has not been seen puts a dot on Your box in the app and a button at the top of the website (`opt.news`, and `answer()` goes to it). For that the page looks once when it opens, only on a phone that has handed in a picture. `n: 1` in `sp-vol-in` means hung but not seen yet, `o: 1` means that the visitor has seen that it is gone.
 
 Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
 

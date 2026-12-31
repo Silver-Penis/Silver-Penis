@@ -20,7 +20,7 @@
       lastBox: 'That was the last box. Now cover the squares that are left, and the round is done.',
       win: t => `The rooster has completed his round. Time: ${t}.`, winCalm: 'The rooster has completed his round. Nobody timed him. He liked that.',
       winAgain: t => `Walked again in ${t}, for pleasure. Only the first walk of the day is recorded.`, winPractice: 'Practice is not recorded. The rooster still noticed.',
-      undo: 'Undo', reset: 'Start over', ask: 'Ask the rooster', askCost: 'costs ten seconds',
+      undo: 'Undo', unline: 'Bring my line back', back: 'Your line is back.', reset: 'Start over', ask: 'Ask the rooster', askCost: 'costs ten seconds',
       asked: 'The rooster took one step for you.', askedBack: 'The rooster walked back to where it went wrong, and took one step for you.', cost: 'Ten seconds.',
       toPractice: 'Practice', newPractice: 'New practice round', toDaily: "Today's round",
       calm: 'Without the clock', calmOn: 'No clock and no scoreboard. The round still counts for your streak and your fika card.', calmOff: 'The clock is back.', calmLate: 'The clock will be back for the next round.', calmTm: 'no clock',
@@ -44,7 +44,7 @@
       lastBox: 'Det var den sista lådan. Täck nu rutorna som är kvar, så är rundan klar.',
       win: t => `Tuppen har gått sin runda. Tid: ${t}.`, winCalm: 'Tuppen har gått sin runda. Ingen tog tid. Det gillade han.',
       winAgain: t => `Du gick den igen på ${t}, för nöjes skull. Bara dagens första runda noteras.`, winPractice: 'Övningar noteras inte. Tuppen märkte det ändå.',
-      undo: 'Ångra', reset: 'Börja om', ask: 'Fråga tuppen', askCost: 'kostar tio sekunder',
+      undo: 'Ångra', unline: 'Ta tillbaka min linje', back: 'Din linje är tillbaka.', reset: 'Börja om', ask: 'Fråga tuppen', askCost: 'kostar tio sekunder',
       asked: 'Tuppen tog ett steg åt dig.', askedBack: 'Tuppen backade till där det gick fel och tog ett steg åt dig.', cost: 'Tio sekunder.',
       toPractice: 'Öva', newPractice: 'Ny övningsrunda', toDaily: 'Dagens runda',
       calm: 'Utan klocka', calmOn: 'Ingen klocka och ingen topplista. Rundan räknas ändå för din svit och ditt fikakort.', calmOff: 'Klockan är tillbaka.', calmLate: 'Klockan är tillbaka till nästa runda.', calmTm: 'utan klocka',
@@ -194,6 +194,7 @@
 .spr .spr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .spr .spr-btns button{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #3a2470;background:#22104a;color:#f3eefe;font:italic 800 14px Montserrat,sans-serif;cursor:pointer}
 .spr .spr-btns button:disabled{opacity:.45;cursor:default}
+.spr .spr-btns [data-x=undo],.spr .spr-btns [data-x=reset]{flex:1 1 0;min-width:0;padding:3px 8px;line-height:1.15}.spr .spr-btns [data-x=ask]{flex-basis:100%}
 .spr .spr-btns button.p{border-color:#22e1ff}
 .spr .spr-btns .sw{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .spr .spr-btns .sw i{flex:none;width:34px;height:20px;border-radius:99px;background:#3a2470;position:relative;transition:background .15s}
@@ -346,6 +347,7 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       cells.forEach((d, c) => { d.classList.toggle('on', on.has(c)); if (!quick) d.classList.remove('lit'); });
       x('ln').setAttribute('points', path.map(c => `${(c % N + .5) * s},${(((c / N) | 0) + .5) * s}`).join(' '));
       stand(path.length - 1);
+      const u = x('undo'), w = cut ? t.unline : t.undo; if (u.textContent !== w) u.textContent = w;       // after Start over it brings the whole line back, and says so
     }
     function stand(i) {
       const N = P.N, c = path[i], b = path[i - 1];
@@ -366,7 +368,7 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       const hd = path[path.length - 1], id = hd + '>' + c; if (id === lastNo) return; lastNo = id;
       if (why === 'wall') {
         const w = walls[key(hd, c)]; w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit');
-        legs[nextNum - 2] = legs[nextNum - 2] || 'p'; say(t.wall[bumps++ % t.wall.length]); snd('plonk'); if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+        legs[nextNum - 2] = legs[nextNum - 2] || 'p'; say(t.wall[bumps++ % t.wall.length]); snd('plonk'); if (window.SPSound && SPSound.buzz) SPSound.buzz(25);
       } else { say(t.order(nextNum)); snd('err'); }
     }
     function step(c) {
@@ -378,7 +380,7 @@ ${old ? '' : `<p>${P.N} × ${P.N} · ${esc(calm && mode === 'daily' ? t.noClock 
       if (!running) run();
       path.push(c); const box = P.num[c]; if (box) nextNum++;
       draw(); snd(box ? 'box' : 'step', path.length / (P.N * P.N));
-      if (box) { const d = cells[c]; d.classList.remove('got'); void d.offsetWidth; d.classList.add('got'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
+      if (box) { const d = cells[c]; d.classList.remove('got'); void d.offsetWidth; d.classList.add('got'); if (window.SPSound && SPSound.buzz) SPSound.buzz(12); }
       check(); return true;
     }
     function check() {
@@ -509,8 +511,8 @@ ${S ? `<p class="tn">♪ ${esc(sv || nm[0] === nm[1] ? nm[0] : `${nm[0]} (${nm[1
     // ---- Buttons
     x('undo').addEventListener('click', () => {
       if (phase !== 'play') return; last = Date.now(); lastNo = '';
-      if (cut) { path = cut; cut = null; } else if (path.length > 1) path.pop(); else return;
-      recount(); draw(); store(); say('');
+      const all = !!cut; if (all) { path = cut; cut = null; } else if (path.length > 1) path.pop(); else return;
+      recount(); draw(); store(); say(all ? t.back : '');
     });
     x('reset').addEventListener('click', () => {
       if (phase === 'won') { if (mode === 'daily') { setup(); begin(true); } else { path = [P.start]; phase = 'ready'; acc = hints = bumps = 0; legs = []; el.classList.remove('win'); if (stopWalk) stopWalk(); recount(); draw(); clock(); begin(true); } return; }

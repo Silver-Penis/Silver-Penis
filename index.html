@@ -36,23 +36,23 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 /* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
 (function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
 </script>
-<script src="guard.js?v=6"></script>
+<script src="guard.js?v=7"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
-<link rel="preload" href="sound.js?v=13" as="script" fetchpriority="low">
+<link rel="preload" href="sound.js?v=14" as="script" fetchpriority="low">
 <link rel="preload" href="days.js?v=1" as="script" fetchpriority="low">
 <link rel="preload" href="share.js?v=2" as="script" fetchpriority="low">
-<link rel="preload" href="fly.js?v=2" as="script" fetchpriority="low">
-<link rel="preload" href="loyalty.js?v=12" as="script" fetchpriority="low">
-<link rel="preload" href="pet.js?v=17" as="script" fetchpriority="low">
+<link rel="preload" href="fly.js?v=3" as="script" fetchpriority="low">
+<link rel="preload" href="loyalty.js?v=13" as="script" fetchpriority="low">
+<link rel="preload" href="pet.js?v=18" as="script" fetchpriority="low">
 <link rel="preload" href="scores.js?v=7" as="script" fetchpriority="low">
-<link rel="preload" href="round.js?v=6" as="script" fetchpriority="low">
+<link rel="preload" href="round.js?v=7" as="script" fetchpriority="low">
 <link rel="preload" href="almanac.js?v=3" as="script" fetchpriority="low">
-<link rel="preload" href="radio.js?v=17" as="script" fetchpriority="low">
-<link rel="preload" href="volunteers.js?v=12" as="script" fetchpriority="low">
+<link rel="preload" href="radio.js?v=18" as="script" fetchpriority="low">
+<link rel="preload" href="volunteers.js?v=13" as="script" fetchpriority="low">
 <link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
 <link rel="preload" href="nyar.js?v=3" as="script" fetchpriority="low">
 <link rel="preload" href="slop.js?v=1" as="script" fetchpriority="low">
-<link rel="preload" href="app/band.js?v=5" as="script" fetchpriority="low">
+<link rel="preload" href="app/band.js?v=6" as="script" fetchpriority="low">
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
@@ -108,6 +108,7 @@ nav .scroll a[href="#volunteers"]::before{content:"";display:inline-block;width:
 .stage-duo{position:relative;width:min(100%,760px);align-self:start;margin-top:calc(34px - clamp(14px,2.5vw,24px))}   /* room for the small rooster that sits on the frame */
 @media (max-width:340px){#stage .wear small{display:none}#stage .nm{font-size:8px;padding:2px 4px}}
 .duo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;border:3px solid #0d0424;border-bottom:0;box-shadow:0 -10px 50px rgb(255 45 156/.45)}
+.btn[hidden]{display:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .getapp{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 12px;border-radius:999px;text-decoration:none;color:#1a0626;background:linear-gradient(135deg,#ffffff,#b9bac6 30%,#f4f4f8 48%,#8f909e 70%,#e6e6ee);border:3px solid #ff2d9c;box-shadow:0 6px 0 #8a0f52,0 0 18px #ff2d9c66;transform-origin:50% 60%;position:relative}
 .getapp::before{content:"";position:absolute;inset:-3px;border-radius:999px;box-shadow:0 0 40px 4px #ff2d9ccc;animation:ga-pulse 2.4s ease-in-out infinite;pointer-events:none;z-index:-1}
@@ -439,6 +440,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
   <div class="wrap">
     <h1><img src="media/logo.webp" alt="Silver Penis" width="1200" height="157"><i aria-hidden="true"></i></h1>
     <p class="tag" data-sv="Två uppriktiga svenskar med folielådor på huvudet, en kromtupp och musik sedan 1967, ungefär.">Two sincere Swedes in foil head boxes, one chrome rooster, and music made since 1967, or thereabouts.</p>
+    <a class="btn gh" id="volnews" href="#volunteers" hidden data-sv="Det finns nyheter om din bild">There is news about your picture</a>
     <div class="stage-duo" id="stage">
       <img class="duo" fetchpriority="high" src="media/duo.webp" srcset="media/duo-s.webp 800w, media/duo.webp 1280w" sizes="(max-width:800px) 300px, 760px" data-sv-alt="Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en kromtupp, under orden Bär din låda" alt="Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a chrome rooster, under the words Bär din låda, wear your box" width="1280" height="720">
       <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:9%;bottom:calc(100% - 7px)"><img src="media/rooster-l.webp" alt=""></button>
@@ -656,21 +658,21 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
   <p class="gcnote" data-sv="Webbplatsen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer. Tuppen räknar också, men han berättar inte för någon.">This site counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number. The rooster also counts, but he tells no one.</p>
 </footer>
 
-<script src="sound.js?v=13"></script>
+<script src="sound.js?v=14"></script>
 <script src="days.js?v=1"></script>
 <script src="share.js?v=2"></script>
-<script src="fly.js?v=2"></script>
-<script src="loyalty.js?v=12"></script>
-<script src="pet.js?v=17"></script>
+<script src="fly.js?v=3"></script>
+<script src="loyalty.js?v=13"></script>
+<script src="pet.js?v=18"></script>
 <script src="scores.js?v=7"></script>
-<script src="round.js?v=6"></script>
+<script src="round.js?v=7"></script>
 <script src="almanac.js?v=3"></script>
-<script src="radio.js?v=17"></script>
-<script src="volunteers.js?v=12"></script>
+<script src="radio.js?v=18"></script>
+<script src="volunteers.js?v=13"></script>
 <script src="testers.js?v=1"></script>
 <script src="nyar.js?v=3"></script>
 <script src="slop.js?v=1"></script>
-<script src="app/band.js?v=5"></script>
+<script src="app/band.js?v=6"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.webp" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
 <script>
@@ -862,7 +864,8 @@ part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,base:'app/img/band/',roo:'media
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV,base:'app/img/band/',roo:'media/rooster.webp'}),$('bandfiles'));
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'media/',img:'media/rooster.webp',link:'radio/'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'media/rooster.webp'}),$('round'));
-part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2'}),$('vols'));
+const vol=part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'',h:'h2',news:v=>{$('volnews').hidden=!v;}}),$('vols'));
+$('volnews').addEventListener('click',e=>{if(vol){e.preventDefault();vol.answer();}});
 part('fly',()=>{const b=()=>{const n=SPFly.best();$('bestfly').textContent=n;$('flybest').hidden=!n;};b();addEventListener('sp-fly',b);$('flygo').addEventListener('click',()=>{SPFly.open({sv:SV});if(window.SPCount)SPCount('/play/fly','Website: Low-Flying Rooster');});SPScores.toggle(document.querySelector('[data-lb="fly"]'),'fly',{sv:SV,cls:'btn gh'});},$('flying'));
 part('testers',()=>SPTesters.mount($('pilots'),{sv:SV,h:'h2',into:$('pilotsin')}));
 part('medals',()=>{SPLoyal.shelf($('medals'));const rl=()=>{$('rpline').textContent=SPLoyal.roundLine();$('rpill').classList.toggle('done',!!SPLoyal.roundToday().done);};rl();addEventListener('sp-loyal',rl);addEventListener('sp-newday',rl);},$('medals'));

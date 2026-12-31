@@ -11,6 +11,7 @@
    SPRadio.deck(element, {sv, base})  draws the Institute's tape recorder. The reels turn when something is heard.
    SPRadio.hush()  everything quiet, before a film starts. Window event 'sp-quiet' (detail: the player that has just started) tells a page with films in it to stop them.
    SPRadio.soft(true|false)  plays quietly behind a game, where the phone allows it.
+   SPRadio.sound(false|true)  the speaker button at the top of the page (sound.js). Off: the station or the song rests. On again: it carries on, if that button was what stopped it.
    The podcast, Mystery or Myth?, has eight parts of a quarter of an hour. From CAST a part comes after every third song, and sometimes after five, in the order of the story.
    A NEW SONG: 1. a line at the end of ALL with the time it joins, an hour or more from now. 2. where it begins and ends in CUE. 3. how loud it is in LUFS. 4. the .mp3 (160 kbit/s) and the .jpg in media/.
    Never change or remove a line that is there: everybody's order would jump. To take a song off the air, give it a fifth value, the time it leaves. tests/radio-test.js looks at all of this. */
@@ -467,9 +468,9 @@
     if (!failed) lostAt = lostAt || Date.now(); failed = true; paint(); retryT = setTimeout(() => { if (open && failed && want && Date.now() - lostAt < 6e5) { misses = 0; mode = mode === 'drawer' ? 'live' : mode; again(); } }, 2e4);
   }
   function halt(then) { clearTimeout(retryT); clearTimeout(changeT); changeT = 0; run++; say(false); quiet(spare); const d = cur; fade(d, 0, 160, () => { if (d === cur && !want) { d.a.pause(); then && then(d); paint(); } }); paint(); }
-  function pause() { if (!bar) return; want = ducked = false; halt(); }
+  function pause() { if (!bar) return; want = ducked = silenced = false; halt(); }
   function stop() {
-    if (!bar) return; leave(); open = want = ducked = failed = false; mode = 'live'; misses = lostAt = 0;
+    if (!bar) return; leave(); open = want = ducked = failed = silenced = false; mode = 'live'; misses = lostAt = 0;
     halt(d => { d.n++; d.ok = false; d.it = null; d.a.removeAttribute('src'); d.a.load(); });
     if (navigator.mediaSession) try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
     const c = [...cards][0]; if (c) { const b = c.e.querySelector('.go'); if (b && b.offsetParent) b.focus({ preventScroll: true }); }
@@ -572,12 +573,14 @@
   }
   // One thing at a time. The radio is stopped for good when something else starts: it does not come back in the middle of a film.
   function rest() { if (!bar || !open || !(want || ducked)) return; ducked = want = false; clearTimeout(retryT); clearTimeout(changeT); changeT = 0; run++; say(false); quiet(spare); clearInterval(cur.f); cur.a.pause(); paint(); }
+  let silenced = false;                                                                 // the speaker button is what made it quiet
+  function sound(v) { if (!v) { silenced = open && (want || ducked); rest(); return; } const was = silenced; silenced = false; if (was && open && !want) { misses = lostAt = 0; again(); } }
   function hush(keep) {
-    document.querySelectorAll('audio,video').forEach(m => { if (m !== keep && !mine(m)) m.pause(); }); if (!mine(keep)) rest();
+    document.querySelectorAll('audio,video').forEach(m => { if (m !== keep && !mine(m)) m.pause(); }); if (!mine(keep)) { silenced = false; rest(); }
     try { window.dispatchEvent(new CustomEvent('sp-quiet', { detail: keep || null })); } catch (e) {}
   }
   document.addEventListener('play', e => hush(e.target), true);
-  window.SPRadio = { mount, songs, deck, toggle, hush: () => hush(null), soft(v) { soft = !!v; if (cur && cur.it && open && want) fade(cur, level(cur.it), 500); }, get on() { return open && want && !failed; },
+  window.SPRadio = { mount, songs, deck, toggle, hush: () => hush(null), sound, soft(v) { soft = !!v; if (cur && cur.it && open && want) fade(cur, level(cur.it), 500); }, get on() { return open && want && !failed; },
     // For the tests and the try-out page.
     _: { set whole(v) { whole = v; }, ALL, CUE, LUFS, WORDS, WORD, SHOW, TALK, LONG, LINKED, FIRST, CAST, PODS, POD, NOTES, NOTE, ANY, LEAVE, LEFT, links, stops, weave, eras, find, real, EVE, TILL, PREMIERE, part, title, now, setClock, move(ms) { shift += ms; }, get skew() { return skew; }, get kept() { return kept.size; }, get state() { return { mode, open, want, failed, tuning, id: cur && cur.it && cur.it.id, off: cur && cur.it && here() ? spot(cur.it) - cur.a.currentTime : null, rate: cur && cur.a.playbackRate, vol: cur && cur.a.volume, paused: !cur || cur.a.paused, next: spare && spare.ok && spare.it && spare.it.id }; } } };
 })();

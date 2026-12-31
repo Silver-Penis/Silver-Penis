@@ -429,7 +429,7 @@
         say(round === 5 ? L('Five in a row. The rooster is uneasy about this.', 'Fem i rad. Tuppen är lite orolig.') : round === 10 ? L('Ten in a row. The Institute has started filming.', 'Tio i rad. Institutet har börjat filma.') : pick(SV ? ['Rätt. Det var lådan.', 'Ja. Han visste att du skulle välja den.', 'Rätt. Institutet är imponerat.'] : ['Correct. It was the box.', 'Yes. He knew you would.', 'Correct. The Institute is impressed.']));
         round++; keep(round - 1); hud(); await wait(1300); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); await wait(400); if (!dead) next();
       } else {
-        play('err'); boxes[i].classList.add('no'); flash('no'); if (navigator.vibrate) navigator.vibrate(50); await wait(500); if (dead) return; play('sad'); boxes[has].classList.add('up', 'hej'); float(boxes[has], L('Here!', 'Här!'), 'here'); E.hold(false);
+        play('err'); boxes[i].classList.add('no'); flash('no'); if (window.SPSound && SPSound.buzz) SPSound.buzz(50); await wait(500); if (dead) return; play('sad'); boxes[has].classList.add('up', 'hej'); float(boxes[has], L('Here!', 'Här!'), 'here'); E.hold(false);
         const run = round - 1; end();
         say(run === 0 ? L('He was in the other one. It was always the other one.', 'Han var i den andra. Det var alltid den andra.') : L(`It was the box. Just not that box. You followed him for ${run} round${run === 1 ? '' : 's'}.`, `Det var lådan. Bara inte den lådan. Du följde honom i ${run} ${run === 1 ? 'omgång' : 'omgångar'}.`)); hud();
         const g = q('sgo'); g.textContent = L('Try again', 'Försök igen'); g.hidden = false; E.focus(g);

@@ -34,24 +34,24 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 /* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
 (function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
 </script>
-<script src="../guard.js?v=6"></script>
+<script src="../guard.js?v=7"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
-<link rel="preload" href="../sound.js?v=13" as="script">
+<link rel="preload" href="../sound.js?v=14" as="script">
 <link rel="preload" href="../days.js?v=1" as="script">
 <link rel="preload" href="../share.js?v=2" as="script">
-<link rel="preload" href="../fly.js?v=2" as="script">
-<link rel="preload" href="../loyalty.js?v=12" as="script">
-<link rel="preload" href="../pet.js?v=17" as="script">
+<link rel="preload" href="../fly.js?v=3" as="script">
+<link rel="preload" href="../loyalty.js?v=13" as="script">
+<link rel="preload" href="../pet.js?v=18" as="script">
 <link rel="preload" href="../scores.js?v=7" as="script">
-<link rel="preload" href="../round.js?v=6" as="script">
+<link rel="preload" href="../round.js?v=7" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
-<link rel="preload" href="../radio.js?v=17" as="script">
-<link rel="preload" href="../volunteers.js?v=12" as="script">
+<link rel="preload" href="../radio.js?v=18" as="script">
+<link rel="preload" href="../volunteers.js?v=13" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="../nyar.js?v=3" as="script">
 <link rel="preload" href="../slop.js?v=1" as="script">
-<link rel="preload" href="band.js?v=5" as="script">
-<link rel="preload" href="games.js?v=8" as="script">
+<link rel="preload" href="band.js?v=6" as="script">
+<link rel="preload" href="games.js?v=9" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
@@ -340,6 +340,13 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 .fb{min-height:1.6em;margin:12px 0;font-weight:500}
 .fb small{display:block;margin-top:3px;font-size:15.5px;font-weight:400;color:var(--soft)}
 .q:focus{outline:none}
+/* The way on stands in one place, just over the tabs, whatever the question. Room is kept for it, so that nothing jumps when it comes. */
+#qrun.ask{padding-bottom:70px}
+.qbar{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + var(--radio,0px) + env(safe-area-inset-bottom,0px));z-index:15;padding:14px max(16px,calc(50% - 264px)) 12px;background:linear-gradient(transparent,var(--bg) 14px)}
+.qbar[hidden]{display:none}.qbar .btn{width:100%}
+.fb{scroll-margin-bottom:70px}
+.qprev{min-height:44px;margin:-12px 0;padding:0 0 0 12px;border:0;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.opt.was{border-color:var(--cyan)}
 .result{text-align:center}
 .result .big{font:italic 900 56px Montserrat,sans-serif;color:var(--sun);margin:0}
 .who{border-radius:18px;padding:20px;margin-bottom:14px;text-align:center}
@@ -402,7 +409,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
   <nav class="quick" aria-label="Straight to it" data-sv-aria="Direkt till">
     <button type="button" data-go="round"><i><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="6" fill="none" stroke="#3f2b80" stroke-width="2"/><path d="M11 29V20a5 5 0 0 1 5-5h8a4 4 0 0 0 4-4" fill="none" stroke="#ff2d9c" stroke-width="4.500" stroke-linecap="round"/><circle cx="11" cy="29" r="4" fill="#ffd23f"/><rect x="23.500" y="6.500" width="9" height="9" rx="1.500" fill="#eef0f7"/></svg><b class="dot" id="qrdot" hidden></b></i><span data-sv="Rundan">The round</span></button>
     <button type="button" data-go="pet"><i><img src="img/rooster.png" alt="" width="42" height="42"></i><span>Tuppen</span></button>
-    <button type="button" data-go="selfie"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 11l2.500-5h9l2.500 5z" fill="#d9dbe8"/><rect x="3" y="10.500" width="34" height="23" rx="5" fill="#b9bdce"/><path d="M3 18v-2.500a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5V18z" fill="#eef0f7"/><circle cx="20" cy="22" r="8.500" fill="#1a0626"/><circle cx="20" cy="22" r="5.500" fill="#22e1ff"/><circle cx="18" cy="20" r="1.800" fill="#fff"/><rect x="29" y="13" width="4.500" height="3" rx="1" fill="#ffd23f"/></svg></i><span data-sv="Din låda">Your box</span></button>
+    <button type="button" data-go="selfie"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 11l2.500-5h9l2.500 5z" fill="#d9dbe8"/><rect x="3" y="10.500" width="34" height="23" rx="5" fill="#b9bdce"/><path d="M3 18v-2.500a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5V18z" fill="#eef0f7"/><circle cx="20" cy="22" r="8.500" fill="#1a0626"/><circle cx="20" cy="22" r="5.500" fill="#22e1ff"/><circle cx="18" cy="20" r="1.800" fill="#fff"/><rect x="29" y="13" width="4.500" height="3" rx="1" fill="#ffd23f"/></svg><b class="dot" id="qsdot" hidden></b></i><span data-sv="Din låda">Your box</span><span class="vh" id="qsnews" hidden data-sv="Det finns nyheter om din bild">There is news about your picture</span></button>
     <button type="button" data-go="fly" data-now><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 2h9v12h-9zM25 30h9v8h-9z" fill="#d9dbe8"/><path d="M23 13h13v3H23zM23 28h13v3H23z" fill="#ff2d9c"/><path d="M4 26Q11 12 18 21" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 5"/><path d="M12 22q5-8 11-4l3 1-3 2q-2 6-8 5z" fill="#eef0f7"/><path d="M18 17q1-4 3-2 2-1 1 2z" fill="#ff2d9c"/></svg></i><span data-sv="Flyg">Fly</span></button>
     <button type="button" data-go="catch" data-was hidden><i><img src="img/foil.webp" alt="" width="38" height="38"></i><span data-sv="Fånga">Catch</span></button>
     <button type="button" data-go="radio"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 29 4" stroke="#d9dbe8" stroke-width="2.200" stroke-linecap="round"/><rect x="3" y="11" width="34" height="22" rx="5" fill="#eef0f7"/><circle cx="13" cy="22" r="7" fill="#1a0626"/><circle cx="13" cy="22" r="3.200" fill="#ff2d9c"/><rect x="23" y="16" width="11" height="5" rx="1.500" fill="#22e1ff"/><circle cx="25.500" cy="27" r="2.200" fill="#ff2d9c"/><circle cx="31.500" cy="27" r="2.200" fill="#ffd23f"/></svg></i><span>Radio</span></button>
@@ -618,22 +625,22 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 
 <div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
-<script src="../sound.js?v=13"></script>
+<script src="../sound.js?v=14"></script>
 <script src="../days.js?v=1"></script>
 <script src="../share.js?v=2"></script>
-<script src="../fly.js?v=2"></script>
-<script src="../loyalty.js?v=12"></script>
-<script src="../pet.js?v=17"></script>
+<script src="../fly.js?v=3"></script>
+<script src="../loyalty.js?v=13"></script>
+<script src="../pet.js?v=18"></script>
 <script src="../scores.js?v=7"></script>
-<script src="../round.js?v=6"></script>
+<script src="../round.js?v=7"></script>
 <script src="../almanac.js?v=3"></script>
-<script src="../radio.js?v=17"></script>
-<script src="../volunteers.js?v=12"></script>
+<script src="../radio.js?v=18"></script>
+<script src="../volunteers.js?v=13"></script>
 <script src="../testers.js?v=1"></script>
 <script src="../nyar.js?v=3"></script>
 <script src="../slop.js?v=1"></script>
-<script src="band.js?v=5"></script>
-<script src="games.js?v=8"></script>
+<script src="band.js?v=6"></script>
+<script src="games.js?v=9"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -678,7 +685,9 @@ part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
 part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup img');if(w!=='t')i.src='img/band/'+{r:'rikko-mini',s:'sinret-mini',b:'box'}[w]+'.webp';});
 part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/',img:'img/rooster.png'}),$('radio'));
 part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
-const vol=part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
+// News about the visitor's own picture: a dot on Your box, and the button goes to the answer until it has been seen.
+let picNews=false;
+const vol=part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../',news:v=>{picNews=v;$('qsdot').hidden=$('qsnews').hidden=!v;}}),$('vols'));
 part('testers',()=>SPTesters.mount($('pilots'),{sv:SV}));
 part('medals',()=>{SPLoyal.shelf($('medals'));const tl=()=>{const r=SPLoyal.roundToday();$('tline').textContent=SPLoyal.roundLine();$('tgo').textContent=r.done?L('Walk it again','Gå den igen'):L("Play today's round",'Spela dagens runda');$('today').classList.toggle('done',!!r.done);$('qrdot').hidden=!!r.done;};tl();addEventListener('sp-loyal',tl);addEventListener('sp-newday',tl);},$('medals'));
 $('tgo').addEventListener('click',toRound);
@@ -729,7 +738,7 @@ gcount('home');
 $('share').addEventListener('click',e=>share(L('This is Tuppen, an app with one chrome rooster and a new puzzle every day. There is room for one more head at the State Institute for Head Boxes. Every head fits.','Det här är Tuppen, en app med en kromtupp och ett nytt pussel varje dag. Det finns plats för ett huvud till på Statens Huvudlådeinstitut. Alla huvuden passar.'),e.currentTarget));
 
 /* Install */
-let deferred=null;
+let deferred=null,coming=false;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(!standalone){
@@ -738,8 +747,10 @@ if(!standalone){
   else $('insttext').innerHTML=L('It is free and works without the internet. In your browser menu, choose <b>Install app</b> or <b>Add to Home screen</b>.','Den är gratis och fungerar utan internet. Välj <b>Installera app</b> eller <b>Lägg till på startskärmen</b> i webbläsarens meny.');
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false;$('insttext').textContent=L('It is free and works without the internet. The rooster comes with it.','Den är gratis och fungerar utan internet. Tuppen följer med.');});
-$('instbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('instbtn').hidden=true;if(r.outcome==='accepted')say(L('Installed. The rooster is now in your phone.','Installerad. Tuppen bor nu i din mobil.'));});
-addEventListener('appinstalled',()=>{$('install').hidden=true;});
+$('instbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('instbtn').hidden=$('install').hidden=true;coming=r.outcome==='accepted';
+  // Answered, so the card is put away until the next visit. It is only called installed when the phone has said so.
+  say(coming?L('The rooster is on his way into your phone.','Tuppen är på väg in i din mobil.'):L('That is fine. The app works here too.','Det går bra. Appen fungerar här också.'));});
+addEventListener('appinstalled',()=>{$('install').hidden=true;if(coming)say(L('Installed. The rooster is now in your phone.','Installerad. Tuppen bor nu i din mobil.'));coming=false;});
 // Arriving from the website's big rooster button: bring the install card to the top and point at it.
 if(!standalone&&new URLSearchParams(location.search).get('install')==='1'){const c=$('install');$('s-home').prepend(c);c.classList.add('glow');}
 
@@ -763,7 +774,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!
   if(w==='fly'||w==='catch')toFly();else if(w==='shell')game(w);
   else if(w==='practice')toPractice();else if(w==='round')toRound();else if(w==='pet')goTo($('pet'));else if(w==='radio')goTo($('radiocard'),'center');
   else if(w==='trivia'){tab('quiz');startTrivia();}else if(w==='who'){tab('quiz');startWho();}
-  else if(w==='selfie'&&vol)vol.open(g);
+  else if(w==='selfie'&&vol){if(picNews&&g.closest('.quick'))vol.answer();else vol.open(g);}
 });
 /* The flying game stands on its own (fly.js, flight.js). Its button, and every old link to Catch the boxes, comes through here. */
 function toFly(film){if(!window.SPFly)return;if(SPFly.old){game('catch');return;}SPFly.open({sv:SV,film});if(!film)gcount('play/fly');}
@@ -925,6 +936,8 @@ const wrong=SV?['Fel. Institutet har noterat det.','Nej. Vänd dig inte om.','De
 let qdone=true;
 // New medals wait until the quiz is finished, so they never cover an answer.
 function quizHold(){const on=$('qrun').offsetParent!==null;hold(!qdone&&on);if(!on)quizOff=drop(quizOff);else if(!quizOff)quizOff=layer(()=>{quizOff=null;quizHome();});}
+// A double tap is one tap. What comes in the first moments after something new is shown was meant for what stood there before.
+const settle=()=>{const t=performance.now();return()=>performance.now()-t<350;};
 function quizHome(){qdone=true;$('qrun').hidden=true;$('qhome').hidden=false;quizHold();showBest();scrollTo(0,0);}
 function startTrivia(){
   qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;quizHold();
@@ -937,18 +950,19 @@ function startTrivia(){
   const qs=pick8.map(n=>pool[n]);let i=0,score=0;
   function show(){
     const [q,a,w,note]=qs[i],opts=shuffle([a,...w]);
-    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of 8`,`Fråga ${i+1} av 8`)}</span><span>${L('Score','Poäng')} ${score}</span></div><div class="prog"><i style="width:${i/8*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${opts.map(o=>`<button class="opt" type="button">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="btn" id="qnext" type="button" hidden>${i<7?L('Next question','Nästa fråga'):L('See the result','Se resultatet')}</button>`;
+    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of 8`,`Fråga ${i+1} av 8`)}</span><span>${L('Score','Poäng')} ${score}</span></div><div class="prog"><i style="width:${i/8*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${opts.map(o=>`<button class="opt" type="button">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div class="qbar" id="qbar" hidden><button class="btn" id="qnext" type="button">${i<7?L('Next question','Nästa fråga'):L('See the result','Se resultatet')}</button></div>`;run.classList.add('ask');const early=settle();let answered=()=>true;
     run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      if(early())return;answered=settle();
       run.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok');});
       if(b.textContent===a){score++;$('fb').textContent=pick(right);if(window.SPSound)SPSound.play('ding');}else{b.classList.add('no');$('fb').textContent=pick(wrong);if(window.SPSound)SPSound.play('err');}
       if(note)$('fb').insertAdjacentHTML('beforeend',`<small>${esc(note)}</small>`);
-      $('qnext').hidden=false;$('qnext').focus({preventScroll:true});$('qnext').scrollIntoView({block:'nearest'});
+      $('qbar').hidden=false;$('qnext').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'});
     }));
-    $('qnext').onclick=()=>{i++;if(i<8)show();else done();};
+    $('qnext').onclick=()=>{if(answered())return;i++;if(i<8)show();else done();};
     scrollTo(0,0);if(i)$('qq').focus({preventScroll:true});
   }
   function done(){
-    qdone=true;quizHold();
+    qdone=true;quizHold();run.classList.remove('ask');
     if(window.SPSound)SPSound.play(score>=4?'win':'sad');
     const best=store.get('bestquiz',0);if(score>best){store.set('bestquiz',score);if(window.SPScores)SPScores.submit('quiz',score);}if(window.SPLoyal)SPLoyal.mark('quiz',{score});
     const line=SV?(score===8?'Perfekt. Institutet vill gärna mäta ditt huvud.':score>=6?'Mycket bra. Du får behålla din låda.':score>=3?'Godkänt. Läs sagan igen, sittande.':'Var vänlig och sätt på dig lådan igen.'):(score===8?'Perfect. The Institute would like to measure your head.':score>=6?'Very good. You may keep your box.':score>=3?'Acceptable. Please read the legend again, seated.':'Please put your box back on.');
@@ -978,16 +992,18 @@ const whoQSV=[["Det är lördag morgon. Du:", ["Planerar dagen noga och tar seda
 if(SV){whoQ.splice(0,whoQ.length,...whoQSV);Object.assign(whoR,whoRSV);}
 const boxSvg=(tall,col,suit)=>`<svg class="face" viewBox="0 0 120 120" aria-hidden="true"><rect x="${tall?36:22}" y="${tall?4:20}" width="${tall?48:76}" height="${tall?62:46}" rx="5" fill="${col}"/><path d="M${tall?42:30} ${tall?22:34}l${tall?34:58} 6" stroke="#888" stroke-width="2"/><rect x="30" y="${tall?66:66}" width="60" height="50" rx="10" fill="${suit}"/></svg>`;
 function startWho(){
-  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;quizHold();
-  let i=0;const tally={r:0,s:0,t:0,v:0},keys=['r','s','t','v'];
+  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;run.classList.remove('ask');quizHold();
+  let i=0;const said=[],orders=whoQ.map(()=>shuffle([0,1,2,3])),keys=['r','s','t','v'];
   function show(){
-    const [q,opts]=whoQ[i],order=shuffle([0,1,2,3]);
-    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of ${whoQ.length}`,`Fråga ${i+1} av ${whoQ.length}`)}</span><span>${L('Personality test','Personlighetstest')}</span></div><div class="prog"><i style="width:${i/whoQ.length*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${order.map(k=>`<button class="opt" type="button" data-k="${keys[k]}">${esc(opts[k])}</button>`).join('')}</div>`;
-    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{tally[b.dataset.k]++;i++;if(i<whoQ.length)show();else done();}));
-    scrollTo(0,0);if(i)$('qq').focus({preventScroll:true});
+    const [q,opts]=whoQ[i],order=orders[i],early=settle();
+    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of ${whoQ.length}`,`Fråga ${i+1} av ${whoQ.length}`)}</span>${i?`<button class="qprev" id="wprev" type="button">${L('Previous question','Förra frågan')}</button>`:`<span>${L('Personality test','Personlighetstest')}</span>`}</div><div class="prog"><i style="width:${i/whoQ.length*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${order.map(k=>`<button class="opt${said[i]===keys[k]?' was':''}" type="button" data-k="${keys[k]}"${said[i]===keys[k]?' aria-pressed="true"':''}>${esc(opts[k])}</button>`).join('')}</div>`;
+    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(early())return;said[i]=b.dataset.k;i++;if(i<whoQ.length)show();else done();}));
+    if(i)$('wprev').onclick=()=>{if(early())return;i--;show();};
+    scrollTo(0,0);if(said.length)$('qq').focus({preventScroll:true});
   }
   function done(){
     qdone=true;quizHold();
+    const tally={r:0,s:0,t:0,v:0};said.forEach(k=>tally[k]++);
     const max=Math.max(...Object.values(tally)),top=shuffle(keys.filter(k=>tally[k]===max))[0];
     const [name,text]=whoR[top];
     const face=top==='r'?`<img class="pic" src="img/rikko.jpg" alt="${L('Rikko Smjorden in his blue suit and tall foil box','Rikko Smjorden i blå kostym och hög folielåda')}">`:top==='s'?`<img class="pic" src="img/sinret.jpg" alt="${L('Sinret Fjorddenson in his yellow suit and wide foil box','Sinret Fjorddenson i gul kostym och bred folielåda')}">`:top==='t'?'<img class="face" src="img/rooster.png" alt="">':boxSvg(false,'#e9e9ee','#222');

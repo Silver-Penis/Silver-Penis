@@ -124,7 +124,9 @@
   // ---- The celebration pop (one at a time, queued)
   const CSS = `
 .spl-pop{position:fixed;left:0;right:0;margin:0 auto;box-sizing:border-box;width:max-content;bottom:calc(var(--tabh,0px) + var(--radio,0px) + env(safe-area-inset-bottom,0px) + 14px);transform:translateY(30px) scale(.9);opacity:0;z-index:9999;display:flex;gap:12px;align-items:center;max-width:min(94vw,440px);padding:12px 16px 12px 12px;border-radius:18px;background:#1b0c40;border:2px solid #ffd23f;box-shadow:0 10px 40px #000a,0 0 30px #ffd23f44;color:#f3eefe;font:15px/1.35 Jost,system-ui,sans-serif;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s;pointer-events:none}
-.spl-pop.on{transform:none;opacity:1}
+.spl-pop.on{transform:none;opacity:1;pointer-events:auto;cursor:pointer}
+.spl-pop .x{flex:none;align-self:flex-start;width:44px;height:44px;margin:-10px -14px -10px -8px;padding:0;border:0;background:none;color:#f3eefe;font:400 24px/1 Jost,system-ui,sans-serif;cursor:pointer}
+.spl-pop .x:focus-visible{outline:3px solid #22e1ff;outline-offset:-4px;border-radius:12px}
 .spl-pop b{display:block;font:italic 900 15px Montserrat,sans-serif;color:#ffd23f;letter-spacing:.02em;text-transform:uppercase;font-size:12px}
 .spl-pop strong{display:block;font:italic 900 17px Montserrat,sans-serif;color:#fff;margin:1px 0 2px}
 .spl-md{--z:54px;flex:none;position:relative;display:block;width:var(--z);height:var(--z);margin-bottom:calc(var(--z)*.2);isolation:isolate}
@@ -230,12 +232,13 @@
     busy = true; css();
     const [k, t, l, g] = it;
     const el = document.createElement('div'); el.className = 'spl-pop'; el.setAttribute('role', 'status');
-    el.innerHTML = `${g != null ? `${disc(g, 1)}` : ''}<span><b>${esc(k)}</b><strong>${esc(t)}</strong>${esc(l)}</span>`;
+    el.innerHTML = `${g != null ? `${disc(g, 1)}` : ''}<span><b>${esc(k)}</b><strong>${esc(t)}</strong>${esc(l)}</span><button type="button" class="x" aria-label="${L('Close', 'Stäng')}">×</button>`;
     document.body.appendChild(el); el.querySelectorAll('.spl-md').forEach(m => m.classList.add('go'));
     if (window.SPSound) SPSound.play(g != null ? 'medal' : 'chime');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
     if (g != null && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(el);
-    setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); next(); }, 400); }, q.length ? 2600 : g != null ? 4800 : 4000);       // several in a row: nobody has all day
+    // It goes by itself, or at a tap. It lies over the page, so the tap must stop here and not press what is under it.
+    let gone = false; const away = () => { if (gone) return; gone = true; clearTimeout(tm); el.classList.remove('on'); setTimeout(() => { el.remove(); next(); }, 400); }, tm = setTimeout(away, q.length ? 2600 : g != null ? 4800 : 4000); el.addEventListener('click', e => { e.stopPropagation(); away(); });       // several in a row: nobody has all day
   }
   function confetti(el, into) {
     const r = el.getBoundingClientRect(), mid = into ? r.width / 2 : 30, far = into ? 2 : 1, cols = ['#ffd23f', '#ff2d9c', '#22e1ff', '#e6e9f2', '#9aa3b8'];

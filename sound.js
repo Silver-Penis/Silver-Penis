@@ -356,7 +356,10 @@
     b.innerHTML = `<svg class="sndi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z" fill="currentColor"/>${on ? '<path d="M15.4 8.8a4.6 4.6 0 0 1 0 6.4M18 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="#22e1ff" stroke-width="2.1" stroke-linecap="round"/>' : '<path d="M16 9.4l5.2 5.2M21.200 9.4L16 14.600" fill="none" stroke="#ff5cb2" stroke-width="2.3" stroke-linecap="round"/>'}</svg><span class="sndt">${s}</span>`;
     b.setAttribute('aria-label', s);
   }
-  function set(v) { on = v; if (!v && playing) playing.stop(); try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} btns.forEach(label); if (v) { unlock(); play('tap'); } }
+  // A small shake of the phone. It belongs to the sounds, so it stops with them.
+  function buzz(x) { if (on && navigator.vibrate) try { navigator.vibrate(x); } catch (e) {} }
+  // Off means quiet: the radio and the songs stop too. They carry on when the sound comes back, if this button was what stopped them.
+  function set(v) { on = v; if (!v && playing) playing.stop(); if (window.SPRadio && SPRadio.sound) SPRadio.sound(v); try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} btns.forEach(label); if (v) { unlock(); play('tap'); } }
   function button(parent, opt) {
     if (!parent) return null; opt = opt || {};
     if (!document.getElementById('snd-css')) { const st = document.createElement('style'); st.id = 'snd-css'; st.textContent = '.snd{cursor:pointer;gap:5px;white-space:nowrap}.snd .sndi{width:22px;height:22px;flex:none}.snd .sndt{font-size:13px}@media(max-width:400px){.snd .sndt{display:none}}'; document.head.appendChild(st); }
@@ -373,5 +376,5 @@
   });
   // For checking: SPSound._peak(ms) listens for ms milliseconds and gives the loudest level heard (0 to 1).
   function peak(ms) { return new Promise(res => { if (!meter) return res(-1); const a = new Float32Array(meter.fftSize); let p = 0; const t = setInterval(() => { meter.getFloatTimeDomainData(a); for (const v of a) p = Math.max(p, Math.abs(v)); }, 10); setTimeout(() => { clearInterval(t); res(p); }, ms || 600); }); }
-  window.SPSound = { play, add, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, _squeak: squeakWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
+  window.SPSound = { play, buzz, add, button, tune, tuneFor, tuneName: id => (TUNES[id] || TUNES.noak).slice(0, 2), _names: Object.keys(S), _tunes: TUNES, _parse: parseTune, _farts: Object.keys(FARTS), _fart: fartWave, _squeak: squeakWave, get on() { return on; }, get state() { return ctx ? ctx.state : 'none'; }, _peak: peak };
 })();
