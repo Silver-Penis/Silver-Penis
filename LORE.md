@@ -32,6 +32,7 @@ NEW:
 - An Adelaide library card issued before he had been there. The book was due 12 May 1969, the day Tuppen turned up.
 - At 3:12 he stops and faces Sweden. In Adelaide he looks at the floor: it is the shortest way.
 - Third keyboard: the first two have stopped speaking, and this one will mediate.
+- Press the missing key in Band practice and two bells answer from somewhere else. The second is 1.618 times higher than the first, and that is a note between two keys, so no keyboard has it. It is not the one that is missing. He leaves room for that one too. (31 December 2026. Mystery 4 stays open.)
 
 ## The box (Lådan)
 OLD: Foil. A head is safer, quieter and better inside one. Nobody asks you for directions; the rain stays off your thoughts. Adds four kilometres an hour downhill. Millennium bug safe. Every head fits. It has never said a bad word about you. In 1968 the band opened their box lids at the sky and a chrome egg came back. The man in the graveyard held an empty one (2011).
@@ -153,6 +154,13 @@ NEW (30 December 2026). At 3:12 in the morning Tuppen goes out. Nobody has asked
 - The mysteries stay open: 312, the jetty, the missing note and who rang are all in it, and none of them is answered.
 - Never the band's whole name in the game: the copies for other shops use the same file.
 
+## The sunflower (Solrosen)
+NEW (31 December 2026). It grows out of the calendar page: one seed for every page torn off. Nobody remembers sowing it.
+- **The seeds do as they like.** Each one turns a little more than a third of the way round from the last, so that no two ever stand in line. That is how a real sunflower does it, and it is said straight. The Institute would prefer rows.
+- **It may be straightened.** Then it stands in eight rows, and the Institute says thank you. A moment later it has gone back by itself. That has been noted.
+- **What they think of it, one each and never one more than another:** Rikko says that a flower should know where its corners are. Sinret thought that both ways were right. The box stood nearest and has not commented. Tuppen looked at it for a long time, and no seed is missing.
+- **It waits.** The pages of the days somebody was away are torn off together, and their seeds come with them. It never wilts, never starts again and never asks where anybody has been.
+
 ## The mysteries (keep them open)
 1. **312.** He crows at 3:12, Sinret stops at 3:12, the foil has 312 folds.
 2. **The jetty and the sea.** Rikko's postcards show a jetty. The box sounds like Semaphore, which has one.
@@ -168,6 +176,7 @@ Falun, Hudiksvall, Kiruna, Ystad, Lake Siljan, Stockholm Central, the last bun, 
 ## Where it is used
 - `app/band.js`: 21 daily talks (`talks`), 4 files of 5 pages (`files`), song lines (`notes`). English and Swedish.
 - `flight.js`: the ten places, twenty-four meetings, twelve postcards and the lines after a landing.
+- `almanac.js`: the sunflower.
 - Quiz questions about them in both pools (`pool` and `poolSV`) in `app/index.html`.
 - Pictures: `app/img/band/`, loose parts made by `sprites.py`, which is kept with the band's film files.
 - News: every second item is about Rikko, Sinret or the box.

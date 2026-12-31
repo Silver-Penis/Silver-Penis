@@ -25,6 +25,8 @@ Where things are added:
 - Catch the boxes is retired. Its places (`STOPS` in `app/games.js`), points and speed stay as they are.
 - New lore: first in `LORE.md`, then on the pages. The mysteries are never solved. (A comment in `app/band.js` still says the record is with the film files. It has moved here.)
 - A small scene for one of Tuppen's care buttons: "Small scenes" in `pet.js`. Its pictures are in `PIC`, its sounds in `sound.js`, and it goes with one line in both languages. Four and a half seconds is the longest one. The next button must always be able to sweep it away, and with less motion the things only stand there.
+- The sunflower under the calendar page (`almanac.js`, "The sunflower"): one seed for every page torn off, which is `n` in `sp-alm`, so it keeps nothing of its own. Days away are torn off together and give their seeds too. It never wilts, starts again or asks where anybody has been: keep it so. `GOLD` is the golden angle, `ROWS` the 135 degrees where the seeds stand in eight rows. With less motion it changes without moving. `sunflower-test.js` checks the angle, the rows and the bells.
+- The missing key in Band practice (`app/band.js`) rings two bells when the sound is on, from midnight in Melbourne on Friday 1 January 2027 (`RING`). The second is 1.618 times higher, between two keys. It is not the missing note, and nobody says what is (mystery 4).
 - The speaker button (`sound.js`): off means quiet, so it stops the radio and the songs too (`SPRadio.sound`), and they carry on when it is pressed again. A small shake of the phone goes through `SPSound.buzz`, so that it stops with the sound.
 
 House rules:

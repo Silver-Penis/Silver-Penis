@@ -2,6 +2,7 @@
    one piece of advice, one Swedish word and three small duties. When the duties are done the page is stamped LAGOM, and that is enough for today.
    Also the Name Day Office, which finds or issues a name day for every first name in the world.
    Shared by the website and the app. Needs days.js. Use: SPAlmanac.mount(element, {sv, onRound, onPet})
+   Under the page: the visitor's sunflower, one seed for every page torn off (search for 'The sunflower').
    Kept on the device only: 'sp-alm' {t: last page torn off, n: pages torn off, s: last day stamped} and 'sp-name' (a first name, if somebody typed one). */
 (function () {
   const KEY = 'sp-alm', NK = 'sp-name';
@@ -166,8 +167,11 @@
       nd: 'Name day', nobody: 'Nobody today. Anybody may borrow it.', flag: 'Flag day', adv: n => `Institute advice no. ${n}`, word: 'Swedish word of the day', listen: 'Listen',
       tom: 'Tomorrow', plain: d => `an ordinary ${d}. There are fewer of those than you think.`,
       duty: 'Today\u2019s duties', d: ['Tear off the page', 'Walk the round', 'Look after Tuppen'], ok: 'done', go: 'go',
-      stamp: 'Exactly enough for today. See you tomorrow.', torn: n => n === 1 ? 'One page torn off so far.' : `${n} pages torn off so far.`,
+      stamp: 'Exactly enough for today. See you tomorrow.',
       many: n => `You tore off ${n} pages at once. Nothing happened in the meantime. Probably.`, share: 'Share today\u2019s page', loc: 'en-AU',
+      sf: 'Your sunflower', sfB: n => n === 1 ? 'One seed' : `${n} seeds`, sfN: n => n === 1 ? 'One seed, from the first page you tore off. Nobody remembers sowing it.' : 'One seed for every page you have torn off. If you are away the pages wait, and so do the seeds.',
+      sfA: n => n === 1 ? 'A sunflower with one seed' : `A sunflower with ${n} seeds`, sfI: 'The Institute would prefer rows.', sfG: 'Straighten', sfR: n => n === 1 ? 'One seed. It was already in a row.' : n < 8 ? 'In line. The Institute thanks you.' : 'Eight rows. The Institute thanks you.',
+      sfK: ['It went back. Rikko says that a flower should know where its corners are.', 'It went back. Sinret thought that both ways were right.', 'It went back. The box stood nearest, and has not commented.', 'It went back. Tuppen looked at it for a long time. No seed is missing.'],
       no: 'The Name Day Office', noQ: 'When is yours?', noIn: n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`,
       noTxt: 'In Sweden almost every day belongs to a couple of first names, and people with that name are given coffee. If you have a name, you have a day.',
       noLab: 'Your first name', noGo: 'Look it up', noFine: 'The name stays on this device. It is not sent anywhere.', forget: 'Forget my name', shareN: 'Share my name day',
@@ -181,8 +185,11 @@
       nd: 'Namnsdag', nobody: 'Ingen i dag. Vem som helst får låna den.', flag: 'Flaggdag', adv: n => `Institutets råd nr ${n}`, word: 'Dagens ord', listen: 'Lyssna',
       tom: 'I morgon', plain: d => `en helt vanlig ${d}. Det finns färre sådana än man tror.`,
       duty: 'Dagens sysslor', d: ['Riv av bladet', 'Gå rundan', 'Ta hand om Tuppen'], ok: 'klart', go: 'gå',
-      stamp: 'Lagom för i dag. Vi ses i morgon.', torn: n => n === 1 ? 'Ett avrivet blad hittills.' : `${n} avrivna blad hittills.`,
+      stamp: 'Lagom för i dag. Vi ses i morgon.',
       many: n => `Du rev av ${n} blad på en gång. Det hände ingenting under tiden. Förmodligen.`, share: 'Dela dagens blad', loc: 'sv-SE',
+      sf: 'Din solros', sfB: n => n === 1 ? 'Ett frö' : `${n} frön`, sfN: n => n === 1 ? 'Ett frö, från det första bladet du rev av. Ingen minns vem som sådde det.' : 'Ett frö för varje blad du har rivit av. Är du borta väntar bladen, och fröna med dem.',
+      sfA: n => n === 1 ? 'En solros med ett frö' : `En solros med ${n} frön`, sfI: 'Institutet föredrar rader.', sfG: 'Rätta in', sfR: n => n === 1 ? 'Ett frö. Det stod redan på rad.' : n < 8 ? 'På rad. Institutet tackar.' : 'Åtta rader. Institutet tackar.',
+      sfK: ['Den gick tillbaka. Rikko säger att en blomma bör veta var den har sina hörn.', 'Den gick tillbaka. Sinret tyckte att båda sätten var rätt.', 'Den gick tillbaka. Lådan stod närmast och har inte kommenterat saken.', 'Den gick tillbaka. Tuppen tittade länge på den. Inget frö saknas.'],
       no: 'Namnsdagskontoret', noQ: 'När är din?', noIn: n => n === 0 ? 'i dag' : n === 1 ? 'i morgon' : `om ${n} dagar`,
       noTxt: 'Har du ett namn så har du en namnsdag. Står du inte i almanackan utfärdar Institutet en.',
       noLab: 'Ditt förnamn', noGo: 'Slå upp', noFine: 'Namnet stannar på den här enheten. Det skickas ingenstans.', forget: 'Glöm mitt namn', shareN: 'Dela min namnsdag',
@@ -203,6 +210,7 @@
 .alm-pg,.alm-tear{background:#fbf3df;border-radius:6px 6px 14px 14px;padding:20px 18px 16px}
 .alm-pg{position:relative;box-shadow:0 3px 0 #efe3c4,0 4px 0 #cdbd94,0 7px 0 #efe3c4,0 8px 0 #cdbd94,0 16px 30px #0008;outline:none}
 .alm p{margin:0}
+.alm [hidden]{display:none!important}
 .alm-tp{display:flex;justify-content:space-between;gap:10px;font:italic 800 14px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .alm-no{text-align:center;font:italic 900 clamp(92px,29vw,132px)/.86 Montserrat,sans-serif;letter-spacing:-.05em;padding:4px .08em 6px 0}
 .alm-wd{text-align:center;font:italic 900 22px/1.1 Montserrat,sans-serif;text-transform:capitalize}
@@ -236,6 +244,13 @@
 .alm-st.new{animation:alm-st .38s cubic-bezier(.2,1.6,.4,1) both}
 .alm-en{margin-top:6px!important;font-weight:600;font-size:16px}
 .alm-ft{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:14px;color:#5a4a6b}
+.alm-fb{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:7px;font:600 15.5px/1.2 Jost,sans-serif;color:#6a1b9a;text-decoration:underline;text-underline-offset:3px}
+.alm-fb canvas{flex:none;width:44px;height:44px}
+.alm-sf{text-align:center}
+.alm-sf .alm-k{text-align:left}.alm-sf p{font-size:16px;line-height:1.35}.alm-sf .alm-sn{text-align:left}
+.alm-sf canvas{display:block;width:min(100%,300px);aspect-ratio:1;margin:8px auto}
+.alm-sf .alm-sm{min-height:2.7em;margin-bottom:8px;text-wrap:balance}
+.alm-sf .alm-b[aria-disabled=true]{opacity:.45;cursor:default}
 .alm-b{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:9px 18px;border-radius:999px;background:#1d1230;color:#fff;font:italic 800 14.5px Montserrat,sans-serif;text-align:center}
 .alm-b.l{background:transparent;color:#1d1230;box-shadow:inset 0 0 0 2px #1d1230}
 .alm :focus-visible{outline:3px solid #b3122c;outline-offset:2px}
@@ -288,6 +303,31 @@
   let voice = null;
   function findVoice() { try { voice = speechSynthesis.getVoices().find(v => /^sv([-_]|$)/i.test(v.lang)) || null; } catch (e) {} return voice; }
 
+  // ---- The sunflower. One seed for every page torn off ('n' in sp-alm). The days somebody was away are torn off together and give their seeds too, so a missed day costs nothing.
+  // Seed number k turns k times the golden angle, and the younger ones push it outwards. That is how a sunflower does it: no two ever stand in line. At 135 degrees all of them do, in eight rows.
+  const GOLD = 180 * (3 - Math.sqrt(5)), ROWS = 135, MOST = 1500, still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (6 * x - 15) + 10);
+  // Where they are, in steps from the middle: [x, y, age, angle]. n may be between two seeds while it grows.
+  function seeds(n, turn) {
+    const out = [], a = turn * Math.PI / 180, o = 0.5 * Math.min(1, Math.max(0, n - 1) / 6);
+    for (let k = Math.max(0, Math.ceil(n) - MOST); k < n; k++) { const age = n - k, r = Math.sqrt(Math.max(0, age - 1 + o)), w = k * a; out.push([r * Math.cos(w), r * Math.sin(w), age, w]); }
+    return out;
+  }
+  const mix = (a, b, x) => a.map((v, i) => Math.round(v + (b[i] - v) * x)), tint = age => { const g = ease(age / 110), h = ease((age - 90) / 230); return mix(mix([122, 176, 38], [255, 190, 28], g), [214, 84, 24], h).join(); };
+  function flower(cv, n, turn, small) {
+    const S = cv.clientWidth || 46, dpr = Math.min(3, window.devicePixelRatio || 1), px = Math.round(S * dpr), x = cv.getContext('2d'); if (!x) return; if (cv.width !== px || cv.height !== px) cv.width = cv.height = px;
+    const m = Math.min(n, MOST), u = Math.min(1, Math.sqrt(m / 300)), rad = S / 2 * (small ? 0.98 : 0.5 + 0.48 * u), disc = rad * (0.42 + 0.24 * u), g = disc / Math.sqrt(m + 0.3), P = m < 10 ? 8 : m < 30 ? 13 : m < 90 ? 21 : 34, a = turn * Math.PI / 180, k = Math.min(1, n), big = 0.56 + 0.26 * u;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, S, S); x.translate(S / 2, S / 2); x.scale(k, k);
+    const yellow = x.createRadialGradient(0, 0, disc * 0.8, 0, 0, rad); yellow.addColorStop(0, '#f08a12'); yellow.addColorStop(0.5, '#ffc21f'); yellow.addColorStop(1, '#ffd84a');
+    x.lineWidth = Math.max(0.5, S / 320); x.strokeStyle = '#9a4b0c99'; x.fillStyle = yellow;
+    for (let i = P; i > 0; i--) { const L = rad * (i % 3 ? 1 : 0.92), b = disc * 0.8, w = Math.min((L - b) * 0.42, rad * 0.26); x.save(); x.rotate(-i * a); x.beginPath(); x.moveTo(b, -w * 0.35); x.quadraticCurveTo(b + (L - b) * 0.5, -w * 1.25, L, 0); x.quadraticCurveTo(b + (L - b) * 0.5, w * 1.25, b, w * 0.35); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+    x.fillStyle = '#3a1a20'; x.beginPath(); x.arc(0, 0, disc * 1.04, 0, 7); x.fill();
+    for (const [sx, sy, age, w] of seeds(n, turn)) {
+      const s = g * Math.min(1, age) * (0.72 + 0.28 * ease(age / 40)); x.save(); x.translate(sx * g, sy * g); x.rotate(w); x.fillStyle = `rgb(${tint(age)})`; x.beginPath(); x.ellipse(0, 0, s * big, s * big * 0.78, 0, 0, 7); x.fill();
+      if (g > 5) { x.fillStyle = '#ffffff66'; x.beginPath(); x.ellipse(-s * 0.16, -s * 0.14, s * 0.2, s * 0.13, 0, 0, 7); x.fill(); } x.restore();
+    }
+  }
+
   function mount(el, opt) {
     if (!el) return; const D = window.SPDays; if (!D) throw new Error('days.js has not arrived');
     opt = opt || {}; const sv = !!opt.sv, t = T[sv ? 'sv' : 'en'];
@@ -298,7 +338,7 @@
     const until = nd => { const n = new Date(); let x = new Date(n.getFullYear(), nd.m - 1, nd.d); if (dayNo(x) < dayNo(n)) x = new Date(n.getFullYear() + 1, nd.m - 1, nd.d); return dayNo(x) - dayNo(n); };
     // Swedish name first, English in brackets, the way the band has always done it.
     const title = x => sv ? esc(x.sv[0]) : x.sv[0] === x.en[0] ? esc(x.en[0]) : `${esc(x.sv[0])} <small>(${esc(x.en[0])})</small>`;
-    let now, info, note = '';
+    let now, info, note = '', moving = 0, said = 0;       // moving: the sunflower's present movement. A new number stops the old one
 
     function page() {
       now = new Date(); info = D.info(now);
@@ -315,9 +355,10 @@ ${mine ? `<div class="alm-day name"><b>${esc(t.grats(nd.name))}</b><p>${t.gratsL
 <div class="alm-sec"><p class="alm-k">${t.word}</p><p class="alm-w"><b lang="sv">${esc(w[0])}</b>${sv ? '' : `<span>[${esc(w[1])}]</span>`}<button type="button" data-a="say" hidden>${t.listen}</button></p><p class="alm-wn">${sv ? esc(w[4]) : `<i>${esc(w[2])}.</i> ${esc(w[3])}`}</p></div>
 <details class="alm-sec alm-nm" data-a="nm"><summary>${t.no}<span data-a="nq"></span></summary><div data-a="nb"></div></details>
 <p class="alm-sec alm-tm"><b>${t.tom}:</b> ${tm.days.length ? title(tm.days[0]) + '.' : esc(t.plain(fmt(D.plus(now, 1), { weekday: 'long' })))}</p>
-<div class="alm-ft" style="margin-top:10px"><span data-a="cn">${esc(note || (st.n ? t.torn(st.n) : ''))}</span><button type="button" class="alm-b l" data-a="sh">${t.share}</button></div>
+<div class="alm-ft" style="margin-top:10px"><span data-a="cn"${note ? '' : ' hidden'}>${esc(note)}</span><button type="button" class="alm-fb" data-a="fb" aria-expanded="false" hidden><canvas width="46" height="46" aria-hidden="true"></canvas><span></span></button><button type="button" class="alm-b l" data-a="sh">${t.share}</button></div>
+<div class="alm-sec alm-sf" data-a="sf" hidden><p class="alm-k">${t.sf}</p><p class="alm-sn" data-a="sn"></p><canvas data-a="sc" role="img"></canvas><p class="alm-sm" data-a="sm" role="status"></p><button type="button" class="alm-b l" data-a="sg" data-nosnd>${t.sfG}</button></div>
 </article>${torn ? '' : sheet(st)}</div>`;
-      duties(); office();
+      duties(); office(); sunflower();
       if (!torn) { a('pg').inert = true; a('tear').addEventListener('click', tear); }
       const b = a('say'); const show = () => { b.hidden = !findVoice(); }; show();
       try { speechSynthesis.addEventListener('voiceschanged', show); } catch (e) {}
@@ -341,7 +382,7 @@ ${mine ? `<div class="alm-day name"><b>${esc(t.grats(nd.name))}</b><p>${t.gratsL
       const gap = st.t ? Math.max(1, dayNo(now) - dayNo(parse(st.t))) : 1;
       st.t = k; st.n = (st.n || 0) + gap; jset(st); note = gap > 1 ? t.many(gap) : '';
       if (window.SPSound) SPSound.play('paper');
-      a('cn').textContent = note || t.torn(st.n); a('pg').inert = false; el.firstElementChild.classList.remove('up'); duties();
+      a('cn').textContent = note; a('cn').hidden = !note; sunflower(); a('pg').inert = false; el.firstElementChild.classList.remove('up'); duties();
       b.classList.add('off'); setTimeout(() => b.remove(), 740); a('pg').focus({ preventScroll: true });
     }
     function duties() {
@@ -350,6 +391,26 @@ ${mine ? `<div class="alm-day name"><b>${esc(t.grats(nd.name))}</b><p>${t.gratsL
       e.innerHTML = `<p class="alm-k">${t.duty}</p><ul>${t.d.map((x, i) => `<li class="${ok[i] ? 'ok' : ''}"><i aria-hidden="true">${ok[i] ? '✓' : ''}</i>${ok[i] || !i ? `<span>${x}${ok[i] ? `<span class="alm-vh"> (${t.ok})</span>` : ''}</span>` : `<button type="button" data-d="${i}">${x}</button>`}</li>`).join('')}</ul>${all ? `<div class="alm-st${fresh ? ' new' : ''}" aria-hidden="true">LAGOM</div><p class="alm-en" role="status">${t.stamp}</p>` : ''}`;
       e.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const f = b.dataset.d === '1' ? opt.onRound : opt.onPet; if (f) f(); }));
       if (fresh) { st.s = info.key; jset(st); if (window.SPSound) setTimeout(() => SPSound.play('stamp'), 60); }
+    }
+    // The small one under the page opens the big one. Straightening it works, for a moment.
+    function sunflower() {
+      const n = jget().n || 0, b = a('fb'), box = a('sf'), cv = a('sc'), sm = a('sm'), go = a('sg'); if (!b) return; moving++;
+      b.hidden = !n; if (!n) { box.hidden = true; return; }
+      b.lastElementChild.textContent = t.sfB(n); b.setAttribute('aria-label', `${t.sf}: ${t.sfB(n)}`); flower(b.firstElementChild, n, GOLD, true); a('sn').textContent = t.sfN(n); cv.setAttribute('aria-label', t.sfA(n)); go.removeAttribute('aria-disabled');
+      const move = (ms, f, then) => { const my = ++moving, t0 = performance.now(), run = () => { if (my !== moving || !cv.isConnected) return; const x = Math.min(1, (performance.now() - t0) / ms); f(x); if (x < 1) requestAnimationFrame(run); else if (then) then(my); }; if (still()) { f(1); if (then) then(moving); } else run(); };
+      const later = (my, ms, f) => setTimeout(() => { if (my === moving && cv.isConnected) f(); }, ms);
+      b.onclick = () => {
+        const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open)); moving++; go.removeAttribute('aria-disabled'); if (!open) return; sm.textContent = t.sfI;
+        move(1700, x => flower(cv, 1 + (n - 1) * (1 - (1 - x) ** 2), GOLD)); box.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
+      };
+      go.onclick = () => {
+        if (go.getAttribute('aria-disabled')) return; go.setAttribute('aria-disabled', 'true');
+        move(1500, x => flower(cv, n, GOLD + (ROWS - GOLD) * ease(x)), my => {
+          sm.textContent = t.sfR(n); if (window.SPSound) SPSound.play('stamp');
+          later(my, 2400, () => { if (window.SPSound) SPSound.play('whoosh'); move(550, x => flower(cv, n, ROWS + (GOLD - ROWS) * ease(x)), () => { sm.textContent = t.sfK[said++ % t.sfK.length]; go.removeAttribute('aria-disabled'); }); });
+        });
+      };
+      if (!box.hidden) flower(cv, n, GOLD);
     }
     // ---- The Name Day Office
     function office() {
@@ -376,5 +437,5 @@ ${mine ? `<div class="alm-day name"><b>${esc(t.grats(nd.name))}</b><p>${t.gratsL
     addEventListener('sp-loyal', () => { if (info.key === D.ymd(new Date())) duties(); });
     addEventListener('sp-newday', () => { note = ''; page(); });
   }
-  window.SPAlmanac = { mount, _advice: ADVICE, _words: WORDS, _wordFor: wordFor, _adviceFor: adviceFor };
+  window.SPAlmanac = { mount, _seeds: seeds, _angles: { GOLD, ROWS }, _advice: ADVICE, _words: WORDS, _wordFor: wordFor, _adviceFor: adviceFor };
 })();

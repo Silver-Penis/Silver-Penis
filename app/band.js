@@ -71,7 +71,7 @@
       },
       pH: 'Band practice', pKick: 'Game no. 4, let in early', pLede: 'Rikko has five strings. Sinret has five keys. The box is a box. Tap anything: it comes round again, in time. You cannot do it wrong. They have checked.',
       pStart: 'Let them begin', pClear: 'Start over', pBack: 'Bring the song back', pShare: 'Send the song', pStop: 'Stop', pGo: 'Carry on',
-      pMsg: { idle: 'They are waiting for you. They are good at it.', first: 'That was a note. They both nodded.', few: 'It is becoming a song. Nobody has said so.', many: 'The Institute is recording this.', full: 'That is every note there is room for. Lagom was some time ago.', roo: 'Tuppen has joined. He was not asked.', roo2: 'He has changed his part. He did not say why.', clear: 'It is quiet again. The box liked it.', back: 'It is back. The box has not commented.', sixth: 'The sixth string. It is not time.', gap: 'That key is missing. He is leaving room for it.', sent: 'Somebody has sent you a song. Press Let them begin.', off: 'The sound is off. They are playing anyway.' },
+      pMsg: { idle: 'They are waiting for you. They are good at it.', first: 'That was a note. They both nodded.', few: 'It is becoming a song. Nobody has said so.', many: 'The Institute is recording this.', full: 'That is every note there is room for. Lagom was some time ago.', roo: 'Tuppen has joined. He was not asked.', roo2: 'He has changed his part. He did not say why.', clear: 'It is quiet again. The box liked it.', back: 'It is back. The box has not commented.', sixth: 'The sixth string. It is not time.', gap: 'That key is missing. He is leaving room for it.', gap2: 'Two bells, one between two keys. Neither is his.', sent: 'Somebody has sent you a song. Press Let them begin.', off: 'The sound is off. They are playing anyway.' },
       pStr: n => `Rikko, string ${n}`, pKey: n => `Sinret, key ${n}`, pBox: ['Knock', 'Lid', 'Foil'], pSix: 'Rikko, the sixth string. Being saved.', pGap: 'Sinret, the key that is missing', pSay: 'This is what I did at band practice with Rikko, Sinret and the box. Tuppen was not asked. Press Let them begin.',
       hero: 'The band. Tap one of them.', heroPic: 'Rikko Smjorden in a blue suit and Sinret Fjorddenson in a yellow suit, both with foil boxes on their heads, either side of a foil box on a stool', wear: ['Bär din', 'låda', '(wear your box)'],
       taps: { r: ['Good day.', 'I am tuned.', 'We are fine.', 'It was a gate.'], s: ['Hello.', 'I agree with Rikko.', 'There is room.', 'Lagom.'], b: ['(nothing)', '(also nothing)', '(the sea, briefly)'], t: ['(looks at you)', '(was only passing)', '(will not explain)'] },
@@ -138,7 +138,7 @@
       },
       pH: 'Bandet repar', pKick: 'Spel nr 4, insläppt i förtid', pLede: 'Rikko har fem strängar. Sinret har fem tangenter. Lådan är en låda. Tryck på vad som helst: det kommer tillbaka, i takt. Det går inte att göra fel. De har kontrollerat.',
       pStart: 'Låt dem börja', pClear: 'Börja om', pBack: 'Ta tillbaka låten', pShare: 'Skicka låten', pStop: 'Stoppa', pGo: 'Fortsätt',
-      pMsg: { idle: 'De väntar på dig. De är bra på det.', first: 'Det där var en ton. Båda nickade.', few: 'Det börjar bli en låt. Ingen har sagt det högt.', many: 'Institutet spelar in det här.', full: 'Fler toner får inte plats. Lagom var för ett tag sedan.', roo: 'Tuppen är med nu. Han blev inte tillfrågad.', roo2: 'Han har ändrat sin stämma. Han sa inte varför.', clear: 'Det är tyst igen. Lådan tyckte om det.', back: 'Den är tillbaka. Lådan har inte kommenterat det.', sixth: 'Den sjätte strängen. Det är inte dags.', gap: 'Den tangenten saknas. Han lämnar plats för den.', sent: 'Någon har skickat en låt till dig. Tryck på Låt dem börja.', off: 'Ljudet är av. De spelar ändå.' },
+      pMsg: { idle: 'De väntar på dig. De är bra på det.', first: 'Det där var en ton. Båda nickade.', few: 'Det börjar bli en låt. Ingen har sagt det högt.', many: 'Institutet spelar in det här.', full: 'Fler toner får inte plats. Lagom var för ett tag sedan.', roo: 'Tuppen är med nu. Han blev inte tillfrågad.', roo2: 'Han har ändrat sin stämma. Han sa inte varför.', clear: 'Det är tyst igen. Lådan tyckte om det.', back: 'Den är tillbaka. Lådan har inte kommenterat det.', sixth: 'Den sjätte strängen. Det är inte dags.', gap: 'Den tangenten saknas. Han lämnar plats för den.', gap2: 'Två klockor, en mellan två tangenter. Ingen är hans.', sent: 'Någon har skickat en låt till dig. Tryck på Låt dem börja.', off: 'Ljudet är av. De spelar ändå.' },
       pStr: n => `Rikko, sträng ${n}`, pKey: n => `Sinret, tangent ${n}`, pBox: ['Knack', 'Lock', 'Folie'], pSix: 'Rikko, den sjätte strängen. Sparas.', pGap: 'Sinret, tangenten som saknas', pSay: 'Det här gjorde jag när jag repade med Rikko, Sinret och lådan. Tuppen blev inte tillfrågad. Tryck på Låt dem börja.',
       hero: 'Bandet. Tryck på någon av dem.', heroPic: 'Rikko Smjorden i blå kostym och Sinret Fjorddenson i gul kostym, båda med folielådor på huvudet, på var sin sida om en folielåda på en pall', wear: ['Bär din', 'låda', ''],
       taps: { r: ['God dag.', 'Jag är stämd.', 'Vi mår bra.', 'Det var en grind.'], s: ['Hej.', 'Jag håller med Rikko.', 'Det finns plats.', 'Lagom.'], b: ['(ingenting)', '(också ingenting)', '(havet, helt kort)'], t: ['(tittar på dig)', '(skulle bara förbi)', '(förklarar sig inte)'] },
@@ -242,13 +242,21 @@
     else hiss(c, d, t, 0.13, 1.2, 3600, 'foil');
   }
 
+  // Two bells for the key that is missing. The second is the golden ratio higher than the first: 8.33 half-steps, so it lies between two keys on every keyboard there is.
+  // They ring from RING, which is midnight in Melbourne on Friday 1 January 2027, everywhere at once. Until then the key is as it always was.
+  const PHI = (1 + Math.sqrt(5)) / 2, BELLS = [523.25, 523.25 * PHI], RING = Date.UTC(2026, 11, 31, 13);
+  function bells(c, d, t) {
+    c = c || ac; d = d || out; if (!c) return; t = t || c.currentTime + 0.05;
+    BELLS.forEach((f, i) => [[1, 0.42, 2.6], [2, 0.16, 1.7], [3, 0.07, 1], [4.2, 0.05, 0.6], [5.4, 0.03, 0.35]].forEach(([m, v, len]) => { const o = c.createOscillator(), at0 = t + i * 0.9; o.type = 'sine'; o.frequency.value = f * m; o.connect(env(c, d, at0, v, len, 0.003)); o.start(at0); o.stop(at0 + len + 0.05); }));
+  }
+
   // ---- Band practice. Two bars, sixteen steps, one note per step for each of them.
   const STEPS = 16, STEP = 60 / 104 / 2, NONE = () => new Array(STEPS).fill(-1);
   const pack = g => g.r.map((r, i) => ((r + 1) * 6 + g.s[i] + 1).toString(36) + (g.b[i] + 1)).join('');
   function unpack(s) { if (typeof s !== 'string' || !/^([0-9a-z][0-3]){16}$/.test(s)) return null; const g = { r: NONE(), s: NONE(), b: NONE() }; for (let i = 0; i < STEPS; i++) { const n = parseInt(s[i * 2], 36); if (n > 35) return null; g.r[i] = Math.floor(n / 6) - 1; g.s[i] = n % 6 - 1; g.b[i] = +s[i * 2 + 1] - 1; } return g; }
   const OWN = { r: [0, -1, 0, 2, -1, 3, -1, -1, 0, -1, 0, 2, -1, 1, -1, -1], s: [-1, -1, -1, -1, 2, -1, 3, -1, -1, -1, -1, -1, 4, 3, 2, -1], b: [0, 2, 2, 2, 1, 2, 0, 2, 0, 2, 2, 0, 1, 2, 2, 2] };
   function practice(el, o) {
-    if (!el) return; o = o_(o); const t = o.t, sent = unpack(o.song); let g = sent || { r: NONE(), s: NONE(), b: NONE() }, on = false, tick = 0, step = 0, next = 0, loops = 0, roo = -1, timer = 0, raf = 0, queue = [], skip = {}, mine = false, lost = null, lostAt = 0;       // lost: the song that Start over took away, until a new one has begun
+    if (!el) return; o = o_(o); const t = o.t, sent = unpack(o.song); let g = sent || { r: NONE(), s: NONE(), b: NONE() }, on = false, tick = 0, step = 0, next = 0, loops = 0, roo = -1, timer = 0, raf = 0, queue = [], skip = {}, mine = false, lost = null, lostAt = 0, bell = 0;       // lost: the song that Start over took away, until a new one has begun
     el.classList.add('sbd', 'sbd-prac');
     const dead = (w, l) => `<button type="button" class="pad ${w} no" data-x="${w}" aria-label="${esc(l)}"></button>`, pad = (w, i, l, x) => `<button type="button" class="pad ${w}" data-w2="${w}" data-i="${i}" data-nosnd aria-label="${esc(l)}">${x || ''}</button>`;
     const row = (w, h) => `<div class="pr ${w}"><b aria-hidden="true">${t.who[w]}</b><div>${h}</div></div>`;
@@ -279,10 +287,14 @@
       else { const k = Math.round((clock() - (next - STEP)) / STEP), s = mod(step - 1 + k, STEPS); g[w][s] = i; if (k >= 0 && clock() < next + (k - 1) * STEP) skip[w] = s; }
       const n = count(); if (n !== was) { if (n === 1) msg('first'); else if (n === 6) msg('few'); else if (n === 16) msg('many'); else if (n === STEPS * 3) msg('full'); } if (!loud()) msg('off'); paint();
     }
+    const due = () => { if (Date.now() >= RING) q('[data-x="s"]').setAttribute('data-nosnd', ''); }; due(); ['pointerdown', 'keydown'].forEach(k => el.addEventListener(k, due, true));       // the bells instead of the ordinary button sound, also in an app that was open when the time came
     el.addEventListener('pointerdown', e => { const p = e.target.closest('[data-w2]'); if (p && e.button === 0) { p._down = Date.now(); tap(p.dataset.w2, +p.dataset.i); } });
     el.addEventListener('click', e => {
       const p = e.target.closest('[data-w2]'); if (p) { if (Date.now() - (p._down || 0) > 1500) tap(p.dataset.w2, +p.dataset.i); p._down = 0; return; }   // the keyboard, and screen readers
-      const x = e.target.closest('[data-x]'); if (x) { msg(x.dataset.x === 'r' ? 'sixth' : 'gap'); again(at(st, x.dataset.x), 'nod', 900); return; }
+      const x = e.target.closest('[data-x]'); if (x) {
+        msg(x.dataset.x === 'r' ? 'sixth' : 'gap'); again(at(st, x.dataset.x), 'nod', 900); if (!x.hasAttribute('data-nosnd') || !loud() || Date.now() < bell || !wake()) return;       // with the sound off there is nothing to say about a bell
+        bell = Date.now() + 2800; bells(); setTimeout(() => { if (q('.msg').textContent === t.pMsg.gap) msg('gap2'); }, 1900); return;
+      }
       const a = e.target.closest('[data-a]'); if (!a) return;
       if (a.dataset.a === 'go') { if (on) stop(); else { if (!count()) { g = { r: OWN.r.slice(), s: OWN.s.slice(), b: OWN.b.slice() }; msg('many'); } start(0); } }
       else if (a.dataset.a === 'clear' && lost) { if (Date.now() - lostAt < 400) return; const l = lost; lost = null; g = l.g; roo = l.roo; if (roo >= 0) enter(st, 0); msg('back'); paint(); if (l.on) start(0); }        // the same button brings it back. A second tap that comes at once is only a double tap
@@ -402,5 +414,5 @@
 @media(prefers-reduced-motion:reduce){.sbd-t{transition:none}}`;
   function css() { if (!document.getElementById('sbd-css')) { const s = document.createElement('style'); s.id = 'sbd-css'; s.textContent = CSS; document.head.appendChild(s); } }
 
-  window.SPBand = { talk, files, practice, hero, notes, today, dayNo, _T: T, _pack: pack, _unpack: unpack, _parts: parts, _voice: voice, _bus: bus };
+  window.SPBand = { talk, files, practice, hero, notes, today, dayNo, _T: T, _pack: pack, _unpack: unpack, _parts: parts, _voice: voice, _bus: bus, _bells: bells, _two: BELLS, _ring: RING };
 })();
