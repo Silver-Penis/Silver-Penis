@@ -120,6 +120,15 @@ NEW (the show, 26 December 2026): advertisements, news, callers and bulletins be
 - Tuppen has a table at the market with eggs on it. He has never said that they are for sale. He won a prize for newcomers and ate the envelope.
 - Others who turned up: Göran (interference), Gunnar (in the tent), Kent (a moose), Kevin (in the cupboard), Birgitta (in the lift), the man in window four.
 
+## The archive and the lists (SoundCloud, 31 December 2026)
+NEW. The band's older songs are the Institute's archive, and the page has lists for people who are new to it.
+- **Arkiv nr 1 to 24**, 2014 to 2018, one flat coloured picture each. The number is the order they were handed in. Songs without a number have declined to give one.
+- **Börja här (start here)** is list 1 of 3, **Gitarravdelningen (the guitar department)** 2 of 3, **Övriga frågor (any other business)** 3 of 3. **Långfika (the long coffee break)** is list 4 of 3. Nobody mentions it.
+- What the pictures show: the shopping channel never shows the item, the puzzle has 312 pieces and one lies beside it, the box joins the conga line and nobody saw it leave, the bomb says 312, the wall sign says 41 where Rikko's box ends.
+- Sinret holds number 5. They are serving number 4. (He is still there.)
+- Tuppen is on nearly all of them and in none of the texts, except where he is on holiday.
+- On side two of the whole album there is a feather. It belongs to somebody else.
+
 ## The podcast, Mystery or Myth? (radio, eight parts)
 NEW (29 December 2026). A man looks for Rikko and Sinret for seven days. **They are in the room with him the whole time, and nobody ever says so.** Whoever writes for it must keep that rule: the listener is always ahead of him, and he always has a reasonable explanation.
 - **The narrator.** Name changed; he was not told to what. Speaks through a voice machine, for his safety. Without it he sounds kind. At nine, on 12 May 1969 at 3:12, he answered the telephone in his aunt's kitchen in Hudiksvall. A kind man, out of breath, somebody knocking on a pipe behind him, asked him something. He said no. The man said: not yet. He remembers the answer and not the question.
@@ -169,4 +178,5 @@ Falun, Hudiksvall, Kiruna, Ystad, Lake Siljan, Stockholm Central, the last bun, 
 - `flight.js`: the ten places, twenty-four meetings, twelve postcards and the lines after a landing.
 - Quiz questions about them in both pools (`pool` and `poolSV`) in `app/index.html`.
 - Pictures: `app/img/band/`, loose parts made by `sprites.py`, which is kept with the band's film files.
+- SoundCloud: the lists, the archive pictures and their short texts.
 - News: every second item is about Rikko, Sinret or the box.
