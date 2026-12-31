@@ -30,6 +30,10 @@ House rules:
 
 - Every new part of a page is started with `part('name', () => ..., element)`, so that one failure does not take the rest with it.
 - Move things with `transform` and `opacity` only. Animating `left`, `top`, `box-shadow` or `background-position` keeps a phone busy even when it is off the screen.
+- Something that failed says so and has a button to try again, right there. The second try waits for 0.7 seconds, or it looks like a button that does nothing.
+- Nobody is asked to keep a streak going, and nothing hurries anybody. The round can wait.
+- `#hello` at the top of the app's Home says what the app is, on a visitor's first three days (`sp.hello`), and to nobody who had three days in a row before it came.
+- Which box? counts when somebody leaves in the middle: the run they had is kept, sent and marked, like a flight.
 - The app is updated as a whole version or not at all (`whole` in `app/sw.js`). That is why the numbers in step 2 matter: they are how it knows what belongs together.
 - Nothing is fetched from anybody else when the page opens, apart from the visitor counter and film pictures.
 - No program from anybody else runs on these pages, because this is also where the camera is. The browser is told so at the top of each page (`Content-Security-Policy`), so a script from another address does nothing at all, without any warning on the page. The visitor counter is a few lines of our own in `guard.js` (`SPCount`), and the numbers still go to GoatCounter. Films from YouTube are frames, and they are fine.
@@ -140,6 +144,8 @@ match /volunteer_reporters/{uid} {
 ```
 
 The rules above are the ones in the database since 26 December 2026, when the ones for reports were added. The gallery has been open since the day before. (`door` in `volunteers.js` can fold the card away until the database answers; nothing uses it now.)
+
+What became of your picture: a picture that is turned down or taken down is deleted, so the database has nothing to say about it. The phone remembers what it saw last (`sp-vol-in`: waiting or hung, and whose), and when it is gone the card says so in one kind line until the visitor presses Noted. It is said only when it is known: the same visitor as then, looked at twice, and never when the database could not be reached.
 
 Report and hide: every picture on the wall except the staff's has "Report or hide". A report goes to `volunteer_reports` (one for each visitor and volunteer, readable only at the desk), shows at the top of `desk.html` with "Take it down" and "Leave it up", and rings the same bell as a new picture, so the email about a waiting photo can also mean a report. Hiding is kept on the visitor's own phone (`sp-vol-hid`). The gallery rules are the list `rules` in `volunteers.js`, in both languages, and must be ticked before anything is handed in. Google Play asks for all of this.
 

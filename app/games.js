@@ -366,7 +366,7 @@
     const body = E.open(L('Which box?', 'Vilken låda?'));
     body.innerHTML = `<div class="shell"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="tier" id="tier" aria-hidden="true"></div><div class="stagew"><div class="spot" aria-hidden="true"></div><div class="stage" id="stage"></div><div class="sfx" id="sfx" aria-hidden="true"></div></div><div class="pips" id="pips" aria-hidden="true"></div><p class="msg" id="smsg" role="status">${L('The rooster will go into a box. Watch the box.', 'Tuppen går in i en låda. Håll ögonen på lådan.')}</p><div class="row"><button class="btn" id="sgo" type="button">${L('Begin', 'Börja')}</button><button class="btn gh" id="sshare" type="button" hidden>${L('Share', 'Dela')}</button></div><div class="aud" id="aud" aria-hidden="true"></div></div>`;
     const q = id => body.querySelector('#' + id), stage = q('stage'), names = SV ? ['Vänstra lådan', 'Mittersta lådan', 'Högra lådan'] : ['Left box', 'Middle box', 'Right box'];
-    let boxes = [], pos = [0, 1, 2], has = 0, round = 1, busy = true, dead = false, timers = [], moving = [], tick = 0;
+    let boxes = [], pos = [0, 1, 2], has = 0, round = 1, busy = true, dead = false, over = false, timers = [], moving = [], tick = 0;
     const shell = body.firstElementChild, sfx = q('sfx');
     // The audience: two rows of head boxes, seen from behind. They hop when you are right, and sink a little when you are not.
     (() => {
@@ -387,6 +387,7 @@
     for (let i = 0; i < 3; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sbox'; b.dataset.nosnd = ''; b.setAttribute('aria-label', names[i]); b.innerHTML = '<div class="tr"><img src="img/rooster-xl.webp" alt=""></div><div class="lid"></div>'; b.disabled = true; b.addEventListener('click', () => choose(i)); stage.appendChild(b); boxes.push(b); }
     const place = () => boxes.forEach((b, i) => { b.style.left = SLOT[pos[i]] + '%'; }); place(); hud(); shell.dataset.tier = 0;
     const wait = ms => new Promise(r => timers.push(setTimeout(r, ms)));
+    let was = store.get('bestshell', 0); const keep = run => { if (run > store.get('bestshell', 0)) store.set('bestshell', run); };   // kept at every right box, so that a phone that goes to sleep loses nothing
     const slide = (i, to, dur, front, turn) => {
       const el = boxes[i], d = (SLOT[to] - SLOT[pos[i]]) / 100 * stage.clientWidth; el.style.zIndex = front ? 3 : front === false ? 1 : 2;
       const k = calm || front == null ? [{ transform: 'none' }, { transform: `translateX(${d}px)` }] : [{ transform: 'none' }, { transform: `translate(${d * (turn ? .3 : .5)}px,${front ? 16 : -20}px) scale(${front ? 1.12 : .86})`, offset: .5 }, { transform: turn ? 'none' : `translateX(${d}px)` }];
@@ -398,8 +399,13 @@
       await Promise.race([Promise.all(mv.map(i => slide(i, to[i], dur, i === front, turn))), wait(dur + 260)]);   // never wait for ever if the page is hidden
       if (!turn) pos = to; moving.forEach(a => a.cancel()); moving = []; place(); boxes.forEach(b => { b.style.zIndex = ''; });
     }
+    // The run is over: a wrong box, or the visitor leaves while he is still being followed. Either way it counts as far as it got.
+    function end() {
+      if (over) return; over = true; const run = round - 1;
+      if (run > was) { keep(run); if (window.SPScores) SPScores.submit('shell', run); was = run; } if (window.SPLoyal) SPLoyal.mark('shell', { run });
+    }
     async function next() {
-      q('sgo').hidden = true; q('sshare').hidden = true; busy = true; has = Math.floor(Math.random() * 3); E.hold(true);
+      over = false; q('sgo').hidden = true; q('sshare').hidden = true; busy = true; has = Math.floor(Math.random() * 3); E.hold(true);
       const ti = tierOf(round); if (round > 1 && TIER[ti][0] === round) banner(ti);
       boxes.forEach((b, i) => { b.classList.toggle('has', i === has); b.classList.remove('pick', 'no', 'fly'); b.classList.add('up'); b.disabled = true; }); play('pop'); setTimeout(() => { if (!dead) { play('cluck'); boxes[has].classList.add('hej'); } }, 260);
       say(round === 1 ? L('He is in that one. For now.', 'Han är i den där. Än så länge.') : pick(SV ? ['Titta noga.', 'Han är där inne. Förmodligen.', 'Vänd dig inte om.'] : ['Watch closely.', 'He is in there. Probably.', 'Do not turn around.']));
@@ -421,10 +427,10 @@
         play('ding'); play('cluck'); boxes[i].classList.add('hej', 'fly'); flash('ok'); confetti(boxes[i], 24, ['#e9eaf2', '#ffffff', '#ffd23f', '#ff2d9c', '#22e1ff']); float(boxes[i], '+1');
         if (round === 5 || round === 10 || (round > 10 && round % 5 === 0)) { setTimeout(() => { if (!dead) { play('egg'); float(boxes[i], L(`${n} in a row`, `${n} i rad`), 'big'); } }, 380); }
         say(round === 5 ? L('Five in a row. The rooster is uneasy about this.', 'Fem i rad. Tuppen är lite orolig.') : round === 10 ? L('Ten in a row. The Institute has started filming.', 'Tio i rad. Institutet har börjat filma.') : pick(SV ? ['Rätt. Det var lådan.', 'Ja. Han visste att du skulle välja den.', 'Rätt. Institutet är imponerat.'] : ['Correct. It was the box.', 'Yes. He knew you would.', 'Correct. The Institute is impressed.']));
-        round++; hud(); await wait(1300); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); await wait(400); if (!dead) next();
+        round++; keep(round - 1); hud(); await wait(1300); if (dead) return; boxes.forEach(b => b.classList.remove('up', 'hej')); await wait(400); if (!dead) next();
       } else {
         play('err'); boxes[i].classList.add('no'); flash('no'); if (navigator.vibrate) navigator.vibrate(50); await wait(500); if (dead) return; play('sad'); boxes[has].classList.add('up', 'hej'); float(boxes[has], L('Here!', 'Här!'), 'here'); E.hold(false);
-        const run = round - 1; if (run > store.get('bestshell', 0)) { store.set('bestshell', run); if (window.SPScores) SPScores.submit('shell', run); } if (window.SPLoyal) SPLoyal.mark('shell', { run });
+        const run = round - 1; end();
         say(run === 0 ? L('He was in the other one. It was always the other one.', 'Han var i den andra. Det var alltid den andra.') : L(`It was the box. Just not that box. You followed him for ${run} round${run === 1 ? '' : 's'}.`, `Det var lådan. Bara inte den lådan. Du följde honom i ${run} ${run === 1 ? 'omgång' : 'omgångar'}.`)); hud();
         const g = q('sgo'); g.textContent = L('Try again', 'Försök igen'); g.hidden = false; E.focus(g);
         g.onclick = () => { round = 1; shell.dataset.tier = 0; boxes.forEach(b => b.classList.remove('up', 'hej', 'no', 'fly')); hud(); setTimeout(() => { if (!dead) next(); }, 380); };
@@ -432,7 +438,7 @@
       }
     }
     q('sgo').onclick = next; E.focus(q('sgo'));
-    E.stop(() => { dead = true; timers.forEach(clearTimeout); moving.forEach(a => a.cancel()); E.hold(false); });
+    E.stop(() => { if (round > 1) end(); dead = true; timers.forEach(clearTimeout); moving.forEach(a => a.cancel()); E.hold(false); });
   }
   window.SPGames = { catch: startCatch, shell: startShell, _stops: STOPS, _fika: fikaNow, _scenery: scenery, _draw: DRAW };
 })();

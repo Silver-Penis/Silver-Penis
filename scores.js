@@ -128,14 +128,14 @@
   }
 
   const T = {
-    en: { world: 'World', sweden: 'Sweden', vol: n => `Volunteer ${n}`, you: 'you', load: 'The Institute is counting.', err: 'The Institute could not reach the scoreboard. Try again later.', none: 'No scores yet. The rooster is waiting.', noneSe: 'Nobody in Sweden has played yet. The Institute is concerned.',
+    en: { world: 'World', sweden: 'Sweden', vol: n => `Volunteer ${n}`, you: 'you', load: 'The Institute is counting.', err: 'The Institute could not reach the scoreboard.', again: 'Try again', none: 'No scores yet. The rooster is waiting.', noneSe: 'Nobody in Sweden has played yet. The Institute is concerned.',
       meW: (n, r) => `You are Volunteer ${n}. You are number ${r} in the world.`, meS: (n, r) => `You are Volunteer ${n}. You are number ${r} in Sweden.`,
       meSeNo: n => `You are Volunteer ${n}. Only players whose phone or computer is set to Swedish time count for Sweden.`,
       play: 'Play once and the Institute will issue you a volunteer number.', fine: 'No names. Everyone gets an Institute volunteer number.',
       place: (n, r, of) => r === 1 ? `Volunteer ${n}, you are number 1${of > 1 ? ` of ${of}` : ''} so far. The rooster has straightened up.` : `Volunteer ${n}, you are number ${r} of ${of} so far.`,
       vs: { noSe: 'Nobody in Sweden has done it yet. The Institute is concerned.', onlySe: 'So far only Sweden is here. The rest of the world is asleep.', se: 'Sweden is ahead of the rest of the world right now. The Institute is quietly pleased.', world: 'The rest of the world is ahead of Sweden right now. The Institute is disappointed, but polite.', draw: 'Sweden and the rest of the world are level right now. The Institute calls this lagom.' },
       crowd: n => n === 0 ? 'Nobody has walked it yet today. Somebody has to be first.' : n === 1 ? 'One person has walked it today. The rooster remembers who.' : `${n} people have walked it today.` },
-    sv: { world: 'Världen', sweden: 'Sverige', vol: n => `Volontär ${n}`, you: 'du', load: 'Institutet räknar.', err: 'Institutet kom inte åt topplistan. Försök igen senare.', none: 'Inga resultat än. Tuppen väntar.', noneSe: 'Ingen i Sverige har spelat än. Institutet är bekymrat.',
+    sv: { world: 'Världen', sweden: 'Sverige', vol: n => `Volontär ${n}`, you: 'du', load: 'Institutet räknar.', err: 'Institutet kom inte åt topplistan.', again: 'Försök igen', none: 'Inga resultat än. Tuppen väntar.', noneSe: 'Ingen i Sverige har spelat än. Institutet är bekymrat.',
       meW: (n, r) => `Du är Volontär ${n}. Du är nummer ${r} i världen.`, meS: (n, r) => `Du är Volontär ${n}. Du är nummer ${r} i Sverige.`,
       meSeNo: n => `Du är Volontär ${n}. Bara spelare vars mobil eller dator står på svensk tid räknas för Sverige.`,
       play: 'Spela en gång så utfärdar Institutet ett volontärnummer åt dig.', fine: 'Inga namn. Alla får ett volontärnummer från Institutet.',
@@ -153,6 +153,8 @@
 .splb li b{font:italic 900 14px Montserrat,sans-serif;color:#ffd23f}
 .splb li em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700}
 .splb li.me{background:#3a1458;outline:1px solid #ff2d9c}
+.splb .splb-a{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #22e1ff;background:#170838;color:#fff;font:italic 800 14px Montserrat,sans-serif;cursor:pointer}
+.splb .splb-a[aria-disabled]{opacity:.5}
 .splb p{margin:8px 0 0;font-size:14px;color:#c9bfe6;line-height:1.4}`;
 
   function panel(el, g, opt) {
@@ -180,7 +182,13 @@
     };
     el.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; draw(); }));
     draw();
-    board(g).then(x => { d = x; draw(); }, () => { v.innerHTML = ''; const p = document.createElement('p'); p.textContent = t.err; v.appendChild(p); });
+    const count = () => board(g).then(x => { d = x; draw(); }, () => {
+      const p = document.createElement('p'), b = document.createElement('button'), back = v.contains(document.activeElement); p.textContent = t.err; b.type = 'button'; b.className = 'splb-a'; b.textContent = t.again;
+      // A second try that fails at once would look like a button that does nothing, so the Institute counts for a moment first.
+      b.addEventListener('click', () => { p.textContent = t.load; b.setAttribute('aria-disabled', 'true'); if (b.dataset.on) return; b.dataset.on = 1; setTimeout(count, 700); });
+      v.replaceChildren(p, b); if (back) b.focus({ preventScroll: true });
+    });
+    count();
   }
   // A small toggle button that opens the panel under it, loading only when opened.
   function toggle(btnHost, g, opt) {

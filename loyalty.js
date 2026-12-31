@@ -527,8 +527,7 @@
     const st = r.streak >= 2 ? L(` Streak: ${days(r.streak)} in a row.`, ` I rad: ${days(r.streak)}.`) : '';
     if (r.done && !r.secs) return L('Walked today, without a clock. The rooster thanks you, silently.', 'Klar i dag, utan klocka. Tuppen tackar dig, tyst.') + st;
     if (r.done) return L(`Done today in ${f(r.secs)}. The rooster thanks you, silently.`, `Klar i dag på ${f(r.secs)}. Tuppen tackar dig, tyst.`) + st;
-    if (r.streak >= 2) return L(`Not walked yet today. Keep your ${days(r.streak)} in a row going.`, `Du har inte gått den i dag än. Håll i gång sviten: ${days(r.streak)} i rad.`);
-    if (r.streak === 1) return L('You walked it yesterday. Walk it today to start a streak.', 'Du gick den i går. Gå den i dag för att starta en svit.');
+    if (r.streak) return L('A new round is waiting. It can wait.', 'En ny runda väntar. Den kan vänta.');      // nobody is asked to keep a streak going
     return L('A new round is waiting. Same for everyone, every day.', 'En ny runda väntar. Samma för alla, varje dag.');
   }
   const OPEN = 'sp-loyal-open';

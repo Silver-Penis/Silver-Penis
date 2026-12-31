@@ -34,24 +34,24 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 /* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
 (function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
 </script>
-<script src="../guard.js?v=5"></script>
+<script src="../guard.js?v=6"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
 <link rel="preload" href="../sound.js?v=13" as="script">
 <link rel="preload" href="../days.js?v=1" as="script">
 <link rel="preload" href="../share.js?v=2" as="script">
 <link rel="preload" href="../fly.js?v=2" as="script">
-<link rel="preload" href="../loyalty.js?v=11" as="script">
+<link rel="preload" href="../loyalty.js?v=12" as="script">
 <link rel="preload" href="../pet.js?v=17" as="script">
-<link rel="preload" href="../scores.js?v=6" as="script">
+<link rel="preload" href="../scores.js?v=7" as="script">
 <link rel="preload" href="../round.js?v=6" as="script">
 <link rel="preload" href="../almanac.js?v=3" as="script">
 <link rel="preload" href="../radio.js?v=17" as="script">
-<link rel="preload" href="../volunteers.js?v=11" as="script">
+<link rel="preload" href="../volunteers.js?v=12" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
 <link rel="preload" href="../nyar.js?v=3" as="script">
 <link rel="preload" href="../slop.js?v=1" as="script">
 <link rel="preload" href="band.js?v=5" as="script">
-<link rel="preload" href="games.js?v=7" as="script">
+<link rel="preload" href="games.js?v=8" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
@@ -166,6 +166,7 @@ html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh)
 /* Each part has its room from the start, so that nothing jumps when the parts arrive. The calendar is there as a blank sheet. */
 #almanac:empty{height:408px;margin:8px 0 24px;border-radius:14px;opacity:.16;background:linear-gradient(#c9ccd8 0 24px,#fbf1dc 24px)}
 #bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#vols:empty{min-height:370px}#radio:empty{min-height:320px}
+.hello{margin:0 4px 18px;text-align:center;text-wrap:balance;font-size:17px;line-height:1.35}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-4px 0 16px}
 .quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--soft)}
 .quick i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a1f80,var(--bg2) 75%);border:2px solid var(--line);transition:transform .12s}
@@ -395,6 +396,9 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <main>
 <!-- HOME -->
 <section class="screen home on" id="s-home" aria-label="Home" data-sv-aria="Hem">
+  <!-- What this is, in one sentence, on a new visitor's first three days. After that it leaves by itself. -->
+  <p class="hello" id="hello" hidden data-sv="Sköt om en kromad tupp, lös ett litet pussel om dagen och hör bandet med lådor på huvudet.">Look after a chrome rooster, solve one small puzzle a day, and hear the band with boxes on their heads.</p>
+  <script>try{const j=k=>JSON.parse(localStorage.getItem(k)||'null'),t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),a=j('sp.hello')||[],v=((j('sp-loyal')||{}).s||{}).visit;if(a.includes(d)||(a.length?a.length<3:!(v&&v.best>=3))){document.getElementById('hello').hidden=false;if(!a.includes(d))localStorage.setItem('sp.hello',JSON.stringify(a.concat(d)));}}catch(e){}</script>
   <nav class="quick" aria-label="Straight to it" data-sv-aria="Direkt till">
     <button type="button" data-go="round"><i><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="6" fill="none" stroke="#3f2b80" stroke-width="2"/><path d="M11 29V20a5 5 0 0 1 5-5h8a4 4 0 0 0 4-4" fill="none" stroke="#ff2d9c" stroke-width="4.500" stroke-linecap="round"/><circle cx="11" cy="29" r="4" fill="#ffd23f"/><rect x="23.500" y="6.500" width="9" height="9" rx="1.500" fill="#eef0f7"/></svg><b class="dot" id="qrdot" hidden></b></i><span data-sv="Rundan">The round</span></button>
     <button type="button" data-go="pet"><i><img src="img/rooster.png" alt="" width="42" height="42"></i><span>Tuppen</span></button>
@@ -618,18 +622,18 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="../days.js?v=1"></script>
 <script src="../share.js?v=2"></script>
 <script src="../fly.js?v=2"></script>
-<script src="../loyalty.js?v=11"></script>
+<script src="../loyalty.js?v=12"></script>
 <script src="../pet.js?v=17"></script>
-<script src="../scores.js?v=6"></script>
+<script src="../scores.js?v=7"></script>
 <script src="../round.js?v=6"></script>
 <script src="../almanac.js?v=3"></script>
 <script src="../radio.js?v=17"></script>
-<script src="../volunteers.js?v=11"></script>
+<script src="../volunteers.js?v=12"></script>
 <script src="../testers.js?v=1"></script>
 <script src="../nyar.js?v=3"></script>
 <script src="../slop.js?v=1"></script>
 <script src="band.js?v=5"></script>
-<script src="games.js?v=7"></script>
+<script src="games.js?v=8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1007,7 +1011,9 @@ function renderNews(n){
 function loadNews(){
   if(news){seenNews();return;}
   fetch('../news.json',{cache:'no-cache'}).then(paper).then(j=>{news=j;shown=0;renderNews(8);seenNews();})
-  .catch(()=>{$('clips').innerHTML=`<p>${L('The news is late. The rooster has it. Try again when you have the internet.','Nyheterna är sena. Tuppen har dem. Försök igen när du har internet.')}</p>`;});
+  .catch(()=>{const c=$('clips'),back=c.contains(document.activeElement);c.innerHTML=`<p>${L('The news is late. The rooster has it. You need the internet to get it back.','Nyheterna är sena. Tuppen har dem. Det behövs internet för att få tillbaka dem.')}</p><button class="btn gh" type="button">${L('Try again','Försök igen')}</button>`;
+   // A second try that fails at once would look like a button that does nothing.
+   const b=c.querySelector('button');b.onclick=()=>{b.onclick=null;b.setAttribute('aria-disabled','true');c.firstChild.textContent=L('Asking the rooster.','Frågar tuppen.');setTimeout(loadNews,700);};if(back)b.focus({preventScroll:true});});
 }
 $('older').addEventListener('click',()=>renderNews(8));
 // A small dot on the News tab when there is something this visitor has not read.

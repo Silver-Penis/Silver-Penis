@@ -13,6 +13,8 @@ clear(); at('2027-02-10T23:58:00'); visit(); at('2027-02-11T00:02:00'); L.mark('
 at('2027-02-11T09:00:00'); visit(); L.mark('round', { secs: 90 }); ok(S().s.round.cur === 2, 'and the next one goes on from there', S().s.round);
 // Somebody who played before the records began.
 clear(); store['sp-round'] = JSON.stringify({ '2027-02-08': 70, '2027-02-09': 55, '2027-02-10': 41 }); day(10); visit(); ok(S().s.round.cur === 3 && S().b.r3 && S().b.rfast, 'old rounds still count', S().s.round);
+// The card that invites people back tells them that there is a round, and never asks them to keep anything going.
+for (const sv of [false, true]) { L.init({ sv }); day(11); ok(L.roundToday().streak === 3 && !L.roundToday().done && !/keep|streak|row|svit|rad\b|\d/i.test(L.roundLine()), 'nobody is asked to keep a streak going', L.roundLine()); } L.init({ sv: false });
 // A visitor from before klämdagar keeps everything.
 clear(); store['sp-loyal'] = JSON.stringify({ s: { visit: { cur: 12, best: 12, last: '2027-02-09' } }, b: { welcome: '2027-01-29', v3: '2027-01-31', v7: '2027-02-04' }, played: ['round'] }); day(10); visit(); ok(S().s.visit.cur === 13 && S().b.v7 === '2027-02-04' && S().kn === 1, 'an older record goes on', S());
 end();

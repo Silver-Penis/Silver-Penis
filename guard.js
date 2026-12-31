@@ -99,6 +99,7 @@
     'sp.roos': uniq(x => Number.isInteger(x) && x >= 0 && x < 100),
     'sp.qseen': uniq(x => Number.isInteger(x) && x >= 0 && x < 1e4),
     'sp-vol-hid': uniq(x => typeof x === 'string' && /^[\w-]{1,128}$/.test(x)),
+    'sp-vol-in': v => obj(v) && (v.s === 'wait' || v.s === 'hung') && typeof v.u === 'string' ? { s: v.s, u: v.u } : undefined, 'sp.hello': v => { const a = uniq(isDay)(v); return a && a.slice(0, 3); },
     'sp.bestcatch': best(1e6), 'sp.bestshell': best(1e6), 'sp.bestquiz': best(8), 'sp.pecks': best(1e9),
     'sp.newsseen': v => isDay(v) ? v : undefined
   };

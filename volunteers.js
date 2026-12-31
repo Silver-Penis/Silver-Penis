@@ -28,11 +28,12 @@
 
   const T = {
     en: {
-      kick: 'The gallery', h: 'Tuppens Volunteers', p: 'Have your picture taken for the Institute. You will be given a foil box. Nobody will know that it was you, and you will look better.',
+      kick: 'The gallery', h: 'Tuppens Volunteers', p: 'Have your picture taken for the Institute. You will be given a foil box. Your face will not show, and you will look better.',
       go: 'Get your box', priv: 'Your face never leaves your phone. The box goes on before the picture is taken, and the room behind you is removed. Clothes and tattoos still show.',
       load: 'The gallery is being hung.', err: 'The gallery could not be reached. The pictures are still on the wall, somewhere.', more: 'More volunteers', none: 'The wall is empty. Somebody has to be first.',
       staff: 'Staff', se: 'Sweden', vol: n => `Volunteer ${n}`, alt: (n, c) => `Volunteer ${n}${c ? ', ' + c : ''}, with a foil box on the head`,
       wait: 'Waiting for approval', waitP: 'Tuppen is looking at your picture. First with one eye, then with the other. It goes on the wall once it is approved.', waitQ: 'He has turned down a sunset.', hmm: 'Hmm.', nope: 'No.', hung: n => `Your picture is on the wall. You are Volunteer ${n}.`, del: 'Take my picture away', delSure: 'Take it away for good?', gone: 'Your picture is gone. The nail is still there.', delErr: 'That did not work. Your picture is still there. Try again in a moment.',
+      notH: 'Not this time', notP: 'Your picture was not hung, and the Institute has not kept it. You are welcome to take another.', downH: 'The nail is free again', downP: 'Your picture has been taken down, and the Institute has not kept it. You are welcome to take another.', noted: 'Noted', blind: 'The Institute could not look for your picture just now.',
       title: 'Portrait department', close: 'Close', prep: 'The Institute is unfolding the foil.', prepS: 'The first time takes a little longer.', noGl: 'This browser cannot fold foil. Another one on the same phone or computer might.', loadErr: 'The foil did not arrive. Check the connection and try again.', again: 'Try again',
       noCam: 'The camera did not answer. This browser may not allow it.', camNo: 'The camera is switched off for this page. Allow it in the settings of your browser or phone, and knock again.', camNone: 'No camera was found. The Institute has looked everywhere.', camBusy: 'Another app is holding the camera. Close it, and knock again.', file: 'Take the picture with the phone instead', fileD: 'Choose a picture instead', knock: 'Knock again', wake: 'One moment.', pc: n => `${n} percent unfolded.`, flip: 'Turn the camera round',
       find: 'Show the Institute your head.', near: 'A little further back, please.', ok: 'Good. Hold still, or do not.', many: n => `${n} heads. ${n} boxes. This is a good day.`,
@@ -44,11 +45,12 @@
       repGo: 'Send the report', repPick: 'Choose what is wrong first.', repOk: 'Thank you. The band will look at it. You will not see this volunteer again.', repErr: 'The report did not arrive. Try again in a moment.', hid: n => n === 1 ? 'You have hidden one volunteer.' : `You have hidden ${n} volunteers.`, unhide: 'Show them again'
     },
     sv: {
-      kick: 'Galleriet', h: 'Tuppens volontärer', p: 'Låt Institutet ta din bild. Du får en folielåda. Ingen får veta att det var du, och du blir snyggare.',
+      kick: 'Galleriet', h: 'Tuppens volontärer', p: 'Låt Institutet ta din bild. Du får en folielåda. Ditt ansikte syns inte, och du blir snyggare.',
       go: 'Hämta din låda', priv: 'Ditt ansikte lämnar aldrig mobilen. Lådan sätts på innan bilden tas, och rummet bakom dig tas bort. Kläder och tatueringar syns fortfarande.',
       load: 'Galleriet hängs just nu.', err: 'Det gick inte att nå galleriet. Bilderna hänger kvar, någonstans.', more: 'Fler volontärer', none: 'Väggen är tom. Någon måste vara först.',
       staff: 'Personal', se: 'Sverige', vol: n => `Volontär ${n}`, alt: (n, c) => `Volontär ${n}${c ? ', ' + c : ''}, med en folielåda på huvudet`,
       wait: 'Väntar på godkännande', waitP: 'Tuppen tittar på din bild. Först med ena ögat, sedan med det andra. Den hängs upp när den är godkänd.', waitQ: 'Han har underkänt en solnedgång.', hmm: 'Hmm.', nope: 'Nej.', hung: n => `Din bild hänger på väggen. Du är Volontär ${n}.`, del: 'Ta bort min bild', delSure: 'Ta bort den för gott?', gone: 'Din bild är borta. Spiken sitter kvar.', delErr: 'Det gick inte. Din bild är kvar. Försök igen om en stund.',
+      notH: 'Inte den här gången', notP: 'Din bild hängdes inte upp, och Institutet har inte behållit den. Du får gärna ta en ny.', downH: 'Spiken är ledig igen', downP: 'Din bild har tagits ner, och Institutet har inte behållit den. Du får gärna ta en ny.', noted: 'Noterat', blind: 'Institutet kunde inte titta efter din bild just nu.',
       title: 'Porträttavdelningen', close: 'Stäng', prep: 'Institutet vecklar ut folien.', prepS: 'Första gången tar det lite längre tid.', noGl: 'Den här webbläsaren kan inte vika folie. En annan på samma mobil eller dator kanske kan.', loadErr: 'Folien kom inte fram. Kontrollera uppkopplingen och försök igen.', again: 'Försök igen',
       noCam: 'Kameran svarade inte. Webbläsaren kanske inte tillåter den.', camNo: 'Kameran är avstängd för den här sidan. Tillåt den i inställningarna för webbläsaren eller mobilen och knacka på igen.', camNone: 'Ingen kamera hittades. Institutet har letat överallt.', camBusy: 'En annan app håller i kameran. Stäng den och knacka på igen.', file: 'Ta bilden med mobilen i stället', fileD: 'Välj en bild i stället', knock: 'Knacka på igen', wake: 'Ett ögonblick.', pc: n => `${n} procent utvecklad.`, flip: 'Vänd kameran',
       find: 'Visa Institutet ditt huvud.', near: 'Lite längre bak, tack.', ok: 'Bra. Stå still, eller låt bli.', many: n => `${n} huvuden. ${n} lådor. Det är en bra dag.`,
@@ -86,6 +88,7 @@
       // The bell: the time of the newest picture and nothing else, in a place anybody may read, so that the band can be told. A bell that does not ring never stops a picture.
       send: async (img, c) => { const a = await SPScores.signIn(), w = put(NEW, a.uid, img, c); try { await commit([w, ring]); } catch (e) { if (e.message !== 'db 403') throw e; await commit([w]); } },
       mine: async () => { const a = await SPScores.signIn(), [w, h] = await Promise.all([has(NEW, a.uid), has(WALL, a.uid)]); return w ? 'wait' : h ? 'hung' : ''; },
+      who: async () => (await SPScores.signIn()).uid,
       remove: async () => { const a = await SPScores.signIn(); await commit([drop(NEW, a.uid), drop(WALL, a.uid)]); },
       own: async () => { const a = await SPScores.signIn(); return read(await good(await ask(`/${NEW}/${a.uid}`))); },                     // the picture that is waiting, for the one who took it
       list: (after, n) => list(WALL, after, 'DESCENDING', n || PAGE),
@@ -294,6 +297,8 @@
   const rules = t => { const u = el('ol', 'spv-ru'); t.rules.forEach(x => u.append(el('li', '', x))); return u; };
   // Those this visitor does not want to see. Kept on the phone, never sent anywhere.
   const HID = 'sp-vol-hid', hidden = v => { try { if (v) localStorage.setItem(HID, JSON.stringify(v)); const a = JSON.parse(localStorage.getItem(HID)); return Array.isArray(a) ? a : []; } catch (e) { return v || []; } };
+  // What became of this visitor's own picture when somebody last looked: { s: 'wait' or 'hung', u: whose }. A picture that is turned down or taken down leaves nothing in the database, so without this nobody could be told.
+  const IN = 'sp-vol-in', fate = v => { try { if (v === null) localStorage.removeItem(IN); else if (v) localStorage.setItem(IN, JSON.stringify(v)); return JSON.parse(localStorage.getItem(IN)); } catch (e) { return null; } };
   function sheet(t, title, back) {
     const d = el('dialog', 'spv-q'), top = el('div', 'top'), h = el('h2', '', title), x = btn('spv-x', '×', () => d.close()); h.id = 'spv-qh'; d.setAttribute('aria-labelledby', 'spv-qh'); x.setAttribute('aria-label', t.close); top.append(h, x); d.append(top);
     d.addEventListener('click', e => { if (e.target === d) d.close(); }); const off = window.SPBack ? SPBack.open(() => d.close()) : () => {}; d.addEventListener('close', () => { off(); d.remove(); if (back && back.isConnected) back.focus({ preventScroll: true }); }); document.body.append(d); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); return d;
@@ -312,9 +317,9 @@
 
   // Tuppen, who never says anything, with a sign.
   function sign(base, text) { const a = el('div', 'spv-hmm'), im = el('img'); im.src = base + 'app/img/rooster.png'; im.alt = ''; a.append(el('i'), im, el('span', '', text)); a.setAttribute('aria-hidden', 'true'); return a; }
+  function plaque(t, base, title, text, big) { const w = el('div', 'spv-wait' + (big ? ' c' : '')), b = el('div'); b.append(el('b', '', title), el('p', '', text)); w.append(sign(base, t.hmm), b); w.text = b; return w; }
   function notice(t, base, big) {
-    const w = el('div', 'spv-wait' + (big ? ' c' : '')), a = sign(base, t.hmm), b = el('div');
-    b.append(el('b', '', t.wait), el('p', '', t.waitP), el('p', 'spv-f', t.waitQ)); w.append(a, b); w.text = b; return w;
+    const w = plaque(t, base, t.wait, t.waitP, big); w.text.append(el('p', 'spv-f', t.waitQ)); return w;
   }
 
   function mount(host, opt) {
@@ -326,7 +331,7 @@
     st.setAttribute('aria-live', 'polite'); row.appendChild(go); go.insertAdjacentHTML('afterbegin', CAMB);
     head.innerHTML = CAM; name.append(el('p', opt.kick || 'kick', t.kick), el(opt.h || 'h3', '', t.h)); head.append(name);
     host.append(head, el('p', '', t.p), row, st, wall, foot, Object.assign(el('p', 'spv-f', t.priv), { style: 'margin:14px 0 0' }));
-    let last = '', begun = false, me = '';
+    let last = '', begun = false, me = '', turn = 0;
     const card = (src, name, where, alt, i) => { const li = el('li'), im = el('img'); li.style.setProperty('--r', [-1.3, .9, -.5, 1.4][i % 4] + 'deg'); im.alt = alt; im.loading = 'lazy'; im.src = src; const see = btn('spv-see', null, () => { const d = sheet(t, name, see), big = el('img', 'spv-large'); big.alt = alt; big.src = src; d.classList.add('pic'); d.append(big); if (where) d.append(el('p', 'spv-f', where)); snd('paper'); }); see.append(im); li.append(see, el('b', '', name)); if (where) li.append(el('span', '', where)); return li; };
     const staff = () => [['rikko', 'Rikko Smjorden'], ['sinret', 'Sinret Fjorddenson']].map(([f, n], i) => { const li = card(`${base}app/img/${f}.jpg`, n, `${t.staff}, ${t.se}`, n, i + 1); li.dataset.staff = '1'; return li; });
     const again = el('div'), count = () => { const n = hidden().length; again.textContent = ''; if (n) again.append(el('span', 'spv-f', t.hid(n) + ' '), btn('spv-lnk', t.unhide, () => { hidden([]); count(); fill(); })); };
@@ -351,28 +356,39 @@
         if (!more) wall.scrollLeft = 0; else if (first && wall.scrollWidth > wall.clientWidth + 2) wall.scrollTo({ left: first.offsetLeft - wall.firstChild.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (a.length) last = a[a.length - 1].at; else if (!more) foot.append(el('p', 'spv-f', t.none));
         if (a.length >= (more ? PAGE : FIRST)) foot.append(btn('spv-b g', t.more, () => fill(true)));
-      } catch (e) { foot.textContent = ''; foot.append(el('p', 'spv-f', t.err)); if (more) foot.append(btn('spv-b g', t.again, () => fill(true))); }
+      } catch (e) { foot.textContent = ''; foot.append(el('p', 'spv-f', t.err)); const b = btn('spv-b g', t.again, async () => { foot.textContent = ''; foot.append(el('p', 'spv-f', t.load)); await rest(); await (more ? fill(true) : visit()); const z = foot.querySelector('.spv-b'); if (z) z.focus({ preventScroll: true }); }); foot.append(b); return false; }
+      return true;
     }
+    // A second try that fails at once would look like a button that does nothing.
+    const rest = () => new Promise(r => setTimeout(r, 700));
     async function mine() {
-      st.textContent = ''; const old = wall.querySelector('.spv-own'); if (old) old.remove(); if (!db.known()) return;
+      st.textContent = ''; const old = wall.querySelector('.spv-own'); if (old) old.remove(); if (!db.known()) return; const was = fate(), my = ++turn;
       try {
-        const s = await db.mine(); if (!s) return; const n = s === 'wait' ? notice(t, base) : null; if (n) st.append(n); else { st.textContent = t.hung(await db.number()); st.append(' '); try { if (window.SPLoyal) SPLoyal.award('wall'); } catch (e) {} }
+        const u = db.who ? await db.who() : ''; let s = await db.mine();
+        if (!s) {
+          // Gone, and not by the visitor's own hand. Only said when it is known: the same visitor as then, and looked at twice, because a picture is on its way between two places while it is being hung.
+          if (!was) return; if (was.u !== u) { fate(null); return; }
+          await rest(); s = await db.mine(); if (my !== turn) return;
+          if (!s) { const p = was.s === 'hung' ? plaque(t, base, t.downH, t.downP) : plaque(t, base, t.notH, t.notP); p.text.append(btn('spv-lnk', t.noted, () => { fate(null); st.textContent = ''; go.focus({ preventScroll: true }); })); st.append(p); return; }
+        }
+        fate({ s, u }); const n = s === 'wait' ? notice(t, base) : null; if (n) st.append(n); else { st.textContent = t.hung(await db.number()); st.append(' '); try { if (window.SPLoyal) SPLoyal.award('wall'); } catch (e) {} }
         let sure = false; const b = btn('spv-lnk', t.del, async () => {
           if (!sure) { sure = true; b.textContent = t.delSure; return; }
-          b.disabled = true; try { await db.remove(); st.textContent = t.gone; fill(false, true); } catch (e) { b.disabled = false; sure = false; b.textContent = t.del; if (!b.nextSibling) b.after(el('span', '', ' ' + t.delErr)); }
+          b.disabled = true; try { await db.remove(); fate(null); st.textContent = t.gone; fill(false, true); } catch (e) { b.disabled = false; sure = false; b.textContent = t.del; if (!b.nextSibling) b.after(el('span', '', ' ' + t.delErr)); }
         }); (n ? n.text : st).append(b);
         // Your own picture stands first while it waits. Only you can see it there.
         if (n && db.own) { const x = await db.own(), q = pic(x.img); if (q && !wall.querySelector('.spv-own')) { const li = card(q, `${t.vol(x.n)} (${t.you})`, t.mineW, t.alt(x.n, land(x.c, sv)), 0); li.className = 'spv-own'; li.append(el('i', '', t.hmm)); wall.prepend(li); wall.scrollLeft = 0; } }
-      } catch (e) {}
+      } catch (e) { if (was && my === turn && !st.firstChild) st.append(el('span', '', t.blind + ' '), btn('spv-lnk', t.again, async () => { st.textContent = t.load; await rest(); mine(); })); }
     }
     // Nothing is fetched until somebody has scrolled here.
     // The door (opt.door, the element around the card): folded away until the database has answered once, so that nobody meets a gallery that cannot take pictures.
     // It opens by itself on the first visit after the rules in NOTES.md are in place.
     const door = opt.door, shutDoor = v => { if (!door) return; door.classList.toggle('spv-shutdoor', v); door.inert = v; if (opt.sign) opt.sign.hidden = v; };
     shutDoor(true);
-    const begin = async () => { if (begun) return; begun = true; if (door) { try { await db.list(''); } catch (e) { return; } shutDoor(false); } if (db.known()) try { me = (await SPScores.signIn()).uid; } catch (e) {} await fill(); mine(); };
+    const begin = async () => { if (begun) return; begun = true; if (door) { try { await db.list(''); } catch (e) { return; } shutDoor(false); } await visit(); };
+    const visit = async () => { if (db.known()) try { me = (await SPScores.signIn()).uid; } catch (e) {} if (await fill()) mine(); };
     if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '120px' }); io.observe(host); } else begin();
-    const open = from => camera({ t, sv, base, db, back: from || go, sent: () => { if (begun) mine(); else begin(); }, meter: opt.meter }); go.addEventListener('click', () => open());
+    const open = from => camera({ t, sv, base, db, back: from || go, sent: async () => { try { fate({ s: 'wait', u: db.who ? await db.who() : '' }); } catch (e) {} if (begun) mine(); else begin(); }, meter: opt.meter }); go.addEventListener('click', () => open());
     return { open, refresh: () => { fill(false, true).then(mine); } };
   }
 
