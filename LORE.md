@@ -84,7 +84,7 @@ Rules for it:
 - Colour is what the Institute cannot file. It comes in under the door.
 
 ## The turn of the year (Årsskiftet)
-NEW (29 December 2026), for the New Year look on the site and in the app, 30 December to 6 January. `nyar.js` has all of it.
+NEW (29 December 2026), for the New Year look on the site and in the app, 30 December to 6 January. `nyar.js` has all of it. (In 2027 the look ended after 1 January.)
 The band asked for fireworks and Swedish traditions throughout. **The traditions are real and are said straight. Only the last sentence belongs to the Institute.** Look a new one up before it is used.
 
 What is ours:

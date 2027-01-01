@@ -183,9 +183,9 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 
 ## New Year
 
-`nyar.js` is the New Year look on the website and in the app, every year from 30 December to 6 January by the visitor's own clock. Nobody has to switch it on or off. Christmas (snow and lights on the website) now runs from 1 to 29 December and does not come back in January.
+`nyar.js` is the New Year look on the website and in the app, every year from 30 December to 6 January by the visitor's own clock. Nobody has to switch it on or off. **In 2027 it ended when 1 January did**, because the band asked for it (1 January 2027). That year alone is the exception: it is in `LAST` in `nyar.js` and in the line in the head of each page. From 30 December 2027 it is back with its usual dates. Christmas (snow and lights on the website) now runs from 1 to 29 December and does not come back in January, whenever the New Year look ends.
 
-- The line in the head of each page puts `ny` on `<html>`, and `ny-new` from midnight. The colours hang on those two classes, in each page's own styles. The same dates are in `on()` in `nyar.js`. `nyar-test.js` checks that they agree, and that the line is the same in both pages.
+- The line in the head of each page puts `ny` on `<html>`, and `ny-new` from midnight. The colours hang on those two classes, in each page's own styles. The same dates are in `on()` in `nyar.js`, so change both. `nyar-test.js` checks that they agree, and that the line is the same in both pages.
 - `#ny` is the jetty with the clock. Each `data-ny="..."` is a Swedish tradition: `walk`, `tin`, `vows`, `sofa`, and on the website `bells`. Outside the eight days they are empty and take no room, so leave them where they are.
 - On the app's Home the jetty makes the page longer than it should be. It may, for eight days.
 - The traditions are real. What was looked up, and what is ours, is in "The turn of the year" in `LORE.md`. A new one: the words in both languages in `T`, a picture in `SC`, and a place in the pages.
@@ -196,9 +196,9 @@ Somebody gets a key to the desk when a document is added by hand in the collecti
 
 ## The premiere of Mind Slop
 
-`slop.js` is one card on the website and on the app's Home, and one line on the radio's own page. It counts down to `AT`, midnight in Melbourne and 14:00 in Stockholm on 31 December 2026, turns into "Watch it now" by itself and is gone four days later. After that it can be taken out: the script, its lines in the three pages and in `app/sw.js`, `media/mind-slop-lift.webp` and `tests/slop-test.js`. It leads to the band's own channel, so the Google and itch.io versions leave it out.
+The card on the website and on the app's Home, the line on the radio's own page and the news item were taken down on 1 January 2027, because the band asked for it. To see how they were made, or to use them for another premiere: `slop.js` in commit 795588a. The song stays on the radio and in the lists.
 
-- On the radio the film has eight notices, `m91` to `m98` in `media/air/`. `PREMIERE` in `radio.js` puts each of them in the place of one ordinary bit that comes once between `EVE` and `TILL`, and is exactly as long. So the order stays as it is, to the second, and the stream needs no new build. The stream itself plays the ordinary bits.
+- On the radio the film had eight notices, on 31 December 2026 only, `m91` to `m98` in `media/air/`. `PREMIERE` in `radio.js` puts each of them in the place of one ordinary bit that comes once between `EVE` and `TILL`, and is exactly as long. So the order stays as it is, to the second, and the stream needs no new build. The stream itself plays the ordinary bits.
 - This is the way to put any short notice on the air for a day. `radio-test.js` checks that nothing moves.
 
 ## Test pilots for Google Play

@@ -27,7 +27,7 @@ The website and the app of the comedy electronic band Silver Penis. The app is c
 | Radio Tuppen, the station run off the clock, and the songs | `radio.js`, `radio/`, `media/`, `media/air/` |
 | Calendar page, advice, name days | `almanac.js`, `days.js` |
 | Sounds | `sound.js` |
-| The New Year look, 30 December to 6 January, by itself | `nyar.js` |
+| The New Year look, 30 December to 6 January (2027: to 1 January), by itself | `nyar.js` |
 | Repair of saved data, the Back button, the visitor counter | `guard.js` |
 | News | `news.json` |
 | Swedish share pages | `sv/` |

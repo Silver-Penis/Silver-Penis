@@ -31,8 +31,8 @@ function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(l
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
 <script>
-/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
-(function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
+/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js); in 2027 only until 1 January is over. It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
+(function(d){var m=d.getMonth(),n=d.getDate(),w=m===0&&n<=(d.getFullYear()===2027?1:6),c=document.documentElement.classList;if((m===11&&n>29)||w)c.add('ny');if(w)c.add('ny-new')})(new Date());
 </script>
 <script src="../guard.js?v=7"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
@@ -48,8 +48,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="../radio.js?v=18" as="script">
 <link rel="preload" href="../volunteers.js?v=13" as="script">
 <link rel="preload" href="../testers.js?v=1" as="script">
-<link rel="preload" href="../nyar.js?v=3" as="script">
-<link rel="preload" href="../slop.js?v=1" as="script">
+<link rel="preload" href="../nyar.js?v=4" as="script">
 <link rel="preload" href="band.js?v=7" as="script">
 <link rel="preload" href="games.js?v=9" as="script">
 <link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
@@ -382,7 +381,7 @@ canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;hei
 #toast p{margin:0;font-size:16px;flex:1}
 #toast button{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#1a0626}
 
-/* New Year: the class comes from the line in the head, 30 Dec to 6 Jan. Everything else about it is in nyar.js. */
+/* New Year: the class comes from the line in the head. Everything else about it is in nyar.js. */
 html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 .ny header{background:rgb(5 10 36/.97);border-bottom-color:var(--sun)}
 .ny header::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 2px);height:7px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd23f 0 7px,transparent 7px 13px,#e9ecf8 13px 20px,transparent 20px 26px,#ff5cb2 26px 33px,transparent 33px 39px)}
@@ -414,7 +413,6 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
     <button type="button" data-go="catch" data-was hidden><i><img src="img/foil.webp" alt="" width="38" height="38"></i><span data-sv="Fånga">Catch</span></button>
     <button type="button" data-go="radio"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 29 4" stroke="#d9dbe8" stroke-width="2.200" stroke-linecap="round"/><rect x="3" y="11" width="34" height="22" rx="5" fill="#eef0f7"/><circle cx="13" cy="22" r="7" fill="#1a0626"/><circle cx="13" cy="22" r="3.200" fill="#ff2d9c"/><rect x="23" y="16" width="11" height="5" rx="1.500" fill="#22e1ff"/><circle cx="25.500" cy="27" r="2.200" fill="#ff2d9c"/><circle cx="31.500" cy="27" r="2.200" fill="#ffd23f"/></svg></i><span>Radio</span></button>
   </nav>
-  <div id="slop"></div>
   <div id="ny"></div>
   <div id="almanac"></div>
 
@@ -637,8 +635,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="../radio.js?v=18"></script>
 <script src="../volunteers.js?v=13"></script>
 <script src="../testers.js?v=1"></script>
-<script src="../nyar.js?v=3"></script>
-<script src="../slop.js?v=1"></script>
+<script src="../nyar.js?v=4"></script>
 <script src="band.js?v=7"></script>
 <script src="games.js?v=9"></script>
 <script>
@@ -650,7 +647,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=localStorage.getItem('sp.'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('sp.'+k,JSON.stringify(v));}catch(e){}}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const now=new Date(),xmas=!(window.SPNyar&&SPNyar.on(now))&&(now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6));
+const now=new Date(),xmas=!(window.SPNyar&&SPNyar.on(now))&&now.getMonth()===11;
 if(xmas)document.body.classList.add('xmas');
 if(now<new Date('2027-02-12T00:00:00+11:00')){$('vote').hidden=false;$('wvote').hidden=false;$('wvote').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('[data-tab="home"]');if(t)t.click();setTimeout(()=>goTo($('vote')),60);});}
 /* Language: same choice as the website (shared storage), Swedish phones get Swedish */
@@ -677,7 +674,6 @@ part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
 const song=new URLSearchParams(location.search).get('song');
-part('slop',()=>{if(window.SPSlop)SPSlop.mount($('slop'),{sv:SV,base:'../media/'});},$('slop'));
 part('nyar',()=>{if(window.SPNyar)SPNyar.mount({sv:SV,slim:true,base:'img/band/',roo:'img/rooster.png',say:t=>say(t),busy:()=>at!=='home'||!!(window.SPFly&&SPFly.on)});});
 part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2,onFiles:toFiles}),$('bandtalk'));
 part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));

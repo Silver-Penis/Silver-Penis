@@ -33,8 +33,8 @@ function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(l
 addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
 </script>
 <script>
-/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js). It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
-(function(d){var m=d.getMonth(),n=d.getDate(),c=document.documentElement.classList;if((m===11&&n>29)||(m===0&&n<7))c.add('ny');if(m===0&&n<7)c.add('ny-new')})(new Date());
+/* New Year, 30 December to 6 January by the visitor's own clock (nyar.js); in 2027 only until 1 January is over. It stands here so that the colours are right from the start. (The same lines stand in both pages.) */
+(function(d){var m=d.getMonth(),n=d.getDate(),w=m===0&&n<=(d.getFullYear()===2027?1:6),c=document.documentElement.classList;if((m===11&&n>29)||w)c.add('ny');if(w)c.add('ny-new')})(new Date());
 </script>
 <script src="guard.js?v=7"></script>
 <!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
@@ -50,8 +50,7 @@ addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeou
 <link rel="preload" href="radio.js?v=18" as="script" fetchpriority="low">
 <link rel="preload" href="volunteers.js?v=13" as="script" fetchpriority="low">
 <link rel="preload" href="testers.js?v=1" as="script" fetchpriority="low">
-<link rel="preload" href="nyar.js?v=3" as="script" fetchpriority="low">
-<link rel="preload" href="slop.js?v=1" as="script" fetchpriority="low">
+<link rel="preload" href="nyar.js?v=4" as="script" fetchpriority="low">
 <link rel="preload" href="app/band.js?v=7" as="script" fetchpriority="low">
 <link rel="preload" href="fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -387,7 +386,7 @@ footer .roo{position:static;display:inline-block;width:24px;height:24px;vertical
 .xnote{margin:18px auto 0;max-width:36ch;font-size:15px;color:var(--ink);background:rgb(13 4 36/.82);border:1px solid var(--line);border-radius:14px;padding:8px 14px;position:relative;z-index:2}
 .xnote b{color:#fff}
 @media(prefers-reduced-motion:reduce){#snow i{animation-duration:40s!important}#lights b.lit{animation:none}}
-/* New Year: the class comes from the line in the head, 30 Dec to 6 Jan. Everything else about it is in nyar.js. */
+/* New Year: the class comes from the line in the head. Everything else about it is in nyar.js. */
 html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 .ny nav:not([class]){background:rgb(5 10 36/.97);border-bottom-color:var(--sun)}
 .ny nav[aria-label]::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd23f 0 7px,transparent 7px 13px,#e9ecf8 13px 20px,transparent 20px 26px,#ff5cb2 26px 33px,transparent 33px 39px)}
@@ -456,7 +455,6 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 
 <section class="band petband" id="tuppen">
   <div class="wrap">
-    <div id="slop"></div>
     <p class="kick" data-sv="Statens Huvudlådeinstitut · Nytt varje dag">Statens Huvudlådeinstitut · New every day</p>
     <div id="ny"></div>
     <h2 class="dayh" data-sv="I dag på Institutet">Today at the Institute</h2>
@@ -670,8 +668,7 @@ html.ny{--bg:#050a24;--bg2:#0b1540;--bg3:#152259;--line:#33479a;--soft:#c9d3f2}
 <script src="radio.js?v=18"></script>
 <script src="volunteers.js?v=13"></script>
 <script src="testers.js?v=1"></script>
-<script src="nyar.js?v=3"></script>
-<script src="slop.js?v=1"></script>
+<script src="nyar.js?v=4"></script>
 <script src="app/band.js?v=7"></script>
 <div id="toast" role="status" aria-live="polite"><img src="media/rooster.webp" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
 
@@ -744,8 +741,8 @@ if(SV){
 }
 {const a=$('lang');if(SV){a.href='?lang=en';a.hreflang='en';a.lang='en';a.classList.add('en');a.querySelector('span').textContent='In English';}}
 
-// Christmas until New Year takes over on 30 December. If nyar.js is missing, Christmas stays until 6 January, as it used to.
-const now=new Date(),ny=window.SPNyar?SPNyar.on(now):null,xmas=!ny&&(now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6));
+// Christmas until New Year takes over on 30 December. It never comes back in January, whenever the New Year look ends.
+const now=new Date(),ny=window.SPNyar?SPNyar.on(now):null,xmas=!ny&&now.getMonth()===11;
 if(xmas){
  document.body.classList.add('xmas');
  lines.push(...(SV?['God Jul','Granen har också fått en låda','Till och med tuppen är festlig']:['God Jul (Merry Christmas)','The tree has also been given a box','Even the rooster is festive']));
@@ -854,7 +851,6 @@ part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd'}));
 part('loyalty',()=>SPLoyal.init({sv:SV}));
 part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:()=>goTo($('play')),onPet:()=>goTo($('pet'))}),$('almanac'));
 part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'app/img/rooster-xl.webp',where:'browser',big:true,hat:xmas,tag:tr('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
-part('slop',()=>{if(window.SPSlop)SPSlop.mount($('slop'),{sv:SV,base:'media/',wide:true});},$('slop'));
 part('nyar',()=>{if(!ny){if(window.SPNyar)SPNyar.mount({});return;}SPNyar.mount({sv:SV,base:'app/img/band/',roo:'media/rooster.webp',say,busy:()=>!!(window.SPFly&&SPFly.on)});
  // Where the sky is free: round the logo on a phone, on both sides of the stage on a computer.
  SPNyar.sky($('top'),{max:innerWidth<820?210:300,low:.7,spots:(w,h)=>w<820?[Math.random()*w,(Math.random()<.6?.04+Math.random()*.2:.62+Math.random()*.14)*h]:[(Math.random()<.5?.02+Math.random()*.15:.83+Math.random()*.15)*w,(.1+Math.random()*.55)*h]});

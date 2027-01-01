@@ -1,4 +1,5 @@
 /* The turn of the year: the New Year look, on the website and in the app, from 30 December to 6 January by the visitor's own clock.
+   In 2027 it ends when 1 January does (LAST, and the same in the line in the head of each page).
    It comes on and goes off by itself. The line in the head of each page puts the class 'ny' on <html> (and 'ny-new' from midnight), and the colours in each page follow it.
    SPNyar.on(date)     null, or { Y: the new year, old: true before midnight, sign: what Tuppen's sign says, md }
    SPNyar.mount(o)     fills #ny (the jetty and the clock) and every [data-ny="walk|tin|vows|sofa|bells"] on the page (a Swedish tradition each). Out of season it does nothing.
@@ -67,10 +68,11 @@
   };
 
   // ---- Which day it is
+  const LAST = { 2027: 1 };      // the last day in January, when it is not the sixth
   function on(d) {
     d = d || new Date(); const m = d.getMonth() + 1, dd = d.getDate(), md = m * 100 + dd;
     if (md >= 1230) return { Y: d.getFullYear() + 1, old: true, sign: 9, md };
-    if (md >= 101 && md <= 106) return { Y: d.getFullYear(), old: false, sign: dd === 1 ? 9 : 10 - dd, md };
+    if (md >= 101 && md <= 100 + (LAST[d.getFullYear()] || 6)) return { Y: d.getFullYear(), old: false, sign: dd === 1 ? 9 : 10 - dd, md };
     return null;
   }
   // Adelaide is ten and a half hours ahead of the world's clock at New Year, Sweden one.

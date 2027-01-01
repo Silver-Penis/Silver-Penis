@@ -1,8 +1,8 @@
 // Tuppen, the app of the band Silver Penis: works offline. Bump V when the app files change, and keep the ?v= numbers the same as in index.html.
-const V = 'sp-app-v83';
+const V = 'sp-app-v84';
 const SHELL = ['./', './index.html', './band.js?v=7', './games.js?v=9', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png', './img/rooster.png', './img/rooster-l.png', './img/tuppen.png', './img/rikko.jpg', './img/sinret.jpg', './img/foil.webp', './img/rooster-xl.webp', './img/band/rikko-idle.webp', './img/band/rikko-wave.webp', './img/band/rikko-play.webp', './img/band/rikko-head.webp', './img/band/rikko-mini.webp', './img/band/sinret-idle.webp', './img/band/sinret-wave.webp', './img/band/sinret-play.webp', './img/band/sinret-head.webp', './img/band/sinret-mini.webp', './img/band/box.webp',
   '../guard.js?v=7', '../fonts/fonts.css?v=1', '../fonts/montserrat-800.woff2', '../fonts/montserrat-900.woff2', '../fonts/jost-400.woff2', '../fonts/jost-500.woff2', '../fonts/jost-700.woff2',
-  '../sound.js?v=14', '../days.js?v=1', '../share.js?v=2', '../fly.js?v=3', '../flight.js?v=3', '../loyalty.js?v=13', '../pet.js?v=18', '../scores.js?v=7', '../round.js?v=7', '../almanac.js?v=4', '../radio.js?v=18', '../volunteers.js?v=13', '../testers.js?v=1', '../nyar.js?v=3', '../slop.js?v=1', '../media/mind-slop-lift.webp'];
+  '../sound.js?v=14', '../days.js?v=1', '../share.js?v=2', '../fly.js?v=3', '../flight.js?v=3', '../loyalty.js?v=13', '../pet.js?v=18', '../scores.js?v=7', '../round.js?v=7', '../almanac.js?v=4', '../radio.js?v=18', '../volunteers.js?v=13', '../testers.js?v=1', '../nyar.js?v=4'];
 const PAGE = new URL('./', self.location).pathname;
 const WAIT = 3500;   // on a slow connection the saved copy is shown after this long
 
